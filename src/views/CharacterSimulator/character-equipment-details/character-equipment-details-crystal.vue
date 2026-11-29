@@ -28,10 +28,10 @@ const emit = defineEmits<Emits>()
         @click="emit('remove', crystal)"
       />
     </div>
-    <div class="mt-1.5 pl-3 pr-2">
+    <div class="mt-1.5 pr-2 pl-3">
       <CharacterEquipmentDetailsStat
-        v-for="stat in crystal.stats"
-        :key="stat.statId"
+        v-for="(stat, index) in crystal.stats"
+        :key="index"
         :stat="stat"
       />
     </div>

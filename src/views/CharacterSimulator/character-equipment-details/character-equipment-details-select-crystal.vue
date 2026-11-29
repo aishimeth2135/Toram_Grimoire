@@ -51,8 +51,8 @@ const crystalCategoryAllCrystalEnhancers = new Map<number, Set<string>>()
 allCrystalCategorys.forEach(category => {
   const enhancers = new Set<string>()
   category.crystals.forEach(crystal => {
-    if (crystal.enhancer) {
-      enhancers.add(crystal.enhancer)
+    if (crystal.enhancerId) {
+      enhancers.add(crystal.enhancerId)
     }
   })
   crystalCategoryAllCrystalEnhancers.set(category.id, enhancers)
@@ -137,7 +137,7 @@ const currentCrystalCategorys: ComputedRef<CategoryItem[]> = computed(() => {
         if (checkCrystalSelected(crystal)) {
           return true
         }
-        return crystal.stats.length > 1 && !categoryAllCrystalEnhancers.has(crystal.name)
+        return crystal.stats.length > 1 && !categoryAllCrystalEnhancers.has(crystal.id)
       })
 
       return {
@@ -167,7 +167,7 @@ const toggleCrystal = (crystal: BagCrystal | null) => {
     props.equipment.removeCrystal(
       props.equipment.crystals.find(_crystal => _crystal.id === crystal.id)!
     )
-  } else if (props.equipment.crystals.length < 2) {
+  } else if (props.equipment.crystalCount < 2) {
     props.equipment.appendCrystal(crystal)
   }
 }

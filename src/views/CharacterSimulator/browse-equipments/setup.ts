@@ -54,7 +54,7 @@ export function getCrystalClasses(crystal: EquipmentCrystal | undefined) {
       backgroundClass = 'bg-blue-40'
   }
 
-  return crystal.origin.enhancer ? [backgroundClass, 'item-enhancer'] : [backgroundClass]
+  return crystal.origin.enhancerId ? [backgroundClass, 'item-enhancer'] : [backgroundClass]
 }
 
 export function getEquipmentFieldFilterOptions() {

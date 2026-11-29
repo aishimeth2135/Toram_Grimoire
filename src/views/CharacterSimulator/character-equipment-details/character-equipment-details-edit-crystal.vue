@@ -16,11 +16,11 @@ const props = defineProps<Props>()
 
 const { t } = useI18n()
 
-const isEditing = ref(props.equipment.crystals.length === 0)
+const isEditing = ref(props.equipment.crystalCount === 0)
 watch(
   () => props.equipment,
   () => {
-    isEditing.value = props.equipment.crystals.length === 0
+    isEditing.value = props.equipment.crystalCount === 0
   }
 )
 </script>
@@ -31,6 +31,22 @@ watch(
       <div class="mb-3 flex justify-end">
         <CommonEditModeButton v-model:is-editing="isEditing" />
       </div>
+      <div v-if="equipment.missingCrystalRefs.length" class="mb-3 flex flex-col gap-1">
+        <div
+          v-for="({ reference }, index) in equipment.missingCrystalRefs"
+          :key="index"
+          class="text-primary-60 flex items-center gap-2 text-sm"
+        >
+          <span>{{
+            t('character-simulator.select-crystals.missing-crystal', { name: reference.name })
+          }}</span>
+          <cy-button-icon
+            icon="mdi:close-circle-outline"
+            color="gray"
+            @click="equipment.removeMissingCrystal(index)"
+          />
+        </div>
+      </div>
       <template v-if="!isEditing">
         <div v-if="equipment.crystals.length > 0" class="max-w-60 space-y-5">
           <CharacterEquipmentDetailsCrystal
@@ -40,7 +56,7 @@ watch(
             @remove="equipment.removeCrystal($event)"
           />
         </div>
-        <div v-else class="text-primary-60 py-2 text-sm">
+        <div v-else-if="!equipment.missingCrystalRefs.length" class="text-primary-60 py-2 text-sm">
           {{ t('character-simulator.select-crystals.crystal-empty-tips') }}
         </div>
       </template>

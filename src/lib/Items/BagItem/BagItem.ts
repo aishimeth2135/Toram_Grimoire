@@ -134,22 +134,51 @@ class BagEquipment extends BagItem {
 class BagCrystal extends BagItem {
   category: number
   bossCategory: number
-  enhancer: null | string
+  tradable: boolean
+  sellable: boolean
+  readonly sourceName: string
+  readonly legacyName: string | null
+  private predecessor: BagCrystal | null
 
-  private constructor(id: string, name: string, category: number, bossCategory: number) {
+  private constructor(
+    id: string,
+    name: string,
+    category: number,
+    bossCategory: number,
+    sourceName: string,
+    legacyName: string | null
+  ) {
     super(id, name)
-
     this.category = category
     this.bossCategory = bossCategory
-    this.enhancer = null
+    this.tradable = true
+    this.sellable = true
+    this.sourceName = sourceName
+    this.legacyName = legacyName
+    this.predecessor = null
   }
 
-  static create(id: string, name: string, category: number, bossCategory: number): BagCrystal {
-    return markRaw(new BagCrystal(id, name, category, bossCategory))
+  static create(
+    id: string,
+    name: string,
+    category: number,
+    bossCategory: number,
+    sourceName = name,
+    legacyName: string | null = null
+  ): BagCrystal {
+    return markRaw(new BagCrystal(id, name, category, bossCategory, sourceName, legacyName))
   }
 
-  setEnhancer(name: string): void {
-    this.enhancer = name
+  setEnhancer(crystal: BagCrystal): void {
+    this.predecessor = crystal
+  }
+
+  get enhancerId(): string | null {
+    return this.predecessor?.id ?? null
+  }
+
+  get enhancerName(): string | null {
+    return this.predecessor?.name ?? null
   }
 
   get crystalBaseIconPath(): string {
@@ -158,52 +187,51 @@ class BagCrystal extends BagItem {
   }
 
   get crystalIconPath(): string {
-    return this.enhancer ? Images.crystalIcons.get('enhance') : this.crystalBaseIconPath
+    return this.enhancerId ? Images.crystalIcons.get('enhance') : this.crystalBaseIconPath
   }
 
   getRelatedCrystals(crystals: BagCrystal[]): RelatedCrystalsResult {
-    const nameMap = new Map<string, BagCrystal>()
-    const enhancerMap = new Map<string, BagCrystal>()
-    crystals.forEach(crystal => {
-      nameMap.set(crystal.name, crystal)
-      if (crystal.enhancer) {
-        enhancerMap.set(crystal.enhancer, crystal)
+    const byId = new Map(crystals.map(crystal => [crystal.id, crystal]))
+    const children = new Map<string, BagCrystal[]>()
+    for (const crystal of crystals) {
+      const id = crystal.enhancerId
+      if (!id) {
+        continue
       }
-    })
-    const enhancers = (() => {
-      const res: BagCrystal[] = []
-      let cur: BagCrystal = this as BagCrystal
-      while (cur.enhancer) {
-        const _cur = nameMap.get(cur.enhancer)
-        if (!_cur) {
-          break
-        }
-        res.push(_cur)
-        cur = _cur
-        if (cur.name === this.name) {
-          break
-        }
-      }
-      return res
-    })()
-    const prependeds = (() => {
-      const res: BagCrystal[] = []
-      let cur: BagCrystal = this as BagCrystal
-      do {
-        const _cur = enhancerMap.get(cur.name)
-        if (!_cur) {
-          break
-        }
-        res.push(_cur)
-        cur = _cur
-      } while (cur.name !== this.name)
-      return res
-    })()
-
-    return {
-      enhancers,
-      prependeds,
+      const siblings = children.get(id) ?? []
+      siblings.push(crystal)
+      children.set(id, siblings)
     }
+
+    const visited = new Set([this.id])
+    const enhancers: BagCrystal[] = []
+    let parent = this.enhancerId
+    while (parent && !visited.has(parent)) {
+      const crystal = byId.get(parent)
+      if (!crystal) {
+        break
+      }
+      visited.add(parent)
+      enhancers.push(crystal)
+      parent = crystal.enhancerId
+    }
+
+    const prependeds: BagCrystal[] = []
+    let level: BagCrystal[] = [this]
+    while (level.length) {
+      level = level
+        .flatMap(crystal => children.get(crystal.id) ?? [])
+        .sort((left, right) => Number(left.id) - Number(right.id))
+        .filter(crystal => {
+          if (visited.has(crystal.id)) {
+            return false
+          }
+          visited.add(crystal.id)
+          return true
+        })
+      prependeds.push(...level)
+    }
+    return { enhancers, prependeds }
   }
 
   getRelatedCrystalsLists(crystals: BagCrystal[]): BagCrystal[] {

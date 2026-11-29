@@ -37,8 +37,15 @@ export default class ItemsSystem {
     return item
   }
 
-  appendCrystal(name: string, category: number, bossCategory: number): BagCrystal {
-    const item = BagCrystal.create(this.crystals.length.toString(), name, category, bossCategory)
+  appendCrystal(
+    id: string,
+    name: string,
+    category: number,
+    bossCategory: number,
+    sourceName: string,
+    legacyName: string | null
+  ): BagCrystal {
+    const item = BagCrystal.create(id, name, category, bossCategory, sourceName, legacyName)
     this.crystals.push(item)
     return item
   }

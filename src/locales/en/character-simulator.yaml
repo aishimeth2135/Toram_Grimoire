@@ -80,6 +80,7 @@ equipment-basic-editor:
   label-empty-caption: No labels yet. Click the button above to add one.
   only-one-element-stat-tips: An equipment can only have one element stat. Please check the stat list being edited.
 select-crystals:
+  missing-crystal: 'Crystal unavailable: {name}'
   title: Select crystals
   show-crystal-stats: Show crystal stats
   filter-all-crystal: All crystals

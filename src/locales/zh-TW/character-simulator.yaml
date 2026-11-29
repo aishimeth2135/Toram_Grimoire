@@ -120,6 +120,7 @@ select-stats:
   quick-replace-success: 快速替換成功。
   stat-empty-tips: 此裝備還沒有能力，點選右上角的按鈕來新增。
 select-crystals:
+  missing-crystal: '找不到鍛晶：{name}'
   title: 選擇鍛晶
   show-crystal-stats: 顯示鍛晶能力
   filter-all-crystal: 全部鍛晶

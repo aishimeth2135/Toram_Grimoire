@@ -1,7 +1,7 @@
 <template>
   <CardRow :selected="detailVisible">
     <div
-      class="z-1 sticky top-0 min-w-max"
+      class="sticky top-0 z-1 min-w-max"
       :class="{ 'bg-white': detailVisible }"
       @click="detailVisible = !detailVisible"
     >
@@ -14,40 +14,36 @@
           {{ crystal.name }}
         </div>
         <div v-if="previewMode === 'default'" class="text-cyan-60 flex items-center text-sm">
-          <template v-if="crystal.origin.enhancer">
+          <template v-if="crystal.origin.enhancerName">
             <cy-icon icon="mdi:arrow-up-bold-outline" small class="text-cyan-60 mr-2" />
             <cy-icon :icon="crystal.origin.crystalBaseIconPath" small class="mr-1" />
-            {{ crystal.origin.enhancer }}
+            {{ crystal.origin.enhancerName }}
           </template>
         </div>
         <div v-if="previewMode === 'current-mode' && previewStats.length > 0">
-          <div v-for="stat in previewStats" :key="stat.statId">
+          <div v-for="(stat, index) in previewStats" :key="index">
             <ShowStat :stat="stat" :negative-value="stat.value < 0" type="preview" />
           </div>
         </div>
       </cy-list-item>
     </div>
     <cy-transition>
-      <div v-if="detailVisible" class="max-w-full bg-white pb-3 pl-5 pr-4">
+      <div v-if="detailVisible" class="max-w-full bg-white pr-4 pb-3 pl-5">
         <div class="pl-0.5">
           <ShowStat
-            v-for="stat in crystal.stats"
-            :key="stat.statId"
+            v-for="(stat, index) in crystal.stats"
+            :key="index"
             :stat="stat"
             :negative-value="stat.value < 0"
           />
         </div>
         <div v-if="validObtains.length > 0" class="mt-3 gap-y-2">
-          <div
-            v-for="(obtain, idx) in crystal.origin.obtains"
-            :key="idx"
-            class="flex items-center text-sm"
-          >
+          <div v-for="(obtain, idx) in validObtains" :key="idx" class="flex items-center text-sm">
             <cy-icon class="text-gray-40" icon="mdi:treasure-chest-outline" small />
             <span class="text-gray-40 ml-1">
               {{ t('crystal-query.obtain-prefix') }}
             </span>
-            <span class="text-primary-60 ml-2">
+            <span v-if="obtain.name" class="text-primary-60 ml-2">
               {{ obtain.name }}
             </span>
             <span v-if="obtain.nameSuffix" class="text-primary-40 ml-1">
@@ -59,14 +55,30 @@
             </template>
           </div>
         </div>
-        <div v-if="crystal.origin.enhancer" class="mt-2 flex items-center">
+        <div v-if="crystal.origin.recipe" class="mt-3 text-sm">
+          <div class="text-gray-40 flex items-center gap-1">
+            <cy-icon icon="mdi:hammer" small />
+            {{ t('item-query.equipment-detail.content-titles.recipe') }}
+          </div>
+          <div v-for="field in recipeFields" :key="field.key" class="text-primary-60 pl-4">
+            {{ t('item-query.equipment-detail.recipe.' + field.label) }} {{ field.value }}
+          </div>
+          <div
+            v-for="(material, index) in crystal.origin.recipe.materials"
+            :key="index"
+            class="text-primary-60 pl-4"
+          >
+            {{ material.name }} × {{ material.quantity }}
+          </div>
+        </div>
+        <div v-if="crystal.origin.enhancerName" class="mt-2 flex items-center">
           <cy-icon class="text-cyan-60" icon="mdi:arrow-up-bold-outline" small />
           <span class="ml-1 text-sm text-cyan-50">
             {{ t('crystal-query.enhancer-prefix') }}
           </span>
           <span class="text-cyan-60 ml-2 flex items-center text-sm">
             <cy-icon :icon="crystal.origin.crystalBaseIconPath" small class="mr-1" />
-            {{ crystal.origin.enhancer }}
+            {{ crystal.origin.enhancerName }}
           </span>
         </div>
       </div>
@@ -109,7 +121,24 @@ const previewStats = computed(() => {
 })
 
 const validObtains = computed(() => {
-  return props.crystal.origin.obtains.filter(obtain => !!obtain.name)
+  return props.crystal.origin.obtains.filter(obtain => obtain.name || obtain.map)
+})
+
+const recipeFields = computed(() => {
+  const recipe = props.crystal.origin.recipe
+  if (!recipe) {
+    return []
+  }
+  return (
+    [
+      ['item_level', 'item-level'],
+      ['item_difficulty', 'item-difficulty'],
+      ['potential', 'base-potential'],
+      ['cost', 'spina'],
+    ] as const
+  ).flatMap(([key, label]) =>
+    recipe[key] === undefined ? [] : [{ key, label, value: recipe[key] }]
+  )
 })
 
 watchEffect(() => {

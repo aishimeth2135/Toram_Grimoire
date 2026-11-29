@@ -31,6 +31,8 @@ import {
 
 type EquipmentOrigin = BagEquipment | null
 
+type CrystalRef = { id: number | null; name: string }
+
 interface EquipmentSaveData {
   name: string
   instance: number
@@ -43,6 +45,7 @@ interface EquipmentSaveData {
   stability?: number
   refining?: number
   crystals?: string[]
+  crystalRefs?: CrystalRef[]
   labels?: number[]
   trait?: CharacterEquipmentTraitSaveData
   custom?: boolean
@@ -72,6 +75,7 @@ abstract class CharacterEquipment implements InstanceWithId {
 
   basicValue: number
   crystals: EquipmentCrystal[]
+  missingCrystalRefs: { index: number; reference: CrystalRef }[]
   refining: number
   stability: number
 
@@ -97,6 +101,7 @@ abstract class CharacterEquipment implements InstanceWithId {
 
     this.basicValue = 0
     this.crystals = []
+    this.missingCrystalRefs = []
     this.refining = 0
     this.stability = 0
 
@@ -253,20 +258,28 @@ abstract class CharacterEquipment implements InstanceWithId {
     }
   }
 
+  get crystalCount(): number {
+    return this.crystals.length + this.missingCrystalRefs.length
+  }
+
   appendCrystal(origin: BagCrystal): void {
-    if (this.supportCrystal) {
-      const crystals = this.crystals
-      if (crystals.length < 2) {
-        crystals.push(EquipmentCrystal.create(origin))
-      }
+    if (this.supportCrystal && this.crystalCount < 2) {
+      this.crystals.push(EquipmentCrystal.create(origin))
     }
   }
 
   removeCrystal(crystal: EquipmentCrystal): void {
     if (this.supportCrystal) {
-      const crystals = this.crystals
-      const idx = crystals.indexOf(crystal)
-      crystals.splice(idx, 1)
+      const index = this.crystals.indexOf(crystal)
+      if (index !== -1) {
+        this.crystals.splice(index, 1)
+      }
+    }
+  }
+
+  removeMissingCrystal(index: number): void {
+    if (this.supportCrystal) {
+      this.missingCrystalRefs.splice(index, 1)
     }
   }
 
@@ -323,6 +336,10 @@ abstract class CharacterEquipment implements InstanceWithId {
     }
     if (this.supportCrystal) {
       eq.crystals = this.crystals.map(crystal => crystal.clone())
+      eq.missingCrystalRefs = this.missingCrystalRefs.map(({ index, reference }) => ({
+        index,
+        reference: { ...reference },
+      }))
     }
 
     return eq
@@ -372,7 +389,15 @@ abstract class CharacterEquipment implements InstanceWithId {
       data.refining = this.refining
     }
     if (this.supportCrystal) {
-      data.crystals = (this.crystals as EquipmentCrystal[]).map(crystal => crystal.name)
+      const entries = this.crystals.map(({ origin }) => ({
+        reference: { id: Number(origin.id), name: origin.name } as CrystalRef,
+        legacy: origin.legacyName ?? origin.sourceName,
+      }))
+      for (const { index, reference } of this.missingCrystalRefs) {
+        entries.splice(index, 0, { reference, legacy: reference.name })
+      }
+      data.crystalRefs = entries.map(({ reference }) => reference)
+      data.crystals = entries.map(({ legacy }) => legacy)
     }
 
     // [id]
@@ -409,6 +434,7 @@ abstract class CharacterEquipment implements InstanceWithId {
         atk,
         def,
         crystals,
+        crystalRefs,
         labels,
         trait,
         custom = true,
@@ -460,17 +486,39 @@ abstract class CharacterEquipment implements InstanceWithId {
       if (eq.supportRefining) {
         eq.refining = refining
       }
-      if (eq.supportCrystal && crystals) {
-        eq.crystals = crystals
-          .map(crystalName => {
-            const crystal = Grimoire.Items.crystals.find(_crystal => _crystal.name === crystalName)
-            if (crystal) {
-              return EquipmentCrystal.create(crystal)
-            }
-            CommonLogger.warn('CharacterEquipment.load', 'Can not find crystal: ' + crystalName)
-            return null
-          })
-          .filter(crystal => crystal) as EquipmentCrystal[]
+      if (eq.supportCrystal) {
+        const available = Grimoire.Items.crystals
+        const byId = new Map(available.map(crystal => [crystal.id, crystal]))
+        const byLegacyName = new Map(
+          available
+            .filter(crystal => crystal.legacyName !== null)
+            .map(crystal => [crystal.legacyName, crystal])
+        )
+        const legacy: CrystalRef[] = Array.isArray(crystals)
+          ? crystals
+              .filter(crystalName => typeof crystalName === 'string')
+              .map(crystalName => ({ id: null, name: crystalName }))
+          : []
+        const refs = Array.isArray(crystalRefs) ? crystalRefs : legacy
+        for (const [index, reference] of refs.entries()) {
+          if (
+            !reference ||
+            typeof reference.name !== 'string' ||
+            (reference.id !== null && (!Number.isSafeInteger(reference.id) || reference.id <= 0))
+          ) {
+            continue
+          }
+          const crystal =
+            reference.id === null
+              ? byLegacyName.get(reference.name)
+              : byId.get(String(reference.id))
+          if (crystal) {
+            eq.crystals.push(EquipmentCrystal.create(crystal))
+          } else {
+            eq.missingCrystalRefs.push({ index, reference: { ...reference } })
+            CommonLogger.warn('CharacterEquipment.load', 'Can not find crystal: ' + reference.name)
+          }
+        }
       }
 
       eq.loadedId = `${loadCategory}-${id}`

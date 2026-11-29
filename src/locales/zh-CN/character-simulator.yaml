@@ -120,6 +120,7 @@ select-stats:
   quick-replace-success: 快速替换成功。
   stat-empty-tips: 此装备还没有能力，点选右上角的按钮来新增。
 select-crystals:
+  missing-crystal: '找不到锻晶：{name}'
   title: 选择锻晶
   show-crystal-stats: 显示锻晶能力
   filter-all-crystal: 全部锻晶

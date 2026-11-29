@@ -26,7 +26,7 @@ const statValue = /^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?[%~]?$/i
 const supportedFields: Record<string, readonly string[]> = {
   recipe: ['item_level', 'item_difficulty', 'cost', 'potential', 'materials'],
   obtain: ['type', 'name', 'map', 'dye', 'npc'],
-  extra: ['caption'],
+  meta: ['caption'],
 }
 
 function parseManifest(value: unknown) {
@@ -106,14 +106,15 @@ export function parseEquipmentRows(base: string[][], translations: Record<Locale
       throw invalid()
     }
     if (groupStart) {
-      if (groupStart !== 'stats' && !Object.hasOwn(supportedFields, groupStart)) {
+      const next = groupStart === 'extra' ? 'meta' : groupStart
+      if (next !== 'stats' && !Object.hasOwn(supportedFields, next)) {
         throw invalid()
       }
-      if (groupStart !== 'obtain' && groups.has(groupStart)) {
+      if (next !== 'obtain' && groups.has(next)) {
         throw invalid()
       }
-      groups.add(groupStart)
-      group = groupStart
+      groups.add(next)
+      group = next
       keys = new Set()
     }
     if (!key) {
@@ -133,14 +134,16 @@ export function parseEquipmentRows(base: string[][], translations: Record<Locale
       if (group === 'recipe' && key !== 'materials' && !unsigned(value)) {
         throw invalid()
       }
-      if (group === 'extra' && !value.trim()) {
+      if (group === 'meta' && !value.trim()) {
         throw invalid()
       }
     }
     const isMaterials = group === 'recipe' && key === 'materials'
     const baseMaterials = isMaterials ? materials(value) : null
     const canTranslateValue =
-      isMaterials || (group === 'obtain' && (key === 'name' || key === 'map'))
+      isMaterials ||
+      (group === 'obtain' && (key === 'name' || key === 'map')) ||
+      (group === 'meta' && key === 'caption')
     const translated = {} as Record<
       Locale,
       { name: string; value: string; materials: ReturnType<typeof materials> | null }

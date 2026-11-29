@@ -94,7 +94,8 @@ export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas, strict 
         }
       }
       if (row('attr/category') !== '') {
-        currentCategory = row('attr/category')
+        const group = row('attr/category')
+        currentCategory = group === 'extra' ? 'meta' : group
         switch (currentCategory) {
           case 'obtain':
             currentObtain = currentEquipment.appendObtain()
@@ -102,7 +103,7 @@ export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas, strict 
           case 'recipe':
             currentRecipe = currentEquipment.setRecipe()
             break
-          case 'extra':
+          case 'meta':
             currentExtra = currentEquipment.setExtra()
         }
       }
@@ -119,7 +120,7 @@ export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas, strict 
         if (['name', 'map', 'dye', 'type', 'npc'].includes(propName)) {
           currentObtain[propName as keyof BagItemObtain] = propValue
         }
-      } else if (currentCategory === 'extra') {
+      } else if (currentCategory === 'meta') {
         if (propName === 'caption') {
           currentExtra[propName] = propValue
         }

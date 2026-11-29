@@ -65,8 +65,8 @@ export const useDatasStore = defineStore('app-datas', () => {
       prepareError?: unknown
     }
 
-    // Skill properties resolve their Stat definitions while building the model.
-    const orderedIds = ids.includes(DataStoreIds.Skill)
+    // Skill and crystal models resolve computed Stat definitions when initialized.
+    const orderedIds = ids.some(id => id === DataStoreIds.Skill || id === DataStoreIds.Crystals)
       ? [DataStoreIds.Stats, ...ids.filter(id => id !== DataStoreIds.Stats)]
       : ids
     const tasks = orderedIds.map<LoadTask>(id => {
@@ -127,7 +127,11 @@ export const useDatasStore = defineStore('app-datas', () => {
     )
 
     const failedPrepareTask = tasks.find(
-      task => task.owned && task.prepareFailed && task.id !== DataStoreIds.Skill
+      task =>
+        task.owned &&
+        task.prepareFailed &&
+        task.id !== DataStoreIds.Skill &&
+        task.id !== DataStoreIds.Crystals
     )
     if (failedPrepareTask) {
       tasks.forEach(task => {
@@ -151,7 +155,7 @@ export const useDatasStore = defineStore('app-datas', () => {
         if (task.prepareFailed) {
           throw task.prepareError
         }
-        if (task.id === DataStoreIds.Skill) {
+        if (task.id === DataStoreIds.Skill || task.id === DataStoreIds.Crystals) {
           await tasks[0].promise
         }
         if (task.id === DataStoreIds.Registlet) {

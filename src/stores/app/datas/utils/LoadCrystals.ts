@@ -1,84 +1,78 @@
-import { CommonLogger } from '@/shared/services/Logger'
-import { toInt } from '@/shared/utils/number'
+import type ItemsSystem from '@/lib/Items'
+import { type BagCrystal, type BagItemObtain, BagItemRecipeMaterial } from '@/lib/Items/BagItem'
 
-import ItemsSystem from '@/lib/Items'
-import { BagCrystal, type BagItemObtain } from '@/lib/Items/BagItem'
+import type { CrystalRows } from './CrystalDatasetRows'
+import { parseStatValueDataRaw } from './utils'
 
-import type { CsvData } from './DownloadDatas'
-import { getCsvDataRowGetterHelper, parseStatValueData } from './utils'
-
-export function LoadCrystals(root: ItemsSystem, csvData: CsvData) {
-  const { createRowGetter } = getCsvDataRowGetterHelper({
-    'name': 0,
-    'id': 1,
-    'attr/category': 1,
-    'attr/name': 2,
-    'attr/value1': 3,
-    'attr/value2': 4,
-  })
-
-  const TYPE_CHECKING_ID = '0'
-  const BOSS_TYPE_CHECKING_ID = '1'
-
-  let currentCrystal: BagCrystal
-  let currentObtain: BagItemObtain
-  let currentCategory: string
-  let currentType: number
-  let currentBossType: number
-  csvData.forEach((rowData, index) => {
-    if (index === 0) {
-      return
+export function LoadCrystals(root: ItemsSystem, rows: CrystalRows) {
+  const byId = new Map<string, BagCrystal>()
+  const links: { crystal: BagCrystal; target: string }[] = []
+  let crystal: BagCrystal | undefined
+  let obtain: BagItemObtain | undefined
+  for (const row of rows) {
+    if (row.header) {
+      const { id, category, bossCategory, name, legacyName } = row.header
+      crystal = root.appendCrystal(id, row.localizedName, category, bossCategory, name, legacyName)
+      byId.set(id, crystal)
+      obtain = undefined
+    }
+    if (!crystal || !row.key) {
+      continue
     }
 
-    const { row } = createRowGetter(rowData)
-
-    if (!row('name') && !row('attr/category') && !row('attr/name')) {
-      return
+    if (row.group === 'stats') {
+      const { type, value } = parseStatValueDataRaw(row.value)
+      crystal.appendStat(row.key, Number(value), type, row.restriction)
+    } else if (row.group === 'obtain') {
+      if (row.start) {
+        obtain = crystal.appendObtain()
+      }
+      if (!obtain) {
+        throw new Error('Invalid crystal obtain')
+      }
+      if (row.key === 'name') {
+        const [name, suffix] = row.value.split('@')
+        obtain.name = name
+        obtain.nameSuffix = suffix
+      } else if (
+        row.key === 'map' ||
+        row.key === 'dye' ||
+        row.key === 'npc' ||
+        row.key === 'type'
+      ) {
+        if (row.value) {
+          obtain[row.key] = row.value
+        }
+      }
+    } else if (row.group === 'recipe') {
+      const recipe = crystal.recipe ?? (crystal.recipe = {})
+      if (row.materials) {
+        recipe.materials = row.materials.map(({ name, quantity }) =>
+          BagItemRecipeMaterial.create(name, quantity)
+        )
+      } else if (
+        row.key === 'item_level' ||
+        row.key === 'item_difficulty' ||
+        row.key === 'potential' ||
+        row.key === 'cost'
+      ) {
+        recipe[row.key] = Number(row.value)
+      }
+    } else if (row.group === 'meta') {
+      if (row.key === 'enhancer') {
+        links.push({ crystal, target: row.value })
+      } else if (row.key === 'tradable' || row.key === 'sellable') {
+        crystal[row.key] = row.value === '1'
+      } else if (row.key === 'caption') {
+        crystal.setExtra().caption = row.value
+      }
     }
-
-    try {
-      if (row('name') === TYPE_CHECKING_ID) {
-        currentType = toInt(row('id')) ?? -1
-        return
-      }
-
-      if (row('name') === BOSS_TYPE_CHECKING_ID) {
-        currentBossType = toInt(row('id')) ?? -1
-        return
-      }
-
-      if (row('name') !== '' && row('attr/category') !== '') {
-        currentCrystal = root.appendCrystal(row('name'), currentType, currentBossType)
-      }
-      if (row('attr/category') !== '') {
-        currentCategory = row('attr/category')
-        if (currentCategory === 'obtain') {
-          currentObtain = currentCrystal.appendObtain()
-        }
-      }
-      const propName = row('attr/name')
-      const propValue = row('attr/value1')
-      if (currentCategory === 'stats') {
-        const { type, value } = parseStatValueData(propValue)
-        currentCrystal.appendStat(propName, value, type, row('attr/value2'))
-      } else if (currentCategory === 'obtain') {
-        const obtainPropName = propName || 'name'
-        if (['name', 'map', 'dye', 'type', 'npc'].includes(obtainPropName)) {
-          if (obtainPropName === 'name') {
-            const [name, nameSuffix] = propValue.split('@')
-            currentObtain.name = name
-            currentObtain.nameSuffix = nameSuffix
-          } else {
-            currentObtain[obtainPropName as keyof BagItemObtain] = propValue
-          }
-        }
-      } else if (currentCategory === 'other') {
-        if (propName === 'enhancer') {
-          currentCrystal.setEnhancer(propValue)
-        }
-      }
-    } catch (error) {
-      CommonLogger.start('LoadCrystals', 'unknown error').log(row, index).warn(error).end()
+  }
+  for (const { crystal: dependent, target } of links) {
+    const predecessor = byId.get(target)
+    if (!predecessor) {
+      throw new Error('Invalid crystal enhancer')
     }
-  })
+    dependent.setEnhancer(predecessor)
+  }
 }

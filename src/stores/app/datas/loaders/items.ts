@@ -4,6 +4,7 @@ import { InitCrystalIcons } from '@/shared/services/Images'
 import ItemsSystem from '@/lib/Items'
 
 import { DatasStoreBase } from '../DatasStoreBase'
+import { downloadCrystalDataset, recoverCrystalDataset } from '../utils/DownloadCrystalDataset'
 import { DownloadDatas } from '../utils/DownloadDatas'
 import {
   downloadEquipmentDataset,
@@ -42,10 +43,24 @@ export async function prepareItems(): Promise<() => Promise<void>> {
 
 export async function prepareCrystals(): Promise<() => Promise<void>> {
   const itemSystem = initItemsInstance()
-  const [crystalData] = await DownloadDatas(DataPathIds.Crystal)
+  const rows = await downloadCrystalDataset()
   return async () => {
-    LoadCrystals(itemSystem, crystalData.baseData)
+    const build = (input: typeof rows) => {
+      const draft = ItemsSystem.create()
+      LoadCrystals(draft, input)
+      return draft.crystals
+    }
+    let crystals
+    try {
+      crystals = build(rows)
+    } catch (error) {
+      if (!(await recoverCrystalDataset())) {
+        throw error
+      }
+      crystals = build(await downloadCrystalDataset())
+    }
     await InitCrystalIcons()
+    itemSystem.crystals = crystals
   }
 }
 
