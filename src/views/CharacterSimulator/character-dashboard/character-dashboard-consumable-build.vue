@@ -1,34 +1,34 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 
-import { PotionBuild } from '@/lib/Character/PotionBuild'
+import { ConsumableBuild } from '@/lib/Character/ConsumableBuild'
 
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterDashboardSideWrapper from './character-dashboard-side-wrapper.vue'
 
 interface Props {
-  potionBuild: PotionBuild
+  consumableBuild: ConsumableBuild
 }
 
 const props = defineProps<Props>()
 
 const displayedItems = computed(() => {
-  return props.potionBuild.items.filter(item => item.enabled && item.base.stats.length > 0)
+  return props.consumableBuild.items.filter(item => item.enabled && item.base.stats.length > 0)
 })
 </script>
 
 <template>
   <CharacterDashboardSideWrapper
     icon="mdi:bottle-tonic-outline"
-    :title="potionBuild.name"
-    :tab-path-name="CharacterSimulatorRouteNames.Potion"
+    :title="consumableBuild.name"
+    :tab-path-name="CharacterSimulatorRouteNames.Consumable"
   >
     <div class="space-y-1.5">
-      <div v-for="potion in displayedItems" :key="potion.base.id" class="flex items-center">
-        {{ potion.base.name }}
+      <div v-for="consumable in displayedItems" :key="consumable.base.id" class="flex items-center">
+        {{ consumable.base.name }}
         <div class="text-primary-40 ml-2 text-sm">
-          {{ potion.belongCategory.base.name }}
+          {{ consumable.belongCategory.base.name }}
         </div>
       </div>
     </div>

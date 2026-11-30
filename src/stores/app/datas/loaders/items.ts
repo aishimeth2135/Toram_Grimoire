@@ -1,18 +1,20 @@
-import { DataPathIds } from '@/shared/services/DataPath'
 import { InitCrystalIcons } from '@/shared/services/Images'
 
 import ItemsSystem from '@/lib/Items'
 
 import { DatasStoreBase } from '../DatasStoreBase'
+import {
+  downloadConsumablesDataset,
+  recoverConsumablesDataset,
+} from '../utils/DownloadConsumablesDataset'
 import { downloadCrystalDataset, recoverCrystalDataset } from '../utils/DownloadCrystalDataset'
-import { DownloadDatas } from '../utils/DownloadDatas'
 import {
   downloadEquipmentDataset,
   recoverEquipmentDataset,
 } from '../utils/DownloadEquipmentDataset'
+import { LoadConsumables } from '../utils/LoadConsumables'
 import { LoadCrystals } from '../utils/LoadCrystals'
 import { LoadEquipments } from '../utils/LoadEquipments'
-import { LoadPotions } from '../utils/LoadPotions'
 
 const initItemsInstance = () => {
   if (DatasStoreBase.Items === null) {
@@ -64,10 +66,17 @@ export async function prepareCrystals(): Promise<() => Promise<void>> {
   }
 }
 
-export async function prepareItemsPotion(): Promise<() => Promise<void>> {
+export async function prepareConsumables(): Promise<() => Promise<void>> {
   const itemsSystem = initItemsInstance()
-  const [potionData] = await DownloadDatas(DataPathIds.Potion)
+  const consumables = await downloadConsumablesDataset()
   return async () => {
-    LoadPotions(itemsSystem.potionsRoot, potionData.baseData)
+    try {
+      itemsSystem.consumablesRoot = LoadConsumables(consumables)
+    } catch (error) {
+      if (!(await recoverConsumablesDataset())) {
+        throw error
+      }
+      itemsSystem.consumablesRoot = LoadConsumables(await downloadConsumablesDataset())
+    }
   }
 }

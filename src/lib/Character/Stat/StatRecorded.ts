@@ -1,6 +1,6 @@
 import type { CharacterEquipment, EquipmentCrystal } from '@/lib/Character/CharacterEquipment'
 import type { Food } from '@/lib/Character/FoodBuild'
-import type { BagPotion } from '@/lib/Items/BagItem'
+import type { BagConsumable } from '@/lib/Items/BagItem'
 import type { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 import type { SkillBranch } from '@/lib/Skill/Skill'
 
@@ -14,7 +14,7 @@ type StatValueSourceDetails =
   | EquipmentCrystal
   | Food
   | RegistletItemBase
-  | BagPotion
+  | BagConsumable
   | CharacterEquipmentTrait
   | null
 
@@ -53,8 +53,8 @@ class StatValueSource {
   //       return (src as EquipmentCrystal).name
   //     case StatValueSourceTypes.Registlet:
   //       return (src as RegistletItemBase).name
-  //     case StatValueSourceTypes.Potion:
-  //       return (src as BagPotion).name
+  //     case StatValueSourceTypes.Consumable:
+  //       return (src as BagConsumable).name
   //     default:
   //       return ''
   //   }

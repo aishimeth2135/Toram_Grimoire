@@ -51,7 +51,7 @@ export interface SkillResultsState {
 interface CharacterSetupOptions {
   handleFood: boolean
   handleRegistlet: boolean
-  handlePotion: boolean
+  handleConsumable: boolean
   handleActiveSkill: boolean
   handlePassiveSkill: boolean
   skillDisplayStatsOnly: boolean

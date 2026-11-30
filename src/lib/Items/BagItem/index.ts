@@ -1,2 +1,2 @@
 export * from './BagItem'
-export * from './BagPotion'
+export * from './BagConsumable'

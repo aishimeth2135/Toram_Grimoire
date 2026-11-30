@@ -13,7 +13,7 @@ export const StatValueSourceTypes = {
   Crystal: 'crystal',
   Food: 'food',
   Registlet: 'registlet',
-  Potion: 'potion',
+  Consumable: 'consumable',
   Trait: 'trait',
 } as const
 export type StatValueSourceTypes = (typeof StatValueSourceTypes)[keyof typeof StatValueSourceTypes]

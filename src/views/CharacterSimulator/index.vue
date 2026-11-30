@@ -154,9 +154,9 @@ const tabDatas = computed(() => {
       text: t('character-simulator.registlet-build.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Potion,
+      path: CharacterSimulatorRouteNames.Consumable,
       icon: 'mdi:bottle-tonic-outline',
-      text: t('character-simulator.potion-build.title'),
+      text: t('character-simulator.consumable-build.title'),
     },
     {
       path: CharacterSimulatorRouteNames.Save,

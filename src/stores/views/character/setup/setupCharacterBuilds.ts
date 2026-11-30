@@ -5,8 +5,8 @@ import { computeFormula } from '@/shared/utils/data'
 
 import { Character, EquipmentFieldTypes } from '@/lib/Character/Character'
 import { EquipmentTypes } from '@/lib/Character/CharacterEquipment'
+import { ConsumableBuild, type ConsumableItem } from '@/lib/Character/ConsumableBuild'
 import { FoodsBuild } from '@/lib/Character/FoodBuild'
-import { PotionBuild, type PotionItem } from '@/lib/Character/PotionBuild'
 import { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import { SkillBuild } from '@/lib/Character/SkillBuild'
 import { EquipmentRestrictions, StatRecorded, StatValueSourceTypes } from '@/lib/Character/Stat'
@@ -123,27 +123,27 @@ export function setupRegistletStats(registletBuild: Ref<RegistletBuild | null>) 
   }
 }
 
-export function setupPotionStats(potionBuild: Ref<PotionBuild | null>) {
+export function setupConsumableStats(consumableBuild: Ref<ConsumableBuild | null>) {
   const _items = computed(() => {
-    if (!potionBuild.value) {
+    if (!consumableBuild.value) {
       return []
     }
-    const statItems: { stat: StatRecorded; item: PotionItem }[] = []
-    potionBuild.value.items.forEach(item => {
-      item.base.stats.forEach(potionStat => {
+    const statItems: { stat: StatRecorded; item: ConsumableItem }[] = []
+    consumableBuild.value.items.forEach(item => {
+      item.base.stats.forEach(consumableStat => {
         statItems.push({
-          stat: StatRecorded.from(potionStat, item.base, StatValueSourceTypes.Potion),
+          stat: StatRecorded.from(consumableStat, item.base, StatValueSourceTypes.Consumable),
           item,
         })
       })
     })
     return statItems
   })
-  const allPotionBuildStats = computed(() => {
+  const allConsumableBuildStats = computed(() => {
     return _items.value.filter(item => item.item.enabled).map(item => item.stat)
   })
 
   return {
-    allPotionBuildStats,
+    allConsumableBuildStats,
   }
 }

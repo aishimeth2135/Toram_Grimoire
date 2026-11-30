@@ -9,7 +9,7 @@ loading-message:
   DamageCalculation: Loading Damage Calculation
   Food: Loading Food Buff List
   Registlet: Loading Registlet List
-  ItemsPotion: Loading Potion List
+  Consumables: Loading Consumable List
   Quest: Loading Quest List
   init: Initializing
   bottom-tips:
@@ -29,7 +29,7 @@ page-title:
   item-query: Item Search
   registlet-query: Registlet Search
   crystal-query: Xtal Search
-  potion-query: Consumables Search
+  consumable-query: Consumables Search
   damage-calculation: Damage Calculator
   enchant-simulator: Statting Simulator
   enchant-doll: Statting Calculator Doll

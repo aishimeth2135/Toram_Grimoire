@@ -9,7 +9,7 @@ const DataStoreIds = {
   Enchant: 'Enchant',
   DamageCalculation: 'DamageCalculation',
   Registlet: 'Registlet',
-  ItemsPotion: 'ItemsPotion',
+  Consumables: 'Consumables',
   Quest: 'Quest',
   EquipmentTrait: 'EquipmentTrait',
 } as const

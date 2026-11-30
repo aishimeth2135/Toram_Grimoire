@@ -1,17 +1,17 @@
 import { markRaw } from 'vue'
 
 import { BagCrystal, BagEquipment } from './BagItem'
-import { BagPotionsRoot } from './BagItem'
+import { BagConsumablesRoot } from './BagItem'
 
 export default class ItemsSystem {
   equipments: BagEquipment[]
   crystals: BagCrystal[]
-  potionsRoot: BagPotionsRoot
+  consumablesRoot: BagConsumablesRoot
 
   private constructor() {
     this.equipments = []
     this.crystals = []
-    this.potionsRoot = BagPotionsRoot.create()
+    this.consumablesRoot = BagConsumablesRoot.create()
   }
 
   static create(): ItemsSystem {

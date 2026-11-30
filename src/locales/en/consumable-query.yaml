@@ -1,0 +1,14 @@
+recipe:
+  set: Yield per craft
+duration:
+  time: Duration
+  cycle: Cycle
+restrictions:
+  tradable: Untradable
+  sellable: Unsellable
+  storable: Cannot be stored
+obtain-types:
+  synthesist: Synthesist
+  raid: Raid
+  trade: Trade
+  boss-or-mobs: Boss / mobs

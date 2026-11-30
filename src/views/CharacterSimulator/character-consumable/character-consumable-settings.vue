@@ -2,12 +2,12 @@
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type { PotionBuild } from '@/lib/Character/PotionBuild'
+import type { ConsumableBuild } from '@/lib/Character/ConsumableBuild'
 
-import CharacterPotionCategory from './character-potion-category.vue'
+import CharacterConsumableCategory from './character-consumable-category.vue'
 
 interface Props {
-  potionBuild: PotionBuild
+  consumableBuild: ConsumableBuild
   disabled: boolean
 }
 
@@ -25,18 +25,18 @@ const itemDetailVisible = ref(true)
     </cy-button-check>
   </div>
   <div
-    v-if="potionBuild.items.length > 0"
+    v-if="consumableBuild.items.length > 0"
     class="max-w-2xl space-y-4 pt-1.5"
     :class="{ 'opacity-50': disabled }"
   >
-    <CharacterPotionCategory
-      v-for="category in potionBuild.categorys"
+    <CharacterConsumableCategory
+      v-for="category in consumableBuild.categorys"
       :key="category.base.id"
       :category="category"
       :detail-visible="itemDetailVisible"
     />
   </div>
   <cy-default-tips v-else>
-    {{ t('character-simulator.potion-build.default-tips') }}
+    {{ t('character-simulator.consumable-build.default-tips') }}
   </cy-default-tips>
 </template>

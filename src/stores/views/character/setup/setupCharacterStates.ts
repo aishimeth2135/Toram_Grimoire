@@ -7,14 +7,14 @@ import { lastElement } from '@/shared/utils/array'
 
 import { Character } from '@/lib/Character/Character'
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+import { ConsumableBuild } from '@/lib/Character/ConsumableBuild'
 import { FoodsBuild } from '@/lib/Character/FoodBuild'
-import { PotionBuild } from '@/lib/Character/PotionBuild'
 import { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import { SkillBuild } from '@/lib/Character/SkillBuild'
 
 import { CHARACTER_SIMULATOR_BUILD_LIMIT, CHARACTER_SIMULATOR_EQUIPMENT_LIMIT } from '../consts'
+import { useCharacterConsumableBuildStore } from '../consumable-build'
 import { useCharacterFoodStore } from '../food-build'
-import { useCharacterPotionBuildStore } from '../potion-build'
 import { useCharacterRegistletBuildStore } from '../registlet-build'
 import { useCharacterSkillBuildStore } from '../skill-build'
 import type { CharacterBuildsContext } from './context'
@@ -24,7 +24,7 @@ export function setupCharacters() {
   const foodStore = useCharacterFoodStore()
   const skillBuildStore = useCharacterSkillBuildStore()
   const registletBuildStore = useCharacterRegistletBuildStore()
-  const potionBuildStore = useCharacterPotionBuildStore()
+  const consumableBuildStore = useCharacterConsumableBuildStore()
 
   const {
     builds: characters,
@@ -51,7 +51,7 @@ export function setupCharacters() {
       skillBuild: skillBuildStore.currentSkillBuild,
       foodBuild: foodStore.currentFoodBuild,
       registletBuild: registletBuildStore.currentRegistletBuild,
-      potionBuild: potionBuildStore.currentPotionBuild,
+      consumableBuild: consumableBuildStore.currentConsumableBuild,
     })
     characterStates.set(chara.id, state)
     return state
@@ -68,15 +68,16 @@ export function setupCharacters() {
       state.registletBuild =
         registletBuildStore.registletBuilds.find(build => build.id === state.registletBuild.id) ??
         registletBuildStore.currentRegistletBuild
-      state.potionBuild =
-        potionBuildStore.potionBuilds.find(build => build.id === state.potionBuild.id) ??
-        potionBuildStore.currentPotionBuild
+      state.consumableBuild =
+        consumableBuildStore.consumableBuilds.find(
+          build => build.id === state.consumableBuild.id
+        ) ?? consumableBuildStore.currentConsumableBuild
     })
   }
   skillBuildStore.onBuildsChange(repairCharacterBuilds)
   foodStore.onBuildsChange(repairCharacterBuilds)
   registletBuildStore.onBuildsChange(repairCharacterBuilds)
-  potionBuildStore.onBuildsChange(repairCharacterBuilds)
+  consumableBuildStore.onBuildsChange(repairCharacterBuilds)
 
   const setCurrentCharacter = (value: number | Character) => {
     selectCharacter(value)
@@ -84,7 +85,7 @@ export function setupCharacters() {
     skillBuildStore.setCurrentSkillBuild(current.skillBuild)
     foodStore.setCurrentFoodBuild(current.foodBuild)
     registletBuildStore.setCurrentRegistletBuild(current.registletBuild)
-    potionBuildStore.setCurrentPotionBuild(current.potionBuild)
+    consumableBuildStore.setCurrentConsumableBuild(current.consumableBuild)
   }
 
   const setCharacterSkillBuild = (build: SkillBuild) => {
@@ -103,9 +104,10 @@ export function setupCharacters() {
       registletBuildStore.currentRegistletBuild
   }
 
-  const setCharacterPotionBuild = (build: PotionBuild) => {
-    potionBuildStore.setCurrentPotionBuild(build)
-    getCharacterState(currentCharacter.value).potionBuild = potionBuildStore.currentPotionBuild
+  const setCharacterConsumableBuild = (build: ConsumableBuild) => {
+    consumableBuildStore.setCurrentConsumableBuild(build)
+    getCharacterState(currentCharacter.value).consumableBuild =
+      consumableBuildStore.currentConsumableBuild
   }
 
   const appendCharacter: typeof appendBuild = (character, options) => {
@@ -127,7 +129,8 @@ export function setupCharacters() {
       state.foodBuild = foodStore.foodBuilds[0] ?? foodStore.currentFoodBuild
       state.registletBuild =
         registletBuildStore.registletBuilds[0] ?? registletBuildStore.currentRegistletBuild
-      state.potionBuild = potionBuildStore.potionBuilds[0] ?? potionBuildStore.currentPotionBuild
+      state.consumableBuild =
+        consumableBuildStore.consumableBuilds[0] ?? consumableBuildStore.currentConsumableBuild
       if (updateIndex) {
         setCurrentCharacter(appended)
       }
@@ -175,7 +178,7 @@ export function setupCharacters() {
     setCharacterSkillBuild,
     setCharacterFoodBuild,
     setCharacterRegistletBuild,
-    setCharacterPotionBuild,
+    setCharacterConsumableBuild,
     appendCharacter,
     createCharacter,
     removeCharacter,

@@ -12,7 +12,7 @@ const ItemQueryView = () => import('@/views/Items/ItemQuery/index.vue')
 const CrystalQueryView = () => import('@/views/Items/CrystalQuery/index.vue')
 const ChromaticTransSimulatorView = () => import('@/views/Items/ChromaticTransSimulator/index.vue')
 const TraitQueryView = () => import('@/views/Items/TraitQuery/index.vue')
-const PotionQueryView = () => import('@/views/Items/PotionQuery/index.vue')
+const ConsumableQueryView = () => import('@/views/Items/ConsumableQuery/index.vue')
 
 const createItemsViewInitGuard = createCategoryViewInitGuard(AppRouteNames.Items)
 
@@ -33,9 +33,9 @@ export default {
         pathName: AppRouteNames.CrystalQuery,
       },
       {
-        title: 'app.page-title.potion-query',
+        title: 'app.page-title.consumable-query',
         icon: 'hugeicons:potion',
-        pathName: AppRouteNames.PotionQuery,
+        pathName: AppRouteNames.ConsumableQuery,
       },
       {
         title: 'app.page-title.trait-query',
@@ -99,16 +99,20 @@ export default {
       ),
     },
     {
-      name: AppRouteNames.PotionQuery,
       path: 'potion',
-      component: PotionQueryView,
+      redirect: to => ({ name: AppRouteNames.ConsumableQuery, query: to.query, hash: to.hash }),
+    },
+    {
+      name: AppRouteNames.ConsumableQuery,
+      path: 'consumables',
+      component: ConsumableQueryView,
       meta: {
-        title: 'app.page-title.potion-query',
+        title: 'app.page-title.consumable-query',
       },
       beforeEnter: createItemsViewInitGuard(
-        [LocaleViewNamespaces.PotionQuery],
+        [LocaleViewNamespaces.ConsumableQuery],
         DataStoreIds.Stats,
-        DataStoreIds.ItemsPotion
+        DataStoreIds.Consumables
       ),
     },
   ],

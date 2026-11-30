@@ -7,7 +7,7 @@ import { usePageControl } from '@/shared/composables/PageControl'
 import { useToggle } from '@/shared/composables/State'
 
 import { getSelectableStatTypes, getSelectableStats } from '@/lib/Character/Stat'
-import { BagPotion } from '@/lib/Items/BagItem'
+import { BagConsumable } from '@/lib/Items/BagItem'
 
 import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
 import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
@@ -16,12 +16,12 @@ import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
 import CardRows from '@/components/card/card-rows.vue'
 import CommonSearchableItemsPopover from '@/views/CharacterSimulator/common/common-searchable-items-popover.vue'
 
-import PotionQueryResultItem from './potion-query-result-item.vue'
+import ConsumableQueryResultItem from './consumable-query-result-item.vue'
 
 import { type PreviewMode, type StatOptionItem } from './setup'
 
 defineOptions({
-  name: 'PotionQuery',
+  name: 'ConsumableQuery',
 })
 
 type SearchMode = 'normal' | 'stat'
@@ -31,7 +31,7 @@ const { t } = useI18n()
 const searchFilterVisible = ref(false)
 const toggleSearchFilterVisible = useToggle(searchFilterVisible)
 
-const potions = Grimoire.Items.potionsRoot.allPotions
+const consumables = Grimoire.Items.consumablesRoot.allConsumables
 const resultItemsDetailVisibleDefault = ref(false)
 const topElement = useTemplateRef('top-element')
 
@@ -89,7 +89,7 @@ const selectMode = (id: SearchMode) => {
 }
 
 // Search filter
-const allCategories = Grimoire.Items.potionsRoot.categorys
+const allCategories = Grimoire.Items.consumablesRoot.categorys
 
 const categoryOptions = reactive(
   allCategories.map(item => ({
@@ -110,25 +110,25 @@ const allSearchFilterSelected = computed({
 })
 
 // Search result
-const resultPotions = computed<BagPotion[]>(() => {
+const resultConsumables = computed<BagConsumable[]>(() => {
   const selectedCategories = categoryOptions
     .filter(option => option.selected)
     .map(option => option.category)
 
-  const filteredPotions = potions.filter(potion =>
-    selectedCategories.includes(potion.belongCategory)
+  const filteredConsumables = consumables.filter(consumable =>
+    selectedCategories.includes(consumable.belongCategory)
   )
   if (mode.value === 'normal') {
     const text = modeNormal.searchText.toLowerCase()
-    return filteredPotions.filter(potion => potion.name.toLowerCase().includes(text))
+    return filteredConsumables.filter(consumable => consumable.name.toLowerCase().includes(text))
   }
   if (mode.value === 'stat') {
     if (!modeStat.statItem) {
       return []
     }
     const statItem = modeStat.statItem
-    const result = filteredPotions.filter(potion =>
-      potion.stats.find(stat => stat.base === statItem.origin && stat.type === statItem.type)
+    const result = filteredConsumables.filter(consumable =>
+      consumable.stats.find(stat => stat.base === statItem.origin && stat.type === statItem.type)
     )
     result.sort((item1, item2) => {
       const value1 = item1.stats
@@ -146,7 +146,7 @@ const resultPotions = computed<BagPotion[]>(() => {
 
 // Page control
 const { currentItems, page, maxPage, paginationUseless } = usePageControl({
-  items: resultPotions,
+  items: resultConsumables,
   step: 30,
 })
 
@@ -163,10 +163,10 @@ const pageChanged = () => {
         <div class="overflow-x-auto" style="min-height: 75vh">
           <template v-if="currentItems.length !== 0">
             <CardRows class="min-w-min">
-              <PotionQueryResultItem
-                v-for="potion in currentItems"
-                :key="potion.id"
-                :potion="potion"
+              <ConsumableQueryResultItem
+                v-for="consumable in currentItems"
+                :key="consumable.id"
+                :consumable="consumable"
                 :detail-visible-default="resultItemsDetailVisibleDefault"
                 :preview-stat="mode === 'stat' ? modeStat.statItem : null"
                 :preview-mode="resultItemPreviewMode"
@@ -174,7 +174,7 @@ const pageChanged = () => {
             </CardRows>
           </template>
           <cy-default-tips v-else>
-            {{ t('potion-query.no-results-tips') }}
+            {{ t('consumable-query.no-results-tips') }}
           </cy-default-tips>
         </div>
       </CardRowsWrapper>
@@ -197,7 +197,7 @@ const pageChanged = () => {
           >
             <template #title>
               <div
-                class="border-primary-30 hover:bg-primary-10 flex cursor-pointer items-center self-stretch rounded-l-full border border-r-0 bg-white pl-3.5 pr-2.5 duration-150"
+                class="border-primary-30 hover:bg-primary-10 flex cursor-pointer items-center self-stretch rounded-l-full border border-r-0 bg-white pr-2.5 pl-3.5 duration-150"
               >
                 <cy-icon icon="mdi:exchange" />
               </div>
@@ -205,14 +205,14 @@ const pageChanged = () => {
             <template #item="{ value }">
               <div class="gap-icon text-primary-90 inline-flex items-center">
                 <cy-icon :icon="value.icon" class="text-primary-30" />
-                {{ t('potion-query.modes.' + value.id) }}
+                {{ t('consumable-query.modes.' + value.id) }}
               </div>
             </template>
           </cy-options>
           <div
             class="border-primary-30 focus-within:border-primary-60 min-w-0 grow rounded-r-full border bg-white"
           >
-            <div v-if="mode === 'normal'" class="flex w-full items-center pl-2.5 pr-2">
+            <div v-if="mode === 'normal'" class="flex w-full items-center pr-2 pl-2.5">
               <div class="relative flex w-full items-center">
                 <cy-icon icon="ic-outline-search" class="shrink-0" />
                 <input
@@ -231,21 +231,21 @@ const pageChanged = () => {
             </div>
             <div
               v-else-if="mode === 'stat'"
-              class="min-w-68 border-primary-20 inline-flex sm:border-r"
+              class="border-primary-20 inline-flex min-w-68 sm:border-r"
             >
               <CommonSearchableItemsPopover
                 v-model:search-text="modeStat.searchText"
-                :placeholder="t('potion-query.select-stat.search-placeholder')"
+                :placeholder="t('consumable-query.select-stat.search-placeholder')"
                 :items="statSearchResult"
                 :selected-item-ids="modeStat.statItem ? [modeStat.statItem.id] : []"
                 placement="top"
                 expand-to-viewport
-                class="pr-4.5 py-2 pl-3.5"
+                class="py-2 pr-4.5 pl-3.5"
                 close-on-select
                 @select-item="selectStat"
               >
                 <div v-if="!modeStat.statItem" class="text-primary-30 text-sm">
-                  {{ t('potion-query.select-stat.title') }}
+                  {{ t('consumable-query.select-stat.title') }}
                 </div>
                 <template v-else>
                   {{ modeStat.statItem.text }}
@@ -285,7 +285,7 @@ const pageChanged = () => {
         <AppLayoutBottomContent v-if="searchFilterVisible" class="p-3">
           <div>
             <cy-button-check v-model:selected="allSearchFilterSelected" color="orange">
-              {{ t('potion-query.category.title') }}
+              {{ t('consumable-query.category.title') }}
             </cy-button-check>
           </div>
           <div>

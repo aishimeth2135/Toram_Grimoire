@@ -25,7 +25,7 @@ import { getSkillStatContainerValid, mergeStatRecordeds } from './utils'
 interface CharacterSetupOptions {
   handleFood: boolean
   handleRegistlet: boolean
-  handlePotion: boolean
+  handleConsumable: boolean
   handleActiveSkill: boolean
   handlePassiveSkill: boolean
   skillDisplayStatsOnly: boolean
@@ -76,8 +76,8 @@ export function prepareSetupCharacter() {
       if (setupOptions.value.handleRegistlet) {
         mergeStatRecordeds(allStats, statsResult.registletStats.value)
       }
-      if (setupOptions.value.handlePotion) {
-        mergeStatRecordeds(allStats, statsResult.potionStats.value)
+      if (setupOptions.value.handleConsumable) {
+        mergeStatRecordeds(allStats, statsResult.consumableStats.value)
       }
       return [...allStats]
     })

@@ -9,8 +9,8 @@ import {
   EquipmentFieldTypes,
 } from '@/lib/Character/Character'
 import { EquipmentTypes } from '@/lib/Character/CharacterEquipment'
+import type { ConsumableBuild } from '@/lib/Character/ConsumableBuild'
 import type { FoodsBuild } from '@/lib/Character/FoodBuild'
-import type { PotionBuild } from '@/lib/Character/PotionBuild'
 import type { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import type { StatRecorded } from '@/lib/Character/Stat'
@@ -20,14 +20,14 @@ import { createElementMap, getCharacterElement } from '../utils'
 export interface CharacterBuildsContext {
   skillBuild: SkillBuild
   registletBuild: RegistletBuild
-  potionBuild: PotionBuild
+  consumableBuild: ConsumableBuild
   foodBuild: FoodsBuild
 }
 
 export interface CharacterPureStatsResult {
   skillStats: ComputedRef<StatRecorded[]>
   registletStats: ComputedRef<StatRecorded[]>
-  potionStats: ComputedRef<StatRecorded[]>
+  consumableStats: ComputedRef<StatRecorded[]>
   foodStats: ComputedRef<StatRecorded[]>
 }
 

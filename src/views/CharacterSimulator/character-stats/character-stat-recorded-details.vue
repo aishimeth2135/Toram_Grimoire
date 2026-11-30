@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import { CharacterEquipment, EquipmentCrystal } from '@/lib/Character/CharacterEquipment'
 import type { CharacterEquipmentTrait } from '@/lib/Character/CharacterEquipment'
 import { StatRecorded, StatValueSourceTypes } from '@/lib/Character/Stat'
-import { BagPotion } from '@/lib/Items/BagItem'
+import { BagConsumable } from '@/lib/Items/BagItem'
 import { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 import { SkillBranch, SkillBranchNames } from '@/lib/Skill/Skill'
 
@@ -23,7 +23,7 @@ const SOURCE_DISPLAY_ORDER: (StatValueSourceTypes | null)[] = [
   StatValueSourceTypes.Trait,
   StatValueSourceTypes.Skill,
   StatValueSourceTypes.Food,
-  StatValueSourceTypes.Potion,
+  StatValueSourceTypes.Consumable,
 ]
 
 // If `indexOf()` returns `-1`, sort `-1` to the end
@@ -39,7 +39,7 @@ const displayedSources = computed(() => {
 </script>
 
 <template>
-  <div class="space-y-1 pl-0.5 pr-3 text-sm">
+  <div class="space-y-1 pr-3 pl-0.5 text-sm">
     <div v-for="(src, idx) in displayedSources" :key="idx" class="flex items-center space-x-2">
       <cy-icon icon="ic-round-add" small />
       <template v-if="src.type === StatValueSourceTypes.Skill">
@@ -81,11 +81,11 @@ const displayedSources = computed(() => {
         </div>
         <div>{{ (src.src as RegistletItemBase).name }}</div>
       </template>
-      <template v-else-if="src.type === StatValueSourceTypes.Potion">
+      <template v-else-if="src.type === StatValueSourceTypes.Consumable">
         <div class="text-orange-30">
-          {{ t('character-simulator.potion-build.potion') }}
+          {{ t('character-simulator.consumable-build.consumable') }}
         </div>
-        <div>{{ (src.src as BagPotion).name }}</div>
+        <div>{{ (src.src as BagConsumable).name }}</div>
       </template>
       <template v-else-if="src.type === StatValueSourceTypes.Trait">
         <div class="text-blue-40">

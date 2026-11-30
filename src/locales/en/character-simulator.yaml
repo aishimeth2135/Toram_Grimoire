@@ -213,12 +213,12 @@ registlet-build:
   default-tips: Nothing here yet. Click "Edit registlets" above to add items.
   main-tips-1: This is still in beta. Some registlet data may be incomplete, causing certain registlets to have no effect. If you notice any missing registlets, please report them to the dev team.
   main-tips-2: Currently only stat-related registlets are supported, such as character stat bonuses, skill multipliers, and skill hit counts. Some registlets with complex conditions may not yet be supported.
-potion-build:
+consumable-build:
   title: Consumables
-  disable-potion: Disable consumables
-  potion: Consumable
-  potion-build: Consumable build
-  edit-potion: Edit consumables
+  disable-consumable: Disable consumables
+  consumable: Consumable
+  consumable-build: Consumable build
+  edit-consumable: Edit consumables
   default-tips: Nothing here yet. Click "Edit consumables" above to add items.
 combo:
   tags:

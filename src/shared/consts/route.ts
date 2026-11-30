@@ -9,9 +9,9 @@ export interface RouteLinkData {
 
 export const ROUTE_LINK_DATAS: RouteLinkData[] = [
   {
-    name: 'potion-query',
+    name: 'consumable-query',
     icon: 'hugeicons:potion',
-    pathName: AppRouteNames.PotionQuery,
+    pathName: AppRouteNames.ConsumableQuery,
   },
   {
     name: 'chromatic-trans-simulator',

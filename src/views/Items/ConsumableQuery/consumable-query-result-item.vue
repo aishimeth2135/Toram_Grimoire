@@ -3,7 +3,7 @@ import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { StatRestriction } from '@/lib/Character/Stat'
-import type { BagItemObtain, BagPotion } from '@/lib/Items/BagItem'
+import type { BagItemObtain, BagConsumable } from '@/lib/Items/BagItem'
 
 import CardRow from '@/components/card/card-row.vue'
 import ShowStat from '@/components/common/show-stat.vue'
@@ -12,7 +12,7 @@ import ItemQueryDyeDisplay from '@/views/Items/ItemQuery/item-query-dye-display.
 import type { PreviewMode, StatOptionItem } from './setup'
 
 interface Props {
-  potion: BagPotion
+  consumable: BagConsumable
   detailVisibleDefault: boolean
   previewStat: StatOptionItem | null
   previewMode: PreviewMode
@@ -23,7 +23,22 @@ const props = defineProps<Props>()
 const { t } = useI18n()
 const detailVisible = ref(false)
 
-const recipeFields = ['item_level', 'item_difficulty', 'potential'] as const
+const recipeFields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
+const healResources = ['hp', 'mp'] as const
+const restrictions = ['tradable', 'sellable', 'storable'] as const
+const caption = computed(() => props.consumable.extra?.caption ?? '')
+const restrictionLabels = computed(() =>
+  restrictions
+    .filter(flag => !props.consumable[flag])
+    .map(flag => t('consumable-query.restrictions.' + flag))
+    .filter(label => label !== caption.value.trim())
+)
+const obtainLabels: Record<string, string> = {
+  'synthesist': 'synthesist',
+  'raid': 'raid',
+  'trade': 'trade',
+  'boss,mob': 'boss-or-mobs',
+}
 
 const previewStats = computed<StatRestriction[]>(() => {
   const preview = props.previewStat
@@ -31,13 +46,15 @@ const previewStats = computed<StatRestriction[]>(() => {
     return []
   }
 
-  return props.potion.stats
+  return props.consumable.stats
     .filter(stat => stat.base === preview.origin && stat.type === preview.type)
     .sort((stat1, stat2) => stat2.value - stat1.value)
 })
 
 const validObtains = computed<BagItemObtain[]>(() =>
-  props.potion.obtains.filter(obtain => obtain.name || obtain.map || obtain.npc)
+  props.consumable.obtains.filter(
+    obtain => obtain.type || obtain.name || obtain.map || obtain.npc || obtain.event || obtain.dye
+  )
 )
 
 const obtainsDataConvert = (obtains: BagItemObtain[]) => {
@@ -55,17 +72,21 @@ const obtainsDataConvert = (obtains: BagItemObtain[]) => {
     raid: 'gg-shape-rhombus',
   }
   return obtains.map((item, idx) => {
-    const type = t('common.Equipment.obtain.' + (item.type ?? 'unknown'))
+    const typeId = item.type ?? 'unknown'
+    const label = Object.hasOwn(obtainLabels, typeId) ? obtainLabels[typeId] : undefined
+    const type = label
+      ? t('consumable-query.obtain-types.' + label)
+      : t('common.Equipment.obtain.' + typeId)
     const icon = icons[item.type ?? 'unknown'] ?? icons.unknown
     const name = item.name
     const { map = null, dye = null } = item
     return {
       iid: idx,
-      isDrop: ['mobs', 'boss', 'mini_boss'].includes(item.type!),
       type,
       name,
       nameSuffix: item.nameSuffix,
       npc: item.npc,
+      event: item.event,
       map,
       dye,
       icon,
@@ -85,7 +106,7 @@ watchEffect(() => {
 <template>
   <CardRow :selected="detailVisible">
     <div
-      class="z-1 sticky top-0 min-w-max"
+      class="sticky top-0 z-1 min-w-max"
       :class="{ 'bg-white': detailVisible }"
       @click="detailVisible = !detailVisible"
     >
@@ -95,10 +116,10 @@ watchEffect(() => {
           :class="detailVisible ? 'text-red-70' : 'text-primary-90'"
         >
           <cy-icon icon="hugeicons:potion" />
-          {{ potion.name }}
+          {{ consumable.name }}
         </div>
         <div v-if="previewMode === 'default'" class="text-primary-50 text-sm">
-          {{ potion.belongCategory.name }}
+          {{ consumable.belongCategory.name }}
         </div>
         <div v-else-if="previewStats.length > 0">
           <div v-for="stat in previewStats" :key="stat.statId">
@@ -110,7 +131,7 @@ watchEffect(() => {
     <cy-transition>
       <div
         v-if="detailVisible"
-        class="relative max-w-full overscroll-none bg-white pb-3 pl-4 pr-3 pt-2"
+        class="relative max-w-full overscroll-none bg-white pt-2 pr-3 pb-3 pl-4"
       >
         <div class="content-row">
           <div class="flex">
@@ -120,63 +141,91 @@ watchEffect(() => {
                 small
                 class="text-primary-40"
               />
-              {{ t('potion-query.content-titles.stats') }}
+              {{ t('consumable-query.content-titles.stats') }}
             </div>
           </div>
           <div class="pl-5.5">
-            <div v-if="potion.stats.length !== 0" class="pb-3 pt-2">
+            <div v-if="consumable.stats.length !== 0" class="pt-2 pb-3">
               <ShowStat
-                v-for="stat in potion.stats"
-                :key="stat.statId"
+                v-for="(stat, index) in consumable.stats"
+                :key="index"
                 :stat="stat"
                 :negative-value="stat.value < 0"
               />
             </div>
-            <div v-else-if="potion.healInfo" class="py-2 pb-2.5">
-              <span class="text-primary-50 text-sm">
-                {{ t('potion-query.heal.' + potion.healInfo.type) }}
+            <template v-for="resource in healResources" :key="resource">
+              <div v-if="consumable.heal[resource] !== undefined" class="py-1">
+                <span class="text-primary-50 text-sm">{{
+                  t('consumable-query.heal.' + resource)
+                }}</span>
+                <span class="text-primary-70 ml-2">{{ consumable.heal[resource] }}</span>
+              </div>
+            </template>
+            <div v-if="consumable.duration.time" class="py-1">
+              <span class="text-primary-50 text-sm">{{ t('consumable-query.duration.time') }}</span>
+              <span class="text-primary-70 ml-2">{{ consumable.duration.time }}</span>
+              <span
+                v-if="consumable.duration.cycle !== undefined"
+                class="text-primary-50 ml-3 text-sm"
+              >
+                {{ t('consumable-query.duration.cycle') }} {{ consumable.duration.cycle }}
               </span>
-              <span class="text-primary-70 ml-2">{{ potion.healInfo.amount }}</span>
             </div>
-            <div v-else class="text-gray-40 py-3 text-sm">
-              {{ t('potion-query.no-any-stat-tips') }}
+            <div
+              v-if="
+                !consumable.stats.length &&
+                !consumable.heal.hp &&
+                !consumable.heal.mp &&
+                !consumable.duration.time
+              "
+              class="text-gray-40 py-3 text-sm"
+            >
+              {{ t('consumable-query.no-any-stat-tips') }}
             </div>
           </div>
         </div>
-        <div v-if="potion.recipe">
+        <div v-if="caption || restrictionLabels.length" class="text-primary-70 mb-3 pl-5.5 text-sm">
+          <div v-if="caption" class="whitespace-pre-line">
+            {{ caption }}
+          </div>
+          <ul v-if="restrictionLabels.length" class="flex flex-wrap gap-x-3">
+            <li v-for="label in restrictionLabels" :key="label">{{ label }}</li>
+          </ul>
+        </div>
+        <div v-if="consumable.recipe">
           <div class="flex">
             <div class="gap-icon text-primary-40 inline-flex items-center text-sm">
               <cy-icon icon="ion-hammer" small class="text-primary-40" />
-              {{ t('potion-query.recipe.title') }}
+              {{ t('consumable-query.recipe.title') }}
             </div>
           </div>
           <div class="py-3 pl-1.5">
             <div
-              v-if="recipeFields.some(field => potion.recipe?.[field] !== undefined)"
+              v-if="recipeFields.some(field => consumable.recipe?.[field] !== undefined)"
               class="pb-3"
             >
               <template v-for="field in recipeFields" :key="field">
-                <div v-if="potion.recipe[field] !== undefined" class="row-attr">
-                  <span>{{ t('potion-query.recipe.' + field) }}</span>
-                  <span class="text-primary-50 ml-2">{{ potion.recipe[field] }}</span>
+                <div v-if="consumable.recipe[field] !== undefined" class="row-attr">
+                  <span>{{ t('consumable-query.recipe.' + field) }}</span>
+                  <span class="text-primary-50 ml-2">{{ consumable.recipe[field] }}</span>
                 </div>
               </template>
             </div>
             <div class="pl-3">
-              <div v-if="potion.recipe.cost !== undefined" class="flex items-center">
+              <div v-if="consumable.recipe.cost !== undefined" class="flex items-center">
                 <div class="flex w-40">
                   <div class="gap-icon text-primary-90 inline-flex items-center">
                     <cy-icon icon="la-coins" class="text-primary-30" />
-                    {{ t('potion-query.recipe.cost') }}
+                    {{ t('consumable-query.recipe.cost') }}
                   </div>
                 </div>
                 <span class="text-primary-60">
-                  {{ potion.recipe['cost'] + 's' }}
+                  {{ consumable.recipe['cost'] + 's' }}
                 </span>
               </div>
               <div
-                v-for="material in potion.recipe['materials']"
-                :key="material.name"
+                v-for="(material, index) in consumable.recipe.materials"
+                :key="index"
                 class="flex items-center"
               >
                 <div class="flex w-40">
@@ -192,16 +241,16 @@ watchEffect(() => {
             </div>
           </div>
         </div>
-        <div v-if="!potion.recipe || obtainsDatas.length !== 0">
+        <div v-if="!consumable.recipe || obtainsDatas.length !== 0">
           <div class="flex">
             <div class="gap-icon text-primary-40 inline-flex items-center text-sm">
               <cy-icon icon="bx-bx-search-alt" small class="text-primary-40" />
-              {{ t('potion-query.content-titles.obtains') }}
+              {{ t('consumable-query.content-titles.obtains') }}
             </div>
           </div>
           <div class="py-1.5 pl-5">
             <div v-if="obtainsDatas.length !== 0" class="divide-primary-20 -my-1 divide-y">
-              <div v-for="data in obtainsDatas" :key="data.iid" class="px-1 pb-2 pt-1.5">
+              <div v-for="data in obtainsDatas" :key="data.iid" class="px-1 pt-1.5 pb-2">
                 <div class="flex items-center">
                   <div class="gap-icon text-primary-60 mr-2 inline-flex items-center text-sm">
                     <cy-icon :icon="data.icon" small class="text-primary-30" />
@@ -213,6 +262,7 @@ watchEffect(() => {
                   </span>
                   <span v-if="data.npc" class="text-primary-90 ml-2">{{ data.npc }}</span>
                 </div>
+                <div v-if="data.event" class="mt-1 text-sm text-gray-50">{{ data.event }}</div>
                 <div v-if="data.dye || data.map" class="mt-1 flex items-center">
                   <ItemQueryDyeDisplay v-if="data.dye" :dye="data.dye" />
                   <div
@@ -226,7 +276,7 @@ watchEffect(() => {
               </div>
             </div>
             <div v-else class="text-gray-40 text-sm">
-              {{ t('potion-query.no-any-obtain-tips') }}
+              {{ t('consumable-query.no-any-obtain-tips') }}
             </div>
           </div>
         </div>

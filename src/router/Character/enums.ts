@@ -2,7 +2,7 @@ export const CharacterSimulatorRouteNames = {
   Basic: 'CharacterSimulator.Basic',
   Equipment: 'CharacterSimulator.Equipment',
   Food: 'CharacterSimulator.Food',
-  Potion: 'CharacterSimulator.Potion',
+  Consumable: 'CharacterSimulator.Consumable',
   Registlet: 'CharacterSimulator.Registlet',
   Save: 'CharacterSimulator.Save',
   Skill: 'CharacterSimulator.Skill',

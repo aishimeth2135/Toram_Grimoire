@@ -58,7 +58,7 @@ export default {
         DataStoreIds.Food,
         DataStoreIds.DamageCalculation,
         DataStoreIds.Registlet,
-        DataStoreIds.ItemsPotion,
+        DataStoreIds.Consumables,
         DataStoreIds.EquipmentTrait,
         DataStoreIds.Glossary
       ),
@@ -86,9 +86,17 @@ export default {
           component: () => import('@/views/CharacterSimulator/character-food/index.vue'),
         },
         {
-          name: CharacterSimulatorRouteNames.Potion,
           path: 'potion',
-          component: () => import('@/views/CharacterSimulator/character-potion/index.vue'),
+          redirect: to => ({
+            name: CharacterSimulatorRouteNames.Consumable,
+            query: to.query,
+            hash: to.hash,
+          }),
+        },
+        {
+          name: CharacterSimulatorRouteNames.Consumable,
+          path: 'consumables',
+          component: () => import('@/views/CharacterSimulator/character-consumable/index.vue'),
         },
         {
           name: CharacterSimulatorRouteNames.Registlet,

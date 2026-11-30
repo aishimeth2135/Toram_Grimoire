@@ -11,13 +11,14 @@ import {
   CharacterComparisonTable,
 } from '@/lib/Character/CharacterComparisonTable'
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+import { ConsumableBuild } from '@/lib/Character/ConsumableBuild'
 import { FoodsBuild } from '@/lib/Character/FoodBuild'
-import { PotionBuild } from '@/lib/Character/PotionBuild'
 import { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import { SkillBuild } from '@/lib/Character/SkillBuild'
 import { CalculationItemIds } from '@/lib/Damage/DamageCalculation'
 import { Skill } from '@/lib/Skill/Skill'
 
+import { useCharacterConsumableBuildStore } from './consumable-build'
 import { useCharacterFoodStore } from './food-build'
 import {
   CharacterPersistenceService,
@@ -26,15 +27,14 @@ import {
   type CharacterStoreSaveSummary,
   type EquipmentSaveDataWithIndex,
 } from './persistence'
-import { useCharacterPotionBuildStore } from './potion-build'
 import { useCharacterRegistletBuildStore } from './registlet-build'
 import type { CharacterBuildsContext, CharacterPureStatsResult } from './setup/context'
 import { prepareSetupCharacter } from './setup/setupCharacter'
 import { useCharacterBuildLabelStore } from './setup/setupCharacterBuildLabels'
 import {
   setupCharacterSkillItems,
+  setupConsumableStats,
   setupFoodStats,
-  setupPotionStats,
   setupRegistletStats,
 } from './setup/setupCharacterBuilds'
 import { setupCharacterComparisonTables } from './setup/setupCharacterComparison'
@@ -58,7 +58,7 @@ export const useCharacterStore = defineStore('view-character', () => {
   const foodStore = useCharacterFoodStore()
   const skillBuildStore = useCharacterSkillBuildStore()
   const registletBuildStore = useCharacterRegistletBuildStore()
-  const potionBuildStore = useCharacterPotionBuildStore()
+  const consumableBuildStore = useCharacterConsumableBuildStore()
   const buildLabelStore = useCharacterBuildLabelStore()
 
   const logger = new CommonLogger('character-simulator')
@@ -68,7 +68,7 @@ export const useCharacterStore = defineStore('view-character', () => {
     handleActiveSkill: true,
     handlePassiveSkill: true,
     handleRegistlet: true,
-    handlePotion: true,
+    handleConsumable: true,
     skillDisplayStatsOnly: true,
   })
 
@@ -85,7 +85,7 @@ export const useCharacterStore = defineStore('view-character', () => {
     setCharacterSkillBuild,
     setCharacterFoodBuild,
     setCharacterRegistletBuild,
-    setCharacterPotionBuild,
+    setCharacterConsumableBuild,
     createCharacter,
     appendCharacter,
     removeCharacter,
@@ -116,7 +116,7 @@ export const useCharacterStore = defineStore('view-character', () => {
     skillBuildStore.reset()
     foodStore.resetFoodBuildStore()
     registletBuildStore.resetRegistletBuildStore()
-    potionBuildStore.resetPotionBuildStore()
+    consumableBuildStore.resetConsumableBuildStore()
     resetCharacters()
     resetComparisonTables()
     buildLabelStore.resetBuildLabelStore()
@@ -140,7 +140,7 @@ export const useCharacterStore = defineStore('view-character', () => {
     const skillBuildsData = skillBuildStore.saveSkillBuilds()
     const foodBuildsData = foodStore.foodBuilds.map(item => item.save())
     const registletBuildsData = registletBuildStore.registletBuilds.map(item => item.save())
-    const potionBuildsData = potionBuildStore.potionBuilds.map(item => item.save())
+    const consumableBuildsData = consumableBuildStore.consumableBuilds.map(item => item.save())
 
     const characterStates = characters.value.map(chara => {
       const state = getCharacterState(chara)
@@ -149,7 +149,7 @@ export const useCharacterStore = defineStore('view-character', () => {
         skillBuildId: state.skillBuild?.id ?? null,
         foodBuildId: state.foodBuild?.id ?? null,
         registletBuildId: state.registletBuild?.id ?? null,
-        potionBuildId: state.potionBuild?.id ?? null,
+        potionBuildId: state.consumableBuild?.id ?? null,
       }
     })
 
@@ -162,7 +162,7 @@ export const useCharacterStore = defineStore('view-character', () => {
       skillBuilds: skillBuildsData,
       foodBuilds: foodBuildsData,
       registletBuilds: registletBuildsData,
-      potionBuilds: potionBuildsData,
+      potionBuilds: consumableBuildsData,
       buildLabels: buildLabelsData,
       characterStates,
       comparisonTables: comparisonTables.value.map(table => table.save()),
@@ -227,7 +227,7 @@ export const useCharacterStore = defineStore('view-character', () => {
       const loadedSkillBuilds: SkillBuild[] = []
       const loadedFoodBuilds: FoodsBuild[] = []
       const loadedRegistletBuilds: RegistletBuild[] = []
-      const loadedPotionBuilds: PotionBuild[] = []
+      const loadedConsumableBuilds: ConsumableBuild[] = []
 
       // character
       saveData.characters.forEach(charaRow => {
@@ -257,8 +257,8 @@ export const useCharacterStore = defineStore('view-character', () => {
       })
 
       saveData.potionBuilds.forEach(data => {
-        const build = PotionBuild.load(loadedCategory, data)
-        loadedPotionBuilds.push(build)
+        const build = ConsumableBuild.load(loadedCategory, data)
+        loadedConsumableBuilds.push(build)
       })
 
       const getMatchedBuild = <Build extends CharacterBindingBuild>(
@@ -304,16 +304,16 @@ export const useCharacterStore = defineStore('view-character', () => {
               (loadedRegistletBuilds.length + 1)
           )
         : null
-      const missingPotionBuild = loadedCharacters.some(chara => {
+      const missingConsumableBuild = loadedCharacters.some(chara => {
         const state = saveData.characterStates.find(item =>
           chara.matchLoadedId(loadedCategory, item.id)
         )
-        return !getMatchedBuild(loadedPotionBuilds, state?.potionBuildId ?? null)
+        return !getMatchedBuild(loadedConsumableBuilds, state?.potionBuildId ?? null)
       })
-        ? PotionBuild.create(
-            Grimoire.i18n.t('character-simulator.potion-build.potion-build') +
+        ? ConsumableBuild.create(
+            Grimoire.i18n.t('character-simulator.consumable-build.consumable-build') +
               ' ' +
-              (loadedPotionBuilds.length + 1)
+              (loadedConsumableBuilds.length + 1)
           )
         : null
 
@@ -326,8 +326,8 @@ export const useCharacterStore = defineStore('view-character', () => {
       if (missingRegistletBuild) {
         loadedRegistletBuilds.push(missingRegistletBuild)
       }
-      if (missingPotionBuild) {
-        loadedPotionBuilds.push(missingPotionBuild)
+      if (missingConsumableBuild) {
+        loadedConsumableBuilds.push(missingConsumableBuild)
       }
 
       skillBuildStore.replaceBuilds(
@@ -341,8 +341,10 @@ export const useCharacterStore = defineStore('view-character', () => {
           ? loadedRegistletBuilds
           : [...registletBuildStore.registletBuilds, ...loadedRegistletBuilds]
       )
-      potionBuildStore.replaceBuilds(
-        replace ? loadedPotionBuilds : [...potionBuildStore.potionBuilds, ...loadedPotionBuilds]
+      consumableBuildStore.replaceBuilds(
+        replace
+          ? loadedConsumableBuilds
+          : [...consumableBuildStore.consumableBuilds, ...loadedConsumableBuilds]
       )
       appendEquipments(filterNullish(allValidEquipments), -1, false)
       if (replace) {
@@ -384,10 +386,12 @@ export const useCharacterStore = defineStore('view-character', () => {
             build => build.id === missingRegistletBuild?.id
           ) ??
           registletBuildStore.currentRegistletBuild
-        state.potionBuild =
-          getMatchedBuild(potionBuildStore.potionBuilds, item?.potionBuildId ?? null) ??
-          potionBuildStore.potionBuilds.find(build => build.id === missingPotionBuild?.id) ??
-          potionBuildStore.currentPotionBuild
+        state.consumableBuild =
+          getMatchedBuild(consumableBuildStore.consumableBuilds, item?.potionBuildId ?? null) ??
+          consumableBuildStore.consumableBuilds.find(
+            build => build.id === missingConsumableBuild?.id
+          ) ??
+          consumableBuildStore.currentConsumableBuild
       })
     }
   })()
@@ -442,8 +446,8 @@ export const useCharacterStore = defineStore('view-character', () => {
   const currentCharacterRegistletBuild = computed(
     () => currentCharacterBuildsContext.value.registletBuild
   )
-  const currentCharacterPotionBuild = computed(
-    () => currentCharacterBuildsContext.value.potionBuild
+  const currentCharacterConsumableBuild = computed(
+    () => currentCharacterBuildsContext.value.consumableBuild
   )
   const currentCharacterFoodBuild = computed(() => currentCharacterBuildsContext.value.foodBuild)
 
@@ -469,13 +473,13 @@ export const useCharacterStore = defineStore('view-character', () => {
 
   const { allRegistletBuildStats } = setupRegistletStats(currentCharacterRegistletBuild)
 
-  const { allPotionBuildStats } = setupPotionStats(currentCharacterPotionBuild)
+  const { allConsumableBuildStats } = setupConsumableStats(currentCharacterConsumableBuild)
 
   const allPureStatsResult: CharacterPureStatsResult = {
     skillStats: skillPureStats,
     foodStats: allFoodBuildStats,
     registletStats: allRegistletBuildStats,
-    potionStats: allPotionBuildStats,
+    consumableStats: allConsumableBuildStats,
   }
 
   const {
@@ -515,13 +519,13 @@ export const useCharacterStore = defineStore('view-character', () => {
     const { allRegistletBuildStats: registletStats } = setupRegistletStats(
       computed<RegistletBuild>(() => buildsContext.value.registletBuild)
     )
-    const { allPotionBuildStats: potionStats } = setupPotionStats(
-      computed<PotionBuild>(() => buildsContext.value.potionBuild)
+    const { allConsumableBuildStats: consumableStats } = setupConsumableStats(
+      computed<ConsumableBuild>(() => buildsContext.value.consumableBuild)
     )
     return setupCharacterStats(
       comparedCharacter,
       buildsContext,
-      { skillStats, foodStats, registletStats, potionStats },
+      { skillStats, foodStats, registletStats, consumableStats },
       comparedSkillItemStates,
       setupOptions
     ).characterStatCategoryResults
@@ -651,7 +655,7 @@ export const useCharacterStore = defineStore('view-character', () => {
     setCharacterSkillBuild,
     setCharacterFoodBuild,
     setCharacterRegistletBuild,
-    setCharacterPotionBuild,
+    setCharacterConsumableBuild,
     createCharacter,
     appendCharacter,
     cloneCharacter,

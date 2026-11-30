@@ -15,6 +15,7 @@ interface BagItemObtain {
   dye?: string
   type?: string
   npc?: string
+  event?: string
 }
 
 interface BagItemRecipe {
@@ -23,6 +24,7 @@ interface BagItemRecipe {
   materials?: BagItemRecipeMaterial[]
   cost?: number
   potential?: number
+  set?: number
 }
 
 interface BagItemExtra {

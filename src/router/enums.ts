@@ -9,7 +9,7 @@ export const AppRouteNames = {
   Items: 'items',
   ItemQuery: 'ItemQuery',
   CrystalQuery: 'CrystalQuery',
-  PotionQuery: 'PotionQuery',
+  ConsumableQuery: 'ConsumableQuery',
   ChromaticTransSimulator: 'ChromaticTransSimulator',
 
   Enchant: 'Enchant',

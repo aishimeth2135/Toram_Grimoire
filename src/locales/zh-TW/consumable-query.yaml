@@ -22,3 +22,16 @@ recipe:
   item_difficulty: 難易度
   potential: 潛力值
   cost: 眾神幣
+  set: 單次產量
+duration:
+  time: 持續時間
+  cycle: 週期
+restrictions:
+  tradable: 不可交易
+  sellable: 不可出售
+  storable: 不可收入倉庫
+obtain-types:
+  synthesist: 合成師
+  raid: 團體戰
+  trade: 交易
+  boss-or-mobs: 魔王／小怪

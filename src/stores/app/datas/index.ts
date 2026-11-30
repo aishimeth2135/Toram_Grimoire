@@ -8,8 +8,8 @@ export { DataStoreIds } from './enums'
 const dataStoreLoaders: Record<DataStoreIds, () => Promise<() => Promise<void>>> = {
   [DataStoreIds.Items]: () => import('./loaders/items').then(module => module.prepareItems()),
   [DataStoreIds.Crystals]: () => import('./loaders/items').then(module => module.prepareCrystals()),
-  [DataStoreIds.ItemsPotion]: () =>
-    import('./loaders/items').then(module => module.prepareItemsPotion()),
+  [DataStoreIds.Consumables]: () =>
+    import('./loaders/items').then(module => module.prepareConsumables()),
   [DataStoreIds.Stats]: () => import('./loaders/character').then(module => module.prepareStats()),
   [DataStoreIds.CharacterStats]: () =>
     import('./loaders/character').then(module => module.prepareCharacterStats()),
@@ -65,8 +65,11 @@ export const useDatasStore = defineStore('app-datas', () => {
       prepareError?: unknown
     }
 
-    // Skill and crystal models resolve computed Stat definitions when initialized.
-    const orderedIds = ids.some(id => id === DataStoreIds.Skill || id === DataStoreIds.Crystals)
+    // Skill, crystal, and consumable models resolve computed Stat definitions when initialized.
+    const orderedIds = ids.some(
+      id =>
+        id === DataStoreIds.Skill || id === DataStoreIds.Crystals || id === DataStoreIds.Consumables
+    )
       ? [DataStoreIds.Stats, ...ids.filter(id => id !== DataStoreIds.Stats)]
       : ids
     const tasks = orderedIds.map<LoadTask>(id => {

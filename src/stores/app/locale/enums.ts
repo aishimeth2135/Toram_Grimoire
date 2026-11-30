@@ -14,7 +14,7 @@ export const LocaleViewNamespaces = {
   EnchantSimulator: 'enchant-simulator',
   EnchantDoll: 'enchant-doll',
   CrystalQuery: 'crystal-query',
-  PotionQuery: 'potion-query',
+  ConsumableQuery: 'consumable-query',
   ItemQuery: 'item-query',
   ChromaticTransSimulator: 'chromatic-trans-simulator',
   RegistletQuery: 'registlet-query',

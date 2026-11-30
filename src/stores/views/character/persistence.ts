@@ -4,8 +4,8 @@ import type { CharacterSaveData } from '@/lib/Character/Character'
 import type { CharacterBuildLabelSaveData } from '@/lib/Character/Character'
 import type { CharacterComparisonTableSaveData } from '@/lib/Character/CharacterComparisonTable'
 import type { EquipmentSaveData } from '@/lib/Character/CharacterEquipment'
+import type { ConsumableBuildSaveData } from '@/lib/Character/ConsumableBuild'
 import type { FoodsBuildSaveData } from '@/lib/Character/FoodBuild'
-import type { PotionBuildSaveData } from '@/lib/Character/PotionBuild'
 import type { RegistletBuildSaveData } from '@/lib/Character/RegistletBuild'
 import type { SkillBuildSaveData } from '@/lib/Character/SkillBuild'
 
@@ -34,7 +34,7 @@ export interface CharacterSimulatorSaveData {
   skillBuilds: SkillBuildSaveData[]
   foodBuilds: FoodsBuildSaveData[]
   registletBuilds: RegistletBuildSaveData[]
-  potionBuilds: PotionBuildSaveData[]
+  potionBuilds: ConsumableBuildSaveData[]
   buildLabels: CharacterBuildLabelSaveData[]
 }
 

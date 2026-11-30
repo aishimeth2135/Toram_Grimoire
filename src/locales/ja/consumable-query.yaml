@@ -1,0 +1,14 @@
+recipe:
+  set: 1回の作成数
+duration:
+  time: 持続時間
+  cycle: 周期
+restrictions:
+  tradable: トレード不可
+  sellable: 売却不可
+  storable: 倉庫に保管不可
+obtain-types:
+  synthesist: 合成屋
+  raid: レイド
+  trade: トレード
+  boss-or-mobs: ボス／ザコ

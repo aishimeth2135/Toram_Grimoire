@@ -11,7 +11,7 @@ import CharacterComparison from '../character-comparison/character-comparison.vu
 import CharacterDashboardDamageCharts from './character-dashboard-damage-charts.vue'
 import CharacterDashboardEquipmentField from './character-dashboard-equipment-field.vue'
 import CharacterDashboardFoodBuild from './character-dashboard-food-build.vue'
-import CharacterDashboardPotionBuild from './character-dashboard-potion-build.vue'
+import CharacterDashboardConsumableBuild from './character-dashboard-consumable-build.vue'
 import CharacterDashboardRegistletBuild from './character-dashboard-registlet-build.vue'
 import CharacterDashboardSection from './character-dashboard-section.vue'
 import CharacterDashboardSkillBuild from './character-dashboard-skill-build.vue'
@@ -39,7 +39,7 @@ const { setCurrentTab } = useCharacterSimulatorState()
 
 <template>
   <div class="flex flex-col gap-y-6 p-3">
-    <div class="border-primary-20 shadow-xs wd:flex wd:items-stretch border">
+    <div class="border-primary-20 wd:flex wd:items-stretch border shadow-xs">
       <div class="wd:max-w-xs w-full shrink-0 px-8 py-5">
         <div class="border-primary-10 text-primary-80 -mx-1 border-b px-1">
           {{ character.name }}
@@ -52,7 +52,7 @@ const { setCurrentTab } = useCharacterSimulatorState()
           v-for="(baseStat, idx) in validBaseStats"
           :key="baseStat.name"
           :class="idx === 0 ? 'border-red-50' : 'border-primary-30'"
-          class="border-primary-30 size-18 flex flex-col items-center justify-center rounded-full border-2 leading-snug"
+          class="border-primary-30 flex size-18 flex-col items-center justify-center rounded-full border-2 leading-snug"
         >
           <span class="text-primary-50 text-sm leading-tight">
             {{ baseStat.name }}
@@ -71,7 +71,7 @@ const { setCurrentTab } = useCharacterSimulatorState()
         <div class="wd:border-r wd:border-primary-10 relative w-full py-2">
           <cy-button-icon
             icon="mdi:square-edit-outline"
-            class="absolute right-2 top-2"
+            class="absolute top-2 right-2"
             @click="setCurrentTab(CharacterSimulatorRouteNames.Equipment)"
           />
           <template v-if="character.equipmentFields.some(field => !field.isEmpty)">
@@ -98,10 +98,10 @@ const { setCurrentTab } = useCharacterSimulatorState()
             class="border-primary-10 border-t"
             :food-build="characterState.foodBuild"
           />
-          <CharacterDashboardPotionBuild
-            v-if="characterState.potionBuild"
+          <CharacterDashboardConsumableBuild
+            v-if="characterState.consumableBuild"
             class="border-primary-10 border-t"
-            :potion-build="characterState.potionBuild"
+            :consumable-build="characterState.consumableBuild"
           />
           <CharacterDashboardRegistletBuild
             v-if="characterState.registletBuild"
