@@ -34,10 +34,10 @@ const restrictionLabels = computed(() =>
     .filter(label => label !== caption.value.trim())
 )
 const obtainLabels: Record<string, string> = {
-  'synthesist': 'synthesist',
-  'raid': 'raid',
-  'trade': 'trade',
-  'boss,mob': 'boss-or-mobs',
+  synthesist: 'synthesist',
+  raid: 'raid',
+  trade: 'trade',
+  world_drop: 'world-drop',
 }
 
 const previewStats = computed<StatRestriction[]>(() => {

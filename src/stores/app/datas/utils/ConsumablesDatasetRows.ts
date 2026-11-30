@@ -110,7 +110,7 @@ function appendField(
       invalid(line)
     }
     if (value) {
-      obtain[field] = value
+      obtain[field] = field === 'type' && value === 'boss,mob' ? 'world_drop' : value
     }
   } else if (group === 'heal' && (key === 'hp' || key === 'mp')) {
     if (!/^[0-9]+(?:\.[0-9]+)?%?$/.test(value)) {

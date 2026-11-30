@@ -11,4 +11,4 @@ obtain-types:
   synthesist: Synthesist
   raid: Raid
   trade: Trade
-  boss-or-mobs: Boss / mobs
+  world-drop: World drop
