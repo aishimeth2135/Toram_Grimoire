@@ -4,19 +4,23 @@ import QuestSystem from '@/lib/Quest'
 
 import { DatasStoreBase } from '../DatasStoreBase'
 import { DownloadDatas } from '../utils/DownloadDatas'
+import { downloadQuestDataset } from '../utils/DownloadQuestDataset'
 import { LoadQuests } from '../utils/LoadQuests'
 
-const initQuestInstance = () => {
-  if (DatasStoreBase.Quest === null) {
-    DatasStoreBase.Quest = QuestSystem.create()
-  }
-  return DatasStoreBase.Quest
-}
-
 export async function prepareQuest(): Promise<() => Promise<void>> {
-  const questSystem = initQuestInstance()
-  const [mainQuestData] = await DownloadDatas(DataPathIds.Quest)
+  if (DatasStoreBase.Quest !== null) {
+    return async () => {}
+  }
+
+  const rows = await downloadQuestDataset().catch(async () => {
+    const [legacy] = await DownloadDatas(DataPathIds.Quest)
+    return legacy.baseData
+  })
   return async () => {
-    LoadQuests(questSystem, mainQuestData.baseData)
+    if (DatasStoreBase.Quest === null) {
+      const questSystem = QuestSystem.create()
+      LoadQuests(questSystem, rows)
+      DatasStoreBase.Quest = questSystem
+    }
   }
 }
