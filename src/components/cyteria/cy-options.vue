@@ -1,3 +1,35 @@
+<script lang="ts" setup generic="Value">
+import { ListboxItem, ListboxRoot } from 'reka-ui'
+import { computed } from 'vue'
+
+import CyPopover from './cy-popover/cy-popover.vue'
+
+interface OptionItem {
+  id: string | number
+  value: Value
+}
+
+interface Props {
+  value: NoInfer<Value> | null | undefined
+  options?: readonly OptionItem[]
+  addable?: boolean
+  placement?: string
+}
+interface Emits {
+  (evt: 'update:value', value: Value): void
+  (evt: 'add-item'): void
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  options: () => [],
+  addable: false,
+  placement: 'bottom-end',
+})
+const emit = defineEmits<Emits>()
+
+const selectedId = computed(() => props.options.find(item => item.value === props.value)?.id)
+</script>
+
 <template>
   <CyPopover class="cy--options" :placement="placement">
     <template #default="{ shown }">
@@ -15,58 +47,32 @@
     <template #popper="{ hide }">
       <div class="cy--options-items-wrapper">
         <slot name="options">
-          <div class="py-0.5">
-            <div
+          <ListboxRoot :model-value="selectedId" class="py-0.5">
+            <ListboxItem
               v-for="item in options"
               :key="item.id"
               class="cy--options-item"
-              :class="{ 'cy--options-item-selected': item.value === value }"
-              @click="(emit('update:value', item.value), hide())"
+              :value="item.id"
+              @select.prevent="(emit('update:value', item.value), hide())"
             >
               <slot :id="item.id" name="item" :value="item.value" />
-            </div>
-          </div>
-          <div
+            </ListboxItem>
+          </ListboxRoot>
+          <button
             v-if="addable"
-            class="cy--options-item border-primary-30 sticky bottom-0 justify-center border-t bg-white"
+            type="button"
+            class="cy--options-item border-primary-30 sticky bottom-0 w-full justify-center border-t bg-white"
             @click="(emit('add-item'), hide())"
           >
             <div class="flex py-0.5">
               <cy-icon icon="ic-round-add-circle-outline" />
             </div>
-          </div>
+          </button>
         </slot>
       </div>
     </template>
   </CyPopover>
 </template>
-
-<script lang="ts" setup>
-import CyPopover from './cy-popover/cy-popover.vue'
-
-interface OptionItem {
-  id: string | number
-  value: any
-}
-
-interface Props {
-  value: any
-  options?: OptionItem[]
-  addable?: boolean
-  placement?: string
-}
-interface Emits {
-  (evt: 'update:value', value: any): void
-  (evt: 'add-item'): void
-}
-
-withDefaults(defineProps<Props>(), {
-  options: () => [] as OptionItem[],
-  addable: false,
-  placement: 'bottom-end',
-})
-const emit = defineEmits<Emits>()
-</script>
 
 <style>
 @reference "@/tailwind.css";
@@ -90,7 +96,7 @@ const emit = defineEmits<Emits>()
   padding-block: --spacing(1.5);
 
   &:hover,
-  &.cy--options-item-selected {
+  &[data-state='checked'] {
     background-color: var(--color-primary-5);
   }
 }

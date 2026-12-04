@@ -1,7 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
-
-import { useToggle } from '@/shared/composables/State'
+import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui'
 
 import ButtonIcon from './button-icon.vue'
 import CyButtonBase from './cy-button-base.vue'
@@ -12,36 +10,28 @@ interface Props extends ButtonBaseProps, ButtonIconProps {
   contentDefaultVisible?: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   contentDefaultVisible: false,
-})
-
-const contentVisible = ref(props.contentDefaultVisible)
-const toggleContentVisible = useToggle(contentVisible)
-
-const buttonBaseBinds = computed(() => {
-  return {
-    color: props.color,
-    disabled: props.disabled,
-    selected: contentVisible.value,
-  }
 })
 </script>
 
 <template>
-  <div class="cy-button-dropdown-wrapper" :class="{ 'content-visble': contentVisible }">
-    <CyButtonBase
-      v-bind="buttonBaseBinds"
-      class="cy-button-dropdown-main gap-icon w-full"
-      @click="toggleContentVisible"
-    >
-      <ButtonIcon :icon="props.icon" class="cy-button-base-icon" />
-      <span class="mr-1">
-        <slot />
-      </span>
-    </CyButtonBase>
-    <div v-if="contentVisible" class="pl-5">
+  <CollapsibleRoot
+    v-slot="{ open }"
+    class="cy-button-dropdown-wrapper"
+    :default-open="contentDefaultVisible"
+    :disabled="disabled"
+  >
+    <CollapsibleTrigger as-child>
+      <CyButtonBase :color="color" :selected="open" class="cy-button-dropdown-main gap-icon w-full">
+        <ButtonIcon :icon="icon" class="cy-button-base-icon" />
+        <span class="mr-1">
+          <slot />
+        </span>
+      </CyButtonBase>
+    </CollapsibleTrigger>
+    <CollapsibleContent class="pl-5">
       <slot name="content" />
-    </div>
-  </div>
+    </CollapsibleContent>
+  </CollapsibleRoot>
 </template>

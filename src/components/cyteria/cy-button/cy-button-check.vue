@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { CheckboxRoot } from 'reka-ui'
+
 import ButtonIcon from './button-icon.vue'
 import CyButtonBase from './cy-button-base.vue'
 
@@ -16,30 +18,30 @@ const props = withDefaults(defineProps<Props>(), {
   inline: false,
 })
 const emit = defineEmits<Emits>()
-
-const buttonClick = (evt: MouseEvent) => {
-  emit('click', evt)
-  emit('update:selected', !props.selected)
-}
 </script>
 
 <template>
-  <CyButtonBase
-    :color="props.color"
-    :selected="props.selected"
+  <CheckboxRoot
+    v-slot="{ state }"
+    as-child
     :disabled="props.disabled"
-    class="cy-button-check gap-icon px-2"
-    :class="{
-      'py-1': !inline,
-    }"
-    @click="buttonClick"
+    :model-value="props.selected ?? false"
+    @update:model-value="emit('update:selected', $event === true)"
   >
-    <ButtonIcon
-      :icon="props.selected ? 'ic:round-check-box' : 'ic:round-check-box-outline-blank'"
-      class="cy-button-base-icon"
-    />
-    <div v-if="$slots.default" class="mr-1 flex">
-      <slot />
-    </div>
-  </CyButtonBase>
+    <CyButtonBase
+      :color="props.color"
+      :selected="state === true"
+      class="cy-button-check gap-icon px-2"
+      :class="{ 'py-1': !inline }"
+      @click="emit('click', $event)"
+    >
+      <ButtonIcon
+        :icon="state === true ? 'ic:round-check-box' : 'ic:round-check-box-outline-blank'"
+        class="cy-button-base-icon"
+      />
+      <div v-if="$slots.default" class="mr-1 flex">
+        <slot />
+      </div>
+    </CyButtonBase>
+  </CheckboxRoot>
 </template>

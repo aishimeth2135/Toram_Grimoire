@@ -9,18 +9,14 @@
       <CharacterDamage :visible="damageVisible" @close="toggleDamageVisible(false)" />
       <div class="flex grow flex-col">
         <AppLayoutTopSticky>
-          <cy-tabs :model-value="route.name" class="mb-4 bg-white">
-            <router-link
-              v-for="tab in tabDatas"
-              :key="tab.path"
-              v-slot="{ navigate }"
-              :to="{ name: tab.path }"
-              custom
-            >
-              <cy-tab :value="tab.path" @click="navigate">
-                {{ tab.text }}
-              </cy-tab>
-            </router-link>
+          <cy-tabs
+            :model-value="String(route.name ?? '')"
+            class="mb-4 bg-white"
+            @update:model-value="navigateToTab"
+          >
+            <cy-tab v-for="tab in tabDatas" :key="tab.path" :value="tab.path">
+              {{ tab.text }}
+            </cy-tab>
           </cy-tabs>
         </AppLayoutTopSticky>
         <router-view />
@@ -77,7 +73,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 import { useCharacterStore } from '@/stores/views/character'
 
@@ -116,6 +112,13 @@ const { scrollToPageTop } = useAppPageActions()
 
 const characterStore = useCharacterStore()
 const route = useRoute()
+const router = useRouter()
+
+const navigateToTab = (name: string) => {
+  if (route.name !== name) {
+    void router.push({ name })
+  }
+}
 
 const { editedCurrentEquipment, editedEquipmentEditMode } = useCharacterSimulatorState()
 

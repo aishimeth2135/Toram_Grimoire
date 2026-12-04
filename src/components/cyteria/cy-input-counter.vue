@@ -1,41 +1,11 @@
-<template>
-  <div class="flex">
-    <div
-      class="cy--input-counter outline-hidden border border-l-4 bg-white duration-300"
-      :class="rootClassList"
-      :style="rootStyle"
-    >
-      <div v-if="$slots['title'] || title" class="text-primary-80 mr-3 inline-flex items-center">
-        <slot name="title">
-          {{ title }}
-        </slot>
-      </div>
-      <div class="counter-content">
-        <cy-button-icon
-          v-if="minButton && range[0] !== null"
-          icon="akar-icons:circle-chevron-left"
-          @click="setValue(range[0]!)"
-        />
-        <cy-button-icon icon="ic-round-remove-circle-outline" @click="setValue(value - step)" />
-        <input v-model.number.lazy="inputValue" type="number" @click="selectInput($event)" />
-        <cy-button-icon icon="ic-round-add-circle-outline" @click="setValue(value + step)" />
-        <cy-button-icon
-          v-if="maxButton && range[1] !== null"
-          icon="akar-icons:circle-chevron-right"
-          @click="setValue(range[1]!)"
-        />
-        <span v-if="$slots['unit'] || unit" class="ml-1 text-sm">
-          <slot name="unit">
-            {{ unit }}
-          </slot>
-        </span>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { computed } from 'vue'
+import {
+  NumberFieldDecrement,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldRoot,
+} from 'reka-ui'
+import { type CSSProperties, computed } from 'vue'
 
 import { normalizeInteger } from '@/shared/utils/number'
 
@@ -80,51 +50,84 @@ const themeClassMap = {
   cyan: 'theme-cyan',
 } satisfies Record<InputCounterColor, string>
 
-const rootClassList = computed(() => {
-  return [
-    themeClassMap[props.color],
-    { 'inline': props.inline, 'disabled': props.disabled, 'shadow-xs': !props.inline },
-  ]
-})
+const min = computed(() => props.range[0] ?? undefined)
+const max = computed(() => props.range[1] ?? undefined)
+const rootClassList = computed(() => [
+  themeClassMap[props.color],
+  { 'inline': props.inline, 'disabled': props.disabled, 'shadow-xs': !props.inline },
+])
+const rootStyle = computed<CSSProperties>(() =>
+  props.inputWidth === null ? {} : { '--input-width': props.inputWidth }
+)
 
-const rootStyle = computed(() => {
-  const style = {} as Record<string, any>
-  if (props.inputWidth !== null) {
-    style['--input-width'] = props.inputWidth
+const setValue = (value?: number) => {
+  if (props.disabled) {
+    return
   }
-  return style
-})
 
-const inputValue = computed<number>({
-  get() {
-    return props.value
-  },
-  set(value) {
-    if (props.disabled) {
-      return
-    }
-    value = normalizeInteger(value)
-
-    const min = props.range[0],
-      max = props.range[1]
-    if (max !== null) {
-      value = Math.min(max, value)
-    }
-    if (min !== null) {
-      value = Math.max(min, value)
-    }
-
-    emit('update:value', value)
-  },
-})
-
-const selectInput = (evt: MouseEvent) => {
-  ;(evt.target as HTMLInputElement).select()
+  const normalizedValue = normalizeInteger(value ?? 0)
+  const boundedValue = Math.max(
+    min.value ?? -Infinity,
+    Math.min(max.value ?? Infinity, normalizedValue)
+  )
+  emit('update:value', boundedValue)
 }
-const setValue = (value: number) => {
-  inputValue.value = value
+
+const selectInput = (event: MouseEvent) => {
+  ;(event.currentTarget as HTMLInputElement).select()
 }
 </script>
+
+<template>
+  <div class="flex">
+    <NumberFieldRoot
+      class="cy--input-counter border border-l-4 bg-white outline-hidden duration-300"
+      :class="rootClassList"
+      :style="rootStyle"
+      :model-value="value"
+      :min="min"
+      :max="max"
+      :step="step"
+      :disabled="disabled"
+      :step-snapping="false"
+      :focus-on-change="false"
+      :format-options="{ useGrouping: false, maximumFractionDigits: 20 }"
+      @update:model-value="setValue"
+    >
+      <div v-if="$slots['title'] || title" class="text-primary-80 mr-3 inline-flex items-center">
+        <slot name="title">
+          {{ title }}
+        </slot>
+      </div>
+      <div class="counter-content">
+        <cy-button-icon
+          v-if="minButton && min !== undefined"
+          icon="akar-icons:circle-chevron-left"
+          :disabled="disabled"
+          @click="setValue(min)"
+        />
+        <NumberFieldDecrement as-child>
+          <cy-button-icon icon="ic-round-remove-circle-outline" />
+        </NumberFieldDecrement>
+        <NumberFieldInput @click="selectInput" />
+        <NumberFieldIncrement as-child>
+          <cy-button-icon icon="ic-round-add-circle-outline" />
+        </NumberFieldIncrement>
+        <cy-button-icon
+          v-if="maxButton && max !== undefined"
+          icon="akar-icons:circle-chevron-right"
+          :disabled="disabled"
+          @click="setValue(max)"
+        />
+        <span v-if="$slots['unit'] || unit" class="ml-1 text-sm">
+          <slot name="unit">
+            {{ unit }}
+          </slot>
+        </span>
+      </div>
+    </NumberFieldRoot>
+  </div>
+</template>
 
 <style>
 .cy--input-counter {
@@ -177,18 +180,7 @@ const setValue = (value: number) => {
 
   &.disabled {
     opacity: 0.7;
-
-    &::before {
-      display: inline-block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: 10;
-      cursor: not-allowed;
-      width: 100%;
-      height: 100%;
-      content: '';
-    }
+    cursor: not-allowed;
   }
 }
 </style>

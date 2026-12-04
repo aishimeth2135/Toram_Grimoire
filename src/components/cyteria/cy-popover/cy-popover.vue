@@ -1,59 +1,22 @@
-<template>
-  <component
-    :is="tag"
-    v-if="slots['default']"
-    ref="mainElement"
-    class="cy--popover"
-    @click.stop="onClick"
-    @mouseenter="onHover"
-    @mouseleave="onHover"
-  >
-    <slot :shown="popper ? popper.shown : false" />
-    <CyPopper
-      #default="{ hide }"
-      ref="popper"
-      :element="mainElement"
-      :options="{
-        placement,
-        autoSelect,
-        custom,
-      }"
-      :content-class="popperContentClass"
-      @hidden="fixed = false"
-    >
-      <slot name="popper" :hide="hide" />
-    </CyPopper>
-  </component>
-</template>
-
 <script lang="ts" setup>
-import { computed, ref, useSlots, useTemplateRef, watch } from 'vue'
+import { type PopoverContentEmits, PopoverAnchor, PopoverRoot } from 'reka-ui'
+import { type HTMLAttributes, computed, ref, useTemplateRef, watch } from 'vue'
 
 import CyPopper from './cy-popper.vue'
+
+defineOptions({
+  inheritAttrs: false,
+})
 
 interface Props {
   tag?: string
   autoSelect?: boolean
   placement?: string
   triggers?: string
-  popperContentClass?: any
+  popperContentClass?: HTMLAttributes['class']
   custom?: boolean
   disabled?: boolean
 }
-
-// type Placement =
-//   | 'top'
-//   | 'top-start'
-//   | 'top-end'
-//   | 'right'
-//   | 'right-start'
-//   | 'right-end'
-//   | 'bottom'
-//   | 'bottom-start'
-//   | 'bottom-end'
-//   | 'left'
-//   | 'left-start'
-//   | 'left-end';
 
 const props = withDefaults(defineProps<Props>(), {
   tag: 'div',
@@ -64,45 +27,79 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
 })
 
-const slots = useSlots()
+const anchor = useTemplateRef<HTMLElement>('anchor')
+const shown = ref(false)
+const pinned = ref(false)
+const triggerModes = computed(() => props.triggers.split(/\s+/))
 
-const mainElement = useTemplateRef<HTMLElement>('mainElement')
-const popper = useTemplateRef<InstanceType<typeof CyPopper>>('popper')
-
-const fixed = ref(false)
-
-const innerShowTriggers = computed(() => props.triggers.split(' '))
-
-const onClick = () => {
-  if (props.disabled) {
-    return
-  }
-
-  if (popper.value && innerShowTriggers.value.includes('click')) {
-    if (innerShowTriggers.value.includes('hover')) {
-      popper.value.togglePopper(true)
-    } else {
-      popper.value.togglePopper()
-    }
-    fixed.value = true
+const setOpen = (open: boolean) => {
+  shown.value = open
+  if (!open) {
+    pinned.value = false
   }
 }
-const onHover = () => {
-  if (props.disabled) {
+
+const hide = () => setOpen(false)
+
+const onClick = () => {
+  if (props.disabled || !triggerModes.value.includes('click')) {
     return
   }
 
-  if (popper.value && innerShowTriggers.value.includes('hover') && !fixed.value) {
-    popper.value.togglePopper()
+  if (triggerModes.value.includes('hover')) {
+    pinned.value = true
+    setOpen(true)
+    return
+  }
+
+  setOpen(!shown.value)
+}
+
+const onHover = (hovered: boolean) => {
+  if (!props.disabled && !pinned.value && triggerModes.value.includes('hover')) {
+    setOpen(hovered)
+  }
+}
+
+const onInteractOutside = (event: PopoverContentEmits['interactOutside'][0]) => {
+  if (event.target instanceof Node && anchor.value?.contains(event.target)) {
+    event.preventDefault()
   }
 }
 
 watch(
   () => props.disabled,
-  value => {
-    if (value) {
-      popper.value?.togglePopper(false)
+  disabled => {
+    if (disabled) {
+      hide()
     }
   }
 )
 </script>
+
+<template>
+  <PopoverRoot v-if="$slots.default" :open="shown" @update:open="setOpen">
+    <PopoverAnchor as-child>
+      <component
+        :is="tag"
+        ref="anchor"
+        class="cy--popover"
+        v-bind="$attrs"
+        @click.stop="onClick"
+        @mouseenter="onHover(true)"
+        @mouseleave="onHover(false)"
+      >
+        <slot :shown="shown" />
+      </component>
+    </PopoverAnchor>
+    <CyPopper
+      :placement="placement"
+      :auto-select="autoSelect"
+      :custom="custom"
+      :content-class="popperContentClass"
+      @interact-outside="onInteractOutside"
+    >
+      <slot name="popper" :hide="hide" />
+    </CyPopper>
+  </PopoverRoot>
+</template>

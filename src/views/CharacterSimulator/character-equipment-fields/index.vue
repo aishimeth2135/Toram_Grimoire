@@ -26,6 +26,13 @@ const { currentCharacter, equipments } = storeToRefs(useCharacterStore())
 
 const currentField = ref(currentCharacter.value.equipmentFields[0]) as Ref<EquipmentField>
 
+const selectField = (fieldId: string) => {
+  const field = currentCharacter.value.equipmentFields.find(item => item.fieldId === fieldId)
+  if (field) {
+    currentField.value = field
+  }
+}
+
 const equipmentsManageVisible = ref(false)
 
 watch(currentCharacter, newValue => {
@@ -84,7 +91,7 @@ const getFieldDefaultIcon = (field: EquipmentField): string => {
     <div class="wd-lg:flex-row flex w-full grow flex-col px-2">
       <div class="wd:flex-nowrap flex shrink-0 flex-wrap items-start">
         <cy-tabs
-          v-model="currentField"
+          :model-value="currentField.fieldId"
           :direction="device.isWide ? 'vertical' : 'horizontal'"
           :class="
             device.isWide
@@ -92,11 +99,12 @@ const getFieldDefaultIcon = (field: EquipmentField): string => {
               : 'border-primary-10 mb-4 border-b'
           "
           plain
+          @update:model-value="selectField"
         >
           <cy-tab
             v-for="field in currentCharacter.equipmentFields"
             :key="field.fieldId"
-            :value="field"
+            :value="field.fieldId"
             class="hover:bg-primary-10 px-5 py-3"
             :class="{ 'bg-primary-10': currentField === field }"
           >
@@ -121,7 +129,7 @@ const getFieldDefaultIcon = (field: EquipmentField): string => {
       <!-- Keep the virtual list's size out of the page's intrinsic height. -->
       <div
         :class="device.isMobile ? 'border-primary-10 mt-5 border-t' : 'pl-4'"
-        class="min-w-xs contain-[size] min-h-144 flex grow flex-col pt-4"
+        class="flex min-h-144 min-w-xs grow flex-col pt-4 contain-[size]"
       >
         <BrowseEquipmentsMain
           :selected-equipment="selectedEquipment"

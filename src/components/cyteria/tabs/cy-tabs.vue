@@ -1,10 +1,8 @@
-<script lang="ts" setup generic="T extends any">
-import { type Ref, type StyleValue, computed, shallowRef, useTemplateRef } from 'vue'
+<script lang="ts" setup generic="T extends string | number | null">
+import { TabsList, TabsRoot } from 'reka-ui'
+import { computed, useTemplateRef } from 'vue'
 
-import { useResizeObserver } from '@/shared/composables/ElementObserver'
-import { nextFrame } from '@/shared/utils/dom'
-
-import { useTabsContext, useTabsSlider } from './setup'
+import { useTabsSlider } from './setup'
 
 interface Props {
   direction?: 'horizontal' | 'vertical'
@@ -18,32 +16,34 @@ const props = withDefaults(defineProps<Props>(), {
 
 const currentValue = defineModel<T>({ required: true })
 
-const sliderStyle: Ref<StyleValue | undefined> = shallowRef(undefined)
-const tabsEl = useTemplateRef('tabsEl')
+const tabsEl = useTemplateRef<HTMLDivElement>('tabsEl')
 const isHorizontal = computed(() => props.direction === 'horizontal')
-
-const tabsContext = { tabsEl, isHorizontal, currentValue, sliderStyle }
-
-const { idBind } = useTabsContext(tabsContext)
-
-const { autoUpdateSliderStyle } = useTabsSlider()
-
-const { forceUpdateSliderStyle } = autoUpdateSliderStyle(tabsContext)
-useResizeObserver(tabsEl, () => {
-  nextFrame(forceUpdateSliderStyle)
-})
+const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
 </script>
 
 <template>
-  <div
-    ref="tabsEl"
-    v-bind:[idBind.name]="idBind.value"
-    class="cy-tabs"
-    :class="[direction === 'horizontal' ? 'cy-tabs-h' : 'cy-tabs-v', { 'not-plain': !plain }]"
+  <TabsRoot
+    as-child
+    :model-value="currentValue ?? undefined"
+    :orientation="direction"
+    activation-mode="manual"
+    @update:model-value="currentValue = $event"
   >
-    <slot />
-    <div class="bg-primary-40 absolute rounded-full ease-linear" :style="sliderStyle" />
-  </div>
+    <TabsList as-child>
+      <div
+        ref="tabsEl"
+        class="cy-tabs"
+        :class="[direction === 'horizontal' ? 'cy-tabs-h' : 'cy-tabs-v', { 'not-plain': !plain }]"
+      >
+        <slot />
+        <div
+          v-if="sliderStyle"
+          class="bg-primary-40 pointer-events-none absolute rounded-full ease-linear"
+          :style="sliderStyle"
+        />
+      </div>
+    </TabsList>
+  </TabsRoot>
 </template>
 
 <style>

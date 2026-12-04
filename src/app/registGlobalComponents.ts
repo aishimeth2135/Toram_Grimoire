@@ -20,7 +20,6 @@ import CyModal from '@/components/cyteria/cy-modal.vue'
 import CyOptions from '@/components/cyteria/cy-options.vue'
 import CyPagination from '@/components/cyteria/cy-pagination.vue'
 import CyPopover from '@/components/cyteria/cy-popover/cy-popover.vue'
-import { initCyPopper } from '@/components/cyteria/cy-popover/setup'
 import CyTitleInput from '@/components/cyteria/cy-title-input.vue'
 import CyTopHeader from '@/components/cyteria/cy-top-header.vue'
 import CyTransition from '@/components/cyteria/cy-transition.vue'
@@ -55,6 +54,4 @@ export default function (app: App<Element>) {
 
   app.component('cy-tabs', CyTabs)
   app.component('cy-tab', CyTab)
-
-  initCyPopper()
 }

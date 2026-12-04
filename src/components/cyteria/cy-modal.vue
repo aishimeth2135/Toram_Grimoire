@@ -1,31 +1,46 @@
 <template>
-  <teleport to="#app-modals">
-    <cy-transition>
-      <div v-if="visible" class="cy--modal" :class="rootClass" v-bind="attrs" @click="closeModal">
+  <DialogRoot :open="visible" @update:open="!$event && closeModal()">
+    <DialogPortal to="#app-modals">
+      <DialogOverlay class="cy--modal-overlay" />
+      <DialogContent
+        class="cy--modal"
+        :class="rootClass"
+        :aria-describedby="undefined"
+        v-bind="attrs"
+        @click.self="closeModal"
+        @interact-outside.prevent
+      >
         <div class="modal-wrapper">
-          <cy-button-icon
-            icon="jam-close-circle-f"
-            icon-width="1.5rem"
-            class="cy--modal--close-btn"
-            @click.stop="closeModal"
-          />
-          <div class="modal-container" :class="{ 'h-full': heightFull }" @click.stop>
-            <div v-if="slots['title'] || title" class="text-primary-70 flex items-center px-4 pb-2">
+          <DialogClose as-child>
+            <cy-button-icon
+              icon="jam-close-circle-f"
+              icon-width="1.5rem"
+              class="cy--modal--close-btn"
+            />
+          </DialogClose>
+          <div class="modal-container" :class="{ 'h-full': heightFull }">
+            <DialogTitle
+              v-show="slots['title'] || title"
+              as="div"
+              class="text-primary-70 flex items-center px-4 pb-2"
+            >
               <slot name="title">
-                <cy-icon :icon="titleIcon" class="mr-1.5" />
+                <cy-icon v-if="titleIcon" :icon="titleIcon" class="mr-1.5" />
                 {{ title }}
               </slot>
               <slot name="title-end" />
-            </div>
+            </DialogTitle>
             <div class="relative h-full overflow-y-auto overscroll-none p-4 pt-0">
               <slot />
             </div>
             <div v-if="footer" class="mx-4 flex justify-end space-x-2 bg-white py-1.5">
               <slot name="footer" :close-modal="closeModal">
                 <slot name="footer-actions" />
-                <cy-button-action icon="ic-round-close" @click="closeModal">
-                  {{ t('global.close') }}
-                </cy-button-action>
+                <DialogClose as-child>
+                  <cy-button-action icon="ic-round-close">
+                    {{ t('global.close') }}
+                  </cy-button-action>
+                </DialogClose>
               </slot>
             </div>
           </div>
@@ -36,11 +51,11 @@
           class="modal-extra-wrapper"
           :style="extraContentStyle"
         >
-          <div class="modal-extra-container" @click.stop>
+          <div class="modal-extra-container">
             <div class="modal-extra" @click="showExtraContent">
               <slot name="extra-content" />
             </div>
-            <div class="absolute -bottom-16 right-4">
+            <div class="absolute right-4 -bottom-16">
               <cy-button-circle
                 v-show="extraContentVisible"
                 color="blue"
@@ -50,12 +65,20 @@
             </div>
           </div>
         </div>
-      </div>
-    </cy-transition>
-  </teleport>
+      </DialogContent>
+    </DialogPortal>
+  </DialogRoot>
 </template>
 
 <script lang="ts" setup>
+import {
+  DialogClose,
+  DialogContent,
+  DialogOverlay,
+  DialogPortal,
+  DialogRoot,
+  DialogTitle,
+} from 'reka-ui'
 import { type CSSProperties, computed, ref, useAttrs, useSlots, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -141,16 +164,40 @@ const { t } = useI18n()
 <style>
 @reference "@/tailwind.css";
 
+.cy--modal,
+.cy--modal-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+
+  &[data-state='open'] {
+    animation: cy-modal-fade-in 0.1s ease;
+  }
+
+  &[data-state='closed'] {
+    animation: cy-modal-fade-out 0.1s ease;
+  }
+}
+
+.cy--modal-overlay {
+  background-color: --alpha(var(--color-black) / 20%);
+}
+
+@keyframes cy-modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes cy-modal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 .cy--modal {
   display: flex;
-  position: fixed;
-  top: --spacing(0);
-  left: --spacing(0);
   justify-content: center;
-  z-index: 100;
-  background-color: --alpha(var(--color-black) / 20%);
-  width: 100%;
-  height: 100%;
 
   & > .modal-wrapper {
     display: inline-block;

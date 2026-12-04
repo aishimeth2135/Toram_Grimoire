@@ -159,10 +159,6 @@
   transition-duration: 200ms;
   border-left-width: 4px;
   border-color: var(--color-primary-30);
-
-  &.content-visble {
-    border-color: var(--color-primary-30);
-  }
 }
 
 .cy-button-dropdown-main {
