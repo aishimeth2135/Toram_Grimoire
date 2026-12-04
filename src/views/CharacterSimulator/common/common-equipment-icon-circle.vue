@@ -21,7 +21,7 @@ withDefaults(defineProps<Props>(), {
     <CommonEquipmentIcon :equipment="equipment" width="1.25rem" />
     <cy-icon
       v-if="equipped"
-      icon="ic:round-check-circle"
+      icon="lucide:circle-check"
       class="text-red-60 absolute -right-1.5 -top-1.5 bg-white"
     />
   </div>

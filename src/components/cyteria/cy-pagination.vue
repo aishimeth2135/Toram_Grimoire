@@ -62,10 +62,10 @@ const selectInput = (event: MouseEvent) => {
         :class="{ 'border-primary-50': inputFocus }"
       >
         <PaginationFirst as-child>
-          <cy-button-action icon="ic:round-keyboard-double-arrow-left" />
+          <cy-button-action icon="lucide:chevrons-left" />
         </PaginationFirst>
         <PaginationPrev as-child>
-          <cy-button-action icon="ic:round-arrow-back" />
+          <cy-button-action icon="lucide:arrow-left" />
         </PaginationPrev>
         <input
           :value="value"
@@ -78,15 +78,15 @@ const selectInput = (event: MouseEvent) => {
           @blur="inputFocus = false"
         />
         <PaginationNext as-child>
-          <cy-button-action icon="ic:round-arrow-forward" />
+          <cy-button-action icon="lucide:arrow-right" />
         </PaginationNext>
         <PaginationLast as-child>
-          <cy-button-action icon="ic:round-keyboard-double-arrow-right" />
+          <cy-button-action icon="lucide:chevrons-right" />
         </PaginationLast>
       </div>
       <div class="text-primary-30 flex items-center space-x-0.5 text-sm">
         <span>{{ value }}</span>
-        <cy-icon icon="mdi:slash-forward" small />
+        <cy-icon icon="lucide:slash" small />
         <span>{{ maxPage }}</span>
       </div>
     </div>

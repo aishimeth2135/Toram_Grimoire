@@ -67,7 +67,7 @@ const downloadImage = () => {
 
 <template>
   <div>
-    <cy-button-circle small icon="mdi:export-variant" @click="visible = true" />
+    <cy-button-circle small icon="lucide:share" @click="visible = true" />
     <FloatPage
       v-model:visible="visible"
       :title="t('character-simulator.skill-build.export-buile-title')"
@@ -90,7 +90,7 @@ const downloadImage = () => {
           :class="device.isWide ? 'grow overflow-y-auto' : 'pb-6'"
         >
           <div class="mb-4 flex">
-            <cy-button-circle icon="mdi:content-copy" small @click="copyText" />
+            <cy-button-circle icon="lucide:copy" small @click="copyText" />
             <div class="text-primary-50 flex min-h-full items-center px-4 text-sm">
               {{ t('character-simulator.skill-build.export-text-caption') }}
             </div>
@@ -102,7 +102,7 @@ const downloadImage = () => {
           :class="device.isWide ? 'grow overflow-y-auto' : 'pb-6'"
         >
           <div class="mb-4 flex">
-            <cy-button-circle icon="mdi:download" small @click="downloadImage" />
+            <cy-button-circle icon="lucide:download" small @click="downloadImage" />
             <div class="text-primary-50 space-y-2 px-4 text-sm">
               <div>
                 {{ t('character-simulator.skill-build.export-image-caption.0') }}

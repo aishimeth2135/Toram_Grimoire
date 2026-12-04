@@ -2,20 +2,20 @@
   <AppLayoutMain>
     <cy-top-header class="cursor-pointer" @click="toggleSearchVisible">
       <div v-if="currentSkill" class="gap-icon text-primary-90 inline-flex items-center">
-        <cy-icon icon="bx:bxs-book-bookmark" class="text-primary-30" />
+        <cy-icon icon="lucide:book-marked" class="text-primary-30" />
         {{ currentSkill.name }}
       </div>
       <div v-else class="text-primary-30 ml-2">
         {{ t('skill-query.search-tips') }}
       </div>
-      <cy-button-icon class="ml-auto" icon="bx:bx-search" />
+      <cy-button-icon class="ml-auto" icon="lucide:search" />
     </cy-top-header>
     <div class="px-1">
       <div ref="skillTreeCategoryMenuElement" class="mt-2 px-1">
         <cy-button-action
           v-for="stc in skillRoot.skillTreeCategorys"
           :key="stc.id"
-          icon="uil:books"
+          icon="lucide:library"
           :selected="currentSkillTreeCategory?.id === stc.id"
           @click="selectCurrentSkillTreeCategory(stc)"
         >
@@ -27,7 +27,7 @@
         <cy-button-action
           v-for="st in currentSkillTreeCategory.skillTrees"
           :key="st.id"
-          icon="bx:bxs-book-bookmark"
+          icon="lucide:book-marked"
           :selected="currentSkillTree?.id === st.id"
           @click="selectCurrentSkillTree(st)"
         >
@@ -51,7 +51,7 @@
       <div class="border-orange-60 border-t pt-4">
         <SkillEffect v-if="effectItem" :effect-item="effectItem" />
         <div v-else>
-          <cy-default-tips icon="uil:books">
+          <cy-default-tips icon="lucide:library">
             <div>{{ t('skill-query.no-any-skill-effect-match-message.0') }}</div>
             <div>{{ t('skill-query.no-any-skill-effect-match-message.1') }}</div>
           </cy-default-tips>
@@ -65,7 +65,7 @@
       </div>
       <div v-if="mainStore.devMode" class="mt-4">
         <cy-button-circle
-          icon="ic:round-details"
+          icon="lucide:list-tree"
           color="fuchsia"
           small
           toggle

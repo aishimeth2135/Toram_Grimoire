@@ -19,14 +19,14 @@ const { t } = useI18n()
   <div class="bg-blue-5/30 flex flex-wrap items-center px-4 py-3">
     <cy-button-action
       :disabled="currentBuild === selectedBuild"
-      icon="carbon:location-current"
+      icon="lucide:locate-fixed"
       class="mr-4"
       @click="emit('select-build')"
     >
       {{ t('character-simulator.build-common.select-build-button') }}
     </cy-button-action>
     <div v-if="currentBuild === selectedBuild" class="text-blue-70 mr-6 flex items-center py-2">
-      <cy-icon icon="ic:round-check-circle-outline" class="mr-2 text-blue-50" />
+      <cy-icon icon="lucide:circle-check" class="mr-2 text-blue-50" />
       {{ t('character-simulator.build-common.build-selected-message') }}
     </div>
   </div>

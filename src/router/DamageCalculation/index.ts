@@ -25,7 +25,7 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.damage-calculation',
-        icon: 'mdi-sword',
+        icon: 'lucide:sword',
         pathName: AppRouteNames.DamageCalculation,
       },
     ],

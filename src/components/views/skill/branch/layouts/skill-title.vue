@@ -6,7 +6,7 @@
     </span>
     <div class="my-0.5 flex items-center space-x-1 pl-1">
       <div class="text-primary-30 text-sm">{{ skill.parent.parent.name }}</div>
-      <cy-icon icon="ic:round-keyboard-arrow-right" small />
+      <cy-icon icon="lucide:chevron-right" small />
       <div class="text-primary-30 text-sm">{{ skill.parent.name }}</div>
     </div>
   </div>

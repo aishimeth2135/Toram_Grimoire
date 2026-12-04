@@ -65,12 +65,12 @@ const { setCurrentTab } = useCharacterSimulatorState()
     </div>
     <CharacterDashboardSection
       :title="t('character-simulator.character-dashboard.character-build-title')"
-      title-icon="ic:outline-space-dashboard"
+      title-icon="lucide:layout-dashboard"
     >
       <div class="wd:flex wd:items-stretch">
         <div class="wd:border-r wd:border-primary-10 relative w-full py-2">
           <cy-button-icon
-            icon="mdi:square-edit-outline"
+            icon="lucide:square-pen"
             class="absolute top-2 right-2"
             @click="setCurrentTab(CharacterSimulatorRouteNames.Equipment)"
           />

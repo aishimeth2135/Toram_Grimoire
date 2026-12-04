@@ -66,11 +66,7 @@ const closeEditingLabel = () => {
   <div>
     <div class="text-gray-40 flex items-center px-1.5 py-2 text-sm">
       {{ t('character-simulator.equipment-basic-editor.equipment-label') }}
-      <cy-button-icon
-        icon="ic-round-add-circle-outline"
-        class="ml-auto"
-        @click="createBuildLabel"
-      />
+      <cy-button-icon icon="lucide:circle-plus" class="ml-auto" @click="createBuildLabel" />
     </div>
     <CardRowsWrapper class="wd-lg:max-h-none max-h-96 overflow-y-auto">
       <CardRows v-if="buildLabels.length > 0">
@@ -95,10 +91,7 @@ const closeEditingLabel = () => {
                     :class="getEquipmentLabelColorClasses(label.color).text"
                   />
                 </div>
-                <cy-icon
-                  icon="ic:baseline-drag-indicator"
-                  class="drag-handle shrink-0 cursor-pointer"
-                />
+                <cy-icon icon="lucide:grip-vertical" class="drag-handle shrink-0 cursor-pointer" />
               </div>
               <div
                 v-if="currentEditedLabel === label"

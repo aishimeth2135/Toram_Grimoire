@@ -5,11 +5,19 @@
         <SkillAreaAnimation :container="container" class="max-h-64 max-w-full" />
         <div class="flex justify-center text-sm">
           <div class="flex items-center">
-            <cy-icon icon="bx-bxs-circle" class="text-blue-60 mr-1" small />
+            <cy-icon
+              icon="lucide:circle-small"
+              class="text-blue-60 mr-1 [&>circle]:fill-current"
+              small
+            />
             {{ t('skill-query.branch.skill-area.point: character') }}
           </div>
           <div class="ml-2.5 flex items-center">
-            <cy-icon icon="bx-bxs-circle" class="text-orange-60 mr-1" small />
+            <cy-icon
+              icon="lucide:circle-small"
+              class="text-orange-60 mr-1 [&>circle]:fill-current"
+              small
+            />
             {{ t('skill-query.branch.skill-area.point: target') }}
           </div>
         </div>

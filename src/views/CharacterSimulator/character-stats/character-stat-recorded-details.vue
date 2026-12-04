@@ -41,7 +41,7 @@ const displayedSources = computed(() => {
 <template>
   <div class="space-y-1 pr-3 pl-1 text-sm">
     <div v-for="(src, idx) in displayedSources" :key="idx" class="flex items-center gap-2">
-      <cy-icon icon="ic-round-add" small />
+      <cy-icon icon="lucide:plus" small />
       <template v-if="src.type === StatValueSourceTypes.Skill">
         <div
           v-if="(src.src as SkillBranch).name === SkillBranchNames.Passive"

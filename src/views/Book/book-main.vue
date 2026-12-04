@@ -10,7 +10,7 @@
       </div>
       <div class="bg-primary-5 relative mt-6 rounded-r-md px-4 py-3" style="min-height: 5rem">
         <cy-button-icon
-          icon="mdi:content-copy"
+          icon="lucide:copy"
           class="absolute right-2 top-2"
           @click="copyToClipboard(convertedUrl)"
         />

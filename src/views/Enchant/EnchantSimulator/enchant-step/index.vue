@@ -14,31 +14,31 @@
           'text-fuchsia-70': !step.isLastStep && !step.afterLastStep,
         }"
       >
-        <cy-icon icon="bx-bxs-book-content" small />
+        <cy-icon icon="lucide:book-text" small />
         {{ stepTitle }}
       </div>
       <div class="ml-auto mr-1 inline-flex items-center">
         <cy-popover class="flex">
           <template #default="{ shown }">
-            <cy-button-icon icon="gg-menu-left-alt" class="p-0" :selected="shown" />
+            <cy-button-icon icon="lucide:text-align-start" class="p-0" :selected="shown" />
           </template>
           <template #popper="{ hide }">
             <div @click="hide">
               <cy-list-item @click="insertStepBefore">
                 <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="mdi-table-row-plus-before" class="text-primary-30" />
+                  <cy-icon icon="lucide:rows-2-plus-top" class="text-primary-30" />
                   {{ t('enchant-simulator.step.insert-step-before') }}
                 </div>
               </cy-list-item>
               <cy-list-item v-if="step.index !== 0" @click="swapStep(-1)">
                 <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="eva-arrow-ios-upward-fill" class="text-primary-30" />
+                  <cy-icon icon="lucide:chevron-up" class="text-primary-30" />
                   {{ t('enchant-simulator.step.step-move-up') }}
                 </div>
               </cy-list-item>
               <cy-list-item v-if="!step.isLastStep" @click="swapStep(1)">
                 <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="eva-arrow-ios-downward-outline" class="text-primary-30" />
+                  <cy-icon icon="lucide:chevron-down" class="text-primary-30" />
                   {{ t('enchant-simulator.step.step-move-down') }}
                 </div>
               </cy-list-item>
@@ -46,12 +46,12 @@
           </template>
         </cy-popover>
         <cy-button-icon
-          :icon="step.hidden ? 'mdi-checkbox-blank-off-outline' : 'mdi-checkbox-blank-outline'"
+          :icon="step.hidden ? 'lucide:square-off' : 'lucide:square'"
           class="p-0"
           :class="step.hidden ? 'text-orange-60' : 'text-red-30'"
           @click="step.hidden = !step.hidden /* eslint-disable-line vue/no-mutating-props */"
         />
-        <cy-button-icon icon="jam-close-circle" class="text-gray-60 p-0" @click="step.remove()" />
+        <cy-button-icon icon="lucide:circle-x" class="text-gray-60 p-0" @click="step.remove()" />
       </div>
     </div>
     <div class="p-1">
@@ -73,31 +73,31 @@
         <div class="pl-2">
           <div>
             <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="ic-round-add-circle-outline" small class="text-blue-60" />
+              <cy-icon icon="lucide:circle-plus" small class="text-blue-60" />
               {{ t('enchant-simulator.step.select-one-stat-item') }}
             </div>
           </div>
           <div>
             <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="ic-round-add-circle-outline" small class="text-orange-60" />
+              <cy-icon icon="lucide:circle-plus" small class="text-orange-60" />
               {{ t('enchant-simulator.step.select-multiple-stat-items') }}
             </div>
           </div>
           <div>
             <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="ic-outline-near-me" small class="text-cyan-60" />
+              <cy-icon icon="lucide:navigation" small class="text-cyan-60" />
               {{ t('enchant-simulator.step.step-type-each') }}
             </div>
           </div>
           <div>
             <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="ant-design:star-outlined" small class="text-orange-60" />
+              <cy-icon icon="lucide:star" small class="text-orange-60" />
               {{ t('enchant-simulator.step.auto-fill-positive-stat') }}
             </div>
           </div>
         </div>
       </div>
-      <cy-default-tips v-else icon="fluent-leaf-two-16-filled">
+      <cy-default-tips v-else icon="lucide:leaf">
         {{ t('enchant-simulator.tips.step-empty') }}
       </cy-default-tips>
     </div>
@@ -111,7 +111,7 @@
           >
             <template #title>
               <div class="gap-icon text-primary-90 inline-flex items-center">
-                <cy-icon icon="ic-outline-near-me" class="text-cyan-60" />
+                <cy-icon icon="lucide:navigation" class="text-cyan-60" />
                 {{ t('enchant-simulator.step.step-type-each-title') }}
               </div>
             </template>
@@ -120,12 +120,12 @@
       </cy-transition>
       <div class="flex items-center py-0.5">
         <cy-button-icon
-          icon="ic-round-add-circle-outline"
+          icon="lucide:circle-plus"
           class="text-blue-60"
           @click="openSelectItem('step', step, true)"
         />
         <cy-button-icon
-          icon="ic-round-add-circle-outline"
+          icon="lucide:circle-plus"
           class="text-orange-60"
           @click="openSelectItem('step', step)"
         />
@@ -137,12 +137,12 @@
         />
         <cy-button-icon
           v-if="step.belongEquipment.stats(step.index - 1).length >= 6"
-          icon="ant-design:star-outlined"
+          icon="lucide:star"
           class="text-orange-60"
           @click="step.autoFill()"
         />
         <div class="gap-icon text-fuchsia-60 ml-auto mr-2 inline-flex items-center">
-          <cy-icon icon="mdi-creation" class="text-primary-30" />
+          <cy-icon icon="lucide:sparkles" class="text-primary-30" />
           {{ step.remainingPotential }}
         </div>
       </div>
@@ -176,7 +176,7 @@ const { t } = useI18n()
 const { openSelectItem } = inject(EnchantSimulatorInjectionKey)!
 
 const typeIcon = computed(() =>
-  step.value.type === EnchantStepTypes.Normal ? 'ic-outline-near-me-disabled' : 'ic-outline-near-me'
+  step.value.type === EnchantStepTypes.Normal ? 'lucide:navigation-off' : 'lucide:navigation'
 )
 
 const isTypeEach = computed(() => step.value.type === EnchantStepTypes.Each)

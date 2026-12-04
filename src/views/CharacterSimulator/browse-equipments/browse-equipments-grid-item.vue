@@ -36,7 +36,7 @@ const secondCrystalClass = computed(() => getCrystalClasses(props.equipment.crys
     >
       <cy-icon
         v-if="equipped"
-        icon="ic:round-check-circle"
+        icon="lucide:circle-check"
         class="text-red-60 absolute -right-2.5 -top-2.5 bg-white"
       />
       <cy-icon

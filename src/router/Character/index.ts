@@ -19,12 +19,12 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.character-simulator',
-        icon: 'gridicons-user',
+        icon: 'lucide:user-round',
         pathName: AppRouteNames.CharacterSimulator,
       },
       {
         title: 'app.page-title.skill-query',
-        icon: 'ic-outline-menu-book',
+        icon: 'lucide:book-open',
         pathName: AppRouteNames.SkillQuery,
       },
     ],

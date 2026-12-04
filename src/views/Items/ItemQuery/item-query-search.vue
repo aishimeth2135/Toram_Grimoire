@@ -50,9 +50,9 @@ const statsSearchResult = computed(() => {
 })
 const selectedStatIds = computed(() => statMode.state.currentStats.map(stat => stat.id))
 const dyeParts: { id: DyePart; icon: string }[] = [
-  { id: 'A', icon: 'mdi:alpha-a' },
-  { id: 'B', icon: 'mdi:alpha-b' },
-  { id: 'C', icon: 'mdi:alpha-c' },
+  { id: 'A', icon: 'lucide:letter-a' },
+  { id: 'B', icon: 'lucide:letter-b' },
+  { id: 'C', icon: 'lucide:letter-c' },
 ]
 
 function getDyeColorDisplayOrder(colorNumber: number): number {
@@ -93,7 +93,7 @@ function selectMode(id: SearchMode) {
         <div
           class="border-primary-30 hover:bg-primary-10 flex cursor-pointer items-center self-stretch rounded-l-full border border-r-0 bg-white pl-3.5 pr-2.5 duration-150"
         >
-          <cy-icon icon="mdi:exchange" />
+          <cy-icon icon="lucide:arrow-left-right" />
         </div>
       </template>
       <template #item="{ value }">
@@ -109,7 +109,7 @@ function selectMode(id: SearchMode) {
       <template v-if="state.currentMode === 'normal'">
         <div class="flex w-full items-center pl-2.5 pr-2">
           <div class="relative flex w-full items-center">
-            <cy-icon icon="ic-outline-search" class="shrink-0" />
+            <cy-icon icon="lucide:search" class="shrink-0" />
             <input
               v-model="normalMode.state.searchText"
               type="text"
@@ -120,11 +120,11 @@ function selectMode(id: SearchMode) {
           <cy-button-icon
             :class="{ invisible: normalMode.state.searchText === '' }"
             class="shrink-0"
-            icon="mdi:close-circle"
+            icon="lucide:circle-x"
             @click="normalMode.state.searchText = ''"
           />
           <cy-button-icon
-            icon="heroicons-solid:menu"
+            icon="lucide:menu"
             @click="normalMode.state.optionsVisible = !normalMode.state.optionsVisible"
           />
         </div>
@@ -162,7 +162,7 @@ function selectMode(id: SearchMode) {
       </template>
       <template v-else-if="state.currentMode === 'item-level'">
         <div class="flex items-center py-2 pl-3 pr-2">
-          <cy-icon icon="jam-hammer" />
+          <cy-icon icon="lucide:hammer" />
           <input
             v-model="itemLevelMinimum"
             type="text"
@@ -181,7 +181,7 @@ function selectMode(id: SearchMode) {
       <div v-else-if="state.currentMode === 'dye'" class="flex w-full items-center px-2">
         <cy-popover placement="top-start">
           <div class="mr-3 flex cursor-pointer items-center py-1.5">
-            <cy-icon icon="ic-outline-palette" class="mr-2 shrink-0" />
+            <cy-icon icon="lucide:palette" class="mr-2 shrink-0" />
             <DyeColorButton :color="dyeMode.state.color" class="h-7 w-10" />
           </div>
           <template #popper="{ hide }">

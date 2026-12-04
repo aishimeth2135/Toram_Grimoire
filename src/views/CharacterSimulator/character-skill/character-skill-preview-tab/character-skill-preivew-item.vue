@@ -35,26 +35,21 @@
             </div>
           </div>
           <div class="ml-3 flex items-center space-x-1">
-            <cy-button-icon icon="ic-round-remove-circle-outline" @click="incValue(-1)" />
-            <cy-button-icon icon="ic-round-add-circle-outline" @click="incValue(1)" />
+            <cy-button-icon icon="lucide:circle-minus" @click="incValue(-1)" />
+            <cy-button-icon icon="lucide:circle-plus" @click="incValue(1)" />
           </div>
         </div>
         <div v-if="skillLevelChanged" class="mt-2 flex items-center">
           <div class="text-gray-40 mr-1">Lv.</div>
           <span class="text-gray-50">{{ skillLevel }}</span>
-          <cy-icon icon="ic:round-arrow-forward" class="text-primary-20 mx-1.5" />
+          <cy-icon icon="lucide:arrow-right" class="text-primary-20 mx-1.5" />
           <div class="text-primary-40 mr-1">Lv.</div>
           <span class="text-primary-60">{{ editedSkillLevel }}</span>
         </div>
         <div v-if="skillLevelChanged" class="my-2">
           <div class="mb-4 space-x-3">
-            <cy-button-circle icon="mdi:done-outline" small @click="applySkillLevel" />
-            <cy-button-circle
-              icon="mdi:close"
-              color="gray"
-              small
-              @click="cancelEditingSkillLevel"
-            />
+            <cy-button-circle icon="lucide:check" small @click="applySkillLevel" />
+            <cy-button-circle icon="lucide:x" color="gray" small @click="cancelEditingSkillLevel" />
           </div>
           <div v-if="effectedSkills.length > 0">
             <div class="text-red-60 text-sm">
@@ -84,7 +79,7 @@
                   <div class="flex items-center">
                     <div class="text-gray-40 mr-1">Lv.</div>
                     <span class="text-gray-50">{{ effected.currentLevel }}</span>
-                    <cy-icon icon="ic:round-arrow-forward" class="text-primary-20 mx-1.5" />
+                    <cy-icon icon="lucide:arrow-right" class="text-primary-20 mx-1.5" />
                     <div class="text-primary-40 mr-1">Lv.</div>
                     <span class="text-primary-60">{{ effected.newLevel }}</span>
                   </div>

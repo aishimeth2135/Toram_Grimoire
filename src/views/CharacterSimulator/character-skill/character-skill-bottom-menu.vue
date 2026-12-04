@@ -20,10 +20,10 @@ const tabsClass = 'pointer-events-auto rounded-sm border border-primary-20 bg-wh
     <div class="flex items-center space-x-3">
       <cy-tabs v-model="skillLevelIncreaseSign" :class="tabsClass" plain>
         <cy-tab :value="1" class="hover:bg-primary-10 flex px-2.5 py-2">
-          <cy-icon icon="ic:round-add" width="1.25rem" />
+          <cy-icon icon="lucide:plus" width="1.25rem" />
         </cy-tab>
         <cy-tab :value="-1" class="hover:bg-primary-10 flex px-2.5 py-2">
-          <cy-icon icon="ic:round-remove" width="1.25rem" />
+          <cy-icon icon="lucide:minus" width="1.25rem" />
         </cy-tab>
       </cy-tabs>
       <cy-tabs v-model="skillLevelIncreaseStep" :class="tabsClass" plain>

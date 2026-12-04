@@ -1,7 +1,7 @@
 <template>
   <SvgIcon v-if="customIconId" :icon-id="customIconId" />
   <img v-else-if="iconPath" :src="iconPath" />
-  <Icon v-else :icon="icon || 'gg-shape-rhombus'" />
+  <Icon v-else :icon="icon || 'lucide:diamond'" />
 </template>
 
 <script lang="ts" setup>

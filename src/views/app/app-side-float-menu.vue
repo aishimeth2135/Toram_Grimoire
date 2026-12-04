@@ -2,7 +2,7 @@
   <transition name="slide" appear>
     <div v-if="visible" class="app--side-menu">
       <div>
-        <cy-button-circle icon="akar-icons:sidebar-left" color="bright" @click="toggleMainMenu" />
+        <cy-button-circle icon="lucide:panel-left" color="bright" @click="toggleMainMenu" />
       </div>
       <cy-transition>
         <div v-if="mainMenuVisible" class="app--side-menu--menu">

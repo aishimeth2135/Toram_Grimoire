@@ -142,7 +142,7 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
     }
 
     notify(t('character-simulator.browse-equipments.copy-equipment-tips'), {
-      icon: 'bx:copy-alt',
+      icon: 'lucide:copy',
       id: 'copy-equipment-tips',
     })
 
@@ -163,7 +163,7 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
         name: eq.name,
       }),
       {
-        icon: 'ic-baseline-delete-outline',
+        icon: 'lucide:trash',
         label: t('global.recovery'),
         onUndo: () => {
           const restoredEquipment = characterStore.appendEquipment(eq)

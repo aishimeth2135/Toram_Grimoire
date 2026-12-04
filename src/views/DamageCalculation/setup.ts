@@ -168,17 +168,17 @@ const setupResultMode = (calculation: Ref<Calculation>) => {
     return [
       {
         id: 'stability',
-        icon: 'tabler:angle',
+        icon: 'lucide:angle',
         value: stabilityResult.value,
       },
       {
         id: 'stability-with-graze',
-        icon: 'tabler:angle',
+        icon: 'lucide:angle',
         value: stabilityResultGraze.value,
       },
       {
         id: 'expected',
-        icon: 'ant-design:star-outlined',
+        icon: 'lucide:star',
         value: expectedResult.value,
       },
     ]

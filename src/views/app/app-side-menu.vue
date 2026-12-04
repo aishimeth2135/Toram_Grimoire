@@ -8,7 +8,7 @@
         <div class="mx-2 mt-auto py-4 pl-2">
           <cy-button-icon
             v-if="storageAvailable"
-            icon="ic-baseline-settings"
+            icon="lucide:settings"
             @click="(mainStore.toggleSetting(true), leftMenuStore.toggleVisible())"
           />
         </div>

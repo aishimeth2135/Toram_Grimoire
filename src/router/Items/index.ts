@@ -24,27 +24,27 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.item-query',
-        icon: 'jam-box-f',
+        icon: 'lucide:swords',
         pathName: AppRouteNames.ItemQuery,
       },
       {
         title: 'app.page-title.crystal-query',
-        icon: 'bx-bx-cube-alt',
+        icon: 'lucide:box',
         pathName: AppRouteNames.CrystalQuery,
       },
       {
         title: 'app.page-title.consumable-query',
-        icon: 'hugeicons:potion',
+        icon: 'lucide:flask-round',
         pathName: AppRouteNames.ConsumableQuery,
       },
       {
         title: 'app.page-title.trait-query',
-        icon: 'ic:outline-pentagon',
+        icon: 'lucide:pentagon',
         pathName: AppRouteNames.TraitQuery,
       },
       {
         title: 'app.page-title.chromatic-trans-simulator',
-        icon: 'ic-outline-palette',
+        icon: 'lucide:palette',
         pathName: AppRouteNames.ChromaticTransSimulator,
       },
     ],

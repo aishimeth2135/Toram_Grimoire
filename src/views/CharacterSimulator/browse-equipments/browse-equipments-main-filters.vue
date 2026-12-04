@@ -83,7 +83,7 @@ watch(
       @update:current-field-types="emit('update:current-field-types', $event)"
     />
     <cy-popover class="ml-2 shrink-0" placement="bottom-end">
-      <cy-button-circle icon="mdi:label" small />
+      <cy-button-circle icon="lucide:tag" small />
       <template #popper>
         <CardRows class="px-1 py-2.5">
           <CardRow

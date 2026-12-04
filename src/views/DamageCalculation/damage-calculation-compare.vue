@@ -1,7 +1,10 @@
 <template>
   <div v-if="calculationItems.length > 0" class="w-full">
     <div>
-      <cy-button-action icon="bx:bx-git-compare" @click="toggleSelectCalculationVisible(true)">
+      <cy-button-action
+        icon="lucide:git-compare-arrows"
+        @click="toggleSelectCalculationVisible(true)"
+      >
         {{ t('damage-calculation.compare.select-build') }}
       </cy-button-action>
     </div>
@@ -24,7 +27,7 @@
     >
       <template #title>
         <div class="gap-icon text-primary-90 inline-flex items-center">
-          <cy-icon icon="bx:bx-git-compare" class="text-primary-30" />
+          <cy-icon icon="lucide:git-compare-arrows" class="text-primary-30" />
           {{ t('damage-calculation.compare.select-build') }}
         </div>
       </template>

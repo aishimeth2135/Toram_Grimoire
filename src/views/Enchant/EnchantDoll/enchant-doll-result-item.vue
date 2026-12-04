@@ -6,15 +6,15 @@
     >
       <cy-button-radio :selected="isCurrent" @click.stop="emit('select-result', result)" />
       <div class="gap-icon text-blue-60 ml-4 inline-flex items-center">
-        <cy-icon icon="ant-design:star-outlined" class="text-blue-30" />
+        <cy-icon icon="lucide:star" class="text-blue-30" />
         {{ getSuccessRateDisplay(result) }}
       </div>
       <div class="text-blue-fuchsia-60 gap-icon ml-4 inline-flex items-center">
-        <cy-icon icon="ic:round-numbers" class="text-blue-fuchsia-30" />
+        <cy-icon icon="lucide:hash" class="text-blue-fuchsia-30" />
         {{ result.operationStepsQuantity }}
       </div>
       <cy-icon
-        :icon="unfold ? 'akar-icons:circle-chevron-up' : 'akar-icons:circle-chevron-down'"
+        :icon="unfold ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
         class="ml-auto"
       />
     </div>

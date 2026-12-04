@@ -44,7 +44,7 @@
                   {{ t('app.loading-message.load-failed') }}
                 </div>
                 <cy-button-plain
-                  icon="mdi-refresh"
+                  icon="lucide:refresh-cw"
                   :disabled="retrying"
                   @click="initializeStore.retryInit()"
                 >
@@ -52,7 +52,7 @@
                 </cy-button-plain>
                 <cy-button-plain
                   v-if="canCancel"
-                  icon="ic:round-arrow-back"
+                  icon="lucide:arrow-left"
                   :disabled="retrying"
                   @click="leaveSkillPage"
                 >
@@ -128,12 +128,12 @@ const viewStatusVisible = computed(
 )
 const statusIcon = (value: InitItemStatus) => {
   if (value === InitItemStatus.Loading) {
-    return 'mdi-loading'
+    return 'lucide:loader-circle'
   }
   if (value === InitItemStatus.Success) {
-    return 'ic-round-check-circle-outline'
+    return 'lucide:circle-check'
   }
-  return 'ic-round-close'
+  return 'lucide:x'
 }
 </script>
 

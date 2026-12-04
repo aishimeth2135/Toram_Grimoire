@@ -17,7 +17,7 @@ const dyeColors = computed<(number | null)[]>(() => dyeConvert(props.dye))
 
 <template>
   <div class="gap-icon text-primary-90 ml-3 inline-flex shrink-0 items-center text-sm">
-    <cy-icon icon="ic-outline-palette" small class="text-primary-30" />
+    <cy-icon icon="lucide:palette" small class="text-primary-30" />
     <div class="flex items-center space-x-2">
       <template v-for="(color, index) in dyeColors" :key="dyeParts[index]">
         <span v-if="color !== null" class="inline-flex items-center">

@@ -57,11 +57,7 @@ const popoverPlacement = computed<string | undefined>(() => {
     </div>
     <cy-icon
       class="icon-first-line ml-auto"
-      :icon="
-        placement === 'bottom'
-          ? 'ic:round-keyboard-double-arrow-down'
-          : 'ic:round-keyboard-double-arrow-up'
-      "
+      :icon="placement === 'bottom' ? 'lucide:chevrons-down' : 'lucide:chevrons-up'"
     />
     <template #popper="{ hide }">
       <div

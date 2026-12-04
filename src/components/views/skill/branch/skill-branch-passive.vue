@@ -4,7 +4,7 @@
       :computing="computing"
       :container="container"
       :extra-columns="extraSuffixBranchDatas"
-      main-icon="icon-park-outline:effects"
+      main-icon="lucide:sparkles"
     >
       <SkillBranchPropValue
         v-if="container.has('caption')"

@@ -14,7 +14,7 @@ description: 在 Toram Grimoire 專案建立新頁面的基本框架，包含 Vu
 - 頁面標題：必須由使用者提供繁體中文顯示文字。
 - 首頁分組：依目前首頁的實作，需指定加入哪個分組。現有分組為 `main`、`query`、`other`；分類資料夾名稱與首頁分組是不同概念。
 
-缺少輸入或命名有歧義時，先彙整詢問，再進行依賴該答案的修改。圖示固定預設為 `mdi:book-outline`，留給人工後續調整，不必要求提供。
+缺少輸入或命名有歧義時，先彙整詢問，再進行依賴該答案的修改。圖示固定預設為 `lucide:book`，留給人工後續調整，不必要求提供。
 
 ## 命名對應
 
@@ -112,7 +112,7 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.page-kebab',
-        icon: 'mdi:book-outline',
+        icon: 'lucide:book',
         pathName: AppRouteNames.PageName,
       },
     ],
@@ -135,7 +135,7 @@ export default {
 ```ts
 {
   name: 'page-kebab',
-  icon: 'mdi:book-outline',
+  icon: 'lucide:book',
   pathName: AppRouteNames.PageName,
 },
 ```

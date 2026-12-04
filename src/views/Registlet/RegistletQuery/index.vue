@@ -4,7 +4,7 @@
     <AppLayoutBottom>
       <template #default>
         <div class="flex w-full items-center">
-          <cy-icon icon="ic-outline-search" class="shrink-0" />
+          <cy-icon icon="lucide:search" class="shrink-0" />
           <input
             v-model="searchText"
             type="text"
@@ -16,19 +16,19 @@
               invisible: searchText === '',
             }"
             class="shrink-0"
-            icon="mdi:close-circle"
+            icon="lucide:circle-x"
             @click="searchText = ''"
           />
         </div>
       </template>
       <template #side-buttons>
         <cy-button-circle
-          icon="mdi:arrow-expand"
+          icon="lucide:expand"
           color="blue"
           @click="state.itemDefaultVisible = !state.itemDefaultVisible"
         />
         <cy-button-circle
-          icon="ic:round-filter-list"
+          icon="lucide:list-filter"
           color="orange"
           @click="toggleDisplayModeMenuVisible"
         />

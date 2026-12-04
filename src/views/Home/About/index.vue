@@ -44,7 +44,7 @@
                 <div class="pl-4">
                   <div class="text-primary-90 text-xl">Toram's Pelulu</div>
                   <div class="text-fuchsia-80 flex items-center text-sm">
-                    <cy-icon class="mr-1 text-fuchsia-50" icon="ic:baseline-person" small />
+                    <cy-icon class="mr-1 text-fuchsia-50" icon="lucide:user-round" small />
                     {{ discordGroupData.memberNumbers }}
                   </div>
                 </div>
@@ -110,14 +110,14 @@
                 <span
                   class="border-cyan-60/50 gap-icon-tight ml-3 inline-flex items-center rounded-full border-2 py-0.5 pl-2 pr-4"
                 >
-                  <cy-icon icon="ic:round-star-border" width="1.375rem" class="text-cyan-60" />
+                  <cy-icon icon="lucide:star" width="1.375rem" class="text-cyan-60" />
                   Star
                 </span>
               </a>
             </div>
             <div class="flex flex-wrap items-center gap-4 px-1.5">
               <div class="gap-icon text-primary-30 flex items-center text-sm">
-                <cy-icon icon="ic:outline-coffee" />
+                <cy-icon icon="lucide:coffee" />
                 小額贊助平台
               </div>
               <a

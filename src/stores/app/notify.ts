@@ -42,7 +42,7 @@ export const useNotifyStore = defineStore('app-notify', () => {
 
   const createMessage = ({
     message,
-    icon = 'bx-bx-message-rounded-dots',
+    icon = 'lucide:message-circle-more',
     id = null,
     actions,
     onDismiss,

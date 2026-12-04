@@ -14,7 +14,7 @@ defineProps<Props>()
 
 <template>
   <CharacterDashboardSideWrapper
-    icon="mdi:food-apple"
+    icon="lucide:apple"
     :title="foodBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Food"
   >

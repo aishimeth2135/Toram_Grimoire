@@ -12,7 +12,7 @@
     <AppLayoutBottom>
       <template #default>
         <div class="flex w-full items-center">
-          <cy-icon icon="ic-outline-search" />
+          <cy-icon icon="lucide:search" />
           <input
             v-model="searchText"
             type="text"

@@ -31,7 +31,7 @@ export default {
       },
       {
         title: 'app.page-title.enchant-doll',
-        icon: 'mdi-leaf',
+        icon: 'lucide:square-sparkles',
         pathName: AppRouteNames.EnchantDoll,
       },
     ],

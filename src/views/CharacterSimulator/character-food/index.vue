@@ -50,7 +50,7 @@ const removeSelectedFoodBuild = () => {
   const idx = foodStore.removeFoodBuild(from)
   selectedBuild.value = foodBuilds.value[idx]
   notify.undo(t('character-simulator.food-build.remove-food-build-success-tips'), {
-    icon: 'ic-round-delete',
+    icon: 'lucide:trash',
     label: t('global.recovery'),
     onUndo: () => {
       if (!foodStore.appendFoodBuild(from)) {
@@ -99,11 +99,11 @@ const addFoodBuild = () => {
       <div>
         <div class="mt-1 pl-2">
           <div class="gap-icon text-primary-50 mr-2 inline-flex items-center text-sm">
-            <cy-icon icon="ic-outline-info" small class="text-primary-30" />
+            <cy-icon icon="lucide:info" small class="text-primary-30" />
             {{ t('character-simulator.food-build.introduction.0') }}
           </div>
           <div class="gap-icon text-primary-50 inline-flex items-center text-sm">
-            <cy-icon icon="ic-outline-info" small class="text-primary-30" />
+            <cy-icon icon="lucide:info" small class="text-primary-30" />
             {{ t('character-simulator.food-build.introduction.1') }}
           </div>
         </div>

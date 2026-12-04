@@ -2,7 +2,8 @@
   <div v-if="enchantResult.length !== 0">
     <div class="flex items-start">
       <cy-button-icon
-        :icon="resultStatsVisible ? 'ant-design:star-filled' : 'ant-design:star-outlined'"
+        icon="lucide:star"
+        :class="{ '[&_path]:fill-current': resultStatsVisible }"
         class="text-orange-60 shrink-0"
         :selected="resultStatsVisible"
         @click="toggleResultStatsVisible"
@@ -35,15 +36,11 @@
           </div>
         </div>
       </cy-transition>
-      <cy-button-icon
-        icon="bx-bx-copy-alt"
-        class="ml-auto shrink-0"
-        @click="copyEnchantResultText"
-      />
+      <cy-button-icon icon="lucide:copy" class="ml-auto shrink-0" @click="copyEnchantResultText" />
     </div>
     <div class="my-1 flex items-center">
       <div class="gap-icon text-primary-30 inline-flex items-center">
-        <cy-icon icon="ic:round-numbers" class="text-primary-30" />
+        <cy-icon icon="lucide:hash" class="text-primary-30" />
         {{ t('enchant-simulator.result.operation-steps-quantity') }}
       </div>
       <span class="text-violet-60 ml-3">
@@ -68,7 +65,7 @@
             {{ part.text }}
           </span>
           <div class="gap-icon text-blue-60 ml-2 inline-flex items-center text-sm">
-            <cy-icon icon="mdi-creation" small class="text-blue-60" />
+            <cy-icon icon="lucide:sparkles" small class="text-blue-60" />
             {{ item.remainingPotential }}
           </div>
         </div>
@@ -92,7 +89,7 @@
           </span>
         </template>
         <div class="gap-icon text-blue-60 my-1 ml-2 inline-flex items-center text-sm">
-          <cy-icon icon="mdi-creation" small class="text-blue-60" />
+          <cy-icon icon="lucide:sparkles" small class="text-blue-60" />
           {{ item.remainingPotential }}
         </div>
       </div>
@@ -101,7 +98,7 @@
       <div class="ml-auto flex flex-wrap items-center justify-items-end">
         <div class="mr-4 inline-flex items-center">
           <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="ant-design:star-outlined" class="text-blue-60" />
+            <cy-icon icon="lucide:star" class="text-blue-60" />
             {{ t('enchant-simulator.success-rate') }}
           </div>
           <span class="text-blue-60 ml-2">
@@ -110,7 +107,7 @@
         </div>
         <div class="inline-flex items-center">
           <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="ant-design:star-outlined" class="text-primary-60" />
+            <cy-icon icon="lucide:star" class="text-primary-60" />
             {{ t('enchant-simulator.expected-success-rate') }}
           </div>
           <span class="text-primary-60 ml-2">
@@ -120,12 +117,12 @@
       </div>
       <cy-popover placement="top-end" class="ml-3 flex">
         <template #default="{ shown }">
-          <cy-button-icon icon="bx-bx-info-circle" :selected="shown" />
+          <cy-button-icon icon="lucide:info" :selected="shown" />
         </template>
         <template #popper>
           <div class="space-y-2 p-3">
             <div v-for="text in successRateDetailCaptions" :key="text" class="flex items-start">
-              <cy-icon icon="ic-outline-near-me" class="mr-2" />
+              <cy-icon icon="lucide:navigation" class="mr-2" />
               <span v-html="text"></span>
             </div>
           </div>
@@ -134,7 +131,7 @@
     </div>
   </div>
   <div v-else class="flex w-full justify-center">
-    <cy-default-tips icon="mdi-ghost">
+    <cy-default-tips icon="lucide:ghost">
       {{ t('enchant-simulator.tips.invalid-enchant-result') }}
     </cy-default-tips>
   </div>

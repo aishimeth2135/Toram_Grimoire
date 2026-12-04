@@ -1,7 +1,7 @@
 <template>
   <CardRow class="relative py-1 pr-4 pl-2" :class="item.enabled ? 'opacity-100' : 'opacity-60'">
     <cy-button-icon
-      icon="ic:round-delete-outline"
+      icon="lucide:trash"
       color="gray"
       class="absolute top-3.5 right-3"
       @click="item.remove()"

@@ -6,22 +6,19 @@
         class="gap-icon inline-flex items-center"
         :class="stat.value >= 0 ? 'text-primary-90' : 'text-orange-60'"
       >
-        <cy-icon
-          :icon="stat.valid ? 'gg-shape-rhombus' : 'ic-round-close'"
-          class="text-primary-30"
-        />
+        <cy-icon :icon="stat.valid ? 'lucide:diamond' : 'lucide:x'" class="text-primary-30" />
         {{ stat.showBase() }}
       </div>
       <div
         v-if="rootState.statDisplayMode === 0"
         class="gap-icon text-fuchsia-60 ml-auto mr-2 inline-flex items-center text-sm"
       >
-        <cy-icon icon="mdi-creation" small class="text-primary-30" />
+        <cy-icon icon="lucide:sparkles" small class="text-primary-30" />
         {{ potentialEffect }}
       </div>
       <div v-else class="ml-auto inline-flex items-center">
         <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-          <cy-icon icon="mdi-cube-outline" small class="text-blue-30" />
+          <cy-icon icon="lucide:box" small class="text-blue-30" />
           {{ materialPoint.title }}
         </div>
         <span class="text-blue-60 ml-2 text-sm">
@@ -38,7 +35,7 @@
         :range="[stat.limit.min, stat.limit.max]"
         :disabled="!stat.valid"
       />
-      <cy-button-icon icon="jam-close-circle" class="text-gray-60 ml-auto" @click="stat.remove()" />
+      <cy-button-icon icon="lucide:circle-x" class="text-gray-60 ml-auto" @click="stat.remove()" />
     </div>
   </div>
 </template>

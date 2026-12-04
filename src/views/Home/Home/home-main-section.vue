@@ -64,15 +64,15 @@ const groups = (() => {
 
 const groupDatas = [
   {
-    icon: 'ic:round-star-outline',
+    icon: 'lucide:star',
     color: 'fuchsia',
   },
   {
-    icon: 'ic:round-search',
+    icon: 'lucide:search',
     color: 'emerald',
   },
   {
-    icon: 'icon-park-outline:other',
+    icon: 'lucide:ellipsis',
     color: 'gray',
   },
 ] as const

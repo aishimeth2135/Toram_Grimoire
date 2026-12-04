@@ -33,11 +33,7 @@
           @click="toggleMainContents(false).and(toggleResultDetailVisible)"
         >
           <cy-icon
-            :icon="
-              resultDetailVisible
-                ? 'akar-icons:circle-chevron-down'
-                : 'akar-icons:circle-chevron-up'
-            "
+            :icon="resultDetailVisible ? 'lucide:circle-chevron-down' : 'lucide:circle-chevron-up'"
             class="mr-auto"
           />
           <DamageCalculationResultItem :result-item="resultMode" />
@@ -47,7 +43,7 @@
         <AppLayoutBottomContent v-if="resultDetailVisible" class="px-4 py-3">
           <div>
             <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-              <cy-icon icon="ant-design:star-outlined" small class="text-primary-30" />
+              <cy-icon icon="lucide:star" small class="text-primary-30" />
               {{ t('damage-calculation.result.title') }}
             </div>
           </div>
@@ -61,7 +57,7 @@
             </div>
             <div>
               <div class="gap-icon text-primary-30 ml-6 inline-flex items-start text-sm">
-                <cy-icon icon="bx-bx-info-circle" small class="icon-first-line text-primary-30" />
+                <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
                 {{ t('damage-calculation.result.modes-caption.' + modeItem.id) }}
               </div>
             </div>
@@ -70,7 +66,7 @@
       </template>
       <template #side-buttons>
         <cy-button-circle
-          icon="bx:bx-git-compare"
+          icon="lucide:git-compare-arrows"
           :selected="compareVisible"
           color="cyan"
           float
@@ -78,7 +74,7 @@
           @click="toggleMainContents(false).and(toggleCompareVisible)"
         />
         <cy-button-circle
-          icon="ic:outline-calculate"
+          icon="lucide:calculator"
           :selected="calcModeDetailVisible"
           color="orange"
           float
@@ -86,7 +82,7 @@
           @click="toggleMainContents(false).and(toggleCalcModeDetailVisible)"
         />
         <cy-button-circle
-          icon="ant-design:build-outlined"
+          icon="lucide:layers"
           :selected="mainMenuVisible"
           color="bright"
           float
@@ -99,7 +95,7 @@
           <div class="flex items-center">
             <cy-title-input
               v-model:value="currentCalculation.name"
-              icon="ant-design:build-outlined"
+              icon="lucide:layers"
               class="w-full"
             />
             <cy-options
@@ -115,11 +111,11 @@
               @add-item="store.createCalculation()"
             >
               <template #title>
-                <cy-button-circle icon="ant-design:build-outlined" small />
+                <cy-button-circle icon="lucide:layers" small />
               </template>
               <template #item="{ value }">
                 <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="ant-design:build-outlined" class="text-primary-30" />
+                  <cy-icon icon="lucide:layers" class="text-primary-30" />
                   {{ value.name }}
                 </div>
               </template>
@@ -127,17 +123,17 @@
           </div>
           <div class="flex flex-wrap items-center">
             <div class="mx-2">
-              <cy-button-action icon="bx-bx-copy" @click="copyCurrentCalculation">
+              <cy-button-action icon="lucide:copy" @click="copyCurrentCalculation">
                 {{ t('global.copy') }}
               </cy-button-action>
-              <cy-button-action icon="mdi-export" color="cyan" @click="exportBuild">
+              <cy-button-action icon="lucide:upload" color="cyan" @click="exportBuild">
                 {{ t('global.export') }}
               </cy-button-action>
-              <cy-button-action icon="mdi-import" color="cyan" @click="importBuild">
+              <cy-button-action icon="lucide:download" color="cyan" @click="importBuild">
                 {{ t('global.import') }}
               </cy-button-action>
               <cy-button-action
-                icon="ic-baseline-delete-outline"
+                icon="lucide:trash"
                 color="secondary"
                 @click="removeCurrentCalculation"
               >
@@ -149,13 +145,13 @@
         <AppLayoutBottomContent v-else-if="compareVisible" class="px-4 py-3">
           <div>
             <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-              <cy-icon icon="bx:bx-git-compare" small class="text-primary-30" />
+              <cy-icon icon="lucide:git-compare-arrows" small class="text-primary-30" />
               {{ t('damage-calculation.compare.title') }}
             </div>
           </div>
           <div class="mb-2">
             <div class="gap-icon text-primary-50 ml-2 inline-flex items-center text-sm">
-              <cy-icon icon="bx-bx-info-circle" small class="text-primary-30" />
+              <cy-icon icon="lucide:info" small class="text-primary-30" />
               {{ t('damage-calculation.compare.caption') }}
             </div>
           </div>
@@ -164,13 +160,13 @@
         <AppLayoutBottomContent v-else-if="calcModeDetailVisible" class="px-4 py-3">
           <div>
             <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-              <cy-icon icon="ant-design:star-outlined" small class="text-primary-30" />
+              <cy-icon icon="lucide:star" small class="text-primary-30" />
               {{ t('damage-calculation.calc-mode.title') }}
             </div>
           </div>
           <div>
             <div class="gap-icon text-primary-50 ml-2 inline-flex items-center text-sm">
-              <cy-icon icon="bx-bx-info-circle" small class="text-primary-30" />
+              <cy-icon icon="lucide:info" small class="text-primary-30" />
               {{ t('damage-calculation.calc-mode.caption') }}
             </div>
           </div>
@@ -185,7 +181,7 @@
             </div>
             <div>
               <div class="gap-icon text-primary-30 ml-6 inline-flex items-start text-sm">
-                <cy-icon icon="bx-bx-info-circle" small class="icon-first-line text-primary-30" />
+                <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
                 {{ t('damage-calculation.calc-mode.modes-caption.' + modeItem.id) }}
               </div>
             </div>
@@ -195,7 +191,7 @@
     </AppLayoutBottom>
   </AppLayoutMain>
   <AppLayoutMain v-else>
-    <cy-default-tips icon="mdi-ghost">
+    <cy-default-tips icon="lucide:ghost">
       <cy-button-action @click="store.selectCalculation(0)">
         {{ t('global.recovery') }}
       </cy-button-action>

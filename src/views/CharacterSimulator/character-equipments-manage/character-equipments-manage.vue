@@ -185,7 +185,7 @@ const sortAllEquipments = () => {
   <FloatPage
     v-model:visible="visible"
     :title="t('character-simulator.character-equipments-manage.title')"
-    title-icon="ic-round-edit"
+    title-icon="lucide:pencil"
   >
     <div class="wd-lg:flex size-full overflow-y-auto px-2 py-4">
       <div class="wd-lg:h-full shrink-0 py-2 pb-6">
@@ -283,7 +283,7 @@ const sortAllEquipments = () => {
             >
               {{ t('global.next-step') }}
             </cy-button-action>
-            <cy-icon icon="mdi:arrow-right-bold" class="mx-2" />
+            <cy-icon icon="lucide:arrow-big-right" class="mx-2" />
             <cy-button-action
               :disabled="batchMoveState.currentStep !== BatchMoveStep.Confirm"
               @click="handleBatchMove"
@@ -339,7 +339,7 @@ const sortAllEquipments = () => {
                     <div class="px-1 pt-3.5">
                       <cy-icon
                         v-if="currentEditedMode === ManageMode.Common"
-                        icon="ic:baseline-drag-indicator"
+                        icon="lucide:grip-vertical"
                         class="drag-handle shrink-0 cursor-pointer"
                       />
                       <template v-else-if="currentEditedMode === ManageMode.BatchMove">
@@ -351,7 +351,7 @@ const sortAllEquipments = () => {
                         <IconSelection
                           v-else
                           :selected="batchMoveState.moveTarget === equip"
-                          icon="mdi:label"
+                          icon="lucide:tag"
                           class="mx-2 cursor-pointer"
                           @click="toggleBatchMoveTarget(equip)"
                         />

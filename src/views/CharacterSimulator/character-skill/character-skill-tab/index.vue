@@ -39,11 +39,11 @@
         {{ t('character-simulator.skill-build.buff-skills') }}
       </div>
       <div class="text-primary-50 gap-x-icon-tight mb-0.5 flex items-start text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.skill-build.buff-skills-tips-1') }}
       </div>
       <div class="text-primary-50 gap-x-icon-tight mb-2 flex items-start text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.skill-build.buff-skills-tips-2') }}
       </div>
     </div>

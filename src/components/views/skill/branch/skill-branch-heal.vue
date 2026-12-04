@@ -5,7 +5,7 @@
       :container="container"
       :sub-contents="subContents"
       :extra-columns="extraSuffixBranchDatas"
-      main-icon="icon-park-outline:cross-society"
+      main-icon="lucide:cross"
       :main-title="container.get('type')"
       :has-area="hasArea"
     >
@@ -43,12 +43,12 @@ const subContents = computed(() => {
   const result: NormalLayoutSubContent[] = []
   result.push({
     key: 'frequency',
-    icon: 'bi-circle-square',
+    icon: 'lucide:repeat',
   })
   if (container.value.getValue('duration') !== '0' && container.value.getValue('cycle') !== '0') {
     result.push({
       key: 'duration|cycle',
-      icon: 'ic-round-timer',
+      icon: 'lucide:timer',
       title: t('skill-query.branch.heal.duration-caption-with-cycle', {
         duration: container.value.get('duration'),
         cycle: container.value.get('cycle'),

@@ -80,7 +80,7 @@ const displayDatas = computed(() => {
     >
       {{ t('main-quest-calc.exp-rate-overview-button-title') }}
       <cy-icon
-        :icon="expRateVisible ? 'ic:round-keyboard-arrow-down' : 'ic:round-keyboard-arrow-up'"
+        :icon="expRateVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'"
         :class="expRateVisible ? 'text-primary-70' : 'text-primary-40'"
         class="ml-1"
       />

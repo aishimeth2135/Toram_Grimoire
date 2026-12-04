@@ -59,17 +59,17 @@ const validObtains = computed<BagItemObtain[]>(() =>
 
 const obtainsDataConvert = (obtains: BagItemObtain[]) => {
   const icons: Record<string, string> = {
-    mobs: 'jam-box',
-    boss: 'jam-box',
-    mini_boss: 'jam-box',
-    quest: 'mdi-script-outline',
-    smith: 'ion-hammer',
-    unknown: 'ri-file-unknown-line',
-    other: 'gg-shape-rhombus',
+    mobs: 'lucide:package',
+    boss: 'lucide:package',
+    mini_boss: 'lucide:package',
+    quest: 'lucide:scroll-text',
+    smith: 'lucide:hammer',
+    unknown: 'lucide:file-question-mark',
+    other: 'lucide:diamond',
     box: 'mdi-treasure-chest',
-    exchange: 'bx-bx-shopping-bag',
-    ex_skill: 'gg-shape-rhombus',
-    raid: 'gg-shape-rhombus',
+    exchange: 'lucide:shopping-bag',
+    ex_skill: 'lucide:diamond',
+    raid: 'lucide:diamond',
   }
   return obtains.map((item, idx) => {
     const typeId = item.type ?? 'unknown'
@@ -115,7 +115,7 @@ watchEffect(() => {
           class="gap-icon flex w-40 shrink-0 items-center py-0.5"
           :class="detailVisible ? 'text-red-70' : 'text-primary-90'"
         >
-          <cy-icon icon="hugeicons:potion" />
+          <cy-icon icon="lucide:flask-round" />
           {{ consumable.name }}
         </div>
         <div v-if="previewMode === 'default'" class="text-primary-50 text-sm">
@@ -195,7 +195,7 @@ watchEffect(() => {
         <div v-if="consumable.recipe">
           <div class="flex">
             <div class="gap-icon text-primary-40 inline-flex items-center text-sm">
-              <cy-icon icon="ion-hammer" small class="text-primary-40" />
+              <cy-icon icon="lucide:hammer" small class="text-primary-40" />
               {{ t('consumable-query.recipe.title') }}
             </div>
           </div>
@@ -215,7 +215,7 @@ watchEffect(() => {
               <div v-if="consumable.recipe.cost !== undefined" class="flex items-center">
                 <div class="flex w-40">
                   <div class="gap-icon text-primary-90 inline-flex items-center">
-                    <cy-icon icon="la-coins" class="text-primary-30" />
+                    <cy-icon icon="lucide:coins" class="text-primary-30" />
                     {{ t('consumable-query.recipe.cost') }}
                   </div>
                 </div>
@@ -230,7 +230,7 @@ watchEffect(() => {
               >
                 <div class="flex w-40">
                   <div class="gap-icon text-primary-90 inline-flex items-center">
-                    <cy-icon icon="mdi-cube-outline" class="text-primary-30" />
+                    <cy-icon icon="lucide:box" class="text-primary-30" />
                     {{ material.name }}
                   </div>
                 </div>
@@ -244,7 +244,7 @@ watchEffect(() => {
         <div v-if="!consumable.recipe || obtainsDatas.length !== 0">
           <div class="flex">
             <div class="gap-icon text-primary-40 inline-flex items-center text-sm">
-              <cy-icon icon="bx-bx-search-alt" small class="text-primary-40" />
+              <cy-icon icon="lucide:search" small class="text-primary-40" />
               {{ t('consumable-query.content-titles.obtains') }}
             </div>
           </div>
@@ -269,7 +269,7 @@ watchEffect(() => {
                     v-if="data.map"
                     class="gap-icon ml-3 inline-flex shrink-0 items-center text-sm text-gray-50"
                   >
-                    <cy-icon icon="ic-outline-map" small class="text-gray-20" />
+                    <cy-icon icon="lucide:map" small class="text-gray-20" />
                     {{ data.map }}
                   </div>
                 </div>

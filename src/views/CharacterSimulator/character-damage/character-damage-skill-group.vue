@@ -41,7 +41,7 @@ const expanded = ref(
       <cy-icon
         small
         class="text-primary-30 ml-auto"
-        :icon="expanded ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+        :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
       />
     </button>
     <CardRows v-if="expanded">

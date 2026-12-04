@@ -14,13 +14,7 @@
         class="hover:bg-primary-5 flex cursor-pointer justify-center py-0.5 duration-200"
         @click.stop="toggleLinksMenu"
       >
-        <cy-icon
-          :icon="
-            linksMenuVisible
-              ? 'ic:round-keyboard-double-arrow-up'
-              : 'ic:round-keyboard-double-arrow-down'
-          "
-        />
+        <cy-icon :icon="linksMenuVisible ? 'lucide:chevrons-up' : 'lucide:chevrons-down'" />
       </div>
     </div>
   </div>
@@ -60,7 +54,7 @@ const { viewButtons } = storeToRefs(leftMenuStore)
 
 const homeRouteData: HomeRouteData = {
   title: 'app.page-title.home',
-  icon: 'ant-design:home-outlined',
+  icon: 'lucide:house',
   pathName: AppRouteNames.Home,
 }
 

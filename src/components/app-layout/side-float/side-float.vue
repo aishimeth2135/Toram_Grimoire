@@ -28,7 +28,7 @@ const { t } = useI18n()
               class="text-primary-40 flex cursor-pointer items-center px-3 text-sm"
               @click="emit('close')"
             >
-              <cy-icon icon="ic:round-close" class="mr-1" small />
+              <cy-icon icon="lucide:x" class="mr-1" small />
               {{ t('global.close') }}
             </span>
           </div>

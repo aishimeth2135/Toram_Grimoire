@@ -41,7 +41,7 @@ const activeSkills = computed(() => {
 
 <template>
   <CharacterDashboardSideWrapper
-    icon="ant-design:build-outlined"
+    icon="lucide:layers"
     :title="skillBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Skill"
   >

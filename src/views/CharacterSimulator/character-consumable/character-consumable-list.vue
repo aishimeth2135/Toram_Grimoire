@@ -86,8 +86,8 @@ const toggleDetailVisible = (itemId: string) => {
             <cy-button-icon
               :icon="
                 detailVisibleItemIds.has(item.id)
-                  ? 'mdi:chevron-up-circle-outline'
-                  : 'mdi:chevron-down-circle-outline'
+                  ? 'lucide:circle-chevron-up'
+                  : 'lucide:circle-chevron-down'
               "
               class="ml-auto"
               @click.stop="toggleDetailVisible(item.id)"

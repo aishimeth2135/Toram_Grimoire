@@ -8,7 +8,7 @@
     <template #default>
       <div class="flex items-center">
         <template v-for="(iconData, idx) in iconDatas" :key="iconData.iid">
-          <cy-icon v-if="idx !== 0" icon="mdi-slash-forward" class="text-primary-50" />
+          <cy-icon v-if="idx !== 0" icon="lucide:slash" class="text-primary-50" />
           <template v-for="(icon, idx2) in iconData.icons" :key="icon.iid">
             <cy-icon :icon="icon.icon" :class="{ 'ml-1': idx2 !== 0 }" />
             <div v-if="icon.text" class="ml-0.5 text-sm leading-none">
@@ -54,14 +54,14 @@ const iconDatas = computed(() => {
         text: t('skill-query.equipment.none'),
       })
     }
-    const operatorIcon = 'ic-round-add'
+    const operatorIcon = 'lucide:plus'
     fields.forEach((key, fieldIdx) => {
       if (fieldIdx !== 0) {
         icons.push({ icon: operatorIcon })
       } else {
         if (fields.length === 1 && key === 'sub') {
-          icons.push({ icon: 'mdi:radiobox-marked' })
-          icons.push({ icon: 'ic-round-add' })
+          icons.push({ icon: 'lucide:circle-dot' })
+          icons.push({ icon: 'lucide:plus' })
         }
       }
       const iconPath = CharacterEquipment.getImagePath(equip[key]!)

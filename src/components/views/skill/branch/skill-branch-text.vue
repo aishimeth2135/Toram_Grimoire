@@ -2,7 +2,7 @@
   <div class="text-content" :class="rootClassList" @click="rootClicked">
     <cy-icon
       v-if="branchItem.isA(SkillBranchNames.Tips)"
-      icon="ic:outline-tips-and-updates"
+      icon="lucide:lightbulb"
       class="ml-1 mr-2 mt-0.5"
     />
     <SkillBranchPropValue :result="container.result('text')" />

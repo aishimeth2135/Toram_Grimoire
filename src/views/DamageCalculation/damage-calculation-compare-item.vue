@@ -3,7 +3,7 @@
     <div class="text-fuchsia-60 mb-1 text-sm">{{ calculation.name }}</div>
     <div class="flex items-center">
       <div class="gap-icon text-primary-90 inline-flex items-center">
-        <cy-icon icon="ant-design:star-outlined" class="text-primary-30" />
+        <cy-icon icon="lucide:star" class="text-primary-30" />
         {{ t('damage-calculation.result.modes.expected') }}
       </div>
       <span class="text-primary-50 ml-2 mr-4">{{ expectedResult }}</span>

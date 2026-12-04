@@ -2,7 +2,7 @@
   <AppLayoutMain class="h-full">
     <div class="flex size-full items-center justify-center">
       <cy-icon
-        :icon="mainStore.devMode ? 'mdi:weather-partly-cloudy' : 'mdi:weather-night-partly-cloudy'"
+        :icon="mainStore.devMode ? 'lucide:cloud-sun' : 'lucide:cloud-moon'"
         width="5rem"
         @click="iconClick"
       />

@@ -2,7 +2,7 @@
   <EnchantDollStepWrapper :step-id="StepIds.SelectPositiveStat">
     <div>
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
         {{ t('enchant-doll.select-positives.title') }}
       </div>
     </div>
@@ -29,23 +29,20 @@
                 :range="[1, stat.limit.max]"
               />
               <cy-button-icon
-                icon="jam-close-circle"
+                icon="lucide:circle-x"
                 class="text-gray-60 ml-auto"
                 @click="doll.removePositiveStat(stat)"
               />
             </div>
           </cy-list-item>
         </template>
-        <cy-default-tips v-else icon="fluent-leaf-two-16-regular" class="mx-6 my-4">
+        <cy-default-tips v-else icon="lucide:leaf" class="mx-6 my-4">
           {{ t('enchant-doll.tips.no-stat-selected') }}
         </cy-default-tips>
       </div>
     </div>
     <div class="text-center">
-      <cy-button-action
-        icon="ic-round-add-circle-outline"
-        @click="openSelectItem(SelectItemModes.Positive)"
-      >
+      <cy-button-action icon="lucide:circle-plus" @click="openSelectItem(SelectItemModes.Positive)">
         {{ t('enchant-doll.select-item') }}
       </cy-button-action>
     </div>
@@ -57,7 +54,7 @@
     <div class="flex justify-center pt-4">
       <cy-button-plain
         v-model:selected="useShorthand"
-        :icon="useShorthand ? 'akar-icons:circle-chevron-up' : 'akar-icons:circle-chevron-down'"
+        :icon="useShorthand ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
         color="secondary"
       >
         {{ t('enchant-doll.select-positives.use-shorthand') }}
@@ -69,11 +66,11 @@
           <cy-title-input
             v-model:value="statsShorthand"
             class="max-w-sm"
-            icon="ic:round-text-format"
+            icon="lucide:case-sensitive"
             @keyup.enter="appendShortHandStats"
           />
           <cy-button-circle
-            icon="ic-round-done"
+            icon="lucide:check"
             small
             class="ml-1.5"
             :disabled="statsShorthand === ''"

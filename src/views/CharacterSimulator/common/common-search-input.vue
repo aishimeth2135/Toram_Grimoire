@@ -30,7 +30,7 @@ const innerValue = computed<string>({
 <template>
   <div class="relative flex items-center">
     <div class="absolute left-0 top-0 flex h-full items-center pl-2.5">
-      <cy-icon icon="mdi:search" width="1.375rem" />
+      <cy-icon icon="lucide:search" width="1.375rem" />
     </div>
     <input
       v-model="innerValue"
@@ -44,7 +44,7 @@ const innerValue = computed<string>({
     />
     <div class="absolute right-0 top-0 flex h-full items-center pr-1">
       <cy-button-icon
-        icon="mdi:close-circle"
+        icon="lucide:circle-x"
         :class="{ invisible: !innerValue }"
         width="1.25rem"
         @click="innerValue = ''"

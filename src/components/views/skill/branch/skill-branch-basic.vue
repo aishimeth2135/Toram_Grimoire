@@ -43,31 +43,31 @@ const ATTR_DATAS: {
 }[] = [
   {
     key: 'mp_cost',
-    icon: 'mdi-flask-round-bottom',
+    icon: 'lucide:flask-round',
   },
   {
     key: 'range',
-    icon: 'mdi-target-variant',
+    icon: 'lucide:crosshair',
   },
   {
     key: 'skill_type',
-    icon: 'eva-question-mark-circle-outline',
+    icon: 'lucide:circle-question-mark',
   },
   {
     key: 'in_combo',
     icon: {
       '1': 'mdi-selection-ellipse-arrow-inside',
-      '0': 'jam-stop-sign',
+      '0': 'lucide:octagon',
       'not_lead': 'mdi-numeric-1-circle-outline',
     },
   },
   {
     key: 'action_time',
-    icon: 'bx-bx-timer',
+    icon: 'lucide:timer',
   },
   {
     key: 'casting_time',
-    icon: 'zmdi-time-restore',
+    icon: 'lucide:rotate-ccw-clock',
   },
 ]
 </script>

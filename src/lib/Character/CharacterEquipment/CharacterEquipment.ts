@@ -164,7 +164,7 @@ abstract class CharacterEquipment implements InstanceWithId {
   }
   get categoryIcon(): string {
     if (this instanceof BodyArmor) {
-      return 'mdi-tshirt-crew'
+      return 'lucide:shirt'
     }
     if (this instanceof AdditionalGear) {
       return 'cib-redhat'
@@ -173,9 +173,9 @@ abstract class CharacterEquipment implements InstanceWithId {
       return 'fa-solid:ring'
     }
     if (this instanceof Avatar) {
-      return 'eva-star-outline'
+      return 'lucide:star'
     }
-    return this instanceof MainWeapon ? 'mdi-sword' : 'mdi:shield-outline'
+    return this instanceof MainWeapon ? 'lucide:sword' : 'lucide:shield'
   }
 
   getCategoryImagePath(fieldId = -1): string {

@@ -39,7 +39,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
         >
           <slot v-if="value !== undefined && value !== null" name="item" :value="value" />
           <div v-else class="flex w-full justify-center py-0.5">
-            <cy-icon icon="ic:outline-help-outline" />
+            <cy-icon icon="lucide:circle-question-mark" />
           </div>
         </div>
       </slot>
@@ -65,7 +65,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
             @click="(emit('add-item'), hide())"
           >
             <div class="flex py-0.5">
-              <cy-icon icon="ic-round-add-circle-outline" />
+              <cy-icon icon="lucide:circle-plus" />
             </div>
           </button>
         </slot>
@@ -92,8 +92,8 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
   display: flex;
   transition-duration: 200ms;
   cursor: pointer;
-  padding-inline: --spacing(2);
-  padding-block: --spacing(1.5);
+  padding-inline: --spacing(3);
+  padding-block: --spacing(2);
 
   &:hover,
   &[data-state='checked'] {

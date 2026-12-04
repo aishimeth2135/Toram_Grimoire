@@ -29,7 +29,7 @@
         v-if="subContentDatas && subContentDatas.length > 0"
         class="flex items-start py-1.5 pl-2.5"
       >
-        <IconCircle icon="mdi:help" />
+        <IconCircle icon="lucide:question-mark" />
         <div class="border-y border-transparent pl-3.5 pr-2 pt-1">
           <span
             v-for="contentData in subContentDatas"
@@ -61,7 +61,7 @@
         </div>
       </div>
       <div v-if="actionFrameData" class="flex items-start py-1.5 pl-2.5">
-        <IconCircle icon="ic:outline-share-arrival-time" />
+        <IconCircle icon="lucide:timer" />
         <div class="pl-3.5 pr-2 pt-1">
           <div class="mb-1 flex items-center text-sm text-red-50">
             <div>{{ t('skill-query.branch.action-frame.title') }}</div>
@@ -91,7 +91,7 @@
         <div class="flex items-center pl-2">
           <cy-button-circle
             :selected="areaDetailVisible"
-            icon="carbon:zoom-in-area"
+            icon="lucide:scan-search"
             small
             @click.stop="toggleAreaDetailVisible"
           />

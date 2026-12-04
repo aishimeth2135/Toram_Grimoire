@@ -3,11 +3,11 @@
     <SkillBranchLayoutNormal
       :computing="computing"
       :container="container"
-      name-icon="ri-sword-fill"
+      name-icon="lucide:sword"
       :sub-contents="subContents"
       :has-area="hasArea"
       :extra-columns="extraSuffixBranchDatas"
-      main-icon="mdi-sword"
+      main-icon="lucide:sword"
       :main-title="mainTitie"
     >
       <SkillDamageFormula :container="container" />
@@ -26,7 +26,7 @@
           v-if="hitCount > 0"
           :selected="hitDamageVisible"
           class="gap-icon-tight text-sm"
-          :end-icon="hitDamageVisible ? 'mdi:chevron-up' : 'mdi:chevron-down'"
+          :end-icon="hitDamageVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
           @click="hitDamageVisible = !hitDamageVisible"
         >
           {{ t('skill-query.branch.damage.view-hit-damage') }}
@@ -64,7 +64,7 @@
       <template #extra-columns-start>
         <SkillBranchExtraColumn
           v-if="container.has('dual_element')"
-          icon="bx-bx-circle"
+          icon="lucide:circle"
           :title="t('skill-query.branch.global-suffix.extra.condition-default-value')"
         >
           <div class="flex items-center py-0.5">
@@ -77,7 +77,7 @@
         <SkillBranchExtraColumn
           v-for="sufContainer in dualElementSuffixBranchItems"
           :key="sufContainer.instanceId"
-          icon="ic:round-done"
+          icon="lucide:check"
           :title="sufContainer.get('condition')"
         >
           <div class="flex items-center py-0.5">
@@ -89,7 +89,7 @@
         </SkillBranchExtraColumn>
         <SkillBranchExtraColumn
           v-if="container.get('ailment_name')"
-          icon="mdi:creation"
+          icon="lucide:sparkles"
           :title="t('skill-query.branch.ailment-title')"
         >
           <i18n-t keypath="skill-query.branch.damage.ailment-caption" tag="span" scope="global">
@@ -104,7 +104,7 @@
         <SkillBranchExtraColumn
           v-for="sufContainer in ailmentSuffixBranchItems"
           :key="sufContainer.instanceId"
-          icon="mdi:creation"
+          icon="lucide:sparkles"
           :title="sufContainer.get('condition')"
         >
           <i18n-t keypath="skill-query.branch.damage.ailment-caption" tag="span" scope="global">
@@ -144,13 +144,13 @@ import { type NormalLayoutSubContent } from './layouts/setup'
 import { type ExtraSuffixBranchData } from './setup'
 
 const ELEMENT_ICON_MAPPING: Record<string, string> = {
-  neutral: 'bx-bx-circle',
-  fire: 'fa-brands:gripfire',
-  water: 'ion-water',
-  earth: 'bx-bx-cube-alt',
-  wind: 'simple-icons:tailwindcss',
-  light: 'carbon-light',
-  dark: 'bx-bx-moon',
+  neutral: 'lucide:circle',
+  fire: 'lucide:flame',
+  water: 'lucide:droplet',
+  earth: 'lucide:box',
+  wind: 'lucide:wind',
+  light: 'lucide:sun',
+  dark: 'lucide:moon',
 }
 
 interface Props {
@@ -185,14 +185,14 @@ const mainTitie = computed(() => {
 })
 
 const getElementIcon = (value: string) => {
-  return ELEMENT_ICON_MAPPING[value] || 'bx-bx-circle'
+  return ELEMENT_ICON_MAPPING[value] || 'lucide:circle'
 }
 
 const getBoolIcon = (value: string): string => {
   const mapping = {
-    '1': 'ic:round-check-circle-outline',
-    '0': 'jam:close-circle',
-    'none': 'bx:bx-help-circle',
+    '1': 'lucide:circle-check',
+    '0': 'lucide:circle-x',
+    'none': 'lucide:circle-question-mark',
   } as Record<string, string>
   return mapping[value]
 }
@@ -210,7 +210,7 @@ const subContents = computed(() => {
   result.push(
     {
       key: 'title',
-      icon: 'bx-bx-game',
+      icon: 'lucide:gamepad-2',
       type: 'primary',
     },
     {
@@ -219,7 +219,7 @@ const subContents = computed(() => {
     },
     {
       key: 'is_place',
-      icon: 'emojione-monotone:heavy-large-circle',
+      icon: 'lucide:circle',
     },
     {
       key: 'range_damage',
@@ -233,18 +233,18 @@ const subContents = computed(() => {
     },
     {
       key: 'combo_rate',
-      icon: 'jam:close-circle',
+      icon: 'lucide:circle-x',
       type: getBoolColorType(branchItem.value.prop('combo_rate')),
     },
     {
       key: '@proration/damage',
-      icon: 'ri-error-warning-line',
+      icon: 'lucide:circle-exclamation-point',
       title: container.value.title('@proration/damage'),
       value: container.value.result('@proration/damage') ?? undefined,
     },
     {
       key: '@proration/proration',
-      icon: 'ri-error-warning-line',
+      icon: 'lucide:circle-exclamation-point',
       title: container.value.title('@proration/proration'),
       value: container.value.result('@proration/proration') ?? undefined,
     }
@@ -252,14 +252,14 @@ const subContents = computed(() => {
   if (branchItem.value.prop('title') !== 'each' && !damageHit.value) {
     result.push({
       key: 'frequency',
-      icon: 'bi-circle-square',
+      icon: 'lucide:repeat',
       custom: true,
     })
   }
   if (container.value.getValue('duration') !== '0' && container.value.getValue('cycle') !== '0') {
     result.push({
       key: 'duration|cycle',
-      icon: 'ic-round-timer',
+      icon: 'lucide:timer',
       custom: true,
     })
   }
@@ -267,11 +267,11 @@ const subContents = computed(() => {
     result.push(
       {
         key: 'judgment',
-        icon: 'ic:outline-view-timeline',
+        icon: 'lucide:list-tree',
       },
       {
         key: 'frequency_judgment',
-        icon: 'ic:outline-view-timeline',
+        icon: 'lucide:list-tree',
       }
     )
   }
@@ -295,7 +295,7 @@ const extraSuffixBranchDatas = computed(() => {
       const dataContainer = ExtraHandler(props.computing, suffix)
       const baseData: ExtraSuffixBranchData = {
         id: idx.toString(),
-        icon: 'ic:round-done',
+        icon: 'lucide:check',
         title: dataContainer.get('condition'),
         result: null,
         selfBuffResults: parseSkillSelfBuffs(suffix.prop('self_buffs')).flatMap(buff => {

@@ -92,10 +92,10 @@ export function compareId(item1: CharacterEquipment, item2: CharacterEquipment) 
 }
 
 export const searchModeOptions: SearchModeOption[] = [
-  { id: 'normal', icon: 'ic-round-menu-book' },
-  { id: 'stat', icon: 'mdi-script-outline' },
-  { id: 'item-level', icon: 'jam-hammer' },
-  { id: 'dye', icon: 'ic-outline-palette' },
+  { id: 'normal', icon: 'lucide:book-open' },
+  { id: 'stat', icon: 'lucide:scroll-text' },
+  { id: 'item-level', icon: 'lucide:hammer' },
+  { id: 'dye', icon: 'lucide:palette' },
 ]
 
 export const useItemQueryState = defineViewState(ViewNames.ItemQuery, () => {

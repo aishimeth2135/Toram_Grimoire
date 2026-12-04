@@ -25,7 +25,7 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.registlet-query',
-        icon: 'mdi:book-outline',
+        icon: 'lucide:blend',
         pathName: AppRouteNames.RegistletQuery,
       },
     ],

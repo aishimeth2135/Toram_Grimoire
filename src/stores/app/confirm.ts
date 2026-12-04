@@ -14,7 +14,7 @@ export const useConfirmStore = defineStore('app-confirm', () => {
   const items = ref<ConfirmItem[]>([])
 
   const appendItem = (item: ConfirmItemParam) => {
-    item.icon = item.icon || 'ic:round-help-outline'
+    item.icon = item.icon || 'lucide:circle-question-mark'
     items.value.push(item as ConfirmItem)
   }
 

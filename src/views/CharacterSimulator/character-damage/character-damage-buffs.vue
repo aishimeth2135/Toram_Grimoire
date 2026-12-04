@@ -83,7 +83,7 @@ const toggleOption = (option: BuffOption) => {
           class="text-primary-40 hover:text-primary-60 gap-icon-tight flex cursor-pointer items-center text-sm"
         >
           {{ t('character-simulator.character-damage.select-buffs') }}
-          <cy-icon icon="mdi:plus-circle-outline" small class="text-primary-60" />
+          <cy-icon icon="lucide:circle-plus" small class="text-primary-60" />
         </button>
       </div>
       <template #popper>
@@ -119,7 +119,7 @@ const toggleOption = (option: BuffOption) => {
       :key="option.id"
       class="flex items-start gap-2 py-1 text-sm"
     >
-      <cy-icon icon="ic:round-check-circle-outline" class="text-primary-40 mt-0.5 shrink-0" />
+      <cy-icon icon="lucide:circle-check" class="text-primary-40 mt-0.5 shrink-0" />
       <div class="flex flex-col gap-1">
         <div class="text-primary-70">{{ option.name }}</div>
         <template v-if="option.kind === 'skill'">

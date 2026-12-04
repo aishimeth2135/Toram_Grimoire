@@ -59,7 +59,7 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
       </div>
     </div>
     <div class="text-gray-40 flex items-center px-4 pb-4 text-sm">
-      <cy-icon icon="ic:outline-info" class="text-gray-40 mr-2" />
+      <cy-icon icon="lucide:info" class="text-gray-40 mr-2" />
       {{ t('character-simulator.character-stat-detail.toggle-detail-visibility-caption') }}
     </div>
     <div class="border-primary-10 border-t px-2.5 pb-5 pt-3">

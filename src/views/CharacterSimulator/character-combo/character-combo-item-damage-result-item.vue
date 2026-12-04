@@ -11,21 +11,14 @@
         <div v-else class="text-primary-30">
           {{ t('character-simulator.character-damage.no-result') }}
         </div>
-        <cy-icon
-          v-if="frequencyVisible && result.container.get('frequency')"
-          icon="ic-round-close"
-        />
+        <cy-icon v-if="frequencyVisible && result.container.get('frequency')" icon="lucide:x" />
         <span
           v-if="frequencyVisible"
           class="attr-item"
           v-html="result.container.get('frequency')"
         />
       </div>
-      <cy-button-icon
-        icon="majesticons:checkbox-list-detail-line"
-        class="ml-auto"
-        @click="toggleDetailVisible"
-      />
+      <cy-button-icon icon="lucide:list-checks" class="ml-auto" @click="toggleDetailVisible" />
     </div>
     <div v-if="statExtraContainers.length > 0" class="space-y-1 pb-1 pl-2 pt-2">
       <div

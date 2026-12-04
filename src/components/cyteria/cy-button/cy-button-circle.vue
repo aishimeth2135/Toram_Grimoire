@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
     <template v-if="props.icon">
       <ButtonIcon
         v-if="props.toggle && props.selected"
-        icon="ic-round-close"
+        icon="lucide:x"
         class="cy-button-base-icon"
       />
       <ButtonIcon v-else :icon="props.icon" class="cy-button-base-icon" />

@@ -1,48 +1,48 @@
 <template>
   <div v-if="storageAvailable" class="space-y-3">
-    <CharacterSaveRow icon="mdi:export">
+    <CharacterSaveRow icon="lucide:upload">
       <div>
         {{ t('character-simulator.save-load-control.export-save-data-caption') }}
       </div>
       <div class="py-2">
         <div class="gap-icon text-primary-50 inline-flex items-center text-sm">
-          <cy-icon icon="ic:outline-info" small class="text-primary-30" />
+          <cy-icon icon="lucide:info" small class="text-primary-30" />
           {{ t('character-simulator.save-load-control.export-save-data-tips[0]') }}
         </div>
       </div>
       <div class="flex items-center py-2">
-        <cy-button-action icon="mdi:export" @click="toggleExportSaveDataVisible(true)">
+        <cy-button-action icon="lucide:upload" @click="toggleExportSaveDataVisible(true)">
           {{ t('character-simulator.save-load-control.export-save-data-title') }}
         </cy-button-action>
-        <cy-button-action icon="mdi:import" @click="importSaveData">
+        <cy-button-action icon="lucide:download" @click="importSaveData">
           {{ t('global.import') }}
         </cy-button-action>
       </div>
     </CharacterSaveRow>
-    <CharacterSaveRow icon="bx-bx-message-square-dots">
+    <CharacterSaveRow icon="lucide:message-square-more">
       <div>
         {{ t('character-simulator.save-load-control.manual-save-load-caption') }}
       </div>
       <div class="pb-2 pt-4">
-        <cy-button-action icon="ic-round-save" @click="store.saveCharacterSimulator()">
+        <cy-button-action icon="lucide:save" @click="store.saveCharacterSimulator()">
           {{ t('character-simulator.save-load-control.manual-save-button-title') }}
         </cy-button-action>
-        <cy-button-action icon="bx-bx-loader-circle" @click="store.loadCharacterSimulator()">
+        <cy-button-action icon="lucide:archive-arrow-up" @click="store.loadCharacterSimulator()">
           {{ t('character-simulator.save-load-control.manual-load-button-title') }}
         </cy-button-action>
       </div>
     </CharacterSaveRow>
-    <CharacterSaveRow icon="mdi-food-apple-outline">
+    <CharacterSaveRow icon="lucide:apple">
       <div>
         {{ t('character-simulator.save-load-control.deleta-all-data-caption.0') }}
       </div>
       <div class="py-2">
         <div class="gap-icon text-primary-50 mt-2 inline-flex items-center text-sm">
-          <cy-icon icon="ic-outline-info" small class="text-primary-30" />
+          <cy-icon icon="lucide:info" small class="text-primary-30" />
           {{ t('character-simulator.save-load-control.deleta-all-data-caption.1') }}
         </div>
         <div class="gap-icon text-primary-50 mt-2 inline-flex items-center text-sm">
-          <cy-icon icon="ic-outline-info" small class="text-primary-30" />
+          <cy-icon icon="lucide:info" small class="text-primary-30" />
           {{ t('character-simulator.save-load-control.deleta-all-data-caption.2') }}
         </div>
       </div>
@@ -50,7 +50,7 @@
         <cy-input-counter v-model:value="deleteCounter">
           <template #title>
             <div class="gap-icon text-primary-90 inline-flex items-center">
-              <cy-icon icon="ic-round-delete" class="text-primary-30" />
+              <cy-icon icon="lucide:trash" class="text-primary-30" />
               {{ t('character-simulator.save-load-control.deleta-all-data-counter-title') }}
             </div>
           </template>
@@ -58,7 +58,7 @@
         <div class="mt-2">
           <cy-button-action
             v-if="deleteCounter === 10"
-            icon="ic-round-delete"
+            icon="lucide:trash"
             @click="
               (store.deleteAllSavedData(),
               notify(t('character-simulator.save-load-control.deleta-all-data-success-tips')))
@@ -71,7 +71,7 @@
     </CharacterSaveRow>
     <CharacterSaveExport :visible="exportSaveDataVisible" @close="toggleExportSaveDataVisible" />
   </div>
-  <cy-default-tips v-else icon="mdi-ghost">
+  <cy-default-tips v-else icon="lucide:ghost">
     {{ t('app.features.localStorage-inavailable-tips') }}
   </cy-default-tips>
 </template>

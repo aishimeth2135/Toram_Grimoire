@@ -198,7 +198,7 @@ const currentEquipmentRelatedCrystals = computed(() => {
           class="border-primary-5 flex items-center border-b border-l bg-white px-1.5"
           placement="bottom-end"
         >
-          <cy-button-icon icon="mdi-filter" :selected="onlyshowLastCrystal" />
+          <cy-button-icon icon="lucide:funnel" :selected="onlyshowLastCrystal" />
           <template #popper>
             <div class="flex flex-col px-2 py-1">
               <cy-button-check

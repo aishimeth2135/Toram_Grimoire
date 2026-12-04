@@ -39,7 +39,7 @@ function resetSteps() {
 <template>
   <div class="space-y-4 py-4">
     <div class="flex justify-end">
-      <cy-button-plain icon="mdi:restart" class="text-sm" @click="resetSteps">
+      <cy-button-plain icon="lucide:rotate-ccw" class="text-sm" @click="resetSteps">
         {{ t('chromatic-trans-simulator.reset-steps') }}
       </cy-button-plain>
     </div>

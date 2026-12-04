@@ -39,9 +39,9 @@ const { t } = useI18n()
           class="mr-3 flex cursor-pointer items-center pl-3.5"
           @click="emit('submit', equipment)"
         >
-          <cy-icon icon="ic:round-add" class="mr-3.5" />
+          <cy-icon icon="lucide:plus" class="mr-3.5" />
           <cy-icon v-if="!equipment.unknownCategory" :icon="equimentImage" />
-          <cy-icon v-else icon="eva-star-outline" />
+          <cy-icon v-else icon="lucide:star" />
           <div class="mr-2.5 ml-2 w-32 truncate">
             {{ equipment.name }}
           </div>
@@ -49,14 +49,14 @@ const { t } = useI18n()
             {{ previewStat.showValue() }}
           </div>
           <div v-else-if="!equipment.unknownCategory" class="flex items-center">
-            <cy-icon :icon="equipment.isWeapon() ? 'mdi:sword' : 'mdi:shield-outline'" />
+            <cy-icon :icon="equipment.isWeapon() ? 'lucide:sword' : 'lucide:shield'" />
             <span class="text-primary-80 ml-1.5">
               {{ equipment.baseValue }}
             </span>
           </div>
         </div>
         <cy-button-icon
-          :icon="showDetail ? 'mdi:chevron-up-circle-outline' : 'mdi:chevron-down-circle-outline'"
+          :icon="showDetail ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
           class="ml-auto"
           @click="showDetail = !showDetail"
         />
@@ -68,7 +68,7 @@ const { t } = useI18n()
     >
       <div class="mb-1 flex items-center text-sm">
         <cy-icon v-if="!equipment.unknownCategory" :icon="equimentImage" small />
-        <cy-icon v-else icon="eva-star-outline" small />
+        <cy-icon v-else icon="lucide:star" small />
         <div class="ml-1.5">
           {{ equipment.name }}
         </div>

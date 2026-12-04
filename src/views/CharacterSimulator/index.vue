@@ -27,10 +27,15 @@
         <CharacterSkillBottomMenu />
       </template>
       <template #side-buttons>
-        <cy-button-circle icon="mdi:arrow-top" color="blue" float @click="scrollToPageTop" />
+        <cy-button-circle
+          icon="lucide:arrow-up-to-line"
+          color="blue"
+          float
+          @click="scrollToPageTop"
+        />
         <cy-button-circle
           :selected="damageVisible"
-          icon="ic:outline-calculate"
+          icon="lucide:calculator"
           :aria-label="t('character-simulator.character-damage.title')"
           color="orange"
           float
@@ -39,7 +44,7 @@
         />
         <cy-button-circle
           :selected="characterStatsVisible"
-          icon="bx-bxs-user-detail"
+          icon="lucide:contact-round"
           color="bright"
           float
           toggle
@@ -128,27 +133,27 @@ const tabDatas = computed(() => {
   options.push(
     {
       path: CharacterSimulatorRouteNames.Basic,
-      icon: 'bx-bxs-face',
+      icon: 'lucide:user-round',
       text: t('character-simulator.character-basic.title'),
     },
     {
       path: CharacterSimulatorRouteNames.Dashboard,
-      icon: 'bx-bxs-face',
+      icon: 'lucide:user-round',
       text: t('character-simulator.character-dashboard.title'),
     },
     {
       path: CharacterSimulatorRouteNames.Equipment,
-      icon: 'gg-shape-square',
+      icon: 'lucide:square',
       text: t('character-simulator.equipment-info.equipment'),
     },
     {
       path: CharacterSimulatorRouteNames.Skill,
-      icon: 'ant-design:build-outlined',
+      icon: 'lucide:layers',
       text: t('character-simulator.skill-build.title'),
     },
     {
       path: CharacterSimulatorRouteNames.Food,
-      icon: 'mdi-food-apple',
+      icon: 'lucide:apple',
       text: t('character-simulator.food-build.title'),
     },
     {
@@ -158,12 +163,12 @@ const tabDatas = computed(() => {
     },
     {
       path: CharacterSimulatorRouteNames.Consumable,
-      icon: 'mdi:bottle-tonic-outline',
+      icon: 'lucide:flask-round',
       text: t('character-simulator.consumable-build.title'),
     },
     {
       path: CharacterSimulatorRouteNames.Save,
-      icon: 'mdi-ghost',
+      icon: 'lucide:ghost',
       text: t('character-simulator.save-load-control.title'),
     }
   )

@@ -87,7 +87,7 @@ export function setupCommonExtraSuffixBranches(
         const dataContainer = ExtraHandler(computing, suffix)
         const baseData: ExtraSuffixBranchData = {
           id: idx.toString(),
-          icon: 'ic:round-done',
+          icon: 'lucide:check',
           title: dataContainer.get('condition'),
           result: null,
         }

@@ -61,17 +61,17 @@ const selectedStats = computed<CharacterStat[]>(() => {
       <div class="flex flex-wrap items-center gap-3">
         <cy-title-input
           :value="table.name"
-          icon="ic:baseline-drive-file-rename-outline"
+          icon="lucide:file-pen-line"
           @update:value="emit('update:name', $event)"
         />
         <cy-button-circle
-          icon="bx:copy-alt"
+          icon="lucide:copy"
           small
           :disabled="characterStore.comparisonTables.length >= CHARACTER_COMPARISON_TABLE_LIMIT"
           @click="characterStore.appendComparisonTable(table.clone())"
         />
         <cy-button-circle
-          icon="ic-baseline-delete-outline"
+          icon="lucide:trash"
           color="secondary"
           small
           @click="characterStore.removeComparisonTable(table)"
@@ -102,7 +102,7 @@ const selectedStats = computed<CharacterStat[]>(() => {
           @click="table.toggleCharacterStatIds(stat.id)"
         >
           {{ stat.name }}
-          <cy-icon icon="mdi:close" small />
+          <cy-icon icon="lucide:x" small />
         </button>
       </div>
     </div>

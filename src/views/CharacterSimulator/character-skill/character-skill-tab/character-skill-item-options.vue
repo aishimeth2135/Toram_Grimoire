@@ -2,7 +2,7 @@
   <cy-popover placement="bottom-start">
     <template #default="{ shown }">
       <div class="flex">
-        <cy-button-icon icon="ic:baseline-settings" inline :selected="shown" />
+        <cy-button-icon icon="lucide:settings" inline :selected="shown" />
       </div>
     </template>
     <template #popper>

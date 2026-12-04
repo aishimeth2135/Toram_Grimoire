@@ -7,7 +7,7 @@
       </cy-transition>
     </div>
     <div v-if="currentStep > stepId" class="mb-4 flex justify-center">
-      <cy-button-action icon="mdi-leaf" color="orange" @click="backToStep(stepId)">
+      <cy-button-action icon="lucide:leaf" color="orange" @click="backToStep(stepId)">
         {{ t('enchant-doll.back-to-step') }}
       </cy-button-action>
     </div>

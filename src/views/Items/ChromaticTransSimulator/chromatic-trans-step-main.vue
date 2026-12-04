@@ -85,7 +85,7 @@ watch(
         {{ t('chromatic-trans-simulator.optional') }}
       </span>
       <div class="gap-icon text-primary-30 ml-auto flex items-center text-sm">
-        <cy-icon small :icon="expanded ? 'mdi:chevron-up' : 'mdi:chevron-down'" />
+        <cy-icon small :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
         {{ t('chromatic-trans-simulator.' + (expanded ? 'collapse' : 'expand')) }}
       </div>
     </div>

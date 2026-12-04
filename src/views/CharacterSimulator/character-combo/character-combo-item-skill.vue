@@ -18,7 +18,7 @@
         />
       </div>
       <cy-button-icon
-        icon="mdi:delete-outline"
+        icon="lucide:trash"
         class="absolute right-0 top-0"
         @click="comboSkillState.comboSkill.remove()"
       />
@@ -95,10 +95,10 @@ const ComboSkillTagOptions = [
 
 const getTagIcon = (tag: CharacterComboTags | null) => {
   if (tag === null) {
-    return 'mdi:selection-ellipse'
+    return 'lucide:circle-dashed'
   }
   const idx = ComboSkillTagOptions.findIndex(item => item.value === tag)
-  return idx > -1 ? `mdi:numeric-${idx + 1}-circle-outline` : 'mdi:selection-ellipse'
+  return idx > -1 ? `mdi:numeric-${idx + 1}-circle-outline` : 'lucide:circle-dashed'
 }
 
 const skillIconPath = computed(() =>

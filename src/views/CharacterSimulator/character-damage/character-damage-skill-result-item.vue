@@ -12,10 +12,7 @@
         <div v-else class="text-primary-30">
           {{ t('character-simulator.character-damage.no-result') }}
         </div>
-        <cy-icon
-          v-if="frequencyVisible && result.container.has('frequency')"
-          icon="ic-round-close"
-        />
+        <cy-icon v-if="frequencyVisible && result.container.has('frequency')" icon="lucide:x" />
         <SkillBranchPropValue
           v-if="frequencyVisible"
           :result="result.container.result('frequency')"
@@ -24,25 +21,21 @@
       <span v-if="damageSourceType === 'additional'" class="text-orange-40 ml-3 text-sm">
         {{ t('character-simulator.character-damage.damage-source.additional') }}
       </span>
-      <cy-button-icon
-        icon="majesticons:checkbox-list-detail-line"
-        class="ml-auto"
-        @click="toggleDetailVisible"
-      />
+      <cy-button-icon icon="lucide:list-checks" class="ml-auto" @click="toggleDetailVisible" />
     </div>
     <div
       v-for="bonus in damageSourceBonuses"
       :key="bonus.id"
-      class="text-primary-50 pl-5.5 flex items-center gap-2 pt-1 text-sm"
+      class="text-primary-50 flex items-center gap-2 pt-1 pl-5.5 text-sm"
     >
-      <cy-icon icon="mdi:target" />
+      <cy-icon icon="lucide:crosshair" />
       <span class="text-primary-50">
         {{ bonus.name }}
       </span>
       +{{ bonus.amount }}
     </div>
-    <div v-if="statExtraContainers.length > 0" class="space-y-1 pb-1 pl-3 pt-2">
-      <div class="text-gray-40 pl-2.5 pr-2 text-sm">
+    <div v-if="statExtraContainers.length > 0" class="space-y-1 pt-2 pb-1 pl-3">
+      <div class="text-gray-40 pr-2 pl-2.5 text-sm">
         {{ t('character-simulator.character-damage.self-optional-buffs') }}
       </div>
       <div
@@ -86,7 +79,7 @@
     <CharacterDamageBuffs :result="result" />
     <div
       v-if="detailVisible"
-      class="border-primary-30 ml-5 mt-3 rounded-sm border bg-white px-3 py-2 text-sm"
+      class="border-primary-30 mt-3 ml-5 rounded-sm border bg-white px-3 py-2 text-sm"
     >
       <div
         v-for="item in calculationItems"

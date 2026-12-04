@@ -2,7 +2,7 @@
   <EnchantDollStepWrapper :step-id="StepIds.SelectNegativeStat">
     <div>
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
         {{ t('enchant-doll.select-negatives.title') }}
       </div>
     </div>
@@ -11,19 +11,19 @@
     </div>
     <div class="ml-4 mr-2 mt-1">
       <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="ic-outline-info" small class="text-blue-30" />
+        <cy-icon icon="lucide:info" small class="text-blue-30" />
         {{ t('enchant-doll.tips.performance.auto-find-negatives') }}
       </div>
     </div>
     <div v-if="currentEquipmentType !== 1" class="ml-4 mr-2 mt-1">
       <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="ic-outline-info" small class="text-blue-30" />
+        <cy-icon icon="lucide:info" small class="text-blue-30" />
         {{ t('enchant-doll.select-negatives.tips-1') }}
       </div>
     </div>
     <div v-if="equipmentState.autoFindPotentialMinimum" class="ml-4 mr-2 mt-1">
       <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="ic-outline-info" small class="text-blue-30" />
+        <cy-icon icon="lucide:info" small class="text-blue-30" />
         <span>
           <!-- prettier-ignore -->
           {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum-and-auto-find-negatives') }}
@@ -52,7 +52,7 @@
       <template v-if="currentEquipmentType === 1">
         <div>
           <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-            <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+            <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
             <span>
               <!-- prettier-ignore -->
               {{ t('enchant-doll.select-negatives.select-config.base-type.title') }}
@@ -77,7 +77,7 @@
       </template>
       <div>
         <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-          <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+          <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
           <span>
             <!-- prettier-ignore -->
             {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.title') }}
@@ -139,7 +139,7 @@
               />
               <cy-button-icon
                 :disabled="autoNegativeStats.includes(stat)"
-                icon="jam-close-circle"
+                icon="lucide:circle-x"
                 color="gray"
                 class="ml-auto"
                 @click="removeNegativeStat(stat)"
@@ -147,7 +147,7 @@
             </div>
           </cy-list-item>
         </template>
-        <cy-default-tips v-else icon="fluent-leaf-two-16-regular" class="mx-6 my-4">
+        <cy-default-tips v-else icon="lucide:leaf" class="mx-6 my-4">
           {{ t('enchant-doll.tips.no-stat-selected') }}
         </cy-default-tips>
       </div>
@@ -156,10 +156,7 @@
       v-if="!negativeStatsState.auto || negativeStats.length < doll.numNegativeStats"
       class="text-center"
     >
-      <cy-button-action
-        icon="ic-round-add-circle-outline"
-        @click="openSelectItem(SelectItemModes.Negative)"
-      >
+      <cy-button-action icon="lucide:circle-plus" @click="openSelectItem(SelectItemModes.Negative)">
         {{ t('enchant-doll.select-item') }}
       </cy-button-action>
       <div
@@ -168,7 +165,7 @@
       >
         <div>
           <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-            <cy-icon icon="ic-outline-info" small class="text-blue-30" />
+            <cy-icon icon="lucide:info" small class="text-blue-30" />
             <span>
               <!-- prettier-ignore -->
               {{ t('enchant-doll.select-negatives.stats-from-auto-not-enough.0') }}

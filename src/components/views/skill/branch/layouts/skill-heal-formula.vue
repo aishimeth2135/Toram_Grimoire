@@ -7,16 +7,16 @@
       </span>
       <template v-if="container.has('constant')">
         <SkillBranchPropValue class="attr-item" :result="container.result('constant')" />
-        <cy-icon v-if="extraItems.length !== 0" icon="ic-round-add" />
+        <cy-icon v-if="extraItems.length !== 0" icon="lucide:plus" />
       </template>
 
       <template v-for="(item, idx) in extraItems" :key="item.key">
         <span class="attr-item space-x-0.5">
           <span>{{ item.text }}</span>
-          <cy-icon icon="ic-round-close" />
+          <cy-icon icon="lucide:x" />
           <SkillBranchPropValue class="attr-item" :result="container.result(item.key)" />
         </span>
-        <cy-icon v-if="idx !== extraItems.length - 1" icon="ic-round-add" />
+        <cy-icon v-if="idx !== extraItems.length - 1" icon="lucide:plus" />
       </template>
     </div>
   </div>

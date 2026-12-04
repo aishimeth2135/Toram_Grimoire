@@ -88,7 +88,7 @@ const submit = () => {
             :key="stat.statId"
             class="text-gray-60 flex items-center px-4 py-2 opacity-50"
           >
-            <cy-icon icon="mdi:ban" class="mr-3" />
+            <cy-icon icon="lucide:ban" class="mr-3" />
             {{ stat.show() }}
           </CardRow>
         </CardRows>
@@ -102,11 +102,7 @@ const submit = () => {
         </div>
       </CardRowsWrapper>
       <div class="mt-4 text-right">
-        <cy-button-action
-          icon="ic:round-done-outline"
-          :disabled="currentStats.length === 0"
-          @click="submit"
-        >
+        <cy-button-action icon="lucide:check" :disabled="currentStats.length === 0" @click="submit">
           {{ t('global.confirm') }}
         </cy-button-action>
       </div>

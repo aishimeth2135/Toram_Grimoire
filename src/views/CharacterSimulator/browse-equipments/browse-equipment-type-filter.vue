@@ -87,7 +87,7 @@ watch(
 
 <template>
   <cy-popover class="shrink-0">
-    <cy-button-circle icon="mdi:filter" small />
+    <cy-button-circle icon="lucide:funnel" small />
     <template #popper>
       <div class="p-3">
         <div class="border-primary-10 mb-2 border-b pb-2">

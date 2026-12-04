@@ -69,7 +69,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
             <CommonPropNumberInput v-model:value="stat.value" :title="stat.title" />
             <template #append>
               <cy-button-icon
-                icon="mdi:close-circle-outline"
+                icon="lucide:circle-x"
                 small
                 color="gray"
                 class="ml-4"
@@ -77,10 +77,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
               />
             </template>
             <template #end>
-              <cy-icon
-                icon="ic:baseline-drag-indicator"
-                class="drag-handle shrink-0 cursor-pointer"
-              />
+              <cy-icon icon="lucide:grip-vertical" class="drag-handle shrink-0 cursor-pointer" />
             </template>
           </EquipmentPropInputContainer>
         </template>

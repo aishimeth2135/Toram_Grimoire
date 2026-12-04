@@ -2,7 +2,7 @@
   <EnchantDollStepWrapper v-if="resultEquipment" :step-id="StepIds.Result">
     <div>
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
         {{ t('enchant-doll.result.title') }}
       </div>
     </div>
@@ -14,7 +14,7 @@
       class="mt-6 flex items-center justify-center"
     >
       <div class="gap-icon text-primary-90 mr-3 inline-flex items-center">
-        <cy-icon icon="bx-bx-star" class="text-primary-30" />
+        <cy-icon icon="lucide:star" class="text-primary-30" />
         {{ t('enchant-doll.result.current-potential-is') }}
       </div>
       <span class="text-fuchsia-60">
@@ -30,7 +30,7 @@
       class="mt-2 flex justify-center"
     >
       <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="ic-outline-info" small class="text-blue-30" />
+        <cy-icon icon="lucide:info" small class="text-blue-30" />
         {{
           t('enchant-doll.tips.cannot-auto-find-original-potential-minimum', {
             limit: AUTO_FIND_POTENTIAL_MIMUMUM_UPPER_LIMIT,
@@ -45,7 +45,7 @@
     </div>
     <div class="mt-6">
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
         {{ t('enchant-doll.export-result.title') }}
       </div>
     </div>
@@ -62,7 +62,7 @@
     <div class="my-2 flex justify-center">
       <cy-button-action
         v-if="!exportState.hasExport"
-        icon="ic-outline-save"
+        icon="lucide:save"
         color="cyan"
         @click="exportResult"
       >
@@ -70,7 +70,7 @@
       </cy-button-action>
       <cy-button-action
         v-else
-        icon="ic-round-open-in-new"
+        icon="lucide:external-link"
         color="cyan"
         @click="router.replace({ name: AppRouteNames.EnchantSimulator })"
       >
@@ -81,9 +81,7 @@
       <div class="flex justify-center pt-4">
         <cy-button-plain
           v-model:selected="selectOtherResults"
-          :icon="
-            selectOtherResults ? 'akar-icons:circle-chevron-up' : 'akar-icons:circle-chevron-down'
-          "
+          :icon="selectOtherResults ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
           color="secondary"
         >
           {{ t('enchant-doll.result.select-other-result') }}

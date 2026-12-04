@@ -20,7 +20,7 @@ const displayedItems = computed(() => {
 
 <template>
   <CharacterDashboardSideWrapper
-    icon="mdi:bottle-tonic-outline"
+    icon="lucide:flask-round"
     :title="consumableBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Consumable"
   >

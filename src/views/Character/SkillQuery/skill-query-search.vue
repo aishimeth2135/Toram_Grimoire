@@ -7,7 +7,7 @@
             <cy-title-input
               ref="searchInputComponent"
               v-model:value="searchText"
-              icon="bx:bx-search"
+              icon="lucide:search"
               @keyup.enter="selectSkillFromKeyup"
               @keyup.up="selectedSearchResultIdx -= 1"
               @keyup.down="selectedSearchResultIdx += 1"

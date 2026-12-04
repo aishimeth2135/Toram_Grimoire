@@ -27,12 +27,12 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.book-main',
-        icon: 'mdi:tag-outline',
+        icon: 'lucide:tag',
         pathName: AppRouteNames.BookView,
       },
       {
         title: 'app.page-title.book-preview',
-        icon: 'mdi:tag-outline',
+        icon: 'lucide:tag',
         pathName: AppRouteNames.BookPreview,
       },
     ],

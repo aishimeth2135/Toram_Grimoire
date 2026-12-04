@@ -28,13 +28,13 @@ const isPreview = computed({
   <CommonSwitchModeButtonVertical
     v-if="vertical"
     v-model:is-top="isPreview"
-    top-icon="mdi:format-list-bulleted"
-    bottom-icon="mdi:edit"
+    top-icon="lucide:list"
+    bottom-icon="lucide:pencil"
   />
   <CommonSwitchModeButton
     v-else
     v-model:is-left="isPreview"
-    left-icon="mdi:format-list-bulleted"
-    right-icon="mdi:edit"
+    left-icon="lucide:list"
+    right-icon="lucide:pencil"
   />
 </template>

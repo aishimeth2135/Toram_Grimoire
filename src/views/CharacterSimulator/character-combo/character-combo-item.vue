@@ -3,7 +3,7 @@
     <!-- <div class="flex items-center justify-center">
       <div>
         <div class="inline-flex items-center gap-icon text-red-60">
-  <cy-icon icon="mdi-sword" class="text-red-30" />
+  <cy-icon icon="lucide:sword" class="text-red-30" />
   {{ expectedDamageSum }}
 </div>
       </div>
@@ -12,7 +12,7 @@
       <div class="text-primary-30">
         <div class="mb-4">{{ `#${index + 1}` }}</div>
         <cy-button-icon
-          icon="mdi-sword"
+          icon="lucide:sword"
           color="cyan"
           :selected="damageCalcEnabled"
           @click="
@@ -35,14 +35,14 @@
           class="border-primary-30 hover:border-primary-50 flex size-12 cursor-pointer items-center justify-center rounded-full border-4 duration-200"
           @click="selectComboSkill(combo.appendSkill())"
         >
-          <cy-icon icon="ic-round-add" width="2.25rem" />
+          <cy-icon icon="lucide:plus" width="2.25rem" />
         </div>
       </div>
     </div>
     <div v-if="damageCalcEnabled" class="mt-3">
       <div class="border-violet-30 relative flex items-center border-b px-1 py-0.5">
         <div class="gap-icon text-violet-30 inline-flex items-center text-sm">
-          <cy-icon icon="mdi-sword" small class="text-violet-30" />
+          <cy-icon icon="lucide:sword" small class="text-violet-30" />
           {{ t('character-simulator.combo.damage-calc.damage-sum-title') }}
         </div>
         <span class="text-violet-60 ml-3">{{ expectedDamageSum }}</span>

@@ -148,7 +148,7 @@ const skillTreesDefaultEditing = ref(false)
         class="text-primary-50 hover:text-primary-80 flex flex-wrap items-center px-3 py-2 duration-150"
       >
         <div class="flex cursor-pointer items-center" @click="goSkillTree(skillTree)">
-          <cy-icon class="text-primary-30 mr-3" icon="mdi:book-open-variant-outline" />
+          <cy-icon class="text-primary-30 mr-3" icon="lucide:book-open" />
           <div class="w-36 truncate">
             {{ skillTree.name }}
           </div>

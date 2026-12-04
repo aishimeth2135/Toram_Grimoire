@@ -21,7 +21,7 @@
         </div>
       </div>
     </template>
-    <cy-default-tips v-else icon="mdi-ghost">
+    <cy-default-tips v-else icon="lucide:ghost">
       {{ t('character-simulator.main-tips.character-stats-compare-no-result') }}
     </cy-default-tips>
   </div>

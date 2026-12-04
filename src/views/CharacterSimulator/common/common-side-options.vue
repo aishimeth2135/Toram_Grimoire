@@ -33,15 +33,11 @@ const moveMode = ref(false)
     <div v-if="addable || movable" class="border-primary-10 mb-3 flex justify-end border-b py-1">
       <cy-button-icon
         v-if="movable"
-        icon="mdi:sort"
+        icon="lucide:arrow-up-down"
         :selected="moveMode"
         @click="moveMode = !moveMode"
       />
-      <cy-button-icon
-        icon="ic-round-add-circle-outline"
-        :disabled="moveMode"
-        @click="emit('add-item')"
-      />
+      <cy-button-icon icon="lucide:circle-plus" :disabled="moveMode" @click="emit('add-item')" />
     </div>
     <template v-if="!moveMode">
       <div
@@ -53,13 +49,13 @@ const moveMode = ref(false)
       >
         <cy-icon
           v-if="option === innerValue"
-          icon="mdi:circle-double"
+          icon="lucide:circle-check"
           :class="{ 'opacity-0': option !== innerValue }"
           class="mr-3"
         />
-        <cy-icon v-else icon="mdi:circle-outline" class="mr-3 opacity-30" />
+        <cy-icon v-else icon="lucide:circle" class="mr-3 opacity-30" />
         <slot name="item" :item="option" />
-        <cy-icon v-if="option === currentValue" icon="carbon:location-current" class="ml-1" />
+        <cy-icon v-if="option === currentValue" icon="lucide:navigation" class="ml-1.5" />
       </div>
     </template>
     <template v-else>
@@ -68,8 +64,8 @@ const moveMode = ref(false)
       </div>
       <Draggable v-model="options" item-key="id">
         <template #item="{ element }">
-          <div class="flex cursor-move items-center px-4 py-2.5">
-            <cy-icon icon="ic:baseline-drag-indicator" class="mr-2" />
+          <div class="text-gray-60 flex cursor-move items-center px-4 py-3">
+            <cy-icon icon="lucide:grip-vertical" class="mr-2" />
             {{ element.name }}
           </div>
         </template>

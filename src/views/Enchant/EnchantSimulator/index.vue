@@ -9,7 +9,7 @@
           class="step-container border-primary-30 hover:border-primary-50 flex h-48 cursor-pointer items-center justify-center border duration-200"
           @click="appendStep"
         >
-          <cy-icon icon="ic-round-add-circle-outline" width="3.5rem" />
+          <cy-icon icon="lucide:circle-plus" width="3.5rem" />
         </div>
       </div>
     </div>
@@ -27,7 +27,7 @@
       <template #default>
         <div class="flex items-center justify-end px-1 py-0.5">
           <div class="gap-icon text-primary-90 mr-3 inline-flex items-center">
-            <cy-icon icon="bx-bx-star" class="text-primary-30" />
+            <cy-icon icon="lucide:star" class="text-primary-30" />
             {{ t('enchant-simulator.success-rate') }}
           </div>
           <span class="text-primary-60">
@@ -37,7 +37,7 @@
       </template>
       <template #main-end>
         <cy-button-circle
-          icon="ic:round-format-list-bulleted"
+          icon="lucide:list"
           color="blue"
           float
           toggle
@@ -47,7 +47,7 @@
       </template>
       <template #side-buttons>
         <cy-button-circle
-          icon="ic:baseline-settings"
+          icon="lucide:settings"
           color="bright"
           float
           toggle
@@ -61,11 +61,7 @@
         </AppLayoutBottomContent>
         <AppLayoutBottomContent v-else-if="topVisible" class="p-3">
           <div class="flex items-center">
-            <cy-title-input
-              v-model:value="currentBuild.name"
-              icon="ant-design:build-outlined"
-              class="w-full"
-            />
+            <cy-title-input v-model:value="currentBuild.name" icon="lucide:layers" class="w-full" />
             <cy-options
               :value="store.currentBuild"
               :options="
@@ -79,11 +75,11 @@
               @add-item="createBuild"
             >
               <template #title>
-                <cy-button-circle icon="ant-design:build-outlined" small />
+                <cy-button-circle icon="lucide:layers" small />
               </template>
               <template #item="{ value }">
                 <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="ant-design:build-outlined" class="text-primary-30" />
+                  <cy-icon icon="lucide:layers" class="text-primary-30" />
                   {{ value.name }}
                 </div>
               </template>
@@ -91,20 +87,16 @@
           </div>
           <div class="flex flex-wrap items-center">
             <div class="mx-2">
-              <cy-button-action icon="bx-bx-copy" @click="copyBuild">
+              <cy-button-action icon="lucide:copy" @click="copyBuild">
                 {{ t('global.copy') }}
               </cy-button-action>
-              <cy-button-action icon="mdi-export" color="cyan" @click="exportBuild">
+              <cy-button-action icon="lucide:upload" color="cyan" @click="exportBuild">
                 {{ t('global.export') }}
               </cy-button-action>
-              <cy-button-action icon="mdi-import" color="cyan" @click="importBuild">
+              <cy-button-action icon="lucide:download" color="cyan" @click="importBuild">
                 {{ t('global.import') }}
               </cy-button-action>
-              <cy-button-action
-                icon="ic-baseline-delete-outline"
-                color="secondary"
-                @click="removeBuild"
-              >
+              <cy-button-action icon="lucide:trash" color="secondary" @click="removeBuild">
                 {{ t('global.delete') }}
               </cy-button-action>
             </div>
@@ -119,7 +111,7 @@
                 :title="t('enchant-simulator.equipment-original-potential')"
               />
               <cy-button-icon
-                icon="jam-hammer"
+                icon="lucide:hammer"
                 class="my-2 ml-2"
                 color="blue"
                 :selected="extraOptionsVisible"

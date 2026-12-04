@@ -21,8 +21,8 @@ const goTab = () => {
 </script>
 
 <template>
-  <div class="relative flex w-full items-start p-4 pb-6 pr-8">
-    <cy-button-icon icon="mdi:square-edit-outline" class="absolute right-2 top-2" @click="goTab" />
+  <div class="relative flex w-full items-start p-4 pr-8 pb-6">
+    <cy-button-icon icon="lucide:square-pen" class="absolute top-2 right-2" @click="goTab" />
     <div
       class="border-primary-10 flex size-10 shrink-0 items-center justify-center rounded-full border-2"
     >

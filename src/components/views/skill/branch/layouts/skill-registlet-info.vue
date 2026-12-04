@@ -36,7 +36,7 @@
             {{ t('skill-query.registlet-level') }}: {{ level }}
           </div>
           <div class="text-primary-30 mt-3 flex items-center pl-0.5 text-sm">
-            <cy-icon icon="mdi:arrow-up-bold-outline" class="mr-1 text-inherit" small />
+            <cy-icon icon="lucide:arrow-big-up" class="mr-1 text-inherit" small />
             {{ t('skill-query.registlet-max-level-title') }}
             <div class="text-primary-50 ml-2">
               {{ registletItemState.item.maxLevel }}

@@ -22,7 +22,7 @@ const emit = defineEmits<Emits>()
         <span class="text-cyan-60 ml-1.5 text-sm">{{ crystal.name }}</span>
       </div>
       <cy-button-icon
-        icon="mdi:close-circle-outline"
+        icon="lucide:circle-x"
         color="gray"
         class="ml-auto"
         @click="emit('remove', crystal)"

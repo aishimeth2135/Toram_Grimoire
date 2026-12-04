@@ -41,7 +41,7 @@ watch(
             t('character-simulator.select-crystals.missing-crystal', { name: reference.name })
           }}</span>
           <cy-button-icon
-            icon="mdi:close-circle-outline"
+            icon="lucide:circle-x"
             color="gray"
             @click="equipment.removeMissingCrystal(index)"
           />

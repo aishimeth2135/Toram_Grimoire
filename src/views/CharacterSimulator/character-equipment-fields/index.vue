@@ -82,7 +82,7 @@ const getFieldDefaultIcon = (field: EquipmentField): string => {
     return CharacterEquipment.getImagePath(EquipmentTypes.Special)
   }
 
-  return 'mdi:circle-outline'
+  return 'lucide:circle'
 }
 </script>
 
@@ -142,7 +142,7 @@ const getFieldDefaultIcon = (field: EquipmentField): string => {
         >
           <template #additional-actions>
             <cy-button-circle
-              icon="ic:baseline-more-horiz"
+              icon="lucide:ellipsis"
               color="gray"
               small
               @click="equipmentsManageVisible = true"

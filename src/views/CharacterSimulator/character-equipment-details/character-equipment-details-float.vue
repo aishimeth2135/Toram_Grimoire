@@ -62,7 +62,7 @@ const browseMode = ref(BrowseMode.Equipped)
   <FloatPage
     :visible="!!equipment"
     :title="t('character-simulator.equipment-basic-editor.title')"
-    title-icon="ic-round-edit"
+    title-icon="lucide:pencil"
     @update:visible="emit('close')"
   >
     <div class="wd-lg:flex size-full overflow-y-auto p-4">
@@ -102,10 +102,10 @@ const browseMode = ref(BrowseMode.Equipped)
         </div>
         <cy-tabs v-model="browseMode" class="mb-4 px-2">
           <cy-tab :value="BrowseMode.Equipped">
-            <cy-icon icon="mdi:done-outline" />
+            <cy-icon icon="lucide:check" />
           </cy-tab>
           <cy-tab :value="BrowseMode.All">
-            <cy-icon icon="mdi:format-list-bulleted" />
+            <cy-icon icon="lucide:list" />
           </cy-tab>
         </cy-tabs>
         <div

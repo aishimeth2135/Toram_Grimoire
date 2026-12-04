@@ -10,15 +10,15 @@
       class="flex h-24 w-full cursor-pointer items-center justify-center"
       @click="currentCharacter.comboBuild.appendCombo()"
     >
-      <cy-icon icon="ic-round-add-circle-outline" width="2.5rem" />
+      <cy-icon icon="lucide:circle-plus" width="2.5rem" />
     </div>
     <div class="border-primary-50 border-t pt-3">
       <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-        <cy-icon icon="ic:outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.combo.tips.0') }}
       </div>
       <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-        <cy-icon icon="ic:outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.combo.tips.1') }}
       </div>
     </div>

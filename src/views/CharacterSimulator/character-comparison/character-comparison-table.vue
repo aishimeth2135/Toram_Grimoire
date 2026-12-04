@@ -34,7 +34,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
 <template>
   <CharacterDashboardSection
     :title="table.name"
-    title-icon="mdi:table"
+    title-icon="lucide:table"
     level="secondary"
     default-expanded
   >

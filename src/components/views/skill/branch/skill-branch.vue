@@ -18,7 +18,7 @@
         <component :is="currentComponent" :branch-item="skillBranchItem" :computing="computing" />
         <cy-button-circle
           v-if="subButtonAvailable"
-          icon="mdi:select-compare"
+          icon="lucide:squares-intersect"
           class="toggle-sub-button"
           small
           @click="toggleSubContent"

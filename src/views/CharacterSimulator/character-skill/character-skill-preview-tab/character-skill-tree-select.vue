@@ -30,7 +30,7 @@ const allSkillTreeCategorys = Grimoire.Skill.skillRoot.skillTreeCategorys.map(ca
     <template #default="{ shown }">
       <cy-button-circle
         small
-        icon="mdi:edit"
+        icon="lucide:pencil"
         :selected="shown"
         :aria-label="t('character-simulator.skill-build.no-any-skill-tips.1')"
       />

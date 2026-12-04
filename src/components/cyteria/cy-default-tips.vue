@@ -19,7 +19,7 @@ interface Props extends IconBaseProps {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  icon: 'bx:message-detail',
+  icon: 'lucide:message-square-text',
   textAlign: 'center',
 })
 

@@ -39,12 +39,12 @@ const { displayedItems } = useEquipmentsDisplayedItems()
   <div class="flex items-center">
     <cy-button-circle
       small
-      icon="mdi:checkbox-blank-badge-outline"
+      icon="lucide:square-plus"
       class="mr-2"
       @click="equipmentAppendVisible = true"
     />
     <cy-popover placement="bottom-end">
-      <cy-button-circle icon="mdi:pencil-add" small />
+      <cy-button-circle icon="lucide:pencil" small />
       <template #popper="{ hide }">
         <div class="space-y-2.5 px-2 py-3">
           <div

@@ -38,7 +38,7 @@ const { editEquipment } = useCharacterSimulatorState()
           class="border-primary-20 text-primary-30 hover:border-primary-50 hover:text-primary-60 flex size-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full border duration-150"
           @click="emit('equip', equipment)"
         >
-          <cy-icon icon="ic:round-check-circle" class="text-inherit" />
+          <cy-icon icon="lucide:circle-check" class="text-inherit" />
         </div>
         <span class="text-primary-30 ml-2 text-sm">
           {{ t('character-simulator.browse-equipments.equip-label') }}
@@ -49,7 +49,7 @@ const { editEquipment } = useCharacterSimulatorState()
           class="border-primary-20 text-primary-30 hover:border-primary-50 hover:text-primary-60 flex size-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full border duration-150"
           @click="emit('equip-cancel')"
         >
-          <cy-icon icon="mdi:close" class="text-inherit" />
+          <cy-icon icon="lucide:x" class="text-inherit" />
         </div>
         <span class="text-primary-30 ml-2 text-sm">
           {{ t('character-simulator.browse-equipments.equip-cancel-label') }}
@@ -60,12 +60,12 @@ const { editEquipment } = useCharacterSimulatorState()
       <cy-button-icon
         v-if="!equipDisabled"
         class="mr-2.5"
-        icon="mdi:edit"
+        icon="lucide:pencil"
         small
         @click="editEquipment(current)"
       />
-      <cy-button-icon icon="bx:copy-alt" class="mr-2.5" small @click="copyEquipment" />
-      <cy-button-icon icon="mdi:delete-outline" @click="removeEquipment" />
+      <cy-button-icon icon="lucide:copy" class="mr-2.5" small @click="copyEquipment" />
+      <cy-button-icon icon="lucide:trash" @click="removeEquipment" />
     </div>
   </div>
 </template>

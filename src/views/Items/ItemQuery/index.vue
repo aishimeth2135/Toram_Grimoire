@@ -3,7 +3,7 @@
     <div v-if="searchResult.length > 0" class="py-4">
       <ItemQueryResult class="min-h-[70vh]" :equipments="searchResult" />
     </div>
-    <cy-default-tips v-else icon="mdi-ghost" style="min-height: 30rem">
+    <cy-default-tips v-else icon="lucide:ghost" style="min-height: 30rem">
       {{ t('item-query.no-result-tips') }}
     </cy-default-tips>
     <AppLayoutBottom>
@@ -32,12 +32,12 @@
       <template #side-buttons>
         <cy-button-circle
           v-if="state.currentMode === 'stat' || state.currentMode === 'item-level'"
-          icon="heroicons-solid:switch-vertical"
+          icon="lucide:arrow-down-up"
           color="orange"
           @click="state.displayMode = state.displayMode === 'default' ? 'current-mode' : 'default'"
         />
         <cy-button-circle
-          icon="mdi-sort-variant"
+          icon="lucide:list-ordered"
           color="blue"
           :selected="sortOptionsVisible"
           float
@@ -45,7 +45,7 @@
           @click="toggleOptionContents(false).and(toggleSortOptionsVisible)"
         />
         <cy-button-circle
-          icon="mdi:filter"
+          icon="lucide:funnel"
           color="bright"
           :selected="conditionOptionsVisible"
           float

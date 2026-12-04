@@ -12,12 +12,12 @@
         </span>
         <cy-icon
           v-if="sub"
-          :icon="detailVisible ? 'ic:round-keyboard-arrow-down' : 'ic:round-keyboard-arrow-up'"
+          :icon="detailVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'"
           class="ml-4"
         />
         <cy-icon
           v-if="!sub"
-          icon="ic:round-label"
+          icon="lucide:tag"
           class="text-primary-20 absolute -left-5 top-0"
           width="1.45rem"
         />

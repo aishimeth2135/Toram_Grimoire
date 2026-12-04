@@ -2,7 +2,7 @@
   <cy-modal
     v-model:visible="mainStore.settingVisible"
     :title="t('app.settings.title')"
-    title-icon="ic-baseline-settings"
+    title-icon="lucide:settings"
     class="main--window"
     width="wide"
     footer
@@ -14,11 +14,11 @@
     </template>
     <div v-if="mainStore.serviceWorker.hasUpdate" class="flex items-center justify-center p-4">
       <div class="text-fuchsia-60 flex items-center">
-        <cy-icon icon="mdi-creation" class="text-fuchsia-40 mr-2" />
+        <cy-icon icon="lucide:sparkles" class="text-fuchsia-40 mr-2" />
         {{ t('app.settings.update.new-version-detected') }}
       </div>
       <div class="pl-4">
-        <cy-button-action icon="mdi-coffee-outline" @click="swUpdate">
+        <cy-button-action icon="lucide:coffee" @click="swUpdate">
           {{ t('app.settings.update.force-update') }}
         </cy-button-action>
       </div>
@@ -102,7 +102,7 @@
           <AppSettingsWarningText :text="t('app.settings.clear-spreadsheets-caches.tips-2')" />
         </template>
         <template #actions>
-          <cy-button-action icon="ic-round-delete" @click="clearSpreadsheetsCaches">
+          <cy-button-action icon="lucide:trash" @click="clearSpreadsheetsCaches">
             {{ t('app.settings.clear-spreadsheets-caches.button-text') }}
           </cy-button-action>
         </template>
@@ -116,14 +116,14 @@
           <AppSettingsWarningText :text="t('app.settings.storage-backup.tips-2')" />
         </template>
         <template #actions>
-          <cy-default-tips v-if="currentRoute.name !== AppRouteNames.Home" icon="mdi-ghost">
+          <cy-default-tips v-if="currentRoute.name !== AppRouteNames.Home" icon="lucide:ghost">
             {{ t('app.settings.storage-backup.restriction-homepage') }}
           </cy-default-tips>
           <template v-else>
-            <cy-button-action icon="ic-round-save" @click="saveLocalStorage">
+            <cy-button-action icon="lucide:save" @click="saveLocalStorage">
               {{ t('app.settings.storage-backup.save') }}
             </cy-button-action>
-            <cy-button-action icon="bx-bx-loader-circle" @click="loadLocalStorage">
+            <cy-button-action icon="lucide:archive-arrow-up" @click="loadLocalStorage">
               {{ t('app.settings.storage-backup.load') }}
             </cy-button-action>
           </template>

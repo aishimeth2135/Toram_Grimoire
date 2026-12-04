@@ -106,8 +106,8 @@ const toggleDisplayMode = (isListMode: boolean) => {
       <CharacterEquipmentAppendActions class="ml-2 mr-5" />
       <CommonSwitchModeButton
         :is-left="displayMode === DisplayModes.List"
-        left-icon="ic:baseline-format-list-bulleted"
-        right-icon="ic:baseline-grid-on"
+        left-icon="lucide:list"
+        right-icon="lucide:grid-3x3"
         @update:is-left="toggleDisplayMode"
       />
     </div>

@@ -8,7 +8,7 @@
       :has-area="hasArea"
       :extra-columns="extraSuffixBranchDatas"
       :main-title="container.get('condition')"
-      main-icon="icon-park-outline:effects"
+      main-icon="lucide:sparkles"
     >
       <div class="mb-1">
         <SkillBranchPropValue
@@ -70,16 +70,16 @@ const subContents = computed(() => {
   return [
     {
       key: 'duration',
-      icon: 'zmdi-time-interval',
+      icon: 'lucide:timer',
     },
     {
       key: 'end_condition',
-      icon: 'zmdi-time-interval',
+      icon: 'lucide:timer',
       type: 'primary',
     },
     {
       key: 'is_place',
-      icon: 'emojione-monotone:heavy-large-circle',
+      icon: 'lucide:circle',
     },
   ] as NormalLayoutSubContent[]
 })

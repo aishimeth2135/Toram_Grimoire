@@ -34,7 +34,7 @@ const optionDisabled = computed(() => {
     <div>
       <div class="flex items-center">
         <cy-icon
-          :icon="selected ? 'ic:round-check-circle' : 'mdi:circle-outline'"
+          :icon="selected ? 'lucide:circle-check' : 'lucide:circle'"
           :class="[{ 'opacity-50': !selected }, 'mr-3']"
         />
         <cy-icon :icon="crystal.crystalIconPath" class="mr-1.5" />

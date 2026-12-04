@@ -7,14 +7,14 @@
         <div class="size-full overflow-hidden">
           <div class="ml-5 flex size-full flex-col overflow-y-auto py-5 pr-11">
             <HomeMainSection class="my-auto" />
-            <div v-if="!device.hasAside" class="z-1 relative mt-3">
+            <div v-if="!device.hasAside" class="relative z-1 mt-3">
               <div class="flex w-full items-center justify-center space-x-4 py-6">
                 <router-link v-slot="{ navigate }" :to="{ name: AppRouteNames.About }" custom>
-                  <cy-button-circle icon="bx-bxs-star-half" @click="navigate" />
+                  <cy-button-circle icon="lucide:star" @click="navigate" />
                 </router-link>
                 <cy-button-circle
                   v-if="storageAvailable"
-                  icon="ic-baseline-settings"
+                  icon="lucide:settings"
                   @click="mainStore.toggleSetting(true)"
                 />
               </div>
@@ -33,14 +33,14 @@
       </div>
       <div
         v-if="device.hasAside"
-        class="absolute right-4 top-4 flex flex-col items-center space-y-3"
+        class="absolute top-4 right-4 flex flex-col items-center space-y-3"
       >
         <router-link v-slot="{ navigate }" :to="{ name: AppRouteNames.About }" custom>
-          <cy-button-circle icon="bx-bxs-star-half" @click="navigate" />
+          <cy-button-circle icon="lucide:star" @click="navigate" />
         </router-link>
         <cy-button-circle
           v-if="storageAvailable"
-          icon="ic-baseline-settings"
+          icon="lucide:settings"
           @click="mainStore.toggleSetting(true)"
         />
       </div>

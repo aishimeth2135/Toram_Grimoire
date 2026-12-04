@@ -10,17 +10,17 @@ export interface RouteLinkData {
 export const ROUTE_LINK_DATAS: RouteLinkData[] = [
   {
     name: 'consumable-query',
-    icon: 'hugeicons:potion',
+    icon: 'lucide:flask-round',
     pathName: AppRouteNames.ConsumableQuery,
   },
   {
     name: 'chromatic-trans-simulator',
-    icon: 'ic-outline-palette',
+    icon: 'lucide:palette',
     pathName: AppRouteNames.ChromaticTransSimulator,
   },
   {
     name: 'skill-query',
-    icon: 'ic-outline-menu-book',
+    icon: 'lucide:book-open',
     pathName: AppRouteNames.SkillQuery,
   },
   {
@@ -30,7 +30,7 @@ export const ROUTE_LINK_DATAS: RouteLinkData[] = [
   },
   {
     name: 'skill-simulator',
-    icon: 'ant-design:build-outlined',
+    icon: 'lucide:layers',
     pathName: CharacterSimulatorRouteNames.Skill,
   },
   {
@@ -40,42 +40,42 @@ export const ROUTE_LINK_DATAS: RouteLinkData[] = [
   },
   {
     name: 'enchant-doll',
-    icon: 'ant-design:calculator-outlined',
+    icon: 'lucide:square-sparkles',
     pathName: AppRouteNames.EnchantDoll,
   },
   {
     name: 'item-query',
-    icon: 'jam-box',
+    icon: 'lucide:swords',
     pathName: AppRouteNames.ItemQuery,
   },
   {
     name: 'crystal-query',
-    icon: 'bx-bx-cube-alt',
+    icon: 'lucide:box',
     pathName: AppRouteNames.CrystalQuery,
   },
   {
     name: 'damage-calculation',
-    icon: 'mdi-sword',
+    icon: 'lucide:sword',
     pathName: AppRouteNames.DamageCalculation,
   },
   {
     name: 'trait-query',
-    icon: 'ic:outline-pentagon',
+    icon: 'lucide:pentagon',
     pathName: AppRouteNames.TraitQuery,
   },
   {
     name: 'registlet-query',
-    icon: 'mdi:book-outline',
+    icon: 'lucide:blend',
     pathName: AppRouteNames.RegistletQuery,
   },
   {
     name: 'glossary-query',
-    icon: 'mdi:tag-outline',
+    icon: 'lucide:tag',
     pathName: AppRouteNames.GlossaryQuery,
   },
   {
     name: 'main-quest-calc',
-    icon: 'mdi:book-outline',
+    icon: 'lucide:book-search',
     pathName: AppRouteNames.MainQuestCalc,
   },
 ]

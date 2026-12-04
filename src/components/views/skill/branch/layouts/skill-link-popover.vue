@@ -14,7 +14,7 @@
         <SkillTitle :skill="currentSkill" />
         <cy-button-plain
           v-if="selectSkill"
-          icon="carbon:location-current"
+          icon="lucide:locate-fixed"
           class="ml-4"
           @click="selectSkill(currentSkill)"
         >

@@ -43,13 +43,13 @@ const itemDetailVisible = ref(true)
   <div class="space-y-1 pb-2 pt-6">
     <div>
       <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.registlet-build.main-tips-1') }}
       </div>
     </div>
     <div>
       <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.registlet-build.main-tips-2') }}
       </div>
     </div>

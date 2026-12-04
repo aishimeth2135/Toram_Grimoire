@@ -63,14 +63,14 @@
             />
             <cy-button-icon
               v-if="item.isCustom()"
-              icon="ant-design:edit-outlined"
+              icon="lucide:pencil"
               class="ml-3"
               :selected="editedItem === item"
               @click="toggleEditedItem(item)"
             />
             <cy-button-icon
               v-if="item.isCustom()"
-              icon="jam:close-circle"
+              icon="lucide:circle-x"
               class="ml-2"
               @click="removeCustomItem(item)"
             />
@@ -81,7 +81,7 @@
             @click="createCustomItem"
           >
             <div class="gap-icon text-primary-50 inline-flex items-center">
-              <cy-icon icon="ic:round-add-circle-outline" class="text-primary-30" />
+              <cy-icon icon="lucide:circle-plus" class="text-primary-30" />
               {{ t('damage-calculation.create-custom-item') }}
             </div>
           </div>
@@ -100,7 +100,7 @@
         <DamageCalculationItem :calc-struct-item="calcStructItem.left" :layer="layer + 1" />
         <div>
           <cy-icon
-            :icon="calcStructItem.operator === '+' ? 'mono-icons:add' : 'eva:close-fill'"
+            :icon="calcStructItem.operator === '+' ? 'lucide:plus' : 'lucide:x'"
             width="2rem"
             class="mt-1"
             :style="{ 'margin-left': (maxLayer + 2 - layer) * 0.5 + 'rem' }"
@@ -115,7 +115,7 @@
         >
           <div v-if="idx !== 0">
             <cy-icon
-              :icon="calcStructItem.operator === '+++' ? 'mono-icons:add' : 'eva:close-fill'"
+              :icon="calcStructItem.operator === '+++' ? 'lucide:plus' : 'lucide:x'"
               width="2rem"
               class="mt-1"
               :style="{ 'margin-left': (maxLayer + 2 - layer) * 0.5 + 'rem' }"

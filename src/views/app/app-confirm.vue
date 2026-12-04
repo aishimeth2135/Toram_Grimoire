@@ -17,7 +17,7 @@
           <cy-button-action icon="line-md:confirm-circle" @click="confirm">
             {{ t('global.confirm') }}
           </cy-button-action>
-          <cy-button-action icon="ic-round-cancel" color="secondary" @click="cancel">
+          <cy-button-action icon="lucide:circle-x" color="secondary" @click="cancel">
             {{ t('global.cancel') }}
           </cy-button-action>
         </div>

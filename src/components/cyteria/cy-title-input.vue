@@ -28,7 +28,7 @@
       </div>
       <cy-button-icon
         v-if="clearable && innerValue !== ''"
-        icon="mdi:close-circle"
+        icon="lucide:circle-x"
         @click="innerValue = ''"
       />
     </div>

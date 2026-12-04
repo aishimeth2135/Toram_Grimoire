@@ -24,7 +24,7 @@
           />
           <div class="px-4 py-2 text-sm">
             <div class="gap-icon text-primary-90 mr-2 mt-0.5 inline-flex items-center">
-              <cy-icon icon="ic:outline-tips-and-updates" class="text-primary-30" />
+              <cy-icon icon="lucide:lightbulb" class="text-primary-30" />
               <span>
                 <i18n-t
                   tag="span"

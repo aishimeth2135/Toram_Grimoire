@@ -13,7 +13,7 @@
         <div class="modal-wrapper">
           <DialogClose as-child>
             <cy-button-icon
-              icon="jam-close-circle-f"
+              icon="lucide:circle-x"
               icon-width="1.5rem"
               class="cy--modal--close-btn"
             />
@@ -37,7 +37,7 @@
               <slot name="footer" :close-modal="closeModal">
                 <slot name="footer-actions" />
                 <DialogClose as-child>
-                  <cy-button-action icon="ic-round-close">
+                  <cy-button-action icon="lucide:x">
                     {{ t('global.close') }}
                   </cy-button-action>
                 </DialogClose>
@@ -59,7 +59,7 @@
               <cy-button-circle
                 v-show="extraContentVisible"
                 color="blue"
-                icon="ep:arrow-right-bold"
+                icon="lucide:chevron-right"
                 @click="hideExtraContent"
               />
             </div>

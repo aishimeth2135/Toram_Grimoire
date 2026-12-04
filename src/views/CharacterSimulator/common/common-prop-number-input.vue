@@ -89,11 +89,11 @@ const toMax = () => {
     </div>
     <div v-if="unit" class="text-primary-40 pl-1 pr-2">{{ unit }}</div>
     <div class="ml-auto flex shrink-0 items-center">
-      <cy-button-icon icon="ic-round-remove-circle-outline" @click="incValue(-1)" />
-      <cy-button-icon icon="ic-round-add-circle-outline" @click="incValue(1)" />
+      <cy-button-icon icon="lucide:circle-minus" @click="incValue(-1)" />
+      <cy-button-icon icon="lucide:circle-plus" @click="incValue(1)" />
       <cy-button-icon
         v-if="maxButton"
-        icon="mdi:chevron-right-circle-outline"
+        icon="lucide:circle-chevron-right"
         color="blue"
         @click="toMax"
       />

@@ -8,7 +8,7 @@
         class="gap-icon inline-flex items-center"
         :class="!sub ? 'text-primary-80' : 'text-orange-60'"
       >
-        <cy-icon icon="mdi:tag-outline" class="text-primary-30" />
+        <cy-icon icon="lucide:tag" class="text-primary-30" />
         {{ tag.name }}
       </div>
       <div v-if="tag.categoryText" class="text-primary-30 ml-3 text-sm">

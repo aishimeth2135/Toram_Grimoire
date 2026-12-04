@@ -7,11 +7,7 @@
           :class="invalid ? 'border-gray-20' : enabled ? 'border-primary-50' : 'border-primary-20'"
           @click="enabled = !enabled"
         >
-          <cy-icon
-            v-if="enabled"
-            class="absolute -left-1.5 -top-1.5"
-            icon="material-symbols:check-circle-rounded-sm"
-          />
+          <cy-icon v-if="enabled" class="absolute -top-1.5 -left-1.5" icon="lucide:circle-check" />
           <cy-icon :icon="skillIconPath" width="1.5rem" />
         </div>
       </div>

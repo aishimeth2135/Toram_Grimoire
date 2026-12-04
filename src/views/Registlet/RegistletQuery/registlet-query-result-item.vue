@@ -11,7 +11,7 @@
             class="gap-icon inline-flex items-center"
             :class="detailVisible ? 'text-red-70' : 'text-primary-90'"
           >
-            <cy-icon icon="mdi:book-outline" class="text-primary-30" />
+            <cy-icon icon="lucide:book" class="text-primary-30" />
             {{ item.name }}
           </div>
         </div>

@@ -25,7 +25,7 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.main-quest-calc',
-        icon: 'mdi:book-outline',
+        icon: 'lucide:book-search',
         pathName: AppRouteNames.MainQuestCalc,
       },
     ],

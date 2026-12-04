@@ -70,7 +70,7 @@ const moveMode = ref(false)
         </CommonBuildDropdowns>
         <cy-button-circle
           v-if="!buildsReadonly"
-          icon="mdi:sort"
+          icon="lucide:arrow-up-down"
           small
           class="ml-4"
           :selected="moveMode"
@@ -85,7 +85,7 @@ const moveMode = ref(false)
         <Draggable v-model="builds" item-key="id" class="border-primary-20 rounded-sm border-2">
           <template #item="{ element }">
             <div class="flex cursor-move items-center px-4 py-2.5">
-              <cy-icon icon="ic:baseline-drag-indicator" class="mr-2" />
+              <cy-icon icon="lucide:grip-vertical" class="mr-2" />
               {{ element.name }}
             </div>
           </template>
@@ -114,11 +114,11 @@ const moveMode = ref(false)
         <slot name="header" />
       </div>
       <div class="mb-2 flex items-center">
-        <cy-title-input v-model:value="buildName" icon="ic:baseline-drive-file-rename-outline" />
+        <cy-title-input v-model:value="buildName" icon="lucide:file-pen-line" />
         <div class="ml-4 flex items-center space-x-2">
-          <cy-button-circle icon="bx:copy-alt" small @click="emit('copy-build')" />
+          <cy-button-circle icon="lucide:copy" small @click="emit('copy-build')" />
           <cy-button-circle
-            icon="ic-baseline-delete-outline"
+            icon="lucide:trash"
             color="secondary"
             small
             @click="emit('remove-build')"

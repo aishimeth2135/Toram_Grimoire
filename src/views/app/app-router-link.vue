@@ -2,13 +2,13 @@
   <router-link v-slot="{ navigate }" :to="{ name: data.pathName }" custom>
     <div
       :class="{
-        'app-router-link': true,
-        'selected': currentRoute.name === data.pathName,
+        selected: currentRoute.name === data.pathName,
       }"
+      class="app-router-link"
       v-bind="attrs"
       @click="navigate"
     >
-      <cy-icon :icon="data.icon" class="mr-2.5" />
+      <cy-icon :icon="data.icon" />
       <span
         :class="[
           currentRoute.name === data.pathName ? 'text-primary-80' : 'text-primary-90',
@@ -53,6 +53,7 @@ const attrs = useAttrs()
 .app-router-link {
   display: flex;
   align-items: center;
+  gap: --spacing(1);
   cursor: pointer;
   padding-inline: --spacing(4);
   padding-block: --spacing(2.5);

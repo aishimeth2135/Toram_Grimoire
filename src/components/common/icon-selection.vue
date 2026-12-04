@@ -5,7 +5,7 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  icon: 'ic:round-check',
+  icon: 'lucide:check',
 })
 </script>
 

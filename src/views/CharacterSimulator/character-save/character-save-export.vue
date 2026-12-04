@@ -2,7 +2,7 @@
   <cy-modal :visible="visible" footer @close="emit('close')">
     <template #title>
       <div class="gap-icon text-primary-90 inline-flex items-center">
-        <cy-icon icon="mdi:export" class="text-primary-30" />
+        <cy-icon icon="lucide:upload" class="text-primary-30" />
         {{ t('character-simulator.save-load-control.export-save-data-title') }}
       </div>
     </template>
@@ -18,9 +18,7 @@
           </cy-button-check>
           <div class="ml-auto">
             <cy-button-icon
-              :icon="
-                datasItem.collapse ? 'ic:round-keyboard-arrow-up' : 'ic:round-keyboard-arrow-down'
-              "
+              :icon="datasItem.collapse ? 'lucide:chevron-up' : 'lucide:chevron-down'"
               @click="toggleItemCollapse(datasItem)"
             />
           </div>
@@ -48,10 +46,10 @@
             {{ t('global.all') }}
           </cy-button-check>
           <div class="ml-auto flex items-center">
-            <cy-button-action icon="ic-round-done" :disabled="submitDisabled" @click="submit">
+            <cy-button-action icon="lucide:check" :disabled="submitDisabled" @click="submit">
               {{ t('global.export') }}
             </cy-button-action>
-            <cy-button-action icon="ic-round-close" color="secondary" @click="closeModal">
+            <cy-button-action icon="lucide:x" color="secondary" @click="closeModal">
               {{ t('global.cancel') }}
             </cy-button-action>
           </div>

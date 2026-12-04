@@ -31,18 +31,18 @@
       <div
         class="border-primary-10 text-primary-50 flex flex-wrap items-center border-b px-3 py-1 text-sm"
       >
-        <cy-icon icon="mdi:label-outline" class="text-primary-20 mr-2" />
+        <cy-icon icon="lucide:tag" class="text-primary-20 mr-2" />
         {{ numberToFixed(statResult.originalValue, 4) }}
         <div
           v-if="statResult.origin.min || statResult.origin.max"
           class="ml-auto flex items-center space-x-2.5"
         >
           <div v-if="statResult.origin.min" class="flex items-center">
-            <cy-icon icon="ic:round-arrow-downward" small class="mr-1" />
+            <cy-icon icon="lucide:arrow-down" small class="mr-1" />
             {{ statResult.origin.min }}
           </div>
           <div v-if="statResult.origin.max" class="flex items-center">
-            <cy-icon icon="ic:round-arrow-upward" small class="mr-1" />
+            <cy-icon icon="lucide:arrow-up" small class="mr-1" />
             {{ statResult.origin.max }}
           </div>
         </div>
@@ -56,7 +56,7 @@
         v-if="showStatDetailDatas.conditionalBase"
         class="gap-icon text-primary-90 inline-flex items-center"
       >
-        <cy-icon icon="mdi-sword" class="text-primary-30" />
+        <cy-icon icon="lucide:sword" class="text-primary-30" />
         <span>
           <CharacterStatDetailEquipments
             :equipment-texts="showStatDetailDatas.conditionalBase.title.equipments"
@@ -69,7 +69,7 @@
       <div class="max-w-full space-y-2 overflow-x-auto p-3 text-sm">
         <div v-for="data in showStatDetailDatas.datas" :key="data.id">
           <div class="text-primary-70 mr-2 flex items-center gap-2">
-            <cy-icon icon="mdi:label-outline" class="text-primary-20" />
+            <cy-icon icon="lucide:tag" class="text-primary-20" />
             {{ data.title.text }}
             <span v-if="data.title.value !== null" class="text-primary-50">
               {{ data.title.value }}
@@ -77,7 +77,7 @@
           </div>
           <div v-if="data.lines.length !== 0" class="mt-1.5 space-y-0.5 pb-1 pl-1">
             <div v-for="line in data.lines" :key="'line-' + line.iid" class="flex gap-2">
-              <cy-icon icon="ic-round-add" small class="icon-first-line" />
+              <cy-icon icon="lucide:plus" small class="icon-first-line" />
               <div class="flex flex-wrap items-center">
                 <template v-if="typeof line.title === 'string'">
                   <span class="mr-2">

@@ -93,7 +93,7 @@ const selectStatOption = (option: StatOption) => {
 <template>
   <FloatPage
     :title="t('character-simulator.append-equipments.title')"
-    title-icon="mdi:checkbox-blank-badge-outline"
+    title-icon="lucide:square-plus"
     :visible="visible"
     columns="40rem"
     @update:visible="emit('update:visible', $event)"
@@ -111,7 +111,7 @@ const selectStatOption = (option: StatOption) => {
                     : EquipmentSearchMode.Normal
               "
             >
-              <cy-icon icon="mdi:exchange" />
+              <cy-icon icon="lucide:arrow-left-right" />
             </div>
             <div class="border-primary-30 grow rounded-r-full border">
               <div v-if="currentMode === EquipmentSearchMode.Normal">
@@ -146,7 +146,7 @@ const selectStatOption = (option: StatOption) => {
           <div class="ml-2 flex shrink-0 items-center">
             <BrowseEquipmentTypeFilter v-model="selectedEquipmentTypes" />
             <cy-button-circle
-              icon="mdi:sort-bool-ascending"
+              icon="lucide:arrow-down-wide-narrow"
               color="orange"
               class="ml-2"
               small
@@ -169,7 +169,7 @@ const selectStatOption = (option: StatOption) => {
               />
             </CardRows>
             <div v-else class="flex h-full items-center justify-center p-6">
-              <cy-icon icon="material-symbols:search-off" width="2.5rem" class="text-gray-30" />
+              <cy-icon icon="lucide:search-slash" width="2.5rem" class="text-gray-30" />
             </div>
           </div>
         </CardRowsWrapper>
@@ -182,7 +182,7 @@ const selectStatOption = (option: StatOption) => {
       <div class="w-full max-w-sm px-2">
         <div class="flex justify-end pb-3">
           <cy-button-action
-            icon="ic:round-done-outline"
+            icon="lucide:check"
             :disabled="appendedEquipments.length === 0"
             @click="submitSelectedEquipments"
           >
@@ -197,9 +197,9 @@ const selectStatOption = (option: StatOption) => {
               class="flex cursor-pointer items-center px-3.5 py-2.5"
               @click="toggleAppendedEquipments(equip)"
             >
-              <cy-icon icon="ic:round-close" class="mr-3.5" />
+              <cy-icon icon="lucide:x" class="mr-3.5" />
               <cy-icon v-if="!equip.origin!.unknownCategory" :icon="equip.getCategoryImagePath()" />
-              <cy-icon v-else icon="eva-star-outline" />
+              <cy-icon v-else icon="lucide:star" />
               <div class="ml-2 w-40">
                 {{ equip.name }}
               </div>

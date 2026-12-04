@@ -21,12 +21,12 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.home',
-        icon: 'ant-design:home-outlined',
+        icon: 'lucide:house',
         pathName: AppRouteNames.Home,
       },
       {
         title: 'app.page-title.about',
-        icon: 'bx-bxs-star-half',
+        icon: 'lucide:star',
         pathName: AppRouteNames.About,
       },
     ],

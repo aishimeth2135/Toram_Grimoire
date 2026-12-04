@@ -3,7 +3,7 @@
     <template #default>
       <div class="flex items-center">
         <div class="flex items-center space-x-4 px-2">
-          <cy-button-plain icon="mdi:order-numeric-descending" @click="toggleSkillLevel">
+          <cy-button-plain icon="lucide:arrow-down-1-0" @click="toggleSkillLevel">
             {{ `Lv.${skillLevel}` }}
           </cy-button-plain>
           <cy-button-plain
@@ -12,7 +12,7 @@
             :icon="
               selectedEquipment[key] !== null
                 ? getEquipmentImagePath(selectedEquipment[key])
-                : 'mdi:radiobox-marked'
+                : 'lucide:circle-dot'
             "
             @click="toggleCurrentEquipment(key)"
           >
@@ -21,9 +21,7 @@
         </div>
         <cy-button-icon
           class="ml-auto"
-          :icon="
-            advancedMenuVisible ? 'akar-icons:circle-chevron-down' : 'akar-icons:circle-chevron-up'
-          "
+          :icon="advancedMenuVisible ? 'lucide:circle-chevron-down' : 'lucide:circle-chevron-up'"
           @click="handlingToggleAdvancedMenu"
         />
       </div>
@@ -39,7 +37,7 @@
         @click="toggleSwitchEffect"
       />
       <cy-button-circle
-        icon="icon-park-outline:to-top-one"
+        icon="lucide:arrow-up-to-line"
         color="fuchsia"
         float
         @click="emit('go-skill-top')"

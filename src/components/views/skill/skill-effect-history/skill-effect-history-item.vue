@@ -6,11 +6,11 @@
           class="gap-icon inline-flex items-center"
           :class="detailVisible ? 'text-primary-50' : 'text-primary-90'"
         >
-          <cy-icon icon="ic:round-history" class="text-primary-30" />
+          <cy-icon icon="lucide:rotate-ccw-clock" class="text-primary-30" />
           {{ historyItem.date }}
         </div>
         <cy-icon
-          :icon="detailVisible ? 'ic:round-keyboard-arrow-up' : 'ic:round-keyboard-arrow-down'"
+          :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
           class="ml-auto"
         />
       </div>
@@ -49,14 +49,14 @@
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
         <div class="history-item-compare-arrow-wrapper">
-          <cy-icon icon="ic:round-keyboard-double-arrow-down" class="text-primary-60" />
+          <cy-icon icon="lucide:chevrons-down" class="text-primary-60" />
         </div>
         <div v-if="next && !next.isEmpty">
           <SkillBranch :skill-branch-item="next" :computing="computing" sub />
         </div>
         <div v-else class="history-item-compare-empty">
           <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="mdi:book-remove-outline" class="text-primary-30" />
+            <cy-icon icon="lucide:book-minus" class="text-primary-30" />
             {{ t('skill-query.branch-removed') }}
           </div>
         </div>
@@ -68,12 +68,12 @@
       >
         <div class="history-item-compare-empty">
           <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="mdi:book-plus-outline" class="text-primary-30" />
+            <cy-icon icon="lucide:book-plus" class="text-primary-30" />
             {{ t('skill-query.branch-added') }}
           </div>
         </div>
         <div class="history-item-compare-arrow-wrapper">
-          <cy-icon icon="ic:round-keyboard-double-arrow-down" class="text-primary-60" />
+          <cy-icon icon="lucide:chevrons-down" class="text-primary-60" />
         </div>
         <div>
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
@@ -88,11 +88,11 @@
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
         <div class="history-item-compare-arrow-wrapper">
-          <cy-icon icon="ic:round-keyboard-double-arrow-down" class="text-primary-60" />
+          <cy-icon icon="lucide:chevrons-down" class="text-primary-60" />
         </div>
         <div class="history-item-compare-empty">
           <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="mdi:book-remove-outline" class="text-primary-30" />
+            <cy-icon icon="lucide:book-minus" class="text-primary-30" />
             {{ t('skill-query.branch-removed') }}
           </div>
         </div>

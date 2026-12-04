@@ -75,7 +75,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
     >
       <cy-icon
         v-if="equipped"
-        icon="ic:round-check-circle"
+        icon="lucide:circle-check"
         class="text-red-60 absolute -right-3 -top-3 bg-white"
         width="1.5rem"
       />
@@ -188,6 +188,6 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
     </cy-tabs>
   </div>
   <div v-else class="w-66 border-primary-10 flex justify-center border py-8">
-    <cy-icon icon="mdi:more-horiz" width="2rem" />
+    <cy-icon icon="lucide:ellipsis" width="2rem" />
   </div>
 </template>

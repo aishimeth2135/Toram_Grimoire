@@ -21,12 +21,12 @@ const showDetail = ref(false)
     <div class="w-full">
       <div class="flex items-center">
         <cy-icon
-          :icon="selected ? 'ic:round-check-circle' : 'mdi:circle-outline'"
+          :icon="selected ? 'lucide:circle-check' : 'lucide:circle'"
           :class="[{ 'opacity-50': !selected }, 'mr-2.5']"
         />
         {{ traitItem.name }}
         <cy-button-icon
-          :icon="showDetail ? 'mdi:chevron-up-circle-outline' : 'mdi:chevron-down-circle-outline'"
+          :icon="showDetail ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
           class="ml-auto"
           @click="showDetail = !showDetail"
         />

@@ -19,7 +19,7 @@
               {{ equipment.name }}
               <cy-icon
                 v-if="firstObtain && firstObtain.isDrop"
-                icon="jam-box"
+                icon="lucide:package"
                 class="text-orange-60 ml-2"
               />
             </div>
@@ -33,18 +33,18 @@
             class="flex items-center space-x-2 text-sm"
           >
             <template v-if="equipment.is(EquipmentKinds.Weapon)">
-              <cy-icon icon="mdi-sword" small />
+              <cy-icon icon="lucide:sword" small />
               <span class="text-primary-70">{{ equipment.basicValue }}</span>
               <div class="border-gray-20 h-4 border-l"></div>
               <span class="text-blue-50"> {{ equipment.stability }}% </span>
             </template>
             <template v-else-if="equipment.is(EquipmentKinds.Armor)">
-              <cy-icon icon="mdi:shield-outline" small />
+              <cy-icon icon="lucide:shield" small />
               <span class="text-primary-70">{{ equipment.basicValue }}</span>
             </template>
             <template v-else-if="originEquipment.unknownCategory">
               <div class="gap-icon text-primary-30 inline-flex items-center">
-                <cy-icon icon="mdi-ghost" class="text-primary-30" small />
+                <cy-icon icon="lucide:ghost" class="text-primary-30" small />
                 {{ originEquipment.unknownCategory }}
               </div>
             </template>
@@ -65,7 +65,7 @@
             class="flex items-center text-sm"
           >
             <div class="gap-icon text-primary-30 inline-flex items-center">
-              <cy-icon icon="jam-hammer" class="text-primary-30" small />
+              <cy-icon icon="lucide:hammer" class="text-primary-30" small />
               {{ t('item-query.equipment-detail.recipe.item-level') }}
             </div>
             <span class="text-blue-60 ml-2">
@@ -85,7 +85,7 @@
             v-if="originEquipment.extra['caption']"
             class="gap-icon inline-flex items-center text-sm text-red-50"
           >
-            <cy-icon icon="ic-outline-info" small class="text-primary-30" />
+            <cy-icon icon="lucide:info" small class="text-primary-30" />
             {{ originEquipment.extra['caption'] }}
           </div>
         </div>
@@ -110,7 +110,7 @@
                   :icon="
                     !originEquipment.unknownCategory
                       ? equipment.getCategoryImagePath()
-                      : 'mdi-ghost'
+                      : 'lucide:ghost'
                   "
                   small
                 />
@@ -159,7 +159,7 @@
         <div v-if="originEquipment.recipe">
           <div class="flex">
             <div class="gap-icon text-primary-40 inline-flex items-center text-sm">
-              <cy-icon icon="ion-hammer" small class="text-primary-40" />
+              <cy-icon icon="lucide:hammer" small class="text-primary-40" />
               {{ t('item-query.equipment-detail.content-titles.recipe') }}
             </div>
           </div>
@@ -199,7 +199,7 @@
               <div v-if="originEquipment.recipe['cost']" class="flex items-center">
                 <div class="flex w-40">
                   <div class="gap-icon text-primary-90 inline-flex items-center">
-                    <cy-icon icon="la-coins" class="text-primary-30" />
+                    <cy-icon icon="lucide:coins" class="text-primary-30" />
                     {{ t('item-query.equipment-detail.recipe.spina') }}
                   </div>
                 </div>
@@ -214,7 +214,7 @@
               >
                 <div class="flex w-40">
                   <div class="gap-icon text-primary-90 inline-flex items-center">
-                    <cy-icon icon="mdi-cube-outline" class="text-primary-30" />
+                    <cy-icon icon="lucide:box" class="text-primary-30" />
                     {{ material.name }}
                   </div>
                 </div>
@@ -228,7 +228,7 @@
         <div>
           <div class="flex">
             <div class="gap-icon text-primary-40 inline-flex items-center text-sm">
-              <cy-icon icon="bx-bx-search-alt" small class="text-primary-40" />
+              <cy-icon icon="lucide:search" small class="text-primary-40" />
               {{ t('item-query.equipment-detail.content-titles.obtains') }}
             </div>
           </div>
@@ -248,7 +248,7 @@
                     v-if="data.map"
                     class="gap-icon ml-3 inline-flex shrink-0 items-center text-sm text-gray-50"
                   >
-                    <cy-icon icon="ic-outline-map" small class="text-gray-20" />
+                    <cy-icon icon="lucide:map" small class="text-gray-20" />
                     {{ data.map }}
                   </div>
                 </div>
@@ -279,7 +279,7 @@
                 v-if="item.map"
                 class="text-gray-60 ml-3 inline-flex shrink-0 items-center gap-1 text-sm"
               >
-                <cy-icon icon="ic-outline-map" small class="text-gray-40" />
+                <cy-icon icon="lucide:map" small class="text-gray-40" />
                 {{ item.map }}
               </div>
             </div>
@@ -329,16 +329,16 @@ const originEquipment = computed(() => props.equipment.origin!)
 
 const obtainsDataConvert = (obtains: BagItemObtain[]) => {
   const icons: Record<string, string> = {
-    mobs: 'jam-box',
-    boss: 'jam-box',
-    mini_boss: 'jam-box',
-    quest: 'mdi-script-outline',
-    smith: 'ion-hammer',
-    unknown: 'ri-file-unknown-line',
-    other: 'gg-shape-rhombus',
+    mobs: 'lucide:package',
+    boss: 'lucide:package',
+    mini_boss: 'lucide:package',
+    quest: 'lucide:scroll-text',
+    smith: 'lucide:hammer',
+    unknown: 'lucide:file-question-mark',
+    other: 'lucide:diamond',
     box: 'mdi-treasure-chest',
-    exchange: 'bx-bx-shopping-bag',
-    ex_skill: 'gg-shape-rhombus',
+    exchange: 'lucide:shopping-bag',
+    ex_skill: 'lucide:diamond',
   }
   return obtains.map((item, idx) => {
     const type = t('common.Equipment.obtain.' + item.type)

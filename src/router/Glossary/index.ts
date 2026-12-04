@@ -21,7 +21,7 @@ export default {
     leftMenuViewButtons: [
       {
         title: 'app.page-title.glossary-query',
-        icon: 'mdi:tag-outline',
+        icon: 'lucide:tag',
         pathName: AppRouteNames.GlossaryQuery,
       },
     ],

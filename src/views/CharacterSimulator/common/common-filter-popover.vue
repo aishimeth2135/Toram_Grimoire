@@ -48,7 +48,7 @@ const { t } = useI18n()
 
 <template>
   <cy-popover class="shrink-0">
-    <cy-button-circle icon="mdi:filter" small />
+    <cy-button-circle icon="lucide:funnel" small />
     <template #popper>
       <div class="p-3">
         <div class="pb-1">

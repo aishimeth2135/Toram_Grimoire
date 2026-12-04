@@ -85,7 +85,7 @@ registPageClose(innerVisible, closePage)
               <cy-icon :icon="titleIcon" class="mr-3" />
               {{ title }}
             </div>
-            <cy-button-icon icon="ic:round-close" class="ml-auto" @click="closePage" />
+            <cy-button-icon icon="lucide:x" class="ml-auto" @click="closePage" />
           </div>
           <div v-if="slotNotEmpty(slots.top)" class="shrink-0 px-4">
             <slot name="top" />

@@ -102,20 +102,20 @@ const selectInput = (event: MouseEvent) => {
       <div class="counter-content">
         <cy-button-icon
           v-if="minButton && min !== undefined"
-          icon="akar-icons:circle-chevron-left"
+          icon="lucide:circle-chevron-left"
           :disabled="disabled"
           @click="setValue(min)"
         />
         <NumberFieldDecrement as-child>
-          <cy-button-icon icon="ic-round-remove-circle-outline" />
+          <cy-button-icon icon="lucide:circle-minus" />
         </NumberFieldDecrement>
         <NumberFieldInput @click="selectInput" />
         <NumberFieldIncrement as-child>
-          <cy-button-icon icon="ic-round-add-circle-outline" />
+          <cy-button-icon icon="lucide:circle-plus" />
         </NumberFieldIncrement>
         <cy-button-icon
           v-if="maxButton && max !== undefined"
-          icon="akar-icons:circle-chevron-right"
+          icon="lucide:circle-chevron-right"
           :disabled="disabled"
           @click="setValue(max)"
         />

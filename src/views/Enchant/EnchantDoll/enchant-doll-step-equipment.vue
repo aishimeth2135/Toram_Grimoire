@@ -2,7 +2,7 @@
   <EnchantDollStepWrapper :step-id="StepIds.Equipment">
     <div>
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
         {{ t('enchant-doll.equipment.select-type.title') }}
       </div>
     </div>
@@ -21,7 +21,7 @@
     </div>
     <div class="mt-4">
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="gg-menu-left-alt" class="text-primary-30" />
+        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
         {{ t('enchant-doll.equipment.original-potential.title') }}
       </div>
     </div>
@@ -41,7 +41,7 @@
       >
         <template #title>
           <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="mdi-creation" class="text-primary-30" />
+            <cy-icon icon="lucide:sparkles" class="text-primary-30" />
             {{ t('enchant-simulator.equipment-original-potential') }}
           </div>
         </template>
@@ -49,7 +49,7 @@
     </div>
     <div class="flex justify-center pt-2">
       <cy-button-plain
-        :icon="setConfig ? 'akar-icons:circle-chevron-up' : 'akar-icons:circle-chevron-down'"
+        :icon="setConfig ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
         :selected="setConfig"
         color="secondary"
         @click="setConfig = !setConfig"

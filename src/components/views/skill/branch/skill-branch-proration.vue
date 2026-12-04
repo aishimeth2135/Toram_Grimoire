@@ -4,7 +4,7 @@
       class="border-primary-10 flex flex-wrap items-center rounded-sm border-2 bg-white px-4 py-0.5"
     >
       <div class="my-1 flex items-center">
-        <cy-icon icon="mdi-sword" />
+        <cy-icon icon="lucide:sword" />
         <div class="text-primary-80 ml-1">
           {{ container.title('proration') }}
         </div>
@@ -15,7 +15,7 @@
       </div>
       <div class="border-primary-10 mx-4 h-6 border-l" />
       <div class="my-1 flex items-center">
-        <cy-icon icon="mdi-sword" />
+        <cy-icon icon="lucide:sword" />
         <div class="text-primary-80 ml-1">
           {{ container.title('damage') }}
         </div>

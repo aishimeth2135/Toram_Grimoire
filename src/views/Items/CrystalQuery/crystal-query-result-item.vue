@@ -15,7 +15,7 @@
         </div>
         <div v-if="previewMode === 'default'" class="text-cyan-60 flex items-center text-sm">
           <template v-if="crystal.origin.enhancerName">
-            <cy-icon icon="mdi:arrow-up-bold-outline" small class="text-cyan-60 mr-2" />
+            <cy-icon icon="lucide:arrow-big-up" small class="text-cyan-60 mr-2" />
             <cy-icon :icon="crystal.origin.crystalBaseIconPath" small class="mr-1" />
             {{ crystal.origin.enhancerName }}
           </template>
@@ -50,14 +50,14 @@
               {{ obtain.nameSuffix }}
             </span>
             <template v-if="obtain.map">
-              <cy-icon icon="ic-outline-map" small class="text-orange-30 ml-3" />
+              <cy-icon icon="lucide:map" small class="text-orange-30 ml-3" />
               <span class="text-orange-60 ml-1">{{ obtain.map }}</span>
             </template>
           </div>
         </div>
         <div v-if="crystal.origin.recipe" class="mt-3 text-sm">
           <div class="text-gray-40 flex items-center gap-1">
-            <cy-icon icon="mdi:hammer" small />
+            <cy-icon icon="lucide:hammer" small />
             {{ t('item-query.equipment-detail.content-titles.recipe') }}
           </div>
           <div v-for="field in recipeFields" :key="field.key" class="text-primary-60 pl-4">
@@ -72,7 +72,7 @@
           </div>
         </div>
         <div v-if="crystal.origin.enhancerName" class="mt-2 flex items-center">
-          <cy-icon class="text-cyan-60" icon="mdi:arrow-up-bold-outline" small />
+          <cy-icon class="text-cyan-60" icon="lucide:arrow-big-up" small />
           <span class="ml-1 text-sm text-cyan-50">
             {{ t('crystal-query.enhancer-prefix') }}
           </span>

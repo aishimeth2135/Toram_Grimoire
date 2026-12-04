@@ -6,7 +6,7 @@
       class="list-text-content"
       :class="{ tips: isTips }"
     >
-      <cy-icon icon="jam:leaf" class="mr-2" width="1rem" />
+      <cy-icon icon="lucide:leaf" class="mr-2" width="1rem" />
       <SkillBranchPropValue :result="container.result('text')" />
     </div>
   </div>

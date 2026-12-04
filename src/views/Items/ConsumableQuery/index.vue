@@ -43,11 +43,11 @@ const modes: {
 }[] = [
   {
     id: 'normal',
-    icon: 'ic:baseline-search',
+    icon: 'lucide:search',
   },
   {
     id: 'stat',
-    icon: 'mdi:script-outline',
+    icon: 'lucide:scroll-text',
   },
 ]
 
@@ -199,7 +199,7 @@ const pageChanged = () => {
               <div
                 class="border-primary-30 hover:bg-primary-10 flex cursor-pointer items-center self-stretch rounded-l-full border border-r-0 bg-white pr-2.5 pl-3.5 duration-150"
               >
-                <cy-icon icon="mdi:exchange" />
+                <cy-icon icon="lucide:arrow-left-right" />
               </div>
             </template>
             <template #item="{ value }">
@@ -214,7 +214,7 @@ const pageChanged = () => {
           >
             <div v-if="mode === 'normal'" class="flex w-full items-center pr-2 pl-2.5">
               <div class="relative flex w-full items-center">
-                <cy-icon icon="ic-outline-search" class="shrink-0" />
+                <cy-icon icon="lucide:search" class="shrink-0" />
                 <input
                   v-model="modeNormal.searchText"
                   type="text"
@@ -225,7 +225,7 @@ const pageChanged = () => {
               <cy-button-icon
                 :class="{ invisible: modeNormal.searchText === '' }"
                 class="shrink-0"
-                icon="mdi:close-circle"
+                icon="lucide:circle-x"
                 @click="modeNormal.searchText = ''"
               />
             </div>
@@ -261,19 +261,19 @@ const pageChanged = () => {
       <template #side-buttons>
         <cy-button-circle
           v-if="mode === 'stat'"
-          icon="ci:list-checklist-alt"
+          icon="lucide:list-checks"
           color="cyan"
           @click="
             resultItemPreviewMode = resultItemPreviewMode === 'default' ? 'current-mode' : 'default'
           "
         />
         <cy-button-circle
-          icon="mdi:arrow-expand"
+          icon="lucide:expand"
           color="blue"
           @click="resultItemsDetailVisibleDefault = !resultItemsDetailVisibleDefault"
         />
         <cy-button-circle
-          icon="mdi:filter"
+          icon="lucide:funnel"
           color="orange"
           :selected="searchFilterVisible"
           float

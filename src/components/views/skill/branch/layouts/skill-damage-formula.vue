@@ -11,18 +11,18 @@
         {{ container.get('base') }}
       </span>
       <template v-if="container.has('constant')">
-        <cy-icon v-if="container.has('base')" icon="ic-round-add" />
+        <cy-icon v-if="container.has('base')" icon="lucide:plus" />
         <SkillBranchPropValue class="attr-item" :result="container.result('constant')" />
         <span class="divider" />
       </template>
-      <cy-icon icon="ic-round-close" />
+      <cy-icon icon="lucide:x" />
       <SkillBranchPropValue class="attr-item" :result="container.result('multiplier')" />
       <template v-if="container.has('extra_constant')">
-        <cy-icon icon="ic-round-add" />
+        <cy-icon icon="lucide:plus" />
         <SkillBranchPropValue class="attr-item" :result="container.result('extra_constant')" />
         <span v-if="frequencyVisible" class="divider border-orange-60" />
       </template>
-      <cy-icon v-if="frequencyVisible && container.has('frequency')" icon="ic-round-close" />
+      <cy-icon v-if="frequencyVisible && container.has('frequency')" icon="lucide:x" />
       <SkillBranchPropValue
         v-if="frequencyVisible"
         class="attr-item"

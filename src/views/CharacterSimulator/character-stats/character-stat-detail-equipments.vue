@@ -9,8 +9,8 @@
       <template #equip>
         <span class="text-emerald-60 mx-1 inline-flex items-center">
           <template v-for="text in equipmentTexts" :key="'text-i-' + text.id">
-            <cy-icon v-if="text.text === '+'" icon="ic-round-add" />
-            <cy-icon v-else-if="text.text === '/'" icon="mdi-slash-forward" />
+            <cy-icon v-if="text.text === '+'" icon="lucide:plus" />
+            <cy-icon v-else-if="text.text === '/'" icon="lucide:slash" />
             <span
               v-else-if="text.text === '(' || text.text === ')'"
               :key="'separate-' + text.id"

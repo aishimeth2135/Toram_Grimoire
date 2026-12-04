@@ -40,7 +40,7 @@ const isCompared = (character: Character) =>
 <template>
   <CharacterDashboardSection
     :title="t('character-simulator.character-comparison.title')"
-    title-icon="mdi:table-account"
+    title-icon="lucide:table-properties"
   >
     <div class="px-4">
       <cy-tabs v-model="currentTab">
@@ -54,7 +54,7 @@ const isCompared = (character: Character) =>
     </div>
     <div v-if="currentTab === 'overview'" class="border-primary-10 border-t p-4">
       <div class="gap-icon text-primary-30 mb-2 inline-flex items-start px-2 text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{
           t('character-simulator.character-comparison.compare-characters', {
             num: CHARACTER_COMPARISON_CHARACTER_LIMIT,
@@ -65,7 +65,7 @@ const isCompared = (character: Character) =>
         <div
           class="border-primary-20 gap-icon text-primary-70 mr-2 flex items-center border px-3 py-1"
         >
-          <cy-icon icon="ic:round-check-circle-outline" />
+          <cy-icon icon="lucide:circle-check" />
           {{ characterStore.currentCharacter.name }}
         </div>
         <cy-button-check
@@ -95,7 +95,7 @@ const isCompared = (character: Character) =>
     </div>
     <div v-else class="border-primary-10 border-t p-4">
       <div class="gap-icon text-primary-30 mb-1 flex items-start text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{
           t('character-simulator.character-comparison.table-limits', {
             selected: build.tables.length,
@@ -106,7 +106,7 @@ const isCompared = (character: Character) =>
         }}
       </div>
       <div class="gap-icon text-primary-30 mb-4 flex items-start text-sm">
-        <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
         {{ t('character-simulator.character-comparison.shared-tables-tips') }}
       </div>
       <div class="flex flex-col gap-3">
@@ -123,7 +123,7 @@ const isCompared = (character: Character) =>
           @click="characterStore.appendComparisonTable()"
         >
           <div class="gap-icon flex items-center">
-            <cy-icon icon="mdi:plus" />
+            <cy-icon icon="lucide:plus" />
             {{ t('global.create') }}
           </div>
         </button>

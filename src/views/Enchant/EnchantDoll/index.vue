@@ -13,7 +13,7 @@
     <div class="border-fuchsia-60 relative mt-12 flex items-center justify-center border-t pt-4">
       <cy-button-action
         v-if="currentStep !== StepIds.Result"
-        icon="mdi-leaf"
+        icon="lucide:leaf"
         :disabled="nextStepDisabled"
         color="orange"
         @click="nextStep"
@@ -26,7 +26,7 @@
           'right-0': currentStep !== StepIds.Result,
         }"
       >
-        <cy-button-action icon="bx-bx-reset" color="gray" @click="reset">
+        <cy-button-action icon="lucide:rotate-ccw" color="gray" @click="reset">
           {{ t('global.reset') }}
         </cy-button-action>
       </span>
@@ -36,7 +36,7 @@
       class="my-2 flex justify-center"
     >
       <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="ic-outline-info" small class="text-blue-30" />
+        <cy-icon icon="lucide:info" small class="text-blue-30" />
         <span>
           <!-- prettier-ignore -->
           {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum') }}

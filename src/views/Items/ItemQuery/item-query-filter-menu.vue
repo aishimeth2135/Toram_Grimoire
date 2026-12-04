@@ -184,14 +184,14 @@ watchEffect(() => {
           class="text-primary-50 mr-3 inline-flex cursor-pointer text-sm"
           @click="toggleAllEquipmentFilters(true)"
         >
-          <cy-icon icon="ic:round-refresh" class="mr-1" />
+          <cy-icon icon="lucide:refresh-cw" class="mr-1" />
           {{ t('global.reset') }}
         </span>
         <span
           class="text-primary-50 inline-flex cursor-pointer text-sm"
           @click="toggleAllEquipmentFilters(false)"
         >
-          <cy-icon icon="ic:round-clear" class="mr-1" />
+          <cy-icon icon="lucide:x" class="mr-1" />
           {{ t('global.clear') }}
         </span>
       </div>

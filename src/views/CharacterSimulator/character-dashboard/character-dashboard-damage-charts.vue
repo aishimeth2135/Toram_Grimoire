@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
 <template>
   <CharacterDashboardSection
     :title="t('character-simulator.character-dashboard.damage-chart.title')"
-    title-icon="ic:baseline-insert-chart-outlined"
+    title-icon="lucide:chart-column"
   >
     <template v-if="damageChartSeries.length > 0">
       <div class="px-4 pt-3">
@@ -342,7 +342,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="border-primary-10 border-t p-4">
         <div class="gap-icon text-primary-30 mb-3 inline-flex items-start px-2 text-sm">
-          <cy-icon icon="ic-outline-info" small class="icon-first-line text-primary-30" />
+          <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
           {{ damageChartTips }}
         </div>
         <ul class="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-2 text-sm">

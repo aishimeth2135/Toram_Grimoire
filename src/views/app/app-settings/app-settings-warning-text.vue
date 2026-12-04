@@ -8,7 +8,7 @@ defineProps<Props>()
 
 <template>
   <div class="gap-icon flex items-start text-sm">
-    <cy-icon class="icon-first-line" small icon="bx-bx-error-circle" />
+    <cy-icon class="icon-first-line" small icon="lucide:circle-exclamation-point" />
     <div class="text-primary-60">
       {{ text }}
     </div>

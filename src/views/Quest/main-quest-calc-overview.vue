@@ -161,7 +161,7 @@ const submitItemDatas = computed(() => {
       </div>
       <div class="text-primary-80 mt-0.5">
         <span>{{ `${firstSection.chapterId}.${firstSection.sectionId}` }}</span>
-        <cy-icon icon="mdi:arrow-right" width="1rem" class="text-primary-30 mx-3" />
+        <cy-icon icon="lucide:arrow-right" width="1rem" class="text-primary-30 mx-3" />
         <span>{{ `${lastSection.chapterId}.${lastSection.sectionId}` }}</span>
       </div>
       <div class="mt-3 text-sm text-gray-50">
@@ -171,7 +171,7 @@ const submitItemDatas = computed(() => {
         <span>{{ numberWithCommas(expSum) }}</span>
         <span class="text-primary-30">EXP</span>
         <template v-if="diaryRounds > 1">
-          <cy-icon icon="mdi-close" width="1rem" class="text-primary-30" />
+          <cy-icon icon="lucide:x" width="1rem" class="text-primary-30" />
           <span class="text-primary-50">{{ diaryRounds }}</span>
         </template>
       </div>
@@ -185,7 +185,7 @@ const submitItemDatas = computed(() => {
         <span v-if="characterStartPercentage > 0" class="text-primary-50 ml-2">
           {{ `${characterStartPercentage}%` }}
         </span>
-        <cy-icon icon="mdi:arrow-right" width="1rem" class="text-primary-30 ml-3" />
+        <cy-icon icon="lucide:arrow-right" width="1rem" class="text-primary-30 ml-3" />
         <span class="ml-3">
           {{ `Lv.${levelDiff.level}` }}
         </span>
