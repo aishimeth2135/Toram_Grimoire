@@ -1,15 +1,17 @@
 import { markRaw } from 'vue'
 
-import { CharacterStatCategory } from './Character'
+import { type CharacterStat, CharacterStatCategory } from './Character'
 import { StatBase } from './Stat'
 
 export default class CharacterSystem {
   readonly statList: StatBase[]
   readonly characterStatCategoryList: CharacterStatCategory[]
+  private readonly _characterStatsById: Map<string, CharacterStat>
 
   private constructor() {
     this.statList = []
     this.characterStatCategoryList = []
+    this._characterStatsById = new Map()
   }
 
   static create(): CharacterSystem {
@@ -26,6 +28,14 @@ export default class CharacterSystem {
     const category = CharacterStatCategory.create(this, name)
     this.characterStatCategoryList.push(category)
     return category
+  }
+
+  get characterStatsById(): ReadonlyMap<string, CharacterStat> {
+    return this._characterStatsById
+  }
+
+  registerCharacterStat(stat: CharacterStat) {
+    this._characterStatsById.set(stat.id, stat)
   }
 
   findStatBase(baseId: string): StatBase | null {

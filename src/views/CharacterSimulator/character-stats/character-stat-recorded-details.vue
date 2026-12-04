@@ -39,8 +39,8 @@ const displayedSources = computed(() => {
 </script>
 
 <template>
-  <div class="space-y-1 pr-3 pl-0.5 text-sm">
-    <div v-for="(src, idx) in displayedSources" :key="idx" class="flex items-center space-x-2">
+  <div class="space-y-1 pr-3 pl-1 text-sm">
+    <div v-for="(src, idx) in displayedSources" :key="idx" class="flex items-center gap-2">
       <cy-icon icon="ic-round-add" small />
       <template v-if="src.type === StatValueSourceTypes.Skill">
         <div

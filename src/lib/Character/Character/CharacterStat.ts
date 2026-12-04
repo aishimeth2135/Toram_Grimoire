@@ -1,10 +1,7 @@
 import { markRaw } from 'vue'
 
-import Grimoire from '@/shared/Grimoire'
 import { CommonLogger } from '@/shared/services/Logger'
 import { computeFormula } from '@/shared/utils/data'
-import { toInt } from '@/shared/utils/number'
-import { splitComma } from '@/shared/utils/string'
 
 import { SkillBranch, SkillBranchNames } from '@/lib/Skill/Skill'
 
@@ -17,13 +14,13 @@ function calcResultToInt(value: number): number {
 
 class CharacterStatCategory {
   private _parent: CharacterSystem
+  private readonly _stats: CharacterStat[]
   name: string
-  stats: CharacterStat[]
 
   private constructor(parent: CharacterSystem, name: string, stats: CharacterStat[]) {
     this._parent = parent
     this.name = name
-    this.stats = stats
+    this._stats = stats
   }
 
   static create(parent: CharacterSystem, name: string): CharacterStatCategory {
@@ -34,9 +31,15 @@ class CharacterStatCategory {
     return this._parent.characterStatCategoryList
   }
 
+  get stats(): readonly CharacterStat[] {
+    return this._stats
+  }
+
   appendStat(options: CharacterStatOptions): CharacterStat {
-    const stat = CharacterStat.create(this, options)
-    this.stats.push(stat)
+    const linkedStatBase = options.link ? this._parent.findStatBase(options.link) : null
+    const stat = CharacterStat.create(this, options, linkedStatBase)
+    this._stats.push(stat)
+    this._parent.registerCharacterStat(stat)
     return stat
   }
 }
@@ -52,7 +55,7 @@ interface CharacterStatFormulaResult {
     total: number
   }
   readonly statPartsDetail: StatPartsDetail
-  readonly conditionalBase: CharacterStatFormulaResultConditionalBase | null
+  readonly conditionalBase: ConditionalBaseFormula | null
 }
 interface CharacterStatResult extends CharacterStatFormulaResult {
   origin: CharacterStat
@@ -63,8 +66,8 @@ interface CharacterStatResult extends CharacterStatFormulaResult {
 }
 
 interface CharacterStatResultConditionBase {
-  conditional: string
-  options: string[]
+  readonly condition: string | null
+  readonly title: string | null
 }
 
 interface StatPartsDetailAdditionalValueItem extends CharacterStatResultConditionBase {
@@ -72,12 +75,41 @@ interface StatPartsDetailAdditionalValueItem extends CharacterStatResultConditio
   isMul?: boolean
 }
 
-interface CharacterStatFormulaResultConditionalBase extends CharacterStatResultConditionBase {
+interface ConditionalFormulaInput {
+  condition: string
   formula: string
-  result: boolean
-  statBasePart: string | null
-  isMul: boolean
-  isBase: boolean
+  options: string
+}
+
+interface BaseFormula {
+  readonly kind: 'standard' | 'usesBase' | 'zero'
+  readonly formula: string
+}
+
+interface ConditionalBaseFormula extends BaseFormula, CharacterStatResultConditionBase {}
+
+type StatValuePart = 'constant' | 'multiplier' | 'total'
+
+const STAT_VALUE_PARTS = new Map<string, StatValuePart>([
+  ['#cvalue', 'constant'],
+  ['#mvalue', 'multiplier'],
+  ['#tvalue', 'total'],
+])
+
+interface BaseModifierFormula extends CharacterStatResultConditionBase {
+  readonly calcType: 'add' | 'mul'
+  readonly formula: string
+}
+
+interface StatValueModifierFormula extends CharacterStatResultConditionBase {
+  readonly target: StatValuePart
+  readonly formula: string
+}
+
+interface CharacterStatDisplayFormat {
+  readonly prefix: string
+  readonly suffix: string
+  readonly decimals: number | null
 }
 
 interface StatPartsDetail {
@@ -103,8 +135,10 @@ interface StatPartsDetail {
 interface CharacterStatOptions {
   id: string
   name: string
-  displayFormula: string
+  displayFormat: string
   link: string
+  formula: string
+  conditionalFormulas: ConditionalFormulaInput[]
   max: number | null
   min: number | null
   caption: string
@@ -124,7 +158,7 @@ export interface CharacterStatResultInputVars {
 }
 
 interface CharacterStatResultVars extends CharacterStatResultInputVars {
-  readonly allCharacterStatMap: Readonly<Record<string, CharacterStat>>
+  readonly characterStatsById: ReadonlyMap<string, CharacterStat>
   readonly pureStatsByBaseId: ReadonlyMap<string, Partial<Record<StatTypes, StatRecorded>>>
   getterResults: {
     [key: string]: number
@@ -135,12 +169,13 @@ interface CharacterStatResultVars extends CharacterStatResultInputVars {
 }
 
 class CharacterStat {
-  private _formula!: CharacterStatFormula
+  private readonly _formula: CharacterStatFormula
+  private readonly _displayFormat: CharacterStatDisplayFormat
 
   readonly category: CharacterStatCategory
   readonly id: string
-  readonly displayFormula: string
-  readonly link: string
+  readonly linkedStatBaseId: string
+  readonly linkedStatBase: StatBase | null
   readonly isBoolStat: boolean
 
   name: string
@@ -151,59 +186,58 @@ class CharacterStat {
     hidden: number
   }
 
-  linkedStatBase: StatBase | null
-
   private constructor(
     category: CharacterStatCategory,
-    { id, name, displayFormula, link, max, min, caption, hiddenOption }: CharacterStatOptions
+    options: CharacterStatOptions,
+    linkedStatBase: StatBase | null
   ) {
+    const { id, name, displayFormat, link, formula, conditionalFormulas, max, min, caption } =
+      options
     this.category = category
-
     this.id = id
     this.name = name
-    this.displayFormula = displayFormula
-    this.link = link
     this.max = max
     this.min = min
     this.caption = caption
     this.options = {
-      hidden: hiddenOption, // -1: default, 0: always hidden, 1: hidden when cvalue, mvalue and tvalue are zero
+      hidden: options.hiddenOption,
     }
 
-    this.isBoolStat = false
-    this.linkedStatBase = null
-
-    if (this.link) {
-      const base = Grimoire.Character.findStatBase(this.link)
-      if (!base) {
-        CommonLogger.warn('CharacterStat.constructor', `link: ${this.link} is not found.`)
-      } else {
-        this.isBoolStat = base.checkBoolStat()
-        this.linkedStatBase = base
-      }
+    this.linkedStatBaseId = link
+    this.linkedStatBase = linkedStatBase
+    this.isBoolStat = linkedStatBase?.checkBoolStat() ?? false
+    if (link && !linkedStatBase) {
+      CommonLogger.warn('CharacterStat.constructor', `link: ${link} is not found.`)
     }
+
+    const placeholder = /\$(?:\.(\d))?v/.exec(displayFormat)
+    this._displayFormat = placeholder
+      ? {
+          prefix: displayFormat.slice(0, placeholder.index),
+          suffix: displayFormat.slice(placeholder.index + placeholder[0].length),
+          decimals: placeholder[1] === undefined ? null : Number(placeholder[1]),
+        }
+      : { prefix: '', suffix: displayFormat, decimals: null }
+    this._formula = CharacterStatFormula.create(this, formula, conditionalFormulas)
   }
 
-  static create(category: CharacterStatCategory, options: CharacterStatOptions): CharacterStat {
-    return markRaw(new CharacterStat(category, options))
-  }
-
-  setFormula(str: string): CharacterStatFormula {
-    this._formula = CharacterStatFormula.create(this, str)
-    return this._formula
+  static create(
+    category: CharacterStatCategory,
+    options: CharacterStatOptions,
+    linkedStatBase: StatBase | null
+  ): CharacterStat {
+    return markRaw(new CharacterStat(category, options, linkedStatBase))
   }
 
   getDisplayValue(value: number, ignoreDecimal: boolean = false): string {
-    let displayFormula = this.displayFormula
-    if (!displayFormula.match(/\$(?:\.\d)?v/)) {
-      displayFormula = '$v' + displayFormula
+    const { prefix, suffix, decimals } = this._displayFormat
+    if (ignoreDecimal) {
+      return prefix + value.toString() + suffix
     }
-    return displayFormula.replace(/\$(?:\.(\d))?v/, (_match, p1) => {
-      if (ignoreDecimal) {
-        return value.toString()
-      }
-      return p1 !== undefined ? value.toFixed(toInt(p1) ?? 0) : calcResultToInt(value).toString()
-    })
+
+    const formattedValue =
+      decimals === null ? calcResultToInt(value).toString() : value.toFixed(decimals)
+    return prefix + formattedValue + suffix
   }
 
   result(currentStats: StatRecorded[], vars: CharacterStatResultVars): CharacterStatResult {
@@ -301,15 +335,7 @@ class CharacterStat {
             total: null,
           },
         },
-        conditionalBase: {
-          conditional: '',
-          formula: '',
-          options: [],
-          result: false,
-          statBasePart: '',
-          isMul: false,
-          isBase: false,
-        },
+        conditionalBase: null,
         hidden: true,
       }
     }
@@ -320,16 +346,9 @@ class CharacterStat {
 
   static prepareCalcResultVars(
     input: CharacterStatResultInputVars,
-    categories: readonly CharacterStatCategory[],
+    characterStatsById: ReadonlyMap<string, CharacterStat>,
     pureStats: readonly StatRecorded[]
   ): CharacterStatResultVars {
-    const allCharacterStatMap: Record<string, CharacterStat> = {}
-    categories.forEach(category => {
-      category.stats.forEach(stat => {
-        allCharacterStatMap[stat.id] = stat
-      })
-    })
-
     const pureStatsByBaseId = new Map<string, Partial<Record<StatTypes, StatRecorded>>>()
     pureStats.forEach(stat => {
       let stats = pureStatsByBaseId.get(stat.baseId)
@@ -342,7 +361,7 @@ class CharacterStat {
 
     return {
       ...input,
-      allCharacterStatMap,
+      characterStatsById,
       pureStatsByBaseId,
       getterResults: {},
       getterOriginalResults: {},
@@ -350,54 +369,95 @@ class CharacterStat {
   }
 }
 
-class CharacterStatFormula {
-  private _parent: CharacterStat
-  private _referencedStatKeys: Set<string>
+function createBaseFormula(formula: string): BaseFormula {
+  if (formula === '0') {
+    return { kind: 'zero', formula }
+  }
+  if (formula.includes('#base')) {
+    return { kind: 'usesBase', formula }
+  }
+  return { kind: 'standard', formula }
+}
 
-  readonly formula: string
-  conditionValues: CharacterStatFormulaConditionalItem[]
+class CharacterStatFormula {
+  private readonly _parent: CharacterStat
+  private readonly baseFormula: BaseFormula
+  private readonly conditionalBaseFormulas: readonly ConditionalBaseFormula[]
+  private readonly baseModifiers: readonly BaseModifierFormula[]
+  private readonly statValueModifiers: readonly StatValueModifierFormula[]
+  private readonly referencedStats: readonly { key: string; id: string }[]
 
   private constructor(
     parent: CharacterStat,
-    str: string,
-    conditionValues: CharacterStatFormulaConditionalItem[]
+    formula: string,
+    conditionalFormulas: readonly ConditionalFormulaInput[]
   ) {
     this._parent = parent
-    this._referencedStatKeys = new Set(str.match(/\$[\w$]+/g))
-    this.formula = str
-    this.conditionValues = conditionValues
+    this.baseFormula = createBaseFormula(formula)
+
+    const conditionalBases: ConditionalBaseFormula[] = []
+    const baseModifiers: BaseModifierFormula[] = []
+    const statValueModifiers: StatValueModifierFormula[] = []
+    const referencedStatKeys = new Set(formula.match(/\$[\w$]+/g))
+    for (const input of conditionalFormulas) {
+      let replacesBase = false
+      let calcType: BaseModifierFormula['calcType'] = 'add'
+      let target: StatValuePart | undefined
+      let title: string | null = null
+      const options = input.options.matchAll(/(?:^|,)\s*(?:"([^"]*)"(?=\s*(?:,|$))|([^,]*))/g)
+      for (const [, caption, token] of options) {
+        if (caption !== undefined) {
+          title ??= caption
+          continue
+        }
+
+        const option = token.trim()
+        if (option === '#base') {
+          replacesBase = true
+        } else if (option === '#mul') {
+          calcType = 'mul'
+        } else {
+          target ??= STAT_VALUE_PARTS.get(option)
+        }
+      }
+
+      const condition = input.condition === '#' ? null : input.condition
+      const description = { condition, title }
+      if (replacesBase) {
+        conditionalBases.push({ ...description, ...createBaseFormula(input.formula) })
+      } else if (target) {
+        statValueModifiers.push({ ...description, target, formula: input.formula })
+      } else {
+        baseModifiers.push({ ...description, calcType, formula: input.formula })
+      }
+      input.formula.match(/\$[\w$]+/g)?.forEach(key => referencedStatKeys.add(key))
+    }
+
+    this.conditionalBaseFormulas = conditionalBases
+    this.baseModifiers = baseModifiers
+    this.statValueModifiers = statValueModifiers
+    this.referencedStats = Array.from(referencedStatKeys, key => ({ key, id: key.slice(1) }))
   }
 
-  static create(parent: CharacterStat, str: string): CharacterStatFormula {
-    return markRaw(new CharacterStatFormula(parent, str, markRaw([])))
-  }
-
-  get belongCharacterStat() {
-    return this._parent
-  }
-
-  appendConditionValue(conditional: string, formula: string, options: string) {
-    const optionList = splitComma(options)
-    const item = CharacterStatFormulaConditionalItem.create(conditional, formula, optionList)
-    this.conditionValues.push(item)
-    formula.match(/\$[\w$]+/g)?.forEach(key => this._referencedStatKeys.add(key))
+  static create(
+    parent: CharacterStat,
+    formula: string,
+    conditionalFormulas: readonly ConditionalFormulaInput[]
+  ): CharacterStatFormula {
+    return markRaw(new CharacterStatFormula(parent, formula, conditionalFormulas))
   }
 
   /**
    * @param pureStats - pure stats. All stat ID of stat must be unique
    */
   calc(pureStats: StatRecorded[], vars: CharacterStatResultVars): CharacterStatFormulaResult {
-    const { allCharacterStatMap } = vars
-
-    const getStatByType = (type: StatTypes): StatRecorded | null => {
-      return vars.pureStatsByBaseId.get(this.belongCharacterStat.link)?.[type]?.clone() ?? null
-    }
-    let cstat = getStatByType(StatTypes.Constant),
-      mstat = getStatByType(StatTypes.Multiplier),
-      tstat = getStatByType(StatTypes.Total)
+    const linkedStats = vars.pureStatsByBaseId.get(this._parent.linkedStatBaseId)
+    let cstat = linkedStats?.[StatTypes.Constant]?.clone() ?? null,
+      mstat = linkedStats?.[StatTypes.Multiplier]?.clone() ?? null,
+      tstat = linkedStats?.[StatTypes.Total]?.clone() ?? null
 
     // `sub-weapon-atk` will ignore `weapon_atk` provided by active skill
-    if (this.belongCharacterStat.id === 'sub_weapon_atk') {
+    if (this._parent.id === 'sub_weapon_atk') {
       const filter = (src: StatValueSource) =>
         src.type !== StatValueSourceTypes.Skill ||
         (src.src as SkillBranch).name === SkillBranchNames.Passive
@@ -416,7 +476,7 @@ class CharacterStatFormula {
     }
 
     const getOriginalResult = (id: string) => {
-      return allCharacterStatMap[id]?.result(pureStats, vars) ?? null
+      return vars.characterStatsById.get(id)?.result(pureStats, vars) ?? null
     }
 
     const getOriginalResultValue = (id: string) => {
@@ -440,10 +500,11 @@ class CharacterStatFormula {
       return stat?.filterSource(filter).value ?? 0
     }
 
-    let cvalue = cstat ? cstat.value : 0,
-      mvalue = mstat ? mstat.value : 0,
-      tvalue = tstat ? tstat.value : 0
-
+    const statValues = {
+      constant: cstat?.value ?? 0,
+      multiplier: mstat?.value ?? 0,
+      total: tstat?.value ?? 0,
+    }
     let isDefaultFormula = true
 
     const statPartsDetail: StatPartsDetail = {
@@ -454,9 +515,7 @@ class CharacterStatFormula {
         base: [],
       },
       initValue: {
-        constant: cvalue,
-        multiplier: mvalue,
-        total: tvalue,
+        ...statValues,
         base: 0,
       },
       statRecordeds: {
@@ -466,12 +525,7 @@ class CharacterStatFormula {
       },
     }
 
-    const statValueVars = {
-      cvalue: 0,
-      tvalue: 0,
-      mvalue: 0,
-    }
-    const handlerVars = {
+    const handlerVars: Record<string, unknown> = {
       ...vars.value,
       ...vars.methods,
 
@@ -504,20 +558,19 @@ class CharacterStatFormula {
       })
     }
 
-    ;(['cvalue', 'mvalue', 'tvalue'] as const).forEach(key => {
-      appendGetter('#' + key, () => {
+    STAT_VALUE_PARTS.forEach((part, key) => {
+      appendGetter(key, () => {
         isDefaultFormula = false
-        return statValueVars[key]
+        return statValues[part]
       })
     })
-    this._referencedStatKeys.forEach(key => {
-      const originalKey = key.slice(1)
-      if (!(originalKey in allCharacterStatMap)) {
+    this.referencedStats.forEach(({ key, id }) => {
+      if (!vars.characterStatsById.has(id)) {
         return
       }
 
       appendGetter(key, () => {
-        if (originalKey === this._parent.id) {
+        if (id === this._parent.id) {
           CommonLogger.warn('CharacterStatFormula.calc', 'Infinite loop detected.')
           return 0
         }
@@ -525,7 +578,7 @@ class CharacterStatFormula {
         if (src[key] !== undefined) {
           return src[key]
         }
-        const originalRes = getOriginalResult(originalKey)
+        const originalRes = getOriginalResult(id)
         let res = originalRes?.value ?? 0
         res = typeof res === 'string' ? parseFloat(res) : res
         res = calcResultToInt(res)
@@ -533,140 +586,72 @@ class CharacterStatFormula {
         return res
       })
     })
-    const formulaHandler = (formulaStr: string, { ignoreStatValue = false } = {}) => {
-      if (ignoreStatValue) {
-        statValueVars.cvalue = 0
-        statValueVars.mvalue = 0
-        statValueVars.tvalue = 0
-      } else {
-        statValueVars.cvalue = cvalue
-        statValueVars.mvalue = mvalue
-        statValueVars.tvalue = tvalue
+
+    const formulaHandler = (formula: string): number =>
+      (computeFormula(formula, handlerVars) ?? 0) as number
+    const conditionalHandlerVars = { ...vars.conditional }
+    const matchesCondition = (item: CharacterStatResultConditionBase): boolean =>
+      item.condition === null ||
+      Boolean(computeFormula(item.condition, conditionalHandlerVars, true))
+
+    for (const item of this.statValueModifiers) {
+      if (!matchesCondition(item)) {
+        continue
       }
-      return (computeFormula(formulaStr, handlerVars) ?? 0) as number
+
+      const { condition, title, target } = item
+      const value = formulaHandler(item.formula)
+      statValues[target] += value
+      statPartsDetail.additionalValues[target].push({ condition, title, value })
     }
 
-    const conditionalHandlerVars = {
-      ...vars.conditional,
-    }
-
-    const conditions: CharacterStatFormulaResultConditionalBase[] = this.conditionValues
-      .map(item => {
-        let statBasePart: string | null = null,
-          result = true,
-          isMul = false,
-          isBase = false
-
-        if (item.conditional !== '#') {
-          result = computeFormula(item.conditional, conditionalHandlerVars, true) as boolean
-        }
-        item.options.forEach(option => {
-          const match = option.match(/#([cmt]value)/)
-          if (match) {
-            if (statBasePart === null) {
-              statBasePart = match[1]
-            }
-          } else if (option === '#base') {
-            isBase = true
-          } else if (option === '#mul') {
-            isMul = true
-          }
-        })
-        return {
-          conditional: item.conditional,
-          formula: item.formula,
-          options: item.options,
-          result,
-          statBasePart,
-          isMul,
-          isBase,
-        }
-      })
-      .filter(item => item.result)
-
-    // #base不能和#[cmt]value共存，同時存在時，#base優先級高於#[cmt]value
-    conditions
-      .filter(item => item.statBasePart !== null && !item.isBase)
-      .forEach(item => {
-        const part = item.statBasePart
-        const value = formulaHandler(item.formula)
-        const data: StatPartsDetailAdditionalValueItem = {
-          conditional: item.conditional,
-          options: item.options,
-          value: value,
-        }
-        switch (part) {
-          case 'cvalue':
-            cvalue += value
-            statPartsDetail.additionalValues.constant.push(data)
-            break
-          case 'mvalue':
-            mvalue += value
-            statPartsDetail.additionalValues.multiplier.push(data)
-            break
-          case 'tvalue':
-            tvalue += value
-            statPartsDetail.additionalValues.total.push(data)
-            break
-        }
-      })
-
-    const conditionalBase = conditions.find(item => item.isBase) || null
-
-    const extraValues = conditions
-      .filter(item => !item.isBase)
-      .filter(item => item.statBasePart === null)
-      .map(item => {
-        const value = formulaHandler(item.formula)
-        statPartsDetail.additionalValues.base.push({
-          conditional: item.conditional,
-          options: item.options,
-          isMul: item.isMul,
-          value: value,
-        })
-        return {
-          isMul: item.isMul,
-          value: value,
-        }
-      })
-
+    const conditionalBase = this.conditionalBaseFormulas.find(matchesCondition) ?? null
+    const baseFormula = conditionalBase ?? this.baseFormula
     const addValues: number[] = []
-    const mulValues: number[] = []
-    extraValues.forEach(item => (item.isMul ? mulValues : addValues).push(item.value))
+    let baseMultiplier = 1
+    for (const item of this.baseModifiers) {
+      if (!matchesCondition(item)) {
+        continue
+      }
 
-    let res = 0,
-      basev = 0,
-      initBasev = 0
-
-    const formula = conditionalBase ? conditionalBase.formula : this.formula
-
-    // formula是"0"的話，計算結果無條件為0。
-    if (formula !== '0') {
-      const sum = (ary: number[]) => ary.reduce((cur, value) => cur + value, 0)
-      const mul = (ary: number[]) => ary.reduce((cur, value) => cur * value, 1)
-
-      if (formula && formula.includes('#base')) {
-        basev = sum(addValues) * mul(mulValues)
-        res = formulaHandler(this.formula.replace('#base', basev.toString()))
+      const { condition, title } = item
+      const isMul = item.calcType === 'mul'
+      const value = formulaHandler(item.formula)
+      if (isMul) {
+        baseMultiplier *= value
       } else {
-        initBasev = formula ? formulaHandler(formula) : 0
-        basev = sum([initBasev, ...addValues]) * mul(mulValues)
+        addValues.push(value)
+      }
+      statPartsDetail.additionalValues.base.push({ condition, title, isMul, value })
+    }
+
+    let res = 0
+    let basev = 0
+    if (baseFormula.kind !== 'zero') {
+      const initBasev =
+        baseFormula.kind === 'standard' && baseFormula.formula
+          ? formulaHandler(baseFormula.formula)
+          : 0
+      statPartsDetail.initValue.base = initBasev
+      basev = [initBasev, ...addValues].reduce((sum, value) => sum + value, 0) * baseMultiplier
+
+      if (baseFormula.kind === 'usesBase') {
+        handlerVars['#base'] = basev
+        res = formulaHandler(baseFormula.formula)
+      } else {
+        const { constant, multiplier, total } = statValues
         res = isDefaultFormula
-          ? (((basev * (100 + mvalue)) / 100 + cvalue) * (100 + tvalue)) / 100
+          ? (((basev * (100 + multiplier)) / 100 + constant) * (100 + total)) / 100
           : basev
       }
     }
-
-    statPartsDetail.initValue['base'] = initBasev
 
     return {
       value: res,
       valueInt: calcResultToInt(res),
       statValueParts: {
         base: basev,
-        constant: cvalue,
-        multiplier: mvalue,
-        total: tvalue,
+        ...statValues,
       },
       isDefaultFormula,
       statPartsDetail,
@@ -675,30 +660,5 @@ class CharacterStatFormula {
   }
 }
 
-class CharacterStatFormulaConditionalItem {
-  readonly conditional: string
-  readonly formula: string
-  readonly options: string[]
-
-  private constructor(conditional: string, formula: string, options: string[]) {
-    this.conditional = conditional
-    this.formula = formula
-    this.options = options
-  }
-
-  static create(
-    conditional: string,
-    formula: string,
-    options: string[]
-  ): CharacterStatFormulaConditionalItem {
-    return markRaw(new CharacterStatFormulaConditionalItem(conditional, formula, options))
-  }
-}
-
-export { CharacterStatCategory, CharacterStat, CharacterStatFormula }
-export type {
-  CharacterStatResult,
-  CharacterStatResultConditionBase,
-  CharacterStatFormulaResultConditionalBase,
-  StatPartsDetailAdditionalValueItem,
-}
+export { CharacterStatCategory, CharacterStat }
+export type { CharacterStatOptions, CharacterStatResult, CharacterStatResultConditionBase }

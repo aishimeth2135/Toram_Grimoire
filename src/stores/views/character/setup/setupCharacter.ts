@@ -120,15 +120,15 @@ export function prepareSetupCharacter() {
           return fallbackResults.categoryResults.value
         }
 
-        const categoryList = Grimoire.Character.characterStatCategoryList
+        const { characterStatCategoryList, characterStatsById } = Grimoire.Character
         const pureStats = characterPureStats.value
         const vars = CharacterStat.prepareCalcResultVars(
           characterStatsBaseVars.value,
-          categoryList,
+          characterStatsById,
           pureStats
         )
 
-        return categoryList
+        return characterStatCategoryList
           .map(category => {
             return {
               name: category.name,

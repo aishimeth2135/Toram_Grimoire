@@ -61,19 +61,22 @@
           <CharacterStatDetailEquipments
             :equipment-texts="showStatDetailDatas.conditionalBase.title.equipments"
           />
+          <span v-if="showStatDetailDatas.conditionalBase.title.caption" class="ml-2">
+            {{ showStatDetailDatas.conditionalBase.title.caption }}
+          </span>
         </span>
       </div>
       <div class="max-w-full space-y-2 overflow-x-auto p-3 text-sm">
         <div v-for="data in showStatDetailDatas.datas" :key="data.id">
-          <div class="text-primary-70 flex items-center">
-            <cy-icon icon="mdi:label-outline" class="text-primary-20 mr-2" />
+          <div class="text-primary-70 mr-2 flex items-center gap-2">
+            <cy-icon icon="mdi:label-outline" class="text-primary-20" />
             {{ data.title.text }}
-            <span v-if="data.title.value !== null" class="text-primary-50 ml-2">
+            <span v-if="data.title.value !== null" class="text-primary-50">
               {{ data.title.value }}
             </span>
           </div>
-          <div v-if="data.lines.length !== 0" class="mt-1.5 space-y-0.5 pb-1 pl-2">
-            <div v-for="line in data.lines" :key="'line-' + line.iid" class="gap-icon-tight flex">
+          <div v-if="data.lines.length !== 0" class="mt-1.5 space-y-0.5 pb-1 pl-1">
+            <div v-for="line in data.lines" :key="'line-' + line.iid" class="flex gap-2">
               <cy-icon icon="ic-round-add" small class="icon-first-line" />
               <div class="flex flex-wrap items-center">
                 <template v-if="typeof line.title === 'string'">
@@ -89,10 +92,8 @@
                     class="mr-2"
                   />
                   <div class="flex items-center">
-                    <span v-if="line.title.captions.length > 0" class="mr-2 space-x-1">
-                      <span v-for="caption in line.title.captions" :key="caption.id">
-                        {{ caption.text }}
-                      </span>
+                    <span v-if="line.title.caption" class="mr-2">
+                      {{ line.title.caption }}
                     </span>
                     <span class="text-primary-50">{{ line.value }}</span>
                   </div>
@@ -142,7 +143,7 @@ const detailVisible = ref(false)
 
 interface DetailLineTitle {
   equipments: TextWithId[]
-  captions: TextWithId[]
+  caption: string | null
 }
 interface DetailLine {
   iid: number
@@ -150,26 +151,13 @@ interface DetailLine {
   value: string | null
 }
 
-const handleConditional = (conditionBase: CharacterStatResultConditionBase) => {
-  const captions: TextWithId[] = []
-
-  conditionBase.options.forEach(opt => {
-    const match = opt.match(/^"([^"]+)"$/)
-    if (match) {
-      captions.push({
-        id: captions.length,
-        text: match[1],
-      })
-    }
-  })
-
-  let str = conditionBase.conditional
+const handleConditional = (conditionBase: CharacterStatResultConditionBase): DetailLineTitle => {
+  const { condition, title: caption } = conditionBase
   let strs: string[] = []
-  if (str === '#') {
-    strs =
-      captions.length === 0 ? [t('character-simulator.character-stat-detail.additional-value')] : []
+  if (condition === null) {
+    strs = caption ? [] : [t('character-simulator.character-stat-detail.additional-value')]
   } else {
-    str = str
+    const str = condition
       .replace(/\s+/g, '')
       .replace(/(?:&&|\|\|)#[a-zA-Z0-9._]+/g, '')
       .replace(/#[a-zA-Z0-9._]+(?:&&|\|\|)/g, '')
@@ -190,8 +178,8 @@ const handleConditional = (conditionBase: CharacterStatResultConditionBase) => {
 
   return {
     equipments,
-    captions,
-  } as DetailLineTitle
+    caption,
+  }
 }
 
 const showStatDetailDatas = computed(() => {

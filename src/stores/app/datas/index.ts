@@ -65,10 +65,13 @@ export const useDatasStore = defineStore('app-datas', () => {
       prepareError?: unknown
     }
 
-    // Skill, crystal, and consumable models resolve computed Stat definitions when initialized.
+    // These datasets resolve Stat definitions during initialization.
     const orderedIds = ids.some(
       id =>
-        id === DataStoreIds.Skill || id === DataStoreIds.Crystals || id === DataStoreIds.Consumables
+        id === DataStoreIds.Skill ||
+        id === DataStoreIds.Crystals ||
+        id === DataStoreIds.Consumables ||
+        id === DataStoreIds.CharacterStats
     )
       ? [DataStoreIds.Stats, ...ids.filter(id => id !== DataStoreIds.Stats)]
       : ids
@@ -158,7 +161,11 @@ export const useDatasStore = defineStore('app-datas', () => {
         if (task.prepareFailed) {
           throw task.prepareError
         }
-        if (task.id === DataStoreIds.Skill || task.id === DataStoreIds.Crystals) {
+        if (
+          task.id === DataStoreIds.Skill ||
+          task.id === DataStoreIds.Crystals ||
+          task.id === DataStoreIds.CharacterStats
+        ) {
           await tasks[0].promise
         }
         if (task.id === DataStoreIds.Registlet) {
