@@ -1,17 +1,21 @@
 <template>
-  <CardRow class="px-1 pb-2 pt-2.5">
+  <CardRow class="px-1 pt-2.5 pb-2">
     <div class="flex h-full items-start">
-      <div class="shrink-0 self-stretch pl-2 pr-3">
+      <div class="shrink-0 self-stretch pr-3 pl-2">
         <div
           class="hover:border-primary-40 relative flex cursor-pointer rounded-full border-2 bg-white p-1.5 duration-150"
           :class="invalid ? 'border-gray-20' : enabled ? 'border-primary-50' : 'border-primary-20'"
           @click="enabled = !enabled"
         >
-          <cy-icon v-if="enabled" class="absolute -top-1.5 -left-1.5" icon="lucide:circle-check" />
+          <cy-icon
+            v-if="enabled"
+            class="text-primary-50 absolute -top-1.5 -left-1.5 rounded-full bg-white"
+            icon="lucide:circle-check"
+          />
           <cy-icon :icon="skillIconPath" width="1.5rem" />
         </div>
       </div>
-      <div class="grow pr-3 pt-1" :class="{ 'opacity-50': !enabled }">
+      <div class="grow pt-1 pr-3" :class="{ 'opacity-50': !enabled }">
         <div>
           <div class="flex items-center">
             <div class="flex cursor-pointer items-center" @click="enabled = !enabled">
@@ -41,7 +45,7 @@
           </div>
         </div>
         <div v-if="!invalid">
-          <div v-if="isMutipleItem" class="pb-1.5 pt-1">
+          <div v-if="isMutipleItem" class="pt-1 pb-1.5">
             <div v-for="result in skillResultsState.results" :key="result.container.instanceId">
               <CharacterSkillResultItem :result="result" />
             </div>

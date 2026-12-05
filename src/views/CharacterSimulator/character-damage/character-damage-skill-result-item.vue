@@ -26,7 +26,7 @@
     <div
       v-for="bonus in damageSourceBonuses"
       :key="bonus.id"
-      class="text-primary-50 flex items-center gap-2 pt-1 pl-5.5 text-sm"
+      class="text-primary-50 flex items-center gap-2 pt-1 pl-5 text-sm"
     >
       <cy-icon icon="lucide:crosshair" />
       <span class="text-primary-50">

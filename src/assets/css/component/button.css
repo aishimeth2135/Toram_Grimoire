@@ -124,7 +124,7 @@
   transition-duration: 200ms;
   border-radius: calc(infinity * 1px);
 
-  &:focus:not(:active) {
+  &:focus-visible {
     background-color: --alpha(var(--color-primary-30) / 20%);
   }
 }
@@ -236,13 +236,8 @@
 .cy-button-toggle {
   transition-duration: 200ms;
   border-radius: calc(infinity * 1px);
-  --button-icon-size: 2rem;
 
-  &:focus:not(:active) {
+  &:focus-visible {
     background-color: --alpha(var(--color-primary-30) / 20%);
-  }
-
-  & > .cy-button-toggle-icon {
-    margin-block: --spacing(-3);
   }
 }

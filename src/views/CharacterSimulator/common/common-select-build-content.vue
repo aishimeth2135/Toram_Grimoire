@@ -19,7 +19,7 @@ const { t } = useI18n()
   <div class="bg-blue-5/30 flex flex-wrap items-center px-4 py-3">
     <cy-button-action
       :disabled="currentBuild === selectedBuild"
-      icon="lucide:locate-fixed"
+      icon="lucide:navigation"
       class="mr-4"
       @click="emit('select-build')"
     >
