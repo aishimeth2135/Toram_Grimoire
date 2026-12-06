@@ -4,7 +4,7 @@ import QuestSystem from '@/lib/Quest'
 import { MainQuestChapter, MainQuestSection } from '@/lib/Quest/Quest'
 import { QuestItemType } from '@/lib/Quest/Quest'
 
-import { type CsvData } from './DownloadDatas'
+import type { CsvData } from './CsvData'
 import { getCsvDataRowGetterHelper } from './utils'
 
 export function LoadQuests(questSystem: QuestSystem, datas: CsvData) {

@@ -1,3 +1,6 @@
+csv:
+  url-placeholder: https://example.com/book.csv
+  load-failed: 無法讀取 CSV。請確認網址有效且來源允許本網站讀取。
 page-sections:
   detail:
     latest-update: 最後更新

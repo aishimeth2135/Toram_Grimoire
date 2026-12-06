@@ -16,7 +16,7 @@ import {
 } from '@/lib/Registlet/RegistletItem'
 import { Skill } from '@/lib/Skill/Skill'
 
-import type { CsvData } from './DownloadDatas'
+import type { CsvData } from './CsvData'
 import { getCsvDataRowGetterHelper, parseStatValueDataRaw } from './utils'
 
 export function LoadRegistlet(root: RegistletSystem, csvData: CsvData) {

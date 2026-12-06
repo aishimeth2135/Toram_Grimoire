@@ -1,12 +1,11 @@
 <template>
   <div>
-    <Render />
+    <component :is="sectionComponent" :section="section" />
   </div>
 </template>
 
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { h } from 'vue'
 
 import BookPageSectionContent from './book-page-section-content.vue'
 import BookPageSectionDetail from './book-page-section-detail.vue'
@@ -33,8 +32,4 @@ const sectionComponent = computed(() => {
   }
   return null
 })
-
-const Render = () => {
-  return h(sectionComponent, { section: props.section })
-}
 </script>

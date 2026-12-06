@@ -2,7 +2,7 @@ import { useLocaleStore } from '@/stores/app/locale'
 
 import { createCdnDataset } from '@/shared/services/CdnDataset'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import {
   getSkillDatasetLocales,
   parseStandaloneSkillManifest,

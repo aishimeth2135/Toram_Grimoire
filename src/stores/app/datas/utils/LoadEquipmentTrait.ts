@@ -6,7 +6,7 @@ import type EquipmentTraitSystem from '@/lib/EquipmentTrait'
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 import { EquipmentTraitCategory } from '@/lib/EquipmentTrait/EquipmentTrait'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper, parseStatValueDataRaw } from './utils'
 
 export function LoadEquipmentTraits(root: EquipmentTraitSystem, datas: LocaleCsvDatas): void {

@@ -7,7 +7,7 @@ import ItemsSystem from '@/lib/Items'
 import { BagEquipment, BagItemRecipeMaterial } from '@/lib/Items/BagItem'
 import type { BagItemExtra, BagItemObtain, BagItemRecipe } from '@/lib/Items/BagItem'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper, parseStatValueData } from './utils'
 
 export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas, strict = false): void {

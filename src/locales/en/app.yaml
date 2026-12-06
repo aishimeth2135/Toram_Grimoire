@@ -75,14 +75,6 @@ settings:
     caption: Setting for secondary language. If the translation for the primary language is unfinished, it will show the secondary language.
     tips-1: After changing the language, the page needs to be refresh for the change to take effect.
     tips-2: If the language is still not finished translating, it will then show the original data (which usually is in Traditional Chinese).
-  clear-spreadsheets-caches:
-    title: Clear cache
-    caption: Grimoire takes time to load data from the database. To improve experience, it use cache to store data locally, achieving almost zero loading time. However, there are cases where new data is updated on the database, while the browser is still using old data, which may cause the program to not work correctly. If that happens, click the button below to clear cache and update the newest data.
-    tips-1: Under normal circumstances, there is no need to use this function in particular. This feature is only necessary when older database data would prevent the program from functioning properly.
-    tips-2: After cache is cleared, data needs to be downloaded again the next time you enter the page. This may take a while, so please be patient.
-    tips-3: After clearing cache, please refresh the page.
-    button-text: Clear cache
-    success-tips: Cache cleared. Data will be re-downloaded the next time you enter the page.
   storage-backup:
     title: Backup
     caption: Grimoire uses function of the browser to store data locally, so user data may be lost due to factors such as clearing browsing data or changing the device. You can however extract your data to a backup file and load it later when needed. You can also load other people's backup files, or load your backup files in multiple browsers.

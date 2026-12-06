@@ -4,7 +4,7 @@ import { CommonLogger } from '@/shared/services/Logger'
 import GlossarySystem from '@/lib/Glossary'
 import { GlossaryTag, GlossaryTagRow } from '@/lib/Glossary/GlossaryTag'
 
-import { type LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper } from './utils'
 
 export function LoadGlossaryTag(root: GlossarySystem, datas: LocaleCsvDatas) {

@@ -7,7 +7,7 @@ import {
   positiveInt,
 } from '@/shared/services/CdnDatasetCsv'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { validateSkillLayout } from './SkillDatasetLayout'
 
 export { parseCdnCsv as parseSkillCsv } from '@/shared/services/CdnDatasetCsv'

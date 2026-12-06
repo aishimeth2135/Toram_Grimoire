@@ -93,20 +93,6 @@
           </AppSettingsRow>
         </template>
       </AppSettingsRow>
-      <AppSettingsRow :title="t('app.settings.clear-spreadsheets-caches.title')">
-        <template #caption>
-          {{ t('app.settings.clear-spreadsheets-caches.caption') }}
-        </template>
-        <template #caption-sub>
-          <AppSettingsWarningText :text="t('app.settings.clear-spreadsheets-caches.tips-1')" />
-          <AppSettingsWarningText :text="t('app.settings.clear-spreadsheets-caches.tips-2')" />
-        </template>
-        <template #actions>
-          <cy-button-action icon="lucide:trash" @click="clearSpreadsheetsCaches">
-            {{ t('app.settings.clear-spreadsheets-caches.button-text') }}
-          </cy-button-action>
-        </template>
-      </AppSettingsRow>
       <AppSettingsRow :title="t('app.settings.storage-backup.title')">
         <template #caption>
           {{ t('app.settings.storage-backup.caption') }}
@@ -206,12 +192,6 @@ const swUpdate = async () => {
   loading.show()
   await nextTick()
   mainStore.serviceWorker.update?.(true)
-}
-
-const clearSpreadsheetsCaches = () => {
-  caches
-    .delete('google-spreadsheets-csv-files')
-    .then(res => res && notify(t('app.settings.clear-spreadsheets-caches.success-tips')))
 }
 
 const getStorageBackupFileName = (): string => {

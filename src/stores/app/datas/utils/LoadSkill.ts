@@ -14,7 +14,7 @@ import {
 import type { SkillEffectBase } from '@/lib/Skill/Skill'
 import { SkillBranchNames } from '@/lib/Skill/Skill'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper } from './utils'
 
 export function LoadSkill(skillSystem: SkillSystem, datas: LocaleCsvDatas) {

@@ -3,7 +3,7 @@ import { useLocaleStore } from '@/stores/app/locale'
 import { createCdnDataset } from '@/shared/services/CdnDataset'
 import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 
 const header = [
   '名稱',

@@ -4,7 +4,7 @@ import { AppStorageService } from '@/shared/services/AppStorageService'
 import { createCdnDataset } from '@/shared/services/CdnDataset'
 import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 
 const baseHeader = [
   '',

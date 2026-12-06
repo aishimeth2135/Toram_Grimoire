@@ -1,4 +1,4 @@
-import type { CsvData, LocaleCsvDatas } from '@/stores/app/datas/utils/DownloadDatas'
+import type { CsvData, LocaleCsvDatas } from '@/stores/app/datas/utils/CsvData'
 
 import { toIndex } from '../utils/number'
 

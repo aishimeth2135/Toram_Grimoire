@@ -1,3 +1,6 @@
+csv:
+  url-placeholder: https://example.com/book.csv
+  load-failed: Could not load the CSV. Check the URL and whether its host allows this site to read it.
 page-sections:
   detail:
     latest-update: Last updated

@@ -3,7 +3,7 @@ import { isNumberString } from '@/shared/utils/string'
 import type CharacterSystem from '@/lib/Character'
 import type { CharacterStatCategory, CharacterStatOptions } from '@/lib/Character/Character'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper } from './utils'
 
 export function LoadCharacterStats(characterSystem: CharacterSystem, datas: LocaleCsvDatas) {

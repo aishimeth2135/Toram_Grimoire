@@ -4,7 +4,7 @@ import { toInt } from '@/shared/utils/number'
 
 import CharacterSystem from '@/lib/Character'
 
-import type { LocaleCsvDatas } from './DownloadDatas'
+import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper } from './utils'
 
 export function LoadStats(characterSystem: CharacterSystem, datas: LocaleCsvDatas) {
