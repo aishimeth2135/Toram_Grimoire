@@ -1,12 +1,15 @@
-import { DataPathIds } from '@/shared/services/DataPath'
+import { useLocaleStore } from '@/stores/app/locale'
+
 import { InitEquipmentIcons } from '@/shared/services/Images'
 
 import CharacterSystem from '@/lib/Character'
 
 import { DatasStoreBase } from '../DatasStoreBase'
-import { DownloadDatasWithLocale } from '../utils/DownloadDatas'
+import {
+  downloadCharacterStatDataset,
+  loadCharacterStatCatalog,
+} from '../utils/DownloadCharacterStatDataset'
 import { downloadStatDataset } from '../utils/DownloadSkillDataset'
-import { LoadCharacterStats } from '../utils/LoadCharacterStat'
 import { LoadStats } from '../utils/LoadStats'
 
 const initCharacterInstance = () => {
@@ -27,8 +30,9 @@ export async function prepareStats(): Promise<() => Promise<void>> {
 
 export async function prepareCharacterStats(): Promise<() => Promise<void>> {
   const characterSystem = initCharacterInstance()
-  const [characterStatsData] = await DownloadDatasWithLocale(DataPathIds.CharacterStats)
+  const { primaryLocale, fallbackLocale } = useLocaleStore()
+  const catalog = await downloadCharacterStatDataset()
   return async () => {
-    LoadCharacterStats(characterSystem, characterStatsData)
+    loadCharacterStatCatalog(characterSystem, catalog, primaryLocale, fallbackLocale)
   }
 }

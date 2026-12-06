@@ -79,6 +79,7 @@ interface ConditionalFormulaInput {
   condition: string
   formula: string
   options: string
+  title?: string | null
 }
 
 interface BaseFormula {
@@ -403,7 +404,7 @@ class CharacterStatFormula {
       let replacesBase = false
       let calcType: BaseModifierFormula['calcType'] = 'add'
       let target: StatValuePart | undefined
-      let title: string | null = null
+      let title = input.title ?? null
       const options = input.options.matchAll(/(?:^|,)\s*(?:"([^"]*)"(?=\s*(?:,|$))|([^,]*))/g)
       for (const [, caption, token] of options) {
         if (caption !== undefined) {
@@ -538,7 +539,7 @@ class CharacterStatFormula {
         value = Math.abs(value)
         let rate = 1,
           res = neg ? 100 : 0
-        while (value !== 0) {
+        while (value !== 0 && (neg ? Number.isFinite(res) : Number.isFinite(rate))) {
           const fixedValue = Math.min(value, 50)
           res = neg ? (res * (100 + fixedValue)) / 100 : res + fixedValue / rate
           value -= fixedValue
