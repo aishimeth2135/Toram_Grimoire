@@ -10,14 +10,14 @@
         {{ t('enchant-simulator.step.select-multiple-stat-items') }}
       </div>
     </template>
-    <div v-for="category in validCategorys" :key="category.origin.title" class="relative mb-2 p-1">
+    <div v-for="category in validCategorys" :key="category.origin.id" class="relative mb-2 p-1">
       <div
         v-if="category.origin.weaponOnly && !isWeapon"
         class="z-1 absolute left-0 top-0 size-full cursor-not-allowed bg-white opacity-50"
       />
       <div class="gap-icon text-fuchsia-60 inline-flex w-full items-center text-sm">
         <cy-icon small class="text-primary-30" />
-        {{ category.origin.title }}
+        {{ t(`enchant-simulator.category.${category.origin.id}`) }}
       </div>
       <div>
         <cy-button-check

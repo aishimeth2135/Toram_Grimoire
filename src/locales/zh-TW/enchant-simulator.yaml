@@ -44,6 +44,18 @@ step:
   step-type-each-title: 分次附、每次附
 select-item:
   show-negative-suggested-list: 顯示建議退潛
+category:
+  attributes: 強化能力數值
+  hp-mp: 強化HP、MP
+  attack: 強化攻擊力
+  defense: 強化防禦力
+  accuracy: 強化命中
+  dodge: 強化迴避
+  speed: 強化速度
+  critical: 強化暴擊
+  element: 強化屬性
+  special: 特殊強化
+  element-awakening: 屬性覺醒
 result:
   enchant-step-normal: 附
   enchant-step-each: 分次附、每次附{stat}、直到{target}

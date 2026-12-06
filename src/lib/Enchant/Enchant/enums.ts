@@ -1,9 +1,11 @@
-const EnchantItemConditions = {
-  MainWeapon: 'main-weapon',
-  BodyArmor: 'body-armor',
-  OriginalElement: 'original-element',
+const EnchantItemExtraOptions = {
+  None: 'none',
+  DoubleWeaponPotential: 'double-weapon-potential',
+  DoubleArmorPotential: 'double-armor-potential',
+  ElementAwakening: 'element-awakening',
 } as const
-type EnchantItemConditions = (typeof EnchantItemConditions)[keyof typeof EnchantItemConditions]
+type EnchantItemExtraOptions =
+  (typeof EnchantItemExtraOptions)[keyof typeof EnchantItemExtraOptions]
 
 const EnchantEquipmentTypes = {
   MainWeapon: 'main-weapon',
@@ -17,4 +19,4 @@ const EnchantStepTypes = {
 } as const
 type EnchantStepTypes = (typeof EnchantStepTypes)[keyof typeof EnchantStepTypes]
 
-export { EnchantItemConditions, EnchantEquipmentTypes, EnchantStepTypes }
+export { EnchantItemExtraOptions, EnchantEquipmentTypes, EnchantStepTypes }

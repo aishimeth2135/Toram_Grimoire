@@ -1,231 +1,144 @@
 import { markRaw } from 'vue'
 
-import Grimoire from '@/shared/Grimoire'
-import { computeFormula } from '@/shared/utils/data'
-
-import { StatBase } from '@/lib/Character/Stat'
-import { type StatNormalTypes, StatTypes } from '@/lib/Character/Stat'
+import type CharacterSystem from '@/lib/Character'
+import type { StatBase, StatNormalTypes } from '@/lib/Character/Stat'
+import type { MaterialTypes } from '@/lib/Items/enums'
 
 import type { EnchantEquipment } from './EnchantBuild'
-import { EnchantEquipmentTypes, EnchantItemConditions } from './enums'
+import { EnchantEquipmentTypes, EnchantItemExtraOptions } from './enums'
 import { enchantStates } from './state'
 
-interface EnchantItemParams {
-  baseId: string
-  potential: [number, number]
-  limit: [EnchantItemOptionCommonValue, EnchantItemOptionCommonValue]
-  extraLimit: [[string | null, string | null], [string | null, string | null]]
-  unitValue: [[number, number], [number, number]]
-  materialPointType: MaterialPointTypeRange
-  materialPointValue: EnchantItemOptionCommonValue
-  potentialConvertThreshold: EnchantItemOptionCommonValue
+export interface EnchantCategoryDefinition {
+  readonly id: string
+  readonly weaponOnly?: boolean
+  readonly items: readonly EnchantItemDefinition[]
 }
 
-interface EnchantItemConditionalPropertiesParams {
-  potential: [number, number]
+interface EnchantItemDefinition {
+  readonly baseId: string
+  readonly materialPointType: MaterialTypes
+  readonly extraOption?: EnchantItemExtraOptions
+  readonly constant: EnchantStatDefinition
+  readonly multiplier?: EnchantStatDefinition
 }
 
-type EnchantItemOptionCommonValue = [number | null, number | null]
+interface EnchantStatDefinition {
+  readonly potential: number
+  readonly baseLimit?: number
+  readonly extraLimitDivisor?: number
+  readonly stopNegativeLimitGrowthAt200?: boolean
+  readonly unitValue?: number
+  readonly advancedUnitValue?: number
+  readonly materialPointValue?: number
+  readonly potentialConvertThreshold?: number
+}
 
-/**
- * Using the index to mapping material types.
- * 0: 金屬
- * 1: 獸品
- * 2: 木材
- * 3: 布料
- * 4: 藥品
- * 5: 魔素
- */
-type MaterialPointTypeRange = 0 | 1 | 2 | 3 | 4 | 5
-
-interface EnchantItemPropertyValue<T> {
-  readonly [StatTypes.Constant]: T
-  readonly [StatTypes.Multiplier]: T
+const defaultMaterialPointValues: Partial<Record<number, number>> = {
+  1: 5,
+  3: 16.5,
+  5: 25,
+  6: 33.5,
+  10: 50,
+  20: 100,
 }
 
 class EnchantCategory {
-  private _weaponOnly: boolean
-
-  readonly title: string
+  readonly id: string
+  readonly weaponOnly: boolean
   readonly items: EnchantItem[]
 
-  private constructor(title: string) {
-    this.title = title
-    this.items = []
-    this._weaponOnly = false
+  private constructor(
+    { id, weaponOnly = false, items }: EnchantCategoryDefinition,
+    character: CharacterSystem
+  ) {
+    this.id = id
+    this.weaponOnly = weaponOnly
+    this.items = items.map(definition => {
+      const statBase = character.findStatBase(definition.baseId)
+      if (!statBase) {
+        throw new Error(`Missing stat definition for enchant item "${definition.baseId}"`)
+      }
+      return EnchantItem.create(this, statBase, definition)
+    })
   }
 
-  static create(title: string): EnchantCategory {
-    return new EnchantCategory(title)
-  }
-
-  get weaponOnly(): boolean {
-    return this._weaponOnly
-  }
-
-  setWeaponOnly(): void {
-    this._weaponOnly = true
-  }
-
-  appendItem(params: EnchantItemParams): EnchantItem {
-    const newItem = EnchantItem.create(this, params)
-    this.items.push(newItem)
-    return newItem
+  static create(
+    definition: EnchantCategoryDefinition,
+    character: CharacterSystem
+  ): EnchantCategory {
+    return new EnchantCategory(definition, character)
   }
 }
 
 class EnchantItem {
-  private readonly _category: EnchantCategory
+  readonly belongCategory: EnchantCategory
   readonly statBase: StatBase
-  readonly conditionalProps: EnchantItemConditionalProperties[]
-  readonly potential: EnchantItemPropertyValue<number>
-  readonly limit: EnchantItemPropertyValue<{
-    base: number | null
-    negative: number | null
-  }>
-  readonly extraLimit: EnchantItemPropertyValue<{
-    base: string | null
-    negative: string | null
-  }>
-  readonly unitValue: EnchantItemPropertyValue<{
-    base: number
-    advanced: number
-  }>
-  readonly materialPointType: MaterialPointTypeRange
-  readonly materialPointValue: EnchantItemPropertyValue<number | null>
-  readonly potentialConvertThreshold: EnchantItemPropertyValue<number | null>
+  readonly materialPointType: MaterialTypes
+
+  private readonly definition: EnchantItemDefinition
 
   private constructor(
     category: EnchantCategory,
-    {
-      baseId,
-      potential,
-      limit,
-      extraLimit,
-      unitValue,
-      materialPointType,
-      materialPointValue,
-      potentialConvertThreshold,
-    }: EnchantItemParams
+    statBase: StatBase,
+    definition: EnchantItemDefinition
   ) {
-    this._category = category
-    this.statBase = Grimoire.Character.findStatBase(baseId)!
-    this.conditionalProps = []
-    this.potential = {
-      [StatTypes.Constant]: potential[0],
-      [StatTypes.Multiplier]: potential[1],
-    }
-    this.limit = {
-      [StatTypes.Constant]: {
-        base: limit[0][0],
-        negative: limit[0][1],
-      },
-      [StatTypes.Multiplier]: {
-        base: limit[1][0],
-        negative: limit[1][1],
-      },
-    }
-    this.extraLimit = {
-      [StatTypes.Constant]: {
-        base: extraLimit[0][0],
-        negative: extraLimit[0][1],
-      },
-      [StatTypes.Multiplier]: {
-        base: extraLimit[1][0],
-        negative: extraLimit[1][1],
-      },
-    }
-    this.unitValue = {
-      [StatTypes.Constant]: {
-        base: unitValue[0][0],
-        advanced: unitValue[0][1],
-      },
-      [StatTypes.Multiplier]: {
-        base: unitValue[1][0],
-        advanced: unitValue[1][1],
-      },
-    }
-    this.materialPointType = materialPointType
-    this.materialPointValue = {
-      [StatTypes.Constant]: materialPointValue[0],
-      [StatTypes.Multiplier]: materialPointValue[1],
-    }
-    this.potentialConvertThreshold = {
-      [StatTypes.Constant]: potentialConvertThreshold[0],
-      [StatTypes.Multiplier]: potentialConvertThreshold[1],
-    }
+    this.belongCategory = category
+    this.statBase = statBase
+    this.materialPointType = definition.materialPointType
+    this.definition = definition
   }
 
-  static create(category: EnchantCategory, params: EnchantItemParams): EnchantItem {
-    return markRaw(new EnchantItem(category, params))
-  }
-
-  get belongCategory() {
-    return this._category
-  }
-
-  appendConditionalProps(
-    condition: EnchantItemConditions,
-    params: EnchantItemConditionalPropertiesParams
-  ): void {
-    const newProp = EnchantItemConditionalProperties.create(condition, params)
-    this.conditionalProps.push(newProp)
-  }
-
-  checkConditionalProps(equipment: EnchantEquipment): EnchantItemConditionalProperties | null {
-    return (
-      this.conditionalProps.find(conditionProp => {
-        switch (conditionProp.condition) {
-          case EnchantItemConditions.MainWeapon:
-            return equipment.fieldType === EnchantEquipmentTypes.MainWeapon
-          case EnchantItemConditions.BodyArmor:
-            return equipment.fieldType === EnchantEquipmentTypes.BodyArmor
-          case EnchantItemConditions.OriginalElement:
-            return equipment.isOriginalElement
-        }
-      }) || null
-    )
+  static create(
+    category: EnchantCategory,
+    statBase: StatBase,
+    definition: EnchantItemDefinition
+  ): EnchantItem {
+    return markRaw(new EnchantItem(category, statBase, definition))
   }
 
   getPotential(type: StatNormalTypes, equipment: EnchantEquipment): number {
-    const cp = this.checkConditionalProps(equipment)
-    return cp ? cp.potential[type] : this.potential[type]
+    const stat = this.definition[type]
+    if (!stat) {
+      return 0
+    }
+
+    const { potential } = stat
+    switch (this.definition.extraOption ?? EnchantItemExtraOptions.None) {
+      case EnchantItemExtraOptions.DoubleWeaponPotential:
+        return equipment.fieldType === EnchantEquipmentTypes.MainWeapon ? potential * 2 : potential
+      case EnchantItemExtraOptions.DoubleArmorPotential:
+        return equipment.fieldType === EnchantEquipmentTypes.BodyArmor ? potential * 2 : potential
+      case EnchantItemExtraOptions.ElementAwakening:
+        return equipment.isOriginalElement ? 10 : potential
+      case EnchantItemExtraOptions.None:
+        return potential
+    }
   }
 
   getOriginalPotential(type: StatNormalTypes): number {
-    return this.potential[type]
+    return this.definition[type]?.potential ?? 0
   }
 
   getLimit(type: StatNormalTypes): { max: number; min: number } {
-    const originalLimit = this.limit[type]
+    const stat = this.definition[type]
+    const level = enchantStates.Character.level
+    const levelLimit = Math.floor(level / 10)
+    const baseLimit =
+      stat?.baseLimit ?? Math.min(this.getLimitFromPotentialCapacity(type), 20, levelLimit)
 
-    // const add = Math.max(Math.floor((enchantStates.Character.level - 200) / 10) * 5, 0)
-    const potentialCapacityLimit = this.getLimitFromPotentialCapacity(type)
-    const originallvLimit = Math.floor(enchantStates.Character.level / 10)
-    const lvLimit = Math.min(20, originallvLimit)
-
-    const limit = Math.min(potentialCapacityLimit, lvLimit)
-
-    const min = originalLimit.negative === null ? -1 * limit : originalLimit.negative
-    const max = originalLimit.base === null ? limit : originalLimit.base
-
-    const { base: extraLimitBase, negative: extraLimitNegative } = this.extraLimit[type]
-    const CLv = enchantStates.Character.level - 200
-    const vars = { CLv: Math.floor(CLv / 10) * 10 }
-    const extraLimitMax =
-      extraLimitBase !== null && CLv > 0
-        ? Math.floor(computeFormula(extraLimitBase, vars) as number)
-        : 0
-    const extraLimitMin =
-      extraLimitNegative === null
-        ? extraLimitMax * -1
-        : -1 * (CLv > 0 ? Math.floor(computeFormula(extraLimitNegative, vars) as number) : 0)
+    // Only full 10-level increments above level 200 contribute to the extra limit.
+    const levelsAbove200 = Math.max(0, Math.floor((level - 200) / 10) * 10)
+    const extraLimit = stat?.extraLimitDivisor
+      ? Math.floor(levelsAbove200 / stat.extraLimitDivisor)
+      : 0
+    const negativeExtraLimit = stat?.stopNegativeLimitGrowthAt200 ? 0 : extraLimit
 
     return {
-      min: Math.max(min + extraLimitMin, -1 * originallvLimit),
-      max: Math.min(max + extraLimitMax, originallvLimit),
+      min: Math.max(-baseLimit - negativeExtraLimit, -levelLimit),
+      max: Math.min(baseLimit + extraLimit, levelLimit),
     }
   }
+
   getLimitFromPotentialCapacity(type: StatNormalTypes, add: number = 0) {
     let potentialLimit = enchantStates.PotentialCapacity + add
     const bp = this.getOriginalPotential(type)
@@ -234,28 +147,24 @@ class EnchantItem {
     }
     return Math.floor(potentialLimit / bp)
   }
+
   getUnitValue(type: StatNormalTypes) {
-    return this.unitValue[type]
+    const stat = this.definition[type]
+    const base = stat?.unitValue ?? 1
+    return { base, advanced: stat?.advancedUnitValue ?? base }
   }
 
   getMaterialPointValue(type: StatNormalTypes): number {
-    const value = this.materialPointValue[type]
-    if (value === null) {
-      return {
-        '1': 5,
-        '3': 16.5,
-        '5': 25,
-        '6': 33.5,
-        '10': 50,
-        '20': 100,
-      }[this.getOriginalPotential(type).toString()] as number
-    }
-    return value
-  }
-  getPotentialConvertThreshold(type: StatNormalTypes) {
-    const value = this.potentialConvertThreshold[type]
     return (
-      value ||
+      this.definition[type]?.materialPointValue ??
+      defaultMaterialPointValues[this.getOriginalPotential(type)] ??
+      0
+    )
+  }
+
+  getPotentialConvertThreshold(type: StatNormalTypes) {
+    return (
+      this.definition[type]?.potentialConvertThreshold ??
       Math.min(
         enchantStates.PotentialConvertDefaultThreshold,
         this.getLimitFromPotentialCapacity(type)
@@ -264,28 +173,5 @@ class EnchantItem {
   }
 }
 
-class EnchantItemConditionalProperties {
-  readonly condition: EnchantItemConditions
-  readonly potential: EnchantItemPropertyValue<number>
-
-  private constructor(
-    condition: EnchantItemConditions,
-    { potential }: EnchantItemConditionalPropertiesParams
-  ) {
-    this.condition = condition
-    this.potential = {
-      [StatTypes.Constant]: potential[0],
-      [StatTypes.Multiplier]: potential[1],
-    }
-  }
-
-  static create(
-    condition: EnchantItemConditions,
-    params: EnchantItemConditionalPropertiesParams
-  ): EnchantItemConditionalProperties {
-    return new EnchantItemConditionalProperties(condition, params)
-  }
-}
-
 export { EnchantCategory, EnchantItem }
-export type { MaterialPointTypeRange }
+export type { MaterialTypes as MaterialPointTypeRange }

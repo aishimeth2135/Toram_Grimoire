@@ -1,23 +1,22 @@
 import { markRaw } from 'vue'
 
-import { StatBase } from '../Character/Stat'
+import type CharacterSystem from '../Character'
+import type { StatBase } from '../Character/Stat'
 import { EnchantCategory, EnchantItem } from './Enchant'
+import { enchantDefinitions } from './definitions'
 
 export default class EnchantSystem {
   categorys: EnchantCategory[]
 
-  private constructor() {
-    this.categorys = []
+  private constructor(categorys: EnchantCategory[]) {
+    this.categorys = categorys
   }
 
-  static create(): EnchantSystem {
-    return markRaw(new EnchantSystem())
-  }
-
-  appendCategory(title: string) {
-    const category = EnchantCategory.create(title)
-    this.categorys.push(category)
-    return category
+  static create(character: CharacterSystem): EnchantSystem {
+    const categorys = enchantDefinitions.map(definition =>
+      EnchantCategory.create(definition, character)
+    )
+    return markRaw(new EnchantSystem(categorys))
   }
 
   findEnchantItem(base: StatBase): EnchantItem | null {

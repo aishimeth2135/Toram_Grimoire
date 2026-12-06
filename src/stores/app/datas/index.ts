@@ -71,7 +71,8 @@ export const useDatasStore = defineStore('app-datas', () => {
         id === DataStoreIds.Skill ||
         id === DataStoreIds.Crystals ||
         id === DataStoreIds.Consumables ||
-        id === DataStoreIds.CharacterStats
+        id === DataStoreIds.CharacterStats ||
+        id === DataStoreIds.Enchant
     )
       ? [DataStoreIds.Stats, ...ids.filter(id => id !== DataStoreIds.Stats)]
       : ids
@@ -164,7 +165,8 @@ export const useDatasStore = defineStore('app-datas', () => {
         if (
           task.id === DataStoreIds.Skill ||
           task.id === DataStoreIds.Crystals ||
-          task.id === DataStoreIds.CharacterStats
+          task.id === DataStoreIds.CharacterStats ||
+          task.id === DataStoreIds.Enchant
         ) {
           await tasks[0].promise
         }
