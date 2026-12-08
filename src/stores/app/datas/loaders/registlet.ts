@@ -12,8 +12,7 @@ import {
 import { DatasStoreBase } from '../DatasStoreBase'
 import {
   type RegistletDatasetItem,
-  downloadRegistletDataset,
-  recoverRegistletDatasetModel,
+  prepareRegistletDataset,
 } from '../utils/DownloadRegistletDataset'
 import { parseStatValueDataRaw } from '../utils/utils'
 
@@ -64,15 +63,8 @@ export function buildRegistletDataset(records: RegistletDatasetItem[]) {
 }
 
 export async function prepareRegistlet(): Promise<() => Promise<void>> {
-  const data = await downloadRegistletDataset()
+  const build = await prepareRegistletDataset(buildRegistletDataset)
   return async () => {
-    try {
-      DatasStoreBase.Registlet = buildRegistletDataset(data)
-    } catch (error) {
-      if (!(await recoverRegistletDatasetModel())) {
-        throw error
-      }
-      DatasStoreBase.Registlet = buildRegistletDataset(await downloadRegistletDataset())
-    }
+    DatasStoreBase.Registlet = await build()
   }
 }

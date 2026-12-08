@@ -1,5 +1,4 @@
 import { getLocaleDataResult } from '@/shared/services/Locale'
-import { CommonLogger } from '@/shared/services/Logger'
 import { toInt } from '@/shared/utils/number'
 import { splitComma } from '@/shared/utils/string'
 
@@ -10,7 +9,7 @@ import type { BagItemExtra, BagItemObtain, BagItemRecipe } from '@/lib/Items/Bag
 import type { LocaleCsvDatas } from './CsvData'
 import { getCsvDataRowGetterHelper, parseStatValueData } from './utils'
 
-export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas, strict = false): void {
+export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas): void {
   const { createRowGetter, createLocaleMapping } = getCsvDataRowGetterHelper({
     'name': 0,
     'category': 1,
@@ -77,66 +76,59 @@ export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas, strict 
 
     const { row } = createRowGetter(rowData)
 
-    try {
-      if (row('name') !== '' && row('category') !== '') {
-        currentCategory = ''
-        const category = row('category')
-        const type = CATEGORY_LIST[category] ?? -1
-        currentEquipment = root.appendEquipment(
-          row('name'),
-          type,
-          toInt(row('base-value')) ?? 0,
-          toInt(row('base-stability')) ?? 0,
-          row('caption')
-        )
-        if (type === -1) {
-          currentEquipment.unknownCategory = row('category')
-        }
+    if (row('name') !== '' && row('category') !== '') {
+      currentCategory = ''
+      const category = row('category')
+      const type = CATEGORY_LIST[category] ?? -1
+      currentEquipment = root.appendEquipment(
+        row('name'),
+        type,
+        toInt(row('base-value')) ?? 0,
+        toInt(row('base-stability')) ?? 0,
+        row('caption')
+      )
+      if (type === -1) {
+        currentEquipment.unknownCategory = row('category')
       }
-      if (row('attr/category') !== '') {
-        const group = row('attr/category')
-        currentCategory = group === 'extra' ? 'meta' : group
-        switch (currentCategory) {
-          case 'obtain':
-            currentObtain = currentEquipment.appendObtain()
-            break
-          case 'recipe':
-            currentRecipe = currentEquipment.setRecipe()
-            break
-          case 'meta':
-            currentExtra = currentEquipment.setExtra()
-        }
+    }
+    if (row('attr/category') !== '') {
+      const group = row('attr/category')
+      currentCategory = group === 'extra' ? 'meta' : group
+      switch (currentCategory) {
+        case 'obtain':
+          currentObtain = currentEquipment.appendObtain()
+          break
+        case 'recipe':
+          currentRecipe = currentEquipment.setRecipe()
+          break
+        case 'meta':
+          currentExtra = currentEquipment.setExtra()
       }
+    }
 
-      const propName = row('attr/name')
-      if (!propName) {
-        return
+    const propName = row('attr/name')
+    if (!propName) {
+      return
+    }
+    const propValue = row('attr/value1')
+    if (currentCategory === 'stats') {
+      const { value, type } = parseStatValueData(row('attr/value1'))
+      currentEquipment.appendStat(propName, value, type, row('attr/value2'))
+    } else if (currentCategory === 'obtain') {
+      if (['name', 'map', 'dye', 'type', 'npc'].includes(propName)) {
+        currentObtain[propName as keyof BagItemObtain] = propValue
       }
-      const propValue = row('attr/value1')
-      if (currentCategory === 'stats') {
-        const { value, type } = parseStatValueData(row('attr/value1'))
-        currentEquipment.appendStat(propName, value, type, row('attr/value2'))
-      } else if (currentCategory === 'obtain') {
-        if (['name', 'map', 'dye', 'type', 'npc'].includes(propName)) {
-          currentObtain[propName as keyof BagItemObtain] = propValue
-        }
-      } else if (currentCategory === 'meta') {
-        if (propName === 'caption') {
-          currentExtra[propName] = propValue
-        }
-      } else if (currentCategory === 'recipe') {
-        const keys = ['item_level', 'item_difficulty', 'cost', 'potential'] as const
-        if (keys.includes(propName as (typeof keys)[number])) {
-          currentRecipe[propName as (typeof keys)[number]] = toInt(propValue) ?? 0
-        } else if (propName === 'materials') {
-          currentRecipe.materials = handleMaterials(propValue)
-        }
+    } else if (currentCategory === 'meta') {
+      if (propName === 'caption') {
+        currentExtra[propName] = propValue
       }
-    } catch (error) {
-      if (strict) {
-        throw error
+    } else if (currentCategory === 'recipe') {
+      const keys = ['item_level', 'item_difficulty', 'cost', 'potential'] as const
+      if (keys.includes(propName as (typeof keys)[number])) {
+        currentRecipe[propName as (typeof keys)[number]] = toInt(propValue) ?? 0
+      } else if (propName === 'materials') {
+        currentRecipe.materials = handleMaterials(propValue)
       }
-      CommonLogger.start('LoadEquipments', 'unknown error').warn(row, index).warn(error).end()
     }
   })
 }

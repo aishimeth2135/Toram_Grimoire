@@ -3,15 +3,9 @@ import { InitCrystalIcons } from '@/shared/services/Images'
 import ItemsSystem from '@/lib/Items'
 
 import { DatasStoreBase } from '../DatasStoreBase'
-import {
-  downloadConsumablesDataset,
-  recoverConsumablesDataset,
-} from '../utils/DownloadConsumablesDataset'
-import { downloadCrystalDataset, recoverCrystalDataset } from '../utils/DownloadCrystalDataset'
-import {
-  downloadEquipmentDataset,
-  recoverEquipmentDataset,
-} from '../utils/DownloadEquipmentDataset'
+import { prepareConsumablesDataset } from '../utils/DownloadConsumablesDataset'
+import { prepareCrystalDataset } from '../utils/DownloadCrystalDataset'
+import { prepareEquipmentDataset } from '../utils/DownloadEquipmentDataset'
 import { LoadConsumables } from '../utils/LoadConsumables'
 import { LoadCrystals } from '../utils/LoadCrystals'
 import { LoadEquipments } from '../utils/LoadEquipments'
@@ -25,42 +19,25 @@ const initItemsInstance = () => {
 
 export async function prepareItems(): Promise<() => Promise<void>> {
   const itemSystem = initItemsInstance()
-  const equipmentData = await downloadEquipmentDataset()
+  const build = await prepareEquipmentDataset(data => {
+    const draft = ItemsSystem.create()
+    LoadEquipments(draft, data)
+    return draft.equipments
+  })
   return async () => {
-    const build = (data: typeof equipmentData) => {
-      const draft = ItemsSystem.create()
-      LoadEquipments(draft, data, true)
-      return draft.equipments
-    }
-    try {
-      itemSystem.equipments = build(equipmentData)
-    } catch (error) {
-      if (!(await recoverEquipmentDataset())) {
-        throw error
-      }
-      itemSystem.equipments = build(await downloadEquipmentDataset())
-    }
+    itemSystem.equipments = await build()
   }
 }
 
 export async function prepareCrystals(): Promise<() => Promise<void>> {
   const itemSystem = initItemsInstance()
-  const rows = await downloadCrystalDataset()
+  const build = await prepareCrystalDataset(data => {
+    const draft = ItemsSystem.create()
+    LoadCrystals(draft, data)
+    return draft.crystals
+  })
   return async () => {
-    const build = (input: typeof rows) => {
-      const draft = ItemsSystem.create()
-      LoadCrystals(draft, input)
-      return draft.crystals
-    }
-    let crystals
-    try {
-      crystals = build(rows)
-    } catch (error) {
-      if (!(await recoverCrystalDataset())) {
-        throw error
-      }
-      crystals = build(await downloadCrystalDataset())
-    }
+    const crystals = await build()
     await InitCrystalIcons()
     itemSystem.crystals = crystals
   }
@@ -68,15 +45,8 @@ export async function prepareCrystals(): Promise<() => Promise<void>> {
 
 export async function prepareConsumables(): Promise<() => Promise<void>> {
   const itemsSystem = initItemsInstance()
-  const consumables = await downloadConsumablesDataset()
+  const build = await prepareConsumablesDataset(LoadConsumables)
   return async () => {
-    try {
-      itemsSystem.consumablesRoot = LoadConsumables(consumables)
-    } catch (error) {
-      if (!(await recoverConsumablesDataset())) {
-        throw error
-      }
-      itemsSystem.consumablesRoot = LoadConsumables(await downloadConsumablesDataset())
-    }
+    itemsSystem.consumablesRoot = await build()
   }
 }

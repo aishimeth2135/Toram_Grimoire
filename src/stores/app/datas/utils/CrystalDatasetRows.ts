@@ -1,3 +1,5 @@
+import { datasetLocaleOrder } from '@/shared/services/Locale'
+
 export const crystalBaseHeader = [
   'id',
   'name',
@@ -10,6 +12,7 @@ export const crystalBaseHeader = [
   'restriction',
 ] as const
 export const crystalLocaleHeader = ['crystal_name', 'attr_value1'] as const
+
 export const crystalLocales = ['en', 'ja', 'zh-CN'] as const
 type Locale = (typeof crystalLocales)[number]
 type Material = { name: string; quantity: string }
@@ -214,12 +217,7 @@ export function localizeCrystalRows(
   primary: Locale | 'zh-TW',
   fallback: Locale | 'zh-TW'
 ) {
-  const selected =
-    primary === 'zh-TW'
-      ? []
-      : fallback === 'zh-TW' || fallback === primary
-        ? [primary]
-        : [primary, fallback]
+  const selected = datasetLocaleOrder(primary, fallback)
   return rows.map(
     ({ header, group, start, key, value, restriction, materials, translated, isObtainName }) => {
       const find = (pick: (translation: Translation) => string | undefined) =>

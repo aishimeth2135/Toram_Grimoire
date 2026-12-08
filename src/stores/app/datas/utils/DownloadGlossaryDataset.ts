@@ -1,7 +1,8 @@
 import { useLocaleStore } from '@/stores/app/locale'
 
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import { manifestObject, parseCsvFile, parseDatasetMetadata } from '@/shared/services/CdnDatasetCsv'
+import { datasetLocaleOrder } from '@/shared/services/Locale'
 
 import type { LocaleCsvDatas } from './CsvData'
 
@@ -18,25 +19,9 @@ const header = [
 ] as const
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    throw new Error('Invalid glossary manifest')
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   return {
-    schemaVersion,
-    csvSchemaVersion,
-    format,
-    revision,
-    generatedAt,
+    ...metadata,
     files: {
       glossaryTagData: parseCsvFile(manifestObject(files).glossaryTagData, 'glossary-tag-data'),
     },
@@ -82,30 +67,25 @@ const dataset = createCdnDataset({
   },
 })
 
-export const glossaryDatasetStatus = dataset.status
-export const retryGlossaryDataset = dataset.retry
-export const recoverGlossaryDatasetModel = dataset.recover
+const localeColumns = { 'en': 3, 'ja': 5, 'zh-CN': 7 } as const
 
-const localeColumns = [3, null, 5, 7]
-const defaultLocale = 1
+export function prepareGlossaryDataset<Model>(build: (data: LocaleCsvDatas) => Model) {
+  const { primaryLocale, fallbackLocale } = useLocaleStore()
+  const [primary, fallback] = datasetLocaleOrder(primaryLocale, fallbackLocale)
 
-export async function downloadGlossaryDataset(): Promise<LocaleCsvDatas> {
-  const { primaryLocaleIndex, fallbackLocaleIndex } = useLocaleStore()
-  const { data, manifest } = await dataset.load()
-  function translation(locale: number) {
-    const column = localeColumns[locale]
-    return column === null || column === undefined
-      ? null
-      : data.map(row => row.slice(column, column + 2))
-  }
-  return {
-    baseData: data.map(row => row.slice(0, 3)),
-    primaryLocaleData:
-      primaryLocaleIndex === defaultLocale ? null : translation(primaryLocaleIndex),
-    fallbackLocaleData:
-      primaryLocaleIndex === defaultLocale || primaryLocaleIndex === fallbackLocaleIndex
-        ? null
-        : translation(fallbackLocaleIndex),
-    dataVersion: String(manifest.revision),
-  }
+  return dataset.prepareModel(data => {
+    const translation = (locale: keyof typeof localeColumns | undefined) => {
+      if (!locale) {
+        return null
+      }
+      const column = localeColumns[locale]
+      return data.map(row => row.slice(column, column + 2))
+    }
+
+    return build({
+      baseData: data.map(row => row.slice(0, 3)),
+      primaryLocaleData: translation(primary),
+      fallbackLocaleData: translation(fallback),
+    })
+  })
 }

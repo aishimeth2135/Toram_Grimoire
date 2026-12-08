@@ -1,8 +1,7 @@
 import { useLocaleStore } from '@/stores/app/locale'
 
-import { AppStorageService } from '@/shared/services/AppStorageService'
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import { manifestObject, parseCsvFile, parseDatasetMetadata } from '@/shared/services/CdnDatasetCsv'
 
 import {
   crystalBaseHeader,
@@ -13,19 +12,7 @@ import {
 } from './CrystalDatasetRows'
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, revision, format, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    throw new Error('Invalid crystal manifest')
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   const descriptors = manifestObject(files)
   const crystalData = parseCsvFile(descriptors.crystalData, 'crystal-data')
   const translations = manifestObject(descriptors.locales)
@@ -38,11 +25,7 @@ function parseManifest(value: unknown) {
     throw new Error('Mismatched crystal CSV row counts')
   }
   return {
-    schemaVersion,
-    csvSchemaVersion,
-    revision,
-    format,
-    generatedAt,
+    ...metadata,
     files: { crystalData, locales: localized },
   }
 }
@@ -67,14 +50,11 @@ const dataset = createCdnDataset({
   },
 })
 
-export const recoverCrystalDataset = dataset.recover
+type LocalizedCrystals = ReturnType<typeof localizeCrystalRows>
 
-export async function downloadCrystalDataset() {
-  const { primaryLocaleIndex, fallbackLocaleIndex } = useLocaleStore()
-  const { data } = await dataset.load()
-  return localizeCrystalRows(
-    data,
-    AppStorageService.LOCALE_LIST[primaryLocaleIndex],
-    AppStorageService.LOCALE_LIST[fallbackLocaleIndex]
+export function prepareCrystalDataset<Model>(build: (data: LocalizedCrystals) => Model) {
+  const { primaryLocale, fallbackLocale } = useLocaleStore()
+  return dataset.prepareModel(data =>
+    build(localizeCrystalRows(data, primaryLocale, fallbackLocale))
   )
 }

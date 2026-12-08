@@ -1,3 +1,6 @@
+import type { CsvData } from '@/stores/app/datas/utils/CsvData'
+import { getCsvDataRowGetterHelper, parseStatValueDataRaw } from '@/stores/app/datas/utils/utils'
+
 import Grimoire from '@/shared/Grimoire'
 import { toInt } from '@/shared/utils/number'
 import { splitComma } from '@/shared/utils/string'
@@ -15,9 +18,6 @@ import {
   RegistletItemRow,
 } from '@/lib/Registlet/RegistletItem'
 import { Skill } from '@/lib/Skill/Skill'
-
-import type { CsvData } from './CsvData'
-import { getCsvDataRowGetterHelper, parseStatValueDataRaw } from './utils'
 
 export function LoadRegistlet(root: RegistletSystem, csvData: CsvData) {
   const { createRowGetter } = getCsvDataRowGetterHelper({

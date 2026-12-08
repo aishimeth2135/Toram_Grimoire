@@ -1,8 +1,8 @@
 import { useLocaleStore } from '@/stores/app/locale'
 
-import { AppStorageService } from '@/shared/services/AppStorageService'
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import { manifestObject, parseCsvFile, parseDatasetMetadata } from '@/shared/services/CdnDatasetCsv'
+import { type AppLocale, datasetLocaleOrder } from '@/shared/services/Locale'
 
 import type { LocaleCsvDatas } from './CsvData'
 
@@ -30,19 +30,7 @@ const supportedFields: Record<string, readonly string[]> = {
 }
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, revision, format, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    throw invalid()
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   const descriptors = manifestObject(files)
   const equipmentData = parseCsvFile(descriptors.equipmentData, 'equipment-data')
   const translations = manifestObject(descriptors.locales)
@@ -55,11 +43,7 @@ function parseManifest(value: unknown) {
     throw invalid()
   }
   return {
-    schemaVersion,
-    csvSchemaVersion,
-    revision,
-    format,
-    generatedAt,
+    ...metadata,
     files: { equipmentData, locales: localized },
   }
 }
@@ -169,14 +153,8 @@ export function parseEquipmentRows(base: string[][], translations: Record<Locale
 }
 
 type Rows = ReturnType<typeof parseEquipmentRows>
-type AppLocale = (typeof AppStorageService.LOCALE_LIST)[number]
 export function localizeEquipmentRows(rows: Rows, primary: AppLocale, fallback: AppLocale) {
-  const selected =
-    primary === 'zh-TW'
-      ? []
-      : fallback === 'zh-TW' || fallback === primary
-        ? [primary]
-        : [primary, fallback]
+  const selected = datasetLocaleOrder(primary, fallback)
   return [
     Array.from(baseHeader),
     ...rows.map(({ row, translated, baseMaterials }) => {
@@ -217,19 +195,13 @@ const dataset = createCdnDataset({
   },
 })
 
-export const recoverEquipmentDataset = dataset.recover
-
-export async function downloadEquipmentDataset(): Promise<LocaleCsvDatas> {
-  const { primaryLocaleIndex, fallbackLocaleIndex } = useLocaleStore()
-  const { data, manifest } = await dataset.load()
-  return {
-    baseData: localizeEquipmentRows(
-      data,
-      AppStorageService.LOCALE_LIST[primaryLocaleIndex],
-      AppStorageService.LOCALE_LIST[fallbackLocaleIndex]
-    ),
-    primaryLocaleData: null,
-    fallbackLocaleData: null,
-    dataVersion: String(manifest.revision),
-  }
+export function prepareEquipmentDataset<Model>(build: (data: LocaleCsvDatas) => Model) {
+  const { primaryLocale, fallbackLocale } = useLocaleStore()
+  return dataset.prepareModel(data =>
+    build({
+      baseData: localizeEquipmentRows(data, primaryLocale, fallbackLocale),
+      primaryLocaleData: null,
+      fallbackLocaleData: null,
+    })
+  )
 }

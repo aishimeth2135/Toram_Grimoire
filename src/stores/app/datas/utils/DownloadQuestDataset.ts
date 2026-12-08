@@ -1,5 +1,5 @@
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import { manifestObject, parseCsvFile, parseDatasetMetadata } from '@/shared/services/CdnDatasetCsv'
 
 // Public nine-column projection of Quests; columns after I are spreadsheet formulas.
 const header = [
@@ -15,29 +15,13 @@ const header = [
 ]
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    throw new Error('Invalid Quests manifest')
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   const file = parseCsvFile(manifestObject(files).questsData, 'quests-data')
   if (file.recordCount === 0) {
     throw new Error('Empty Quests dataset')
   }
   return {
-    schemaVersion,
-    csvSchemaVersion,
-    format,
-    revision,
-    generatedAt,
+    ...metadata,
     files: { questsData: file },
   }
 }

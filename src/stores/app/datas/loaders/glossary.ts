@@ -1,27 +1,16 @@
 import GlossarySystem from '@/lib/Glossary'
 
 import { DatasStoreBase } from '../DatasStoreBase'
-import {
-  downloadGlossaryDataset,
-  recoverGlossaryDatasetModel,
-} from '../utils/DownloadGlossaryDataset'
+import { prepareGlossaryDataset } from '../utils/DownloadGlossaryDataset'
 import { LoadGlossaryTag } from '../utils/LoadGlossary'
 
 export async function prepareGlossary(): Promise<() => Promise<void>> {
-  const data = await downloadGlossaryDataset()
-  const build = (source: typeof data) => {
+  const build = await prepareGlossaryDataset(data => {
     const glossary = GlossarySystem.create()
-    LoadGlossaryTag(glossary, source)
+    LoadGlossaryTag(glossary, data)
     return glossary
-  }
+  })
   return async () => {
-    try {
-      DatasStoreBase.Glossary = build(data)
-    } catch (error) {
-      if (!(await recoverGlossaryDatasetModel())) {
-        throw error
-      }
-      DatasStoreBase.Glossary = build(await downloadGlossaryDataset())
-    }
+    DatasStoreBase.Glossary = await build()
   }
 }

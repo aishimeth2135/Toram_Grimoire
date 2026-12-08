@@ -154,8 +154,6 @@ export const useLocaleStore = defineStore('app-locale', () => {
   }
 
   return {
-    primaryLocaleIndex: readonly(primaryLocaleIndex),
-    fallbackLocaleIndex: readonly(fallbackLocaleIndex),
     i18n: readonly(i18n),
     i18nMessageLoaded: readonly(i18nMessageLoaded),
     i18nLoadedLocaleNamespaces,

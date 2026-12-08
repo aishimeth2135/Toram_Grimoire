@@ -31,6 +31,31 @@ export function manifestObject(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>
 }
 
+export function parseDatasetMetadata<Version extends 1 | 2>(value: unknown, version: Version) {
+  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
+    manifestObject(value)
+  if (
+    schemaVersion !== version ||
+    csvSchemaVersion !== version ||
+    format !== 'csv' ||
+    !positiveInt(revision) ||
+    typeof generatedAt !== 'string' ||
+    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
+    !Number.isFinite(Date.parse(generatedAt)) ||
+    new Date(generatedAt).toISOString().slice(0, 19) !== generatedAt.slice(0, 19)
+  ) {
+    throw new Error('Invalid dataset manifest')
+  }
+  return {
+    schemaVersion: version,
+    csvSchemaVersion: version,
+    format,
+    revision,
+    generatedAt,
+    files,
+  } as const
+}
+
 export function parseCsvFile(value: unknown, stem: string): CdnCsvFile {
   const { file, sha256, byteLength, recordCount } = manifestObject(value)
   if (

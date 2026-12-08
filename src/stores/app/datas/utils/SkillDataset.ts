@@ -1,16 +1,14 @@
 import {
   type CdnCsvFile,
   type ReadCdnCsv,
-  decodeDatasetManifest,
   manifestObject,
   parseCsvFile,
-  positiveInt,
+  parseDatasetMetadata,
 } from '@/shared/services/CdnDatasetCsv'
+import { datasetLocaleOrder } from '@/shared/services/Locale'
 
 import type { LocaleCsvDatas } from './CsvData'
 import { validateSkillLayout } from './SkillDatasetLayout'
-
-export { parseCdnCsv as parseSkillCsv } from '@/shared/services/CdnDatasetCsv'
 
 export const skillFileKinds = ['skillData', 'skillMainData'] as const
 const skillLocales = ['en', 'ja', 'zh-CN'] as const
@@ -55,9 +53,6 @@ export type SkillManifest = {
   files: FilePair & { locales: Record<Locale, FilePair> }
 }
 
-type CombinedSkillManifest = Omit<SkillManifest, 'files'> & {
-  files: SkillManifest['files'] & { stats: StatFiles }
-}
 type StatManifest = {
   schemaVersion: 1
   csvSchemaVersion: 1
@@ -81,26 +76,8 @@ function parsePair(value: unknown, suffix = ''): FilePair {
   }
 }
 
-function parseMetadata(value: unknown, version: number) {
-  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== version ||
-    csvSchemaVersion !== version ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt)) ||
-    new Date(generatedAt).toISOString().slice(0, 19) !== generatedAt.slice(0, 19)
-  ) {
-    throw new Error('Invalid dataset manifest')
-  }
-  return { format, revision, generatedAt, files } as const
-}
-
 function parseSkillFiles(value: unknown): SkillManifest {
-  const { files, ...metadata } = parseMetadata(value, 2)
+  const { files, ...metadata } = parseDatasetMetadata(value, 2)
   const base = parsePair(files)
   const { locales: rawLocales } = manifestObject(files)
   const translations = manifestObject(rawLocales)
@@ -129,13 +106,6 @@ function parseStatFiles(value: unknown): StatFiles {
   return { statsData, statsLocaleData }
 }
 
-// The legacy data tools still validate the combined public/data manifest.
-export function parseSkillManifest(value: unknown): CombinedSkillManifest {
-  const manifest = parseSkillFiles(value)
-  const stats = parseStatFiles(manifestObject(manifestObject(value).files).stats)
-  return { ...manifest, files: { ...manifest.files, stats } }
-}
-
 export function parseStandaloneSkillManifest(value: unknown): SkillManifest {
   if (Object.hasOwn(manifestObject(manifestObject(value).files), 'stats')) {
     throw new Error('Invalid standalone skill manifest')
@@ -144,12 +114,8 @@ export function parseStandaloneSkillManifest(value: unknown): SkillManifest {
 }
 
 export function parseStatManifest(value: unknown): StatManifest {
-  const { files, ...metadata } = parseMetadata(value, 1)
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   return { ...metadata, schemaVersion: 1, csvSchemaVersion: 1, files: parseStatFiles(files) }
-}
-
-export function decodeSkillManifest(bytes: ArrayBuffer) {
-  return parseSkillManifest(decodeDatasetManifest(bytes))
 }
 
 function getLocale(value: string) {
@@ -157,8 +123,10 @@ function getLocale(value: string) {
 }
 
 export function getSkillDatasetLocales(primaryLocale: string, fallbackLocale: string) {
-  const primary = getLocale(primaryLocale)
-  const fallback = primary && fallbackLocale !== primary ? getLocale(fallbackLocale) : undefined
+  const [primary, fallback] = datasetLocaleOrder(
+    getLocale(primaryLocale) ?? 'zh-TW',
+    getLocale(fallbackLocale) ?? 'zh-TW'
+  )
   return { primary, fallback }
 }
 
@@ -200,7 +168,6 @@ export async function readStatDataset(
     baseData,
     primaryLocaleData: translations(primary),
     fallbackLocaleData: translations(fallback),
-    dataVersion: null,
   }
 }
 
@@ -223,7 +190,6 @@ export async function readSkillDataset(
       }),
       primaryLocaleData: primaryRows,
       fallbackLocaleData: fallbackRows,
-      dataVersion: kind === 'skillData' ? 'v3' : null,
     }
   }
 

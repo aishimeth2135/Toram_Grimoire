@@ -55,15 +55,21 @@ function copyLocaleCsv(data: LocaleCsvDatas): LocaleCsvDatas {
     baseData: data.baseData.map(row => row.slice()),
     primaryLocaleData: data.primaryLocaleData?.map(row => row.slice()) ?? null,
     fallbackLocaleData: data.fallbackLocaleData?.map(row => row.slice()) ?? null,
-    dataVersion: data.dataVersion,
   }
 }
 
-export async function downloadSkillDataset() {
-  const {
-    data: [skill, layout],
-  } = await skillDataset.load()
+type SkillData = Awaited<ReturnType<typeof readSkillDataset>>
+
+function copySkillData([skill, layout]: SkillData) {
   return [copyLocaleCsv(skill), copyLocaleCsv(layout)] as const
+}
+
+export function prepareSkillDataset<Model>(build: (data: SkillData) => Model) {
+  return skillDataset.prepareModel(data => build(copySkillData(data)))
+}
+
+export async function downloadSkillDataset() {
+  return copySkillData((await skillDataset.load()).data)
 }
 
 export async function downloadStatDataset() {

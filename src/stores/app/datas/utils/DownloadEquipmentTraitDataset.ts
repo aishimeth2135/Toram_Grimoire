@@ -1,5 +1,10 @@
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import {
+  manifestObject,
+  parseCsvFile,
+  parseDatasetMetadata,
+  positiveInt,
+} from '@/shared/services/CdnDatasetCsv'
 
 import type { EquipmentTraitCategory } from '@/lib/EquipmentTrait/EquipmentTrait'
 
@@ -10,25 +15,9 @@ const locales = ['en', 'ja', 'zh-CN'] as const
 export type EquipmentTraitTranslations = Partial<Record<(typeof locales)[number], string>>
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    throw invalid()
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   return {
-    schemaVersion,
-    csvSchemaVersion,
-    format,
-    revision,
-    generatedAt,
+    ...metadata,
     files: {
       equipmentTraitData: parseCsvFile(
         manifestObject(files).equipmentTraitData,
@@ -144,5 +133,4 @@ const dataset = createCdnDataset({
 })
 
 export type EquipmentTraitDatasetItem = ReturnType<typeof parseEquipmentTraitRows>[number]
-export const downloadEquipmentTraitDataset = async () => (await dataset.load()).data
-export const recoverEquipmentTraitDataset = dataset.recover
+export const prepareEquipmentTraitDataset = dataset.prepareModel

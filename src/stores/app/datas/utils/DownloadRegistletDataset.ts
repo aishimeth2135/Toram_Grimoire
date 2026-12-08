@@ -1,5 +1,10 @@
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import {
+  manifestObject,
+  parseCsvFile,
+  parseDatasetMetadata,
+  positiveInt,
+} from '@/shared/services/CdnDatasetCsv'
 
 import type { RegistletCategoryIds } from '@/lib/Registlet/RegistletItem'
 
@@ -13,24 +18,29 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 const isCount = (value: unknown): value is number => value === 0 || positiveInt(value)
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    throw invalid()
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   return {
+    ...metadata,
+    files: { registletData: parseCsvFile(manifestObject(files).registletData, 'registlet-data') },
+  }
+}
+
+function parseStoredManifest(value: unknown) {
+  const stored = manifestObject(value)
+  if (Object.hasOwn(stored, 'files')) {
+    return parseManifest(stored)
+  }
+
+  // Older clients stored the normalized descriptor under a top-level file key.
+  const { revision, generatedAt, file } = stored
+  return parseManifest({
+    schemaVersion: 1,
+    csvSchemaVersion: 1,
+    format: 'csv',
     revision,
     generatedAt,
-    file: parseCsvFile(manifestObject(files).registletData, 'registlet-data'),
-  }
+    files: { registletData: file },
+  })
 }
 
 function parseGroups(value: unknown) {
@@ -166,14 +176,14 @@ const dataset = createCdnDataset({
   cacheName: 'toram-grimoire-registlet-files',
   indexName: 'toram-grimoire-registlet-datasets',
   parseManifest,
-  files: manifest => [manifest.file],
+  parseStoredManifest,
+  files: manifest => [manifest.files.registletData],
   context: () => null,
   contextKey: () => '',
   async load(manifest, _context, readCsv) {
-    return parseRegistletRows(await readCsv(manifest.file, header))
+    return parseRegistletRows(await readCsv(manifest.files.registletData, header))
   },
 })
 
 export type RegistletDatasetItem = ReturnType<typeof parseRegistletRows>[number]
-export const downloadRegistletDataset = async () => (await dataset.load()).data
-export const recoverRegistletDatasetModel = dataset.recover
+export const prepareRegistletDataset = dataset.prepareModel

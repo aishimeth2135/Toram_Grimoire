@@ -32,11 +32,11 @@ type DatasetOptions<Manifest, Context, Data> = {
   cacheName: string
   indexName: string
   parseManifest: (value: unknown) => Manifest
+  parseStoredManifest?: (value: unknown) => Manifest
   files: (manifest: Manifest) => readonly CdnCsvFile[]
   context: () => Context
   contextKey: (context: Context) => string
   load: (manifest: Manifest, context: Context, readCsv: ReadCdnCsv) => Promise<Data>
-  canActivate?: (manifest: Manifest) => boolean
 }
 
 type CachedFile = { url: string; bytes: ArrayBuffer; cached: boolean }
@@ -124,7 +124,11 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
   const assetUrl = (file: string) => new URL(file, datasetUrl()).href
   const sameFiles = (first: Manifest, second: Manifest) =>
     JSON.stringify(options.files(first)) === JSON.stringify(options.files(second))
-  const indexStore = createDatasetIndex(indexName, options.parseManifest, sameFiles)
+  const indexStore = createDatasetIndex(
+    indexName,
+    options.parseStoredManifest ?? options.parseManifest,
+    sameFiles
+  )
   const indexKey = (context: Context) => assetUrl('') + options.contextKey(context)
   const status = shallowRef<DatasetStatus>({ state: 'idle' })
   const rejectedModels = new Set<number>()
@@ -132,6 +136,7 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
   let startupIndex: { key: string; value: Promise<DatasetIndex<Manifest>> } | undefined
   let selected: Snapshot<Manifest, Data> | undefined
   let pending: Promise<Snapshot<Manifest, Data>> | undefined
+  let modelLoadStarted = false
 
   const fetchManifest = async () =>
     options.parseManifest(
@@ -155,13 +160,6 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
 
   function hasConflict(first: Manifest, second: Manifest | undefined) {
     return second?.revision === first.revision && !sameFiles(first, second)
-  }
-
-  function eligible(manifest: Manifest) {
-    return (
-      !rejectedModels.has(manifest.revision) &&
-      (selected !== undefined || options.canActivate?.(manifest) !== false)
-    )
   }
 
   async function loadSnapshot(
@@ -221,7 +219,8 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
     manifest: Manifest,
     context: Context,
     files: CachedFile[],
-    cache: Cache
+    cache: Cache,
+    validate: (data: Data) => unknown
   ): Promise<{ saved: boolean; index: DatasetIndex<Manifest> }> {
     const lock = navigator.locks
     const save = async () => {
@@ -258,7 +257,7 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
       let incompleteActive: Manifest | undefined
       if (index.active && index.active.revision < manifest.revision) {
         try {
-          await loadSnapshot(index.active, context, cache, true)
+          await validate((await loadSnapshot(index.active, context, cache, true)).data)
         } catch {
           incompleteActive = index.active
         }
@@ -274,7 +273,7 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
     return lock ? lock.request(indexName, save) : save()
   }
 
-  async function chooseSnapshot(mode: LoadMode): Promise<Snapshot<Manifest, Data>> {
+  async function prepareSnapshot(mode: LoadMode) {
     const context = options.context()
     const key = indexKey(context)
     const [remote, cache, initial] = await Promise.all([
@@ -284,53 +283,83 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
         ? startupIndex.value
         : indexStore.read(key).catch((): DatasetIndex<Manifest> => ({})),
     ])
-    let index = await indexStore.read(key).catch(() => initial)
-    let memory: Snapshot<Manifest, Data> | undefined
-    if (
+    const index = await indexStore.read(key).catch(() => initial)
+    const candidate =
       remote &&
-      eligible(remote) &&
+      !rejectedModels.has(remote.revision) &&
       !hasConflict(remote, selected?.manifest) &&
       (!index.active ||
         (remote.revision >= index.active.revision && !hasConflict(remote, index.active)))
-    ) {
+        ? await loadSnapshot(remote, context, cache, false).catch(() => undefined)
+        : undefined
+    return { context, key, remote, cache, index, candidate }
+  }
+
+  async function chooseSnapshot<Model>(
+    prepared: Awaited<ReturnType<typeof prepareSnapshot>>,
+    build: (data: Data) => Model
+  ): Promise<Snapshot<Manifest, Model>> {
+    const { context, key, remote, cache, candidate } = prepared
+    let index = await indexStore.read(key).catch(() => prepared.index)
+    let memory: Snapshot<Manifest, Model> | undefined
+    let modelError: unknown
+    if (remote && candidate) {
       try {
-        const candidate = await loadSnapshot(remote, context, cache, false)
         memory = {
-          data: candidate.data,
+          data: await build(candidate.data),
           manifest: remote,
           stale: false,
           offlineReady: false,
         }
-        if (cache) {
-          try {
-            const result = await saveSnapshot(key, remote, context, candidate.files, cache)
-            index = result.index
-            if (result.saved) {
-              return { ...memory, offlineReady: true }
-            }
-          } catch {
-            index = await indexStore.read(key).catch(() => index)
+      } catch (error) {
+        modelError = error
+      }
+      // Promote a candidate only after the consumer has built its model.
+      if (memory && cache) {
+        try {
+          const result = await saveSnapshot(key, remote, context, candidate.files, cache, build)
+          index = result.index
+          if (result.saved) {
+            return { ...memory, offlineReady: true }
           }
+        } catch {
+          index = await indexStore.read(key).catch(() => index)
         }
-      } catch {
-        index = await indexStore.read(key).catch(() => index)
       }
     }
     for (const manifest of [index.active, index.previous]) {
-      if (!manifest || !eligible(manifest) || hasConflict(manifest, selected?.manifest)) {
+      if (
+        !manifest ||
+        rejectedModels.has(manifest.revision) ||
+        hasConflict(manifest, selected?.manifest)
+      ) {
         continue
       }
-      try {
-        const { data } = await loadSnapshot(manifest, context, cache, true)
-        return { data, manifest, stale: true, offlineReady: true }
-      } catch {
-        // A browser can evict one file independently of the snapshot index.
+      const snapshot = await loadSnapshot(manifest, context, cache, true).catch(() => undefined)
+      if (snapshot) {
+        try {
+          return { data: await build(snapshot.data), manifest, stale: true, offlineReady: true }
+        } catch (error) {
+          modelError ??= error
+        }
       }
     }
     if (memory && remote && !hasConflict(remote, index.active)) {
       return { ...memory, stale: (index.active?.revision ?? 0) > remote.revision }
     }
-    throw new Error(`No verified dataset is available: ${datasetUrl().href}`)
+    throw modelError ?? new Error(`No verified dataset is available: ${datasetUrl().href}`)
+  }
+
+  // Downloads can overlap while initialization waits for other models, such as Stat.
+  async function prepareModel<Model>(build: (data: Data) => Model) {
+    const mode = modelLoadStarted ? 'refresh' : 'startup'
+    modelLoadStarted = true
+    const prepared = await prepareSnapshot(mode)
+    if (!prepared.candidate && !prepared.index.active && !prepared.index.previous) {
+      throw new Error(`No verified dataset is available: ${datasetUrl().href}`)
+    }
+
+    return async () => (await chooseSnapshot(prepared, build)).data
   }
 
   function startLoad(mode: LoadMode) {
@@ -341,7 +370,8 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
     if (!selected) {
       status.value = { state: 'loading' }
     }
-    pending = chooseSnapshot(mode)
+    pending = prepareSnapshot(mode)
+      .then(prepared => chooseSnapshot(prepared, data => data))
       .then(snapshot => {
         selected ??= snapshot
         const updateAvailable = snapshot.manifest.revision > selected.manifest.revision
@@ -392,5 +422,5 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
     )
   }
 
-  return { check, load, retry, recover, status: readonly(status) }
+  return { check, load, prepareModel, retry, recover, status: readonly(status) }
 }

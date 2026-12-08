@@ -1,5 +1,6 @@
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, positiveInt } from '@/shared/services/CdnDatasetCsv'
+import { manifestObject, parseCsvFile, parseDatasetMetadata } from '@/shared/services/CdnDatasetCsv'
+import { datasetLocaleOrder, localizeDatasetValue } from '@/shared/services/Locale'
 
 import type CharacterSystem from '@/lib/Character'
 
@@ -23,26 +24,10 @@ function invalid(): never {
 }
 
 function parseManifest(value: unknown) {
-  const { schemaVersion, csvSchemaVersion, format, revision, generatedAt, files } =
-    manifestObject(value)
-  if (
-    schemaVersion !== 1 ||
-    csvSchemaVersion !== 1 ||
-    format !== 'csv' ||
-    !positiveInt(revision) ||
-    typeof generatedAt !== 'string' ||
-    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(generatedAt) ||
-    !Number.isFinite(Date.parse(generatedAt))
-  ) {
-    invalid()
-  }
+  const { files, ...metadata } = parseDatasetMetadata(value, 1)
   const file = parseCsvFile(manifestObject(files).characterStatsData, 'character-stats-data')
   return {
-    schemaVersion,
-    csvSchemaVersion,
-    format,
-    revision,
-    generatedAt,
+    ...metadata,
     files: { characterStatsData: file },
   }
 }
@@ -166,10 +151,9 @@ export function loadCharacterStatCatalog(
   primary: Language,
   fallback: Language
 ) {
+  const selectedLocales = datasetLocaleOrder(primary, fallback)
   const localize = <T>(base: T, translation: Translations<T>): T =>
-    primary === 'zh-TW'
-      ? base
-      : translation[primary] || (fallback !== 'zh-TW' && translation[fallback]) || base
+    localizeDatasetValue(base, translation, selectedLocales)
 
   for (const { name, items } of catalog) {
     const category = character.appendCharacterStatCategory(name)
