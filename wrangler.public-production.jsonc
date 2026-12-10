@@ -1,12 +1,15 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "toram-grimoire-public-production",
+  "main": "./worker/metadata.js",
   "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "cy-grimoire.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
   },
 }

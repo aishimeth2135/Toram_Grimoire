@@ -54,7 +54,8 @@ export default function createAppRouter() {
   const navStore = useNavStore()
   const leftMenuStore = useLeftMenuStore()
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  const canonicalBase = canonical?.href
+  const canonicalBase = canonical?.dataset.siteOrigin || canonical?.href
+  const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
 
   router.beforeEach(() => {
     mainStore.startRouting()
@@ -65,10 +66,12 @@ export default function createAppRouter() {
       if (canonical && canonicalBase) {
         if (to.name === AppRouteNames.UnrecognizedPath) {
           canonical.removeAttribute('href')
+          openGraphUrl?.removeAttribute('content')
         } else {
           const url = new URL(canonicalBase)
-          url.pathname = to.path
+          url.pathname = to.path.replace(/\/$/, '') || '/'
           canonical.href = url.href
+          openGraphUrl?.setAttribute('content', url.href)
         }
       }
       {
