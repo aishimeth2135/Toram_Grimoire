@@ -38,20 +38,14 @@
           <div class="text-gray-40 text-sm">
             {{ t('registlet-query.display-mode.title') }}
           </div>
-          <div class="mt-1 flex">
-            <cy-button-radio
-              :selected="state.displayMode === 'category'"
-              @click="state.displayMode = 'category'"
-            >
-              {{ t('registlet-query.display-mode.category') }}
-            </cy-button-radio>
-            <cy-button-radio
-              :selected="state.displayMode === 'obtain-level'"
-              @click="state.displayMode = 'obtain-level'"
-            >
-              {{ t('registlet-query.display-mode.obtain-levels') }}
-            </cy-button-radio>
-          </div>
+          <cy-button-radio-group
+            v-model:value="state.displayMode"
+            :options="[
+              { value: 'category', text: t('registlet-query.display-mode.category') },
+              { value: 'obtain-level', text: t('registlet-query.display-mode.obtain-levels') },
+            ]"
+            class="mt-1"
+          />
           <div class="text-gray-40 mt-4 text-sm">
             {{ t('registlet-query.detail.obtain-levels') }}
           </div>

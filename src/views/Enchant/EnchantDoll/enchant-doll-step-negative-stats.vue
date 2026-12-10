@@ -63,17 +63,18 @@
           <!-- prettier-ignore -->
           {{ t('enchant-doll.select-negatives.select-config.base-type.caption') }}
         </div>
-        <div class="flex flex-wrap justify-center py-4 pl-2">
-          <cy-button-radio
-            v-for="option in dollConfigOptions.baseType"
-            :key="option"
-            :selected="doll.config.baseType === option"
-            @click="doll.config.baseType = option"
-          >
-            <!-- prettier-ignore -->
-            {{ t('enchant-doll.select-negatives.select-config.base-type.option-texts.' + option) }}
-          </cy-button-radio>
-        </div>
+        <cy-button-radio-group
+          v-model:value="doll.config.baseType"
+          :options="
+            dollConfigOptions.baseType.map(value => ({
+              value,
+              text: t(
+                'enchant-doll.select-negatives.select-config.base-type.option-texts.' + value
+              ),
+            }))
+          "
+          class="justify-center py-4 pl-2"
+        />
       </template>
       <div>
         <div class="gap-icon text-fuchsia-60 inline-flex items-center">
@@ -88,17 +89,19 @@
         <!-- prettier-ignore -->
         {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.caption') }}
       </div>
-      <div class="flex flex-wrap justify-center py-4 pl-2">
-        <cy-button-radio
-          v-for="option in dollConfigOptions.autoFindNegaitveStatsType"
-          :key="option"
-          :selected="doll.config.autoFindNegaitveStatsType === option"
-          @click="doll.config.autoFindNegaitveStatsType = option"
-        >
-          <!-- prettier-ignore -->
-          {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.' + option) }}
-        </cy-button-radio>
-      </div>
+      <cy-button-radio-group
+        v-model:value="doll.config.autoFindNegaitveStatsType"
+        :options="
+          dollConfigOptions.autoFindNegaitveStatsType.map(value => ({
+            value,
+            text: t(
+              'enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.' +
+                value
+            ),
+          }))
+        "
+        class="justify-center py-4 pl-2"
+      />
     </template>
     <div
       v-if="negativeStatsState.auto && autoNegativeStats.length < doll.numNegativeStats"

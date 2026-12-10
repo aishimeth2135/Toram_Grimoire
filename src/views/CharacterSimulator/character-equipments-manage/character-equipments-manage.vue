@@ -16,6 +16,7 @@ import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
 import CardRows from '@/components/card/card-rows.vue'
 import ButtonRadioCaption from '@/components/common/button-radio-caption.vue'
 import IconSelection from '@/components/common/icon-selection.vue'
+import CyButtonRadioGroupItem from '@/components/cyteria/cy-button/cy-button-radio-group-item.vue'
 
 import CharacterEquipmentsLabelSetting from './character-equipments-label-setting.vue'
 import CharacterEquipmentItemPlain from './character-equipments-manage-item.vue'
@@ -34,6 +35,12 @@ const ManageMode = {
   Label: 2,
 } as const
 export type ManageMode = (typeof ManageMode)[keyof typeof ManageMode]
+
+const manageModeOptions = [
+  { value: ManageMode.Common, key: 'mode-common' },
+  { value: ManageMode.BatchMove, key: 'mode-batch-move' },
+  { value: ManageMode.Label, key: 'mode-label' },
+] as const
 
 const currentEditedMode = ref<ManageMode>(ManageMode.Common)
 const selectedEquipment = shallowRef<CharacterEquipment | null>(null)
@@ -192,41 +199,20 @@ const sortAllEquipments = () => {
         <div class="text-gray-40 mb-1 px-2 text-sm">
           {{ t('character-simulator.character-equipments-manage.mode-selections-title') }}
         </div>
-        <div class="mb-1 space-y-2">
-          <div>
-            <cy-button-radio
-              :selected="currentEditedMode === ManageMode.Common"
-              @click="currentEditedMode = ManageMode.Common"
-            >
-              {{ t('character-simulator.character-equipments-manage.mode-common') }}
-            </cy-button-radio>
+        <cy-button-radio-group
+          v-model:value="currentEditedMode"
+          orientation="vertical"
+          class="mb-1 gap-2"
+        >
+          <div v-for="{ value, key } in manageModeOptions" :key="value">
+            <CyButtonRadioGroupItem :value="value">
+              {{ t('character-simulator.character-equipments-manage.' + key) }}
+            </CyButtonRadioGroupItem>
             <ButtonRadioCaption>
-              {{ t('character-simulator.character-equipments-manage.mode-common-caption') }}
+              {{ t('character-simulator.character-equipments-manage.' + key + '-caption') }}
             </ButtonRadioCaption>
           </div>
-          <div>
-            <cy-button-radio
-              :selected="currentEditedMode === ManageMode.BatchMove"
-              @click="currentEditedMode = ManageMode.BatchMove"
-            >
-              {{ t('character-simulator.character-equipments-manage.mode-batch-move') }}
-            </cy-button-radio>
-            <ButtonRadioCaption>
-              {{ t('character-simulator.character-equipments-manage.mode-batch-move-caption') }}
-            </ButtonRadioCaption>
-          </div>
-          <div>
-            <cy-button-radio
-              :selected="currentEditedMode === ManageMode.Label"
-              @click="currentEditedMode = ManageMode.Label"
-            >
-              {{ t('character-simulator.character-equipments-manage.mode-label') }}
-            </cy-button-radio>
-            <ButtonRadioCaption>
-              {{ t('character-simulator.character-equipments-manage.mode-label-caption') }}
-            </ButtonRadioCaption>
-          </div>
-        </div>
+        </cy-button-radio-group>
         <div class="mb-5 mt-2 pl-1 pr-4">
           <CharacterEquipmentsLabelSetting
             :selected-labels="selectedLabel ? [selectedLabel] : []"
@@ -236,28 +222,27 @@ const sortAllEquipments = () => {
         <div class="text-gray-40 mb-1 px-2 text-sm">
           {{ t('character-simulator.character-equipments-manage.batch-sorting-title') }}
         </div>
-        <div class="mb-2 flex flex-col">
-          <cy-button-radio
-            :selected="currentBatchSortMode === BatchSortMode.EquipmentType"
-            @click="currentBatchSortMode = BatchSortMode.EquipmentType"
-          >
-            {{
-              t('character-simulator.character-equipments-manage.batch-sorting-by-equipment-type')
-            }}
-          </cy-button-radio>
-          <cy-button-radio
-            :selected="currentBatchSortMode === BatchSortMode.Label"
-            @click="currentBatchSortMode = BatchSortMode.Label"
-          >
-            {{ t('character-simulator.character-equipments-manage.batch-sorting-by-label') }}
-          </cy-button-radio>
-          <cy-button-radio
-            :selected="currentBatchSortMode === BatchSortMode.LabelEnd"
-            @click="currentBatchSortMode = BatchSortMode.LabelEnd"
-          >
-            {{ t('character-simulator.character-equipments-manage.batch-sorting-by-label-end') }}
-          </cy-button-radio>
-        </div>
+        <cy-button-radio-group
+          v-model:value="currentBatchSortMode"
+          orientation="vertical"
+          :options="[
+            {
+              value: BatchSortMode.EquipmentType,
+              text: t(
+                'character-simulator.character-equipments-manage.batch-sorting-by-equipment-type'
+              ),
+            },
+            {
+              value: BatchSortMode.Label,
+              text: t('character-simulator.character-equipments-manage.batch-sorting-by-label'),
+            },
+            {
+              value: BatchSortMode.LabelEnd,
+              text: t('character-simulator.character-equipments-manage.batch-sorting-by-label-end'),
+            },
+          ]"
+          class="mb-2"
+        />
         <div class="space-x-2">
           <cy-button-action @click="sortAllEquipments">
             {{ t('global.apply') }}

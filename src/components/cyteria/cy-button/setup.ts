@@ -23,3 +23,6 @@ export interface ButtonBaseProps {
   selected?: boolean
   disabled?: boolean
 }
+
+// Keep a selectable null distinct from Reka UI's state with no active item.
+export const NULL_RADIO_VALUE = 0n

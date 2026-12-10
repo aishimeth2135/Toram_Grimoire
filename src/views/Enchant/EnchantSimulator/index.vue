@@ -137,34 +137,22 @@
             <div class="mt-3 text-sm text-gray-50">
               {{ t('enchant-simulator.equipment-type') }}
             </div>
-            <div class="py-0.5">
-              <cy-button-radio
-                v-for="option in equipmentTypeOptions"
-                :key="option.id"
-                :selected="currentEquipmentType === option.id"
-                @click="currentEquipmentType = option.id"
-              >
-                {{ option.text }}
-              </cy-button-radio>
-            </div>
+            <cy-button-radio-group
+              v-model:value="currentEquipmentType"
+              :options="equipmentTypeOptions"
+              class="py-0.5"
+            />
             <div class="mt-3 text-sm text-gray-50">
               {{ t('enchant-simulator.stat-display-mode.title') }}
             </div>
-            <div class="py-0.5">
-              <cy-button-radio
-                :selected="state.statDisplayMode === 0"
-                @update:selected="state.statDisplayMode = 0"
-              >
-                {{ t('enchant-simulator.stat-display-mode.potential-cost') }}
-              </cy-button-radio>
-              <cy-button-radio
-                :selected="state.statDisplayMode === 1"
-                main-color="blue-60"
-                @update:selected="state.statDisplayMode = 1"
-              >
-                {{ t('enchant-simulator.stat-display-mode.material-point') }}
-              </cy-button-radio>
-            </div>
+            <cy-button-radio-group
+              v-model:value="state.statDisplayMode"
+              :options="[
+                { value: 0, text: t('enchant-simulator.stat-display-mode.potential-cost') },
+                { value: 1, text: t('enchant-simulator.stat-display-mode.material-point') },
+              ]"
+              class="py-0.5"
+            />
           </div>
         </AppLayoutBottomContent>
       </template>
@@ -268,19 +256,19 @@ const buildCount = ref(0)
 
 const equipmentTypeOptions = [
   {
-    id: 0,
+    value: 0,
     text: t('enchant-simulator.equipment-types.main-weapon'),
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: false,
   },
   {
-    id: 1,
+    value: 1,
     text: t('enchant-simulator.equipment-types.body-armor'),
     type: EnchantEquipmentTypes.BodyArmor,
     isOriginalElement: false,
   },
   {
-    id: 2,
+    value: 2,
     text: t('enchant-simulator.equipment-types.main-weapon_original-element'),
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: true,

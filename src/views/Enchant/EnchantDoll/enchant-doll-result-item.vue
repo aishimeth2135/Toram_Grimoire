@@ -4,7 +4,7 @@
       class="hover:bg-primary-5 flex cursor-pointer items-center py-1.5 pl-1 pr-3 duration-200"
       @click="unfold = !unfold"
     >
-      <cy-button-radio :selected="isCurrent" @click.stop="emit('select-result', result)" />
+      <CyButtonRadioGroupItem :value="value" />
       <div class="gap-icon text-blue-60 ml-4 inline-flex items-center">
         <cy-icon icon="lucide:star" class="text-blue-30" />
         {{ getSuccessRateDisplay(result) }}
@@ -29,20 +29,18 @@ import { ref } from 'vue'
 
 import { EnchantEquipment } from '@/lib/Enchant/Enchant'
 
+import CyButtonRadioGroupItem from '@/components/cyteria/cy-button/cy-button-radio-group-item.vue'
+
 import EnchantResult from '../EnchantSimulator/enchant-result.vue'
 
 import { getSuccessRateDisplay } from '../EnchantSimulator/utils'
 
 interface Props {
   result: EnchantEquipment
-  isCurrent: boolean
-}
-interface Emits {
-  (evt: 'select-result', result: EnchantEquipment): void
+  value: number
 }
 
 defineProps<Props>()
-const emit = defineEmits<Emits>()
 
 const unfold = ref(false)
 </script>

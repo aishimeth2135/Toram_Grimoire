@@ -50,23 +50,26 @@
             <div class="text-primary-30 text-sm">
               {{ t(`skill-query.equipment.${key}: title`) }}
             </div>
-            <div class="flex flex-wrap items-start">
-              <cy-button-radio
+            <cy-button-radio-group
+              :value="selectedEquipment[key]"
+              class="items-start"
+              @update:value="toggleCurrentEquipment(key, $event)"
+            >
+              <CyButtonRadioGroupItem
                 v-for="equip in value"
                 :key="equip ?? '--none--'"
-                :selected="equip === selectedEquipment[key]"
-                @click="toggleCurrentEquipment(key, equip)"
+                :value="equip"
               >
-                <div class="flex items-center">
+                <span class="flex items-center">
                   <cy-icon
                     v-if="equip !== null"
                     :icon="CharacterEquipment.getImagePath(equip)"
                     class="mr-1"
                   />
                   {{ getEquipmentText(equip) }}
-                </div>
-              </cy-button-radio>
-            </div>
+                </span>
+              </CyButtonRadioGroupItem>
+            </cy-button-radio-group>
           </div>
         </div>
         <div class="text-primary-30 mt-3 text-sm">
@@ -93,20 +96,20 @@
           <div class="text-primary-30 text-sm">
             {{ t('skill-query.formula-display-mode.title') }}
           </div>
-          <div class="flex flex-wrap items-center">
-            <cy-button-radio
-              :selected="formulaDisplayMode === FormulaDisplayModes.Normal"
-              @click="formulaDisplayMode = FormulaDisplayModes.Normal"
-            >
-              {{ t('skill-query.formula-display-mode.normal') }}
-            </cy-button-radio>
-            <cy-button-radio
-              :selected="formulaDisplayMode === FormulaDisplayModes.OriginalFormula"
-              @click="formulaDisplayMode = FormulaDisplayModes.OriginalFormula"
-            >
-              {{ t('skill-query.formula-display-mode.original-formula') }}
-            </cy-button-radio>
-          </div>
+          <cy-button-radio-group
+            v-model:value="formulaDisplayMode"
+            :options="[
+              {
+                value: FormulaDisplayModes.Normal,
+                text: t('skill-query.formula-display-mode.normal'),
+              },
+              {
+                value: FormulaDisplayModes.OriginalFormula,
+                text: t('skill-query.formula-display-mode.original-formula'),
+              },
+            ]"
+            class="items-center"
+          />
         </div>
       </AppLayoutBottomContent>
     </template>
@@ -141,6 +144,7 @@ import { FormulaDisplayModes } from '@/lib/Skill/SkillComputing'
 
 import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
 import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
+import CyButtonRadioGroupItem from '@/components/cyteria/cy-button/cy-button-radio-group-item.vue'
 
 import SkillSwitchEffectButtons from '../skill-switch-effect-buttons.vue'
 

@@ -9,16 +9,11 @@
     <div class="mt-1 pl-4 text-sm">
       {{ t('enchant-doll.equipment.select-type.caption') }}
     </div>
-    <div class="flex flex-wrap justify-center py-4 pl-2">
-      <cy-button-radio
-        v-for="option in equipmentTypeOptions"
-        :key="option.id"
-        :selected="currentEquipmentType === option.id"
-        @click="currentEquipmentType = option.id"
-      >
-        {{ option.text }}
-      </cy-button-radio>
-    </div>
+    <cy-button-radio-group
+      v-model:value="currentEquipmentType"
+      :options="equipmentTypeOptions"
+      class="justify-center py-4 pl-2"
+    />
     <div class="mt-4">
       <div class="gap-icon text-fuchsia-60 inline-flex items-center">
         <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
@@ -96,19 +91,19 @@ const { config } = storeToRefs(store)
 
 const equipmentTypeOptions = [
   {
-    id: 0,
+    value: 0,
     text: t('enchant-simulator.equipment-types.main-weapon'),
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: false,
   },
   {
-    id: 1,
+    value: 1,
     text: t('enchant-simulator.equipment-types.body-armor'),
     type: EnchantEquipmentTypes.BodyArmor,
     isOriginalElement: false,
   },
   {
-    id: 2,
+    value: 2,
     text: t('enchant-simulator.equipment-types.main-weapon_original-element'),
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: true,

@@ -11,7 +11,7 @@
 | 3    | `cy-popover`、`cy-popper`、`cy-options`                        | 驗證點擊、懸停與點擊固定、搜尋清單可用高度、選取後是否關閉，以及選項清單底部的新增按鈕。                                                                                                                                  |
 | 4    | `cy-input-counter`、`cy-pagination`、`cy-button-dropdown`      | 驗證空值、上下限、手動跳頁、`changed` 與展開狀態。                                                                                                                                                                        |
 
-一般按鈕、獨立的 `cy-button-radio`、圖示、文字輸入、分隔線、清單外觀、載入畫面、標頭與轉場可繼續使用現有元件。
+一般按鈕、圖示、文字輸入、分隔線、清單外觀、載入畫面、標頭與轉場可繼續使用現有元件。
 
 ## 驗證與交接
 
@@ -22,7 +22,7 @@
 
 ## 第 1 批已完成
 
-- `yarn.lock` 鎖定 `reka-ui` `2.12.0`。勾選、開關和單選群組沿用 `CyButtonBase`、原有圖示、主題 class 與 `v-model`。單選群組支援呼叫端使用的字串、數字與 `null`。
+- `yarn.lock` 鎖定 `reka-ui` `2.12.0`。勾選、開關和單選群組沿用 `CyButtonBase`、主題 class 與 `v-model`。單選群組預設水平排列，可用 `orientation="vertical"` 切換。單選指示器用 CSS 重現原 SVG 的外圈和圓點比例，選項值支援字串、數字與 `null`。
 - 勾選和開關現在先發出 `update:selected`，再轉送滑鼠 `click`。只監聽 `click` 的呼叫端仍可自行控制 `selected`。單選群組重新點選同一項時也會發出 `update:value`。
 - `yarn type-check`、改動元件的 ESLint、改動文件與元件的 Prettier 檢查均通過。
 - Chrome 已驗證設定頁的夜間模式與字型切換、道具查詢的單手劍篩選與 ATK 排序，以及角色模擬器「傷害計算 → 基本設定」的敵人屬性可從「無設定」切到火屬性再切回。另以暫時掛載的元件驗證停用按鈕與只監聽 `click` 的勾選。

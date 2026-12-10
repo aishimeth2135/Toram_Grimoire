@@ -62,14 +62,10 @@
           <AppSettingsWarningText :text="t('app.settings.primary-language.tips-2')" />
         </template>
         <template #actions>
-          <cy-button-radio
-            v-for="{ key, value } in primaryLanguageOptions"
-            :key="key"
-            :selected="primaryLanguage === value"
-            @click="setLanguage(0, value)"
-          >
-            {{ t('app.settings.primary-language.lang-title.' + key) }}
-          </cy-button-radio>
+          <cy-button-radio-group
+            v-model:value="primaryLanguage"
+            :options="primaryLanguageOptions.map(getLanguageOption)"
+          />
         </template>
         <template #extra-rows>
           <AppSettingsRow>
@@ -81,14 +77,10 @@
               <AppSettingsWarningText :text="t('app.settings.secondary-language.tips-2')" />
             </template>
             <template #actions>
-              <cy-button-radio
-                v-for="{ key, value } in fallbackLanguageOptions"
-                :key="key"
-                :selected="fallbackLanguage === value"
-                @click="setLanguage(1, value)"
-              >
-                {{ t('app.settings.primary-language.lang-title.' + key) }}
-              </cy-button-radio>
+              <cy-button-radio-group
+                v-model:value="fallbackLanguage"
+                :options="fallbackLanguageOptions.map(getLanguageOption)"
+              />
             </template>
           </AppSettingsRow>
         </template>
@@ -162,6 +154,11 @@ const primaryLanguageOptions = [
   ...getBaseLanguageOptions(),
 ]
 const fallbackLanguageOptions = getBaseLanguageOptions()
+
+const getLanguageOption = ({ key, value }: { key: string; value: number }) => ({
+  text: t('app.settings.primary-language.lang-title.' + key),
+  value,
+})
 
 const _primaryLanguage = ref(AppStorageService.getPrimaryLocale())
 const primaryLanguage = computed<number>({
@@ -262,11 +259,6 @@ const loadLocalStorage = () => {
       return true
     },
   })
-}
-
-const setLanguage = (target: 0 | 1, index: number) => {
-  const state = target === 0 ? primaryLanguage : fallbackLanguage
-  state.value = index
 }
 
 const settingStore = useSettingStore()

@@ -8,7 +8,6 @@ import CyButtonIconAction from '@/components/cyteria/cy-button/cy-button-icon-ac
 import CyButtonIcon from '@/components/cyteria/cy-button/cy-button-icon.vue'
 import CyButtonPlain from '@/components/cyteria/cy-button/cy-button-plain.vue'
 import CyButtonRadioGroup from '@/components/cyteria/cy-button/cy-button-radio-group.vue'
-import CyButtonRadio from '@/components/cyteria/cy-button/cy-button-radio.vue'
 import CyButtonToggle from '@/components/cyteria/cy-button/cy-button-toggle.vue'
 import CyDefaultTips from '@/components/cyteria/cy-default-tips.vue'
 import CyHr from '@/components/cyteria/cy-hr.vue'
@@ -45,7 +44,6 @@ export default function (app: App<Element>) {
   app.component('cy-button-circle', CyButtonCircle)
   app.component('cy-button-plain', CyButtonPlain)
   app.component('cy-button-check', CyButtonCheck)
-  app.component('cy-button-radio', CyButtonRadio)
   app.component('cy-button-radio-group', CyButtonRadioGroup)
   app.component('cy-button-toggle', CyButtonToggle)
   app.component('cy-button-icon', CyButtonIcon)

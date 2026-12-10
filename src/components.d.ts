@@ -6,7 +6,6 @@ import CyButtonCircle from '@/components/cyteria/cy-button/cy-button-circle.vue'
 import CyButtonIcon from '@/components/cyteria/cy-button/cy-button-icon.vue'
 import CyButtonPlain from '@/components/cyteria/cy-button/cy-button-plain.vue'
 import CyButtonRadioGroup from '@/components/cyteria/cy-button/cy-button-radio-group.vue'
-import CyButtonRadio from '@/components/cyteria/cy-button/cy-button-radio.vue'
 import CyButtonToggle from '@/components/cyteria/cy-button/cy-button-toggle.vue'
 import CyDefaultTips from '@/components/cyteria/cy-default-tips.vue'
 import CyHr from '@/components/cyteria/cy-hr.vue'
@@ -49,7 +48,6 @@ declare module '@vue/runtime-core' {
     CyButtonCircle: typeof CyButtonCircle
     CyButtonPlain: typeof CyButtonPlain
     CyButtonCheck: typeof CyButtonCheck
-    CyButtonRadio: typeof CyButtonRadio
     CyButtonRadioGroup: typeof CyButtonRadioGroup
     CyButtonToggle: typeof CyButtonToggle
     CyButtonIcon: typeof CyButtonIcon

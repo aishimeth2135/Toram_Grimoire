@@ -87,21 +87,25 @@
           {{ t('enchant-doll.result.select-other-result') }}
         </cy-button-plain>
       </div>
-      <CardRowsWrapper v-if="selectOtherResults" class="divide-primary-20 mt-3 divide-y px-0.5">
-        <CardRows v-for="(result, idx) in doll.lastResults" :key="idx">
-          <EnchantDollResultItem
-            :result="result"
-            :is-current="result === resultEquipment"
-            @select-result="resultEquipment = $event"
-          />
-        </CardRows>
-      </CardRowsWrapper>
+      <cy-button-radio-group
+        v-if="selectOtherResults"
+        :value="selectedResultIndex"
+        orientation="vertical"
+        as-child
+        @update:value="selectResult"
+      >
+        <CardRowsWrapper class="divide-primary-20 mt-3 divide-y px-0.5">
+          <CardRows v-for="(result, idx) in doll.lastResults" :key="idx">
+            <EnchantDollResultItem :result="result" :value="idx" />
+          </CardRows>
+        </CardRowsWrapper>
+      </cy-button-radio-group>
     </template>
   </EnchantDollStepWrapper>
 </template>
 
 <script lang="ts" setup>
-import { inject, reactive, ref } from 'vue'
+import { computed, inject, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -128,6 +132,18 @@ const selectOtherResults = ref(false)
 
 const { doll, equipmentState, resultEquipment } = inject(EnchantDollInjectionKey)!
 const { t } = useI18n()
+
+const selectedResultIndex = computed(() => {
+  const index = doll.value.lastResults.findIndex(result => result === resultEquipment.value)
+  return index === -1 ? undefined : index
+})
+
+const selectResult = (index: number) => {
+  const result = doll.value.lastResults[index]
+  if (result) {
+    resultEquipment.value = result
+  }
+}
 
 const exportState = reactive({
   hasExport: false,

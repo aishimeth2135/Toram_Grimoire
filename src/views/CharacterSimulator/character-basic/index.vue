@@ -7,7 +7,7 @@ import { useCharacterStore } from '@/stores/views/character'
 
 import { useNotify } from '@/shared/composables/Notify'
 
-import { Character } from '@/lib/Character/Character'
+import { Character, type CharacterBaseStatTypes } from '@/lib/Character/Character'
 
 import CommonBuildPage from '../common/common-build-page.vue'
 import CommonPropNumberInput from '../common/common-prop-number-input.vue'
@@ -28,6 +28,14 @@ const optionalBaseStatRange = [0, 255]
 const characterOptionalBaseStatOptions = Character.optionalBaseStatTypeList
 
 const selectedCharacter = shallowRef<Character>(currentCharacter.value)
+
+const changeOptionalBaseStat = (value: CharacterBaseStatTypes | null) => {
+  if (value === null) {
+    selectedCharacter.value.clearOptinalBaseStat()
+  } else {
+    selectedCharacter.value.setOptionalBaseStat(value)
+  }
+}
 
 const copySelectedCharacter = () => {
   characterStore.cloneCharacter(selectedCharacter.value)
@@ -139,22 +147,15 @@ const RenderContentTitie = (attrs: { title: string }) => {
           :title="t('character-simulator.character-basic.character-optional-base-stat')"
         />
         <div class="mt-3">
-          <div class="flex flex-wrap items-center">
-            <cy-button-radio
-              :selected="!selectedCharacter.optionalBaseStat"
-              @click="selectedCharacter.clearOptinalBaseStat()"
-            >
-              {{ t('global.none') }}
-            </cy-button-radio>
-            <cy-button-radio
-              v-for="option in characterOptionalBaseStatOptions"
-              :key="option"
-              :selected="!!selectedCharacter.baseStat(option)"
-              @click="selectedCharacter.setOptionalBaseStat(option)"
-            >
-              {{ option }}
-            </cy-button-radio>
-          </div>
+          <cy-button-radio-group
+            :value="selectedCharacter.optionalBaseStat?.name ?? null"
+            :options="[
+              { value: null, text: t('global.none') },
+              ...characterOptionalBaseStatOptions.map(value => ({ value, text: value })),
+            ]"
+            class="items-center"
+            @update:value="changeOptionalBaseStat"
+          />
         </div>
       </div>
     </template>
