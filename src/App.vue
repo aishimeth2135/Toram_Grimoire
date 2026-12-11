@@ -3,7 +3,7 @@
     <div
       id="app-root"
       ref="appElement"
-      class="min-h-0 grow"
+      class="min-h-0 grow scrollbar-gutter-stable"
       :class="{
         'overflow-y-auto': !mobileMenuVisible,
         'overflow-y-hidden': mobileMenuVisible,
