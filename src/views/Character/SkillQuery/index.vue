@@ -1,41 +1,48 @@
 <template>
   <AppLayoutMain>
-    <cy-top-header class="cursor-pointer" @click="toggleSearchVisible">
-      <div v-if="currentSkill" class="gap-icon text-primary-90 inline-flex items-center">
+    <cy-top-header class="skill-query-header cursor-pointer" @click="toggleSearchVisible">
+      <div v-if="currentSkill" class="gap-icon text-primary-90 inline-flex min-w-0 items-center">
         <cy-icon icon="lucide:book-marked" class="text-primary-30" />
-        {{ currentSkill.name }}
+        <span class="min-w-0 py-1 wrap-anywhere whitespace-normal">{{ currentSkill.name }}</span>
       </div>
       <div v-else class="text-primary-30 ml-2">
         {{ t('skill-query.search-tips') }}
       </div>
-      <cy-button-icon class="ml-auto" icon="lucide:search" />
+      <cy-button-icon class="ml-auto shrink-0" icon="lucide:search" />
     </cy-top-header>
-    <div class="px-1">
-      <div ref="skillTreeCategoryMenuElement" class="mt-2 px-1">
-        <cy-button-action
-          v-for="stc in skillRoot.skillTreeCategorys"
-          :key="stc.id"
-          icon="lucide:library"
-          :selected="currentSkillTreeCategory?.id === stc.id"
-          @click="selectCurrentSkillTreeCategory(stc)"
+    <div class="flex flex-col gap-4 px-1">
+      <div ref="skillTreeCategoryMenuElement" class="scroll-mt-16">
+        <cy-tabs
+          :model-value="currentSkillTreeCategory?.id ?? null"
+          @update:model-value="selectCurrentSkillTreeCategoryById"
         >
-          {{ stc.name }}
-        </cy-button-action>
+          <cy-tab v-for="stc in skillRoot.skillTreeCategorys" :key="stc.id" :value="stc.id">
+            {{ stc.name }}
+          </cy-tab>
+        </cy-tabs>
       </div>
-      <cy-hr />
-      <div v-if="currentSkillTreeCategory" class="mb-2 px-1">
-        <cy-button-action
+      <div v-if="currentSkillTreeCategory" class="flex flex-wrap gap-2">
+        <button
           v-for="st in currentSkillTreeCategory.skillTrees"
           :key="st.id"
-          icon="lucide:book-marked"
-          :selected="currentSkillTree?.id === st.id"
+          type="button"
+          class="hover:border-primary-30 hover:bg-primary-5 cursor-pointer rounded-full border px-3.5 py-2 text-sm transition-colors"
+          :class="
+            currentSkillTree?.id === st.id
+              ? 'border-primary-40 bg-primary-10 text-primary-90'
+              : 'border-primary-20 text-primary-70 bg-white'
+          "
           @click="selectCurrentSkillTree(st)"
         >
           {{ st.name }}
-        </cy-button-action>
+        </button>
       </div>
-      <div v-if="currentSkillTree" class="max-w-full overflow-x-auto">
+      <div
+        v-if="currentSkillTree"
+        class="border-primary-10 bg-primary-5/35 max-w-full overflow-x-auto rounded-2xl border"
+      >
         <SkillTreeDiagram
+          class="mx-auto"
           :skill-tree="currentSkillTree"
           :current-skill="currentSkill"
           @skill-click="selectCurrentSkill"
@@ -45,22 +52,20 @@
     <div
       v-if="currentSkill && currentSkillItem"
       ref="skillEffectElement"
-      class="pt-10"
+      class="pt-6"
       style="min-height: 50vh"
     >
-      <div class="border-orange-60 border-t pt-4">
-        <SkillEffect v-if="effectItem" :effect-item="effectItem" />
-        <div v-else>
-          <cy-default-tips icon="lucide:library">
-            <div>{{ t('skill-query.no-any-skill-effect-match-message.0') }}</div>
-            <div>{{ t('skill-query.no-any-skill-effect-match-message.1') }}</div>
-          </cy-default-tips>
-          <div class="mt-4 flex justify-center">
-            <SkillSwitchEffectButtons
-              :skill-item="currentSkillItem"
-              @select-equipment="currentEquipment = $event"
-            />
-          </div>
+      <SkillEffect v-if="effectItem" :effect-item="effectItem" />
+      <div v-else>
+        <cy-default-tips icon="lucide:library">
+          <div>{{ t('skill-query.no-any-skill-effect-match-message.0') }}</div>
+          <div>{{ t('skill-query.no-any-skill-effect-match-message.1') }}</div>
+        </cy-default-tips>
+        <div class="mt-4 flex justify-center">
+          <SkillSwitchEffectButtons
+            :skill-item="currentSkillItem"
+            @select-equipment="currentEquipment = $event"
+          />
         </div>
       </div>
       <div v-if="mainStore.devMode" class="mt-4">
@@ -169,6 +174,13 @@ const selectCurrentSkillTreeCategory = (stc: SkillTreeCategory) => {
   updateRouteParam(stc.id.toString())
 }
 
+const selectCurrentSkillTreeCategoryById = (id: number | null) => {
+  const category = skillRoot.value.skillTreeCategorys.find(item => item.id === id)
+  if (category) {
+    selectCurrentSkillTreeCategory(category)
+  }
+}
+
 const selectCurrentSkillTree = (st: SkillTree) => {
   updateCurrentSkillTree(st)
   updateRouteParam(st.skillTreeId)
@@ -222,3 +234,15 @@ const effectItem = computed(
   () => currentSkillItem.value?.findEffectItem(currentEquipment.value) ?? null
 )
 </script>
+
+<style scoped>
+.skill-query-header {
+  height: auto;
+  min-height: var(--container-height);
+
+  & > :deep(.top-header-content) {
+    height: auto;
+    min-height: calc(var(--container-height) - var(--shadow-height));
+  }
+}
+</style>

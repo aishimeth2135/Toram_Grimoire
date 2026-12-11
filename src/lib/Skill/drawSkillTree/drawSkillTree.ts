@@ -56,9 +56,9 @@ function createDrawSkillTreeDefs() {
 
   // background
   const skillIconBg = CY.svg.createLinearGradient('skill-icon-bg', '.5', '0', '.5', '1', [
-    { 'offset': '0%', 'stop-color': 'white' },
-    { 'offset': '50%', 'stop-color': '#ffd1ea' },
-    { 'offset': '100%', 'stop-color': '#ff9ed3' },
+    { 'offset': '0%', 'stop-color': 'var(--app-white)' },
+    { 'offset': '50%', 'stop-color': 'var(--app-primary-5)' },
+    { 'offset': '100%', 'stop-color': 'var(--app-primary-20)' },
   ])
 
   defs.appendChild(skillIconBg)
@@ -199,6 +199,7 @@ function computeDrawSkillTreeData(
               y: tranY(cury) - width / 2 - textMargin,
               innerText: name,
               class: ['skill-name'],
+              skill,
             }
             const patid = getSkillIconPatternId(skill)
             skillCircleData.style.fill = 'url(#' + patid + ')'

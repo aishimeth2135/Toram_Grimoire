@@ -1,10 +1,11 @@
 <template>
   <svg
-    class="app--draw-skill-tree"
+    class="app--draw-skill-tree select-none"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     :width="drawTreeData.width"
-    :height="drawTreeData.height"
+    :height="drawTreeData.height + labelTopPadding"
+    :viewBox="`0 ${-labelTopPadding} ${drawTreeData.width} ${drawTreeData.height + labelTopPadding}`"
   >
     <defs>
       <pattern
@@ -35,6 +36,15 @@
         </template>
       </pattern>
     </defs>
+    <line
+      v-for="data in drawLines"
+      :key="`line-${data.x1},${data.y1}-${data.x2},${data.y2}`"
+      :x1="data.x1"
+      :y1="data.y1"
+      :x2="data.x2"
+      :y2="data.y2"
+      :class="{ 'prerequisite-line': prerequisitePath.lines.has(data) }"
+    />
     <template v-for="data in drawOtherDatas">
       <circle
         v-if="data.type === DrawSkillTreeDataTypes.TreeDot"
@@ -43,14 +53,6 @@
         :cy="data.cy"
         :r="data.r"
         :class="data.class"
-      />
-      <line
-        v-else-if="data.type === DrawSkillTreeDataTypes.TreeLine"
-        :key="`line-${data.type}x1${data.x1}y1${data.y1}x2${data.x2}y2${data.y2}`"
-        :x1="data.x1"
-        :y1="data.y1"
-        :x2="data.x2"
-        :y2="data.y2"
       />
       <text
         v-else-if="
@@ -65,24 +67,47 @@
         {{ data.innerText }}
       </text>
     </template>
-    <template v-for="(data, idx) in drawCircleDatas" :key="data.skill!.id">
+    <g
+      v-for="{ data, skill, label } in skillNodes"
+      :key="skill.id"
+      :class="{
+        selected: skill === currentSkill,
+        prerequisite: prerequisitePath.skillIds.has(skill.id),
+      }"
+    >
       <circle
         :cx="data.cx"
         :cy="data.cy"
         :r="data.r"
-        :class="handleSkillCircleClass(data)"
+        :class="data.class"
         :style="data.style"
-        @click="emit('skill-click', data.skill!)"
-      />
-      <text :x="drawNameDatas[idx].x" :y="drawNameDatas[idx].y" :class="drawNameDatas[idx].class">
-        {{ drawNameDatas[idx].innerText }}
-      </text>
-    </template>
+        @click="emit('skill-click', skill)"
+      >
+        <title v-if="label">{{ label.innerText }}</title>
+      </circle>
+      <foreignObject
+        v-if="label"
+        :x="label.x - labelWidth / 2"
+        :y="label.y + 2 - labelHeight"
+        :width="labelWidth"
+        :height="labelHeight"
+        class="skill-label pointer-events-none"
+      >
+        <div class="flex size-full items-end justify-center">
+          <span
+            class="skill-name text-primary-90 pointer-events-auto line-clamp-2 max-w-full rounded-sm bg-white/85 px-1 text-center text-sm leading-tight wrap-anywhere"
+            :title="label.innerText"
+          >
+            {{ label.innerText }}
+          </span>
+        </div>
+      </foreignObject>
+    </g>
   </svg>
 </template>
 
 <script lang="ts" setup>
-import { computed, toRefs } from 'vue'
+import { computed } from 'vue'
 
 import CY from '@/shared/utils/Cyteria'
 
@@ -90,11 +115,13 @@ import { Skill, SkillTree } from '@/lib/Skill/Skill'
 import {
   type DrawSkillTreeData,
   DrawSkillTreeDataTypes,
+  GetDrawSetting,
   type GetSkillLevelHandler,
   type SetSkillButtonExtraDataHandle,
   computeDrawSkillTreeData,
   createDrawSkillTreeDefs,
   getSkillIconPatternData,
+  getSkillTreePrerequisitePath,
 } from '@/lib/Skill/drawSkillTree'
 
 interface Props {
@@ -106,6 +133,12 @@ interface Props {
 
 interface Emits {
   (evt: 'skill-click', skill: Skill): void
+}
+
+interface SkillNode {
+  data: DrawSkillTreeData
+  skill: Skill
+  label?: DrawSkillTreeData
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -122,73 +155,90 @@ if (!document.getElementById('app--draw-skill-tree-defs')) {
   document.body.append(svg)
 }
 
-const { skillTree, setSkillButtonExtraData, currentSkill, getSkillLevel } = toRefs(props)
+const labelWidth = GetDrawSetting().gridWidth * 2 - 4
+const labelHeight = 36
+const labelTopPadding = 16
 
 const drawTreeData = computed(() => {
-  return computeDrawSkillTreeData(skillTree.value, {
-    setSkillButtonExtraData: setSkillButtonExtraData.value,
-    getSkillLevel: getSkillLevel.value,
+  return computeDrawSkillTreeData(props.skillTree, {
+    setSkillButtonExtraData: props.setSkillButtonExtraData,
+    getSkillLevel: props.getSkillLevel,
   })
 })
 
-const skillIconPatternData = computed(() => getSkillIconPatternData(skillTree.value))
+const skillIconPatternData = computed(() => getSkillIconPatternData(props.skillTree))
 
-const drawCircleDatas = computed(() =>
-  drawTreeData.value.data.filter(item => item.type === DrawSkillTreeDataTypes.SkillCircle)
+const prerequisitePath = computed(() =>
+  getSkillTreePrerequisitePath(drawTreeData.value.data, props.currentSkill)
 )
 
-const drawNameDatas = computed(() =>
-  drawTreeData.value.data.filter(item => item.type === DrawSkillTreeDataTypes.SkillName)
-)
+const drawLines = computed<DrawSkillTreeData[]>(() => {
+  const highlighted = prerequisitePath.value.lines
+  return drawTreeData.value.data
+    .filter(item => item.type === DrawSkillTreeDataTypes.TreeLine && !highlighted.has(item))
+    .concat([...highlighted])
+})
 
-const drawOtherDatas = computed(() =>
+const skillNodes = computed<SkillNode[]>(() => {
+  const nodes: SkillNode[] = []
+  const labels = new Map<number, DrawSkillTreeData>()
+  for (const data of drawTreeData.value.data) {
+    if (data.type === DrawSkillTreeDataTypes.SkillCircle && data.skill) {
+      nodes.push({ data, skill: data.skill })
+    } else if (data.type === DrawSkillTreeDataTypes.SkillName && data.skill) {
+      labels.set(data.skill.id, data)
+    }
+  }
+
+  for (const node of nodes) {
+    node.label = labels.get(node.skill.id)
+  }
+  return nodes
+})
+
+const drawOtherDatas = computed<DrawSkillTreeData[]>(() =>
   drawTreeData.value.data.filter(
     item =>
-      item.type !== DrawSkillTreeDataTypes.SkillName &&
-      item.type !== DrawSkillTreeDataTypes.SkillCircle
+      item.type === DrawSkillTreeDataTypes.TreeDot ||
+      item.type === DrawSkillTreeDataTypes.SkillLevelText ||
+      item.type === DrawSkillTreeDataTypes.StarGemLevelText
   )
 )
-
-const handleSkillCircleClass = (data: DrawSkillTreeData) => {
-  const classList = data.class?.slice() ?? []
-  if (currentSkill.value === data.skill) {
-    classList.push('selected')
-  }
-  return classList
-}
 </script>
 
 <style scoped>
 .app--draw-skill-tree {
-  stroke: var(--app-primary-30);
-  stroke-width: 2px;
-  user-select: none;
+  & > line {
+    stroke: var(--app-primary-30);
+    stroke-width: 2px;
+  }
+
+  & > line.prerequisite-line {
+    stroke: var(--app-primary-50);
+    stroke-width: 3px;
+  }
 
   & > circle.dot {
     fill: var(--app-primary-30);
   }
 
-  & > circle.skill-circle {
-    z-index: 5;
-    transition: 0.3s;
+  & .skill-circle {
+    transition:
+      stroke 150ms,
+      stroke-width 150ms;
     cursor: pointer;
-    fill: #fff;
-    stroke: #ff5fb7;
+    fill: var(--app-white);
+    stroke: var(--app-primary-30);
     stroke-width: 2px;
 
-    &:hover,
-    &.cur,
-    &.selected {
-      stroke: var(--app-blue-60);
+    &:hover:not(.disabled, .lock),
+    &.cur {
+      stroke: var(--app-primary-60);
+      stroke-width: 3px;
     }
 
     &.disabled {
-      stroke: #bbb;
-    }
-
-    &:not(.disabled):hover + text.skill-name,
-    &.selected + text.skill-name {
-      display: block;
+      stroke: var(--app-gray-30);
     }
 
     &.lock {
@@ -196,12 +246,21 @@ const handleSkillCircleClass = (data: DrawSkillTreeData) => {
       stroke: var(--app-primary-30);
     }
   }
-  & > text.skill-name {
-    display: none;
-    transition: 0.3s;
-    fill: var(--app-fuchsia-60);
-    stroke-width: 0;
-    text-anchor: middle;
+
+  & .prerequisite .skill-circle {
+    stroke: var(--app-primary-50);
+  }
+
+  & .selected .skill-circle {
+    stroke: var(--app-primary-70);
+    stroke-width: 3px;
+  }
+
+  & .skill-circle:hover:not(.disabled, .lock) + .skill-label .skill-name,
+  & .skill-name:hover,
+  & .selected .skill-name {
+    background-color: color-mix(in srgb, var(--app-primary-10) 92%, transparent);
+    color: var(--app-primary-90);
   }
 
   & .skill-icon-pattern-bg {
