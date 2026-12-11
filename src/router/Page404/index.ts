@@ -15,6 +15,5 @@ export default {
   },
   meta: {
     title: '404',
-    leftMenuViewButtons: [],
   },
 } satisfies RouteRecordRaw

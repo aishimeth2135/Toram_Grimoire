@@ -1,6 +1,5 @@
 import { type RouteRecordRaw, createRouter, createWebHistory } from 'vue-router'
 
-import { useLeftMenuStore } from '@/stores/app/left-menu'
 import { useMainStore } from '@/stores/app/main'
 import { type NavItem, useNavStore } from '@/stores/app/nav'
 
@@ -52,7 +51,6 @@ export default function createAppRouter() {
 
   const mainStore = useMainStore()
   const navStore = useNavStore()
-  const leftMenuStore = useLeftMenuStore()
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
   const canonicalBase = canonical?.dataset.siteOrigin || canonical?.href
   const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
@@ -118,17 +116,6 @@ export default function createAppRouter() {
           }
         })
       navStore.setItems(navItems)
-
-      // set left menu
-      {
-        const data = to.matched
-          .slice()
-          .reverse()
-          .find(item => item.meta?.leftMenuViewButtons)
-        if (data) {
-          leftMenuStore.setViewButtons(data.meta.leftMenuViewButtons!)
-        }
-      }
     }
 
     mainStore.endRouting()

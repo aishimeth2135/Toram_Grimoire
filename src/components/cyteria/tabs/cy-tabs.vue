@@ -52,6 +52,7 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
 .cy-tabs {
   display: flex;
   position: relative;
+  row-gap: --spacing(2);
   flex-wrap: wrap;
   align-items: flex-start;
 
@@ -81,7 +82,6 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
   }
 
   &.not-plain > .cy-tab {
-    margin-top: --spacing(1);
     border-radius: var(--radius-sm);
     padding-inline: --spacing(6);
     padding-block: --spacing(2);

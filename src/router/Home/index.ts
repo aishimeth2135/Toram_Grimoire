@@ -17,20 +17,6 @@ export default {
   beforeEnter() {
     return initializePage()
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.home',
-        icon: 'lucide:house',
-        pathName: AppRouteNames.Home,
-      },
-      {
-        title: 'app.page-title.about',
-        icon: 'lucide:star',
-        pathName: AppRouteNames.About,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.Home,

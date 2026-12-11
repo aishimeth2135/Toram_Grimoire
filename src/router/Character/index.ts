@@ -15,20 +15,6 @@ export default {
   name: AppRouteNames.Character,
   path: '/character',
   component: ViewWrapper,
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.character-simulator',
-        icon: 'lucide:user-round',
-        pathName: AppRouteNames.CharacterSimulator,
-      },
-      {
-        title: 'app.page-title.skill-query',
-        icon: 'lucide:book-open',
-        pathName: AppRouteNames.SkillQuery,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.CharacterSimulator,

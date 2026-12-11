@@ -22,6 +22,14 @@ loading-message:
   retrying: 重新載入中
 skill-dataset:
   home: 返回首頁
+side-menu:
+  title: 功能選單
+  pin: 固定側欄
+  unpin: 取消固定側欄
+  groups:
+    main: 主要功能
+    search: 查詢
+    other: 其他
 page-title:
   chromatic-trans-simulator: 色彩煉成模擬
   trait-query: 特性查詢

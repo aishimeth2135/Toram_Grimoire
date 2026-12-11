@@ -23,20 +23,6 @@ export default {
     })
     return initializePage({ locales: [LocaleViewNamespaces.BookTemplate] })
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.book-main',
-        icon: 'lucide:tag',
-        pathName: AppRouteNames.BookView,
-      },
-      {
-        title: 'app.page-title.book-preview',
-        icon: 'lucide:tag',
-        pathName: AppRouteNames.BookPreview,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.BookView,

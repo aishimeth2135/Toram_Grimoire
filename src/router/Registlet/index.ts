@@ -21,15 +21,6 @@ export default {
       locales: [LocaleViewNamespaces.RegistletQuery],
     })
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.registlet-query',
-        icon: 'lucide:blend',
-        pathName: AppRouteNames.RegistletQuery,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.RegistletQuery,

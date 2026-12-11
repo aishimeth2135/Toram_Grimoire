@@ -20,35 +20,6 @@ export default {
   name: AppRouteNames.Items,
   path: '/items',
   component: ViewWrapper,
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.item-query',
-        icon: 'lucide:swords',
-        pathName: AppRouteNames.ItemQuery,
-      },
-      {
-        title: 'app.page-title.crystal-query',
-        icon: 'lucide:box',
-        pathName: AppRouteNames.CrystalQuery,
-      },
-      {
-        title: 'app.page-title.consumable-query',
-        icon: 'lucide:flask-round',
-        pathName: AppRouteNames.ConsumableQuery,
-      },
-      {
-        title: 'app.page-title.trait-query',
-        icon: 'lucide:pentagon',
-        pathName: AppRouteNames.TraitQuery,
-      },
-      {
-        title: 'app.page-title.chromatic-trans-simulator',
-        icon: 'lucide:palette',
-        pathName: AppRouteNames.ChromaticTransSimulator,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.ItemQuery,

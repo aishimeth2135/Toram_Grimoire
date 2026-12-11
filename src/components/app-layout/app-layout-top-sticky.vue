@@ -1,6 +1,6 @@
 <template>
   <teleport to="#app-top-sticky">
-    <div class="app-layout-horizontal-container wd:pt-0 pt-8">
+    <div class="app-layout-horizontal-container">
       <slot></slot>
     </div>
   </teleport>

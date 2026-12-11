@@ -50,13 +50,6 @@
   }
 }
 
-#app-top-sticky {
-  position: sticky;
-  z-index: 10;
-  transition-duration: 150ms;
-  width: 100%;
-}
-
 #app-root .app-layout-horizontal-container {
   width: var(--app-main-content-width);
 }
@@ -85,18 +78,7 @@
   max-width: var(--app-screen-max-width);
 }
 
-@media (max-width: 880px) {
-  #app-root.page-wide .app-layout-horizontal-container {
-    padding-right: --spacing(0);
-    padding-left: --spacing(0);
-  }
-}
-
 @media (max-width: 816px) {
-  #app-top-sticky {
-    position: relative;
-  }
-
   #app-root .app-layout-horizontal-container {
     width: 100%;
   }
@@ -107,6 +89,13 @@
   flex-shrink: 0;
   flex-direction: column;
   padding-bottom: --spacing(16);
+}
+
+@media (width < 880px) {
+  #app-root.page-wide .app-layout-horizontal-container {
+    padding-right: --spacing(0);
+    padding-left: --spacing(0);
+  }
 }
 
 @media (min-width: 880px) {

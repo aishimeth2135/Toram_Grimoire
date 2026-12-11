@@ -21,15 +21,6 @@ export default {
       locales: [LocaleViewNamespaces.DamageCalculation],
     })
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.damage-calculation',
-        icon: 'lucide:sword',
-        pathName: AppRouteNames.DamageCalculation,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.DamageCalculation,

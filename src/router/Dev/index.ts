@@ -13,6 +13,5 @@ export default {
   },
   meta: {
     title: 'Doll',
-    leftMenuViewButtons: [],
   },
 } satisfies RouteRecordRaw

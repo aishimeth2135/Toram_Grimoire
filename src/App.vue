@@ -1,46 +1,54 @@
 <template>
-  <div
-    id="app-root"
-    ref="appElement"
-    class="h-full overflow-y-auto"
-    :class="{
-      'overscroll-none': mainStore.routerGuiding,
-      'page-wide': layout.wide && !device.isMobile,
-      'page-has-aside': device.hasAside,
-      'flex flex-col': layout.fillHeight,
-    }"
-  >
-    <template v-if="languageStore.i18nMessageLoaded">
-      <AppSideMenu v-if="currentRoute.name !== AppRouteNames.Home" />
-      <div id="app-top" />
-      <div
-        id="app-top-sticky"
-        ref="appSticky"
-        class="app-layout-container-root shrink-0"
-        :style="`top: ${sideMenuButtonVisible ? 0 : -1 * appStickyHeight}px`"
-      />
-      <router-view />
-      <AppSetting />
-      <AppInitialize />
-      <AppConfirm />
-      <AppNotify />
-      <AppSideFloatMenu :visible="sideMenuButtonVisible" />
-      <AppLoading />
-    </template>
+  <div class="flex h-full flex-col" :inert="mobileMenuVisible">
     <div
-      v-else
-      class="fixed top-0 left-0 z-100 flex size-full items-center justify-center bg-white"
+      id="app-root"
+      ref="appElement"
+      class="min-h-0 grow"
+      :class="{
+        'overflow-y-auto': !mobileMenuVisible,
+        'overflow-y-hidden': mobileMenuVisible,
+        'overscroll-none': mainStore.routerGuiding || mobileMenuVisible,
+        'page-wide': layout.wide && !device.isMobile,
+        'page-has-aside': device.hasAside,
+        'flex flex-col': layout.fillHeight,
+      }"
     >
-      <div class="flex flex-wrap justify-center">
-        <AppInitializeLogo :status="InitializeStatus.ViewLoading" />
-        <div class="text-primary-30 mt-4 w-full text-center text-xl">Initializing...</div>
+      <template v-if="languageStore.i18nMessageLoaded">
+        <AppSideMenu v-if="showSideMenu" />
+        <div id="app-top" />
+        <AppSideFloatMenu
+          v-if="showSideMenu"
+          v-model:visible="mobileMenuVisible"
+          :bar-visible="topControlsVisible"
+        />
+        <div
+          id="app-top-sticky"
+          ref="appSticky"
+          class="app-layout-container-root shrink-0 motion-safe:transition-[top] min-[880px]:sticky min-[880px]:top-(--app-sticky-top) min-[880px]:z-10"
+          :style="{ '--app-sticky-top': topControlsVisible ? '0px' : `-${appStickyHeight}px` }"
+        />
+        <router-view />
+        <AppSetting />
+        <AppInitialize />
+        <AppConfirm />
+        <AppNotify />
+        <AppLoading />
+      </template>
+      <div
+        v-else
+        class="fixed top-0 left-0 z-100 flex size-full items-center justify-center bg-white"
+      >
+        <div class="flex flex-wrap justify-center">
+          <AppInitializeLogo :status="InitializeStatus.ViewLoading" />
+          <div class="text-primary-30 mt-4 w-full text-center text-xl">Initializing...</div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { InitializeStatus } from '@/stores/app/initialize/enums'
@@ -71,29 +79,36 @@ const { layout } = usePageLayout()
 
 const { device } = useDevice()
 
-const sideMenuButtonVisible = ref(false)
+const { currentRoute } = useRouter()
+const showSideMenu = computed(() => {
+  const { name } = currentRoute.value
+  return !!name && name !== AppRouteNames.Home
+})
+const mobileMenuVisible = ref(false)
+const topControlsVisible = ref(true)
 const appElement = useTemplateRef('appElement')
 
 const startDetectScroll = (el: HTMLElement) => {
   let lastTop = 0
   let lastHeight = 0
   const handler = () => {
-    const top = el.scrollTop
-    const height = el.scrollHeight
+    const { scrollTop: top, scrollHeight: height } = el
     const lastTopFix = lastTop + (top < height / 2 ? lastHeight - height : height - lastHeight)
-    if (top <= 0) {
-      sideMenuButtonVisible.value = true
-    } else if (top < lastTopFix) {
-      sideMenuButtonVisible.value = true
-    } else {
-      sideMenuButtonVisible.value = false
-    }
+
+    topControlsVisible.value = top <= 0 || top < lastTopFix
     lastTop = top
     lastHeight = height
   }
   handler()
   el.addEventListener('scroll', debounce(handler, 100), { passive: true })
 }
+
+watch(
+  () => currentRoute.value.fullPath,
+  () => {
+    mobileMenuVisible.value = false
+  }
+)
 
 watch(appElement, value => {
   if (value) {
@@ -104,18 +119,13 @@ watch(appElement, value => {
 const appSticky = useTemplateRef('appSticky')
 const appStickyHeight = ref(0)
 useResizeObserver(appSticky, () => {
-  if (appSticky.value) {
-    appStickyHeight.value = appSticky.value?.clientHeight
-  }
+  appStickyHeight.value = Math.ceil(appSticky.value?.getBoundingClientRect().height ?? 0)
 })
 
 onMounted(() => {
   const el = document.getElementById('app--error')
   if (el) {
     el.parentElement!.removeChild(el)
-  }
-  if (appSticky.value) {
-    appStickyHeight.value = appSticky.value?.clientHeight
   }
 })
 
@@ -124,6 +134,4 @@ const languageStore = useLocaleStore()
 const mainStore = useMainStore()
 
 languageStore.updateLocaleGlobalMessages().then(() => mainStore.updateTitle())
-
-const { currentRoute } = useRouter()
 </script>

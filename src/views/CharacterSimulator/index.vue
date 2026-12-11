@@ -11,7 +11,7 @@
         <AppLayoutTopSticky>
           <cy-tabs
             :model-value="String(route.name ?? '')"
-            class="mb-4 bg-white"
+            class="mx-2 mt-2 mb-4 rounded-sm border bg-white"
             @update:model-value="navigateToTab"
           >
             <cy-tab v-for="tab in tabDatas" :key="tab.path" :value="tab.path">

@@ -1,101 +1,167 @@
-<template>
-  <transition name="slide" appear>
-    <div v-if="visible" class="app--side-menu">
-      <div>
-        <cy-button-circle icon="lucide:panel-left" color="bright" @click="toggleMainMenu" />
-      </div>
-      <cy-transition>
-        <div v-if="mainMenuVisible" class="app--side-menu--menu">
-          <AppSideMenuContent @click="toggleMainMenu" />
-        </div>
-      </cy-transition>
-    </div>
-  </transition>
-</template>
-
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
-
-import { useToggle } from '@/shared/composables/State'
+import { nextTick, onMounted, onUnmounted, useTemplateRef, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import AppSideMenuContent from './app-side-menu-content.vue'
 
 interface Props {
-  visible: boolean
+  barVisible: boolean
 }
 
-const props = defineProps<Props>()
+defineProps<Props>()
+const visible = defineModel<boolean>('visible', { required: true })
 
-const mainMenuVisible = ref(false)
+const { t } = useI18n()
+const trigger = useTemplateRef('trigger')
+const closeButton = useTemplateRef('closeButton')
+const mobileViewport = window.matchMedia('(width < 880px)')
 
-const toggleMainMenu = useToggle(mainMenuVisible)
+const closeMenu = () => {
+  visible.value = false
+}
+
+const dismissMenu = async () => {
+  closeMenu()
+  await nextTick()
+  trigger.value?.focus({ preventScroll: true })
+}
+
+const handleViewportChange = (event: MediaQueryListEvent) => {
+  if (!event.matches) {
+    closeMenu()
+  }
+}
+
+onMounted(() => mobileViewport.addEventListener('change', handleViewportChange))
+onUnmounted(() => mobileViewport.removeEventListener('change', handleViewportChange))
 
 watch(
-  () => props.visible,
-  value => {
-    if (!value) {
-      toggleMainMenu(false)
+  visible,
+  open => {
+    if (open) {
+      closeButton.value?.focus()
     }
-  }
+  },
+  { flush: 'post' }
 )
 </script>
 
-<style>
+<template>
+  <div
+    class="app-mobile-menu-space sticky z-40 shrink-0 overflow-hidden motion-safe:transition-[top]"
+    :class="{ 'bar-visible': barVisible }"
+  >
+    <div
+      class="app-mobile-menu-bar border-primary-10 absolute inset-0 flex items-center border-b"
+      :inert="!barVisible"
+    >
+      <button
+        ref="trigger"
+        type="button"
+        class="border-primary-10 text-primary-70 hover:bg-primary-5 flex size-10 cursor-pointer items-center justify-center rounded-full border bg-white"
+        :title="t('app.side-menu.title')"
+        @click="visible = true"
+      >
+        <cy-icon icon="lucide:panel-left" />
+      </button>
+    </div>
+  </div>
+  <Teleport to="#app-float-pages">
+    <Transition name="app-mobile-drawer">
+      <div
+        v-if="visible"
+        class="app-mobile-drawer fixed inset-0 z-55"
+        @click.self="dismissMenu"
+        @keydown.esc.stop="dismissMenu"
+      >
+        <aside class="app-mobile-drawer-panel flex h-full flex-col">
+          <div
+            class="border-primary-10 mb-1 flex shrink-0 items-center justify-between border-b px-4 py-1"
+          >
+            <span class="text-primary-30 font-medium">{{ t('app.side-menu.title') }}</span>
+            <button
+              ref="closeButton"
+              type="button"
+              class="text-primary-70 hover:bg-primary-5 flex size-10 cursor-pointer items-center justify-center rounded-full"
+              :title="t('global.close')"
+              @click="dismissMenu"
+            >
+              <cy-icon icon="lucide:x" />
+            </button>
+          </div>
+          <AppSideMenuContent class="grow" @navigate="closeMenu" @open-settings="closeMenu" />
+        </aside>
+      </div>
+    </Transition>
+  </Teleport>
+</template>
+
+<style scoped>
 @reference "@/tailwind.css";
 
-.app--side-menu {
-  display: flex;
-  position: fixed;
-  top: --spacing(3);
-  right: --spacing(3);
-  flex-direction: column;
-  align-items: flex-end;
-  z-index: 40;
+.app-mobile-menu-space {
+  --mobile-menu-height: calc(env(safe-area-inset-top) + --spacing(12) + 1px);
+  top: calc(-1 * var(--mobile-menu-height));
+  height: var(--mobile-menu-height);
 
-  @media (min-width: 880px) {
-    display: none !important;
-  }
-
-  &.slide-enter-from,
-  &.slide-leave-to {
-    top: --spacing(-16);
-  }
-  &.slide-enter-active,
-  &.slide-leave-active {
-    transition: top 0.3s ease;
-  }
-  &.slide-enter-to,
-  &.slide-leave-from {
-    top: --spacing(3);
+  &.bar-visible {
+    top: 0;
   }
 }
 
-.app--side-menu--menu {
-  margin-top: --spacing(2);
-  box-shadow: var(--shadow-sm);
-  border-width: 2px;
-  border-color: var(--color-primary-30);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-white);
-  min-width: 15rem;
+.app-mobile-menu-bar {
+  background-color: var(--app-body-bg-color);
+  padding: calc(env(safe-area-inset-top) + --spacing(1)) --spacing(3) --spacing(1)
+    calc(env(safe-area-inset-left) + --spacing(3));
+}
 
-  @media (max-width: 15rem) {
-    width: 100%;
+.app-mobile-drawer {
+  background-color: rgb(0 0 0 / 40%);
+}
+
+.app-mobile-drawer-panel {
+  background-color: var(--app-body-bg-color);
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+  width: min(19rem, calc(100% - 2rem));
+}
+
+.app-mobile-drawer-enter-active,
+.app-mobile-drawer-leave-active {
+  transition: opacity 200ms ease;
+
+  .app-mobile-drawer-panel {
+    transition: transform 200ms ease;
   }
 }
 
-.app--side-menu--link-button {
-  cursor: pointer;
-  padding-inline: --spacing(4);
-  padding-block: --spacing(1.5);
-  width: 100%;
+.app-mobile-drawer-leave-active {
+  pointer-events: none;
+}
 
-  &:hover {
-    background-color: --alpha(var(--color-primary-30) / 10%);
+.app-mobile-drawer-enter-from,
+.app-mobile-drawer-leave-to {
+  opacity: 0;
+
+  .app-mobile-drawer-panel {
+    transform: translateX(-100%);
   }
+}
 
-  &.selected {
-    background-color: --alpha(var(--color-primary-30) / 30%);
+@media (width >= 880px) {
+  .app-mobile-menu-space,
+  .app-mobile-drawer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-mobile-drawer-enter-active,
+  .app-mobile-drawer-leave-active {
+    transition: none;
+
+    .app-mobile-drawer-panel {
+      transition: none;
+    }
   }
 }
 </style>

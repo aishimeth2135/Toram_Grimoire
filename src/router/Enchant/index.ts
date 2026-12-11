@@ -22,20 +22,6 @@ export default {
       locales: [LocaleViewNamespaces.EnchantSimulator, LocaleViewNamespaces.EnchantDoll],
     })
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.enchant-simulator',
-        icon: 'mdi-cube-scan',
-        pathName: AppRouteNames.EnchantSimulator,
-      },
-      {
-        title: 'app.page-title.enchant-doll',
-        icon: 'lucide:square-sparkles',
-        pathName: AppRouteNames.EnchantDoll,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.EnchantSimulator,

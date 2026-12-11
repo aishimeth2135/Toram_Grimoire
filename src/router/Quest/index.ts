@@ -21,15 +21,6 @@ export default {
       locales: [LocaleViewNamespaces.MainQuestCalc],
     })
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.main-quest-calc',
-        icon: 'lucide:book-search',
-        pathName: AppRouteNames.MainQuestCalc,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.MainQuestCalc,

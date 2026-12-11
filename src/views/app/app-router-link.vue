@@ -1,50 +1,66 @@
 <template>
-  <router-link v-slot="{ navigate }" :to="{ name: data.pathName }" custom>
-    <div
-      :class="{
-        selected: currentRoute.name === data.pathName,
-      }"
+  <router-link v-slot="{ href, navigate }" :to="{ name: data.pathName }" custom>
+    <a
+      :href="href"
+      :class="{ selected }"
       class="app-router-link"
-      v-bind="attrs"
-      @click="navigate"
+      :title="t(data.title)"
+      @click="handleClick($event, navigate)"
     >
       <cy-icon :icon="data.icon" />
-      <span
-        :class="[
-          currentRoute.name === data.pathName ? 'text-primary-80' : 'text-primary-90',
-          { 'ml-4': isMain },
-        ]"
-      >
-        {{ t(data.title) }}
-      </span>
-    </div>
+      <span class="min-w-0 whitespace-normal">{{ t(data.title) }}</span>
+    </a>
   </router-link>
 </template>
 
 <script lang="ts" setup>
-import { useAttrs } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import {
+  type NavigationFailure,
+  NavigationFailureType,
+  isNavigationFailure,
+  useRoute,
+} from 'vue-router'
 
 import { type HomeRouteData } from './setup'
 
-defineOptions({
-  inheritAttrs: false,
-})
-
 interface Props {
   data: HomeRouteData
-  isMain?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
-  isMain: false,
-})
+interface Emits {
+  (evt: 'navigate'): void
+}
+
+const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
 
 const { t } = useI18n()
-const { currentRoute } = useRouter()
+const route = useRoute()
 
-const attrs = useAttrs()
+const selected = computed(() => route.matched.some(record => record.name === props.data.pathName))
+
+const handleClick = async (
+  event: MouseEvent,
+  navigate: (event: MouseEvent) => Promise<void | NavigationFailure>
+) => {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return
+  }
+
+  const result = await navigate(event)
+  if (!result || isNavigationFailure(result, NavigationFailureType.duplicated)) {
+    emit('navigate')
+  }
+}
 </script>
 
 <style>
@@ -53,11 +69,15 @@ const attrs = useAttrs()
 .app-router-link {
   display: flex;
   align-items: center;
-  gap: --spacing(1);
-  cursor: pointer;
+  gap: --spacing(4);
   padding-inline: --spacing(4);
   padding-block: --spacing(2.5);
   width: 100%;
+  color: var(--color-primary-90);
+
+  > :first-child {
+    flex-shrink: 0;
+  }
 
   &:hover {
     background-color: --alpha(var(--color-primary-5) / 50%);
@@ -65,6 +85,7 @@ const attrs = useAttrs()
 
   &.selected {
     background-color: var(--color-primary-5);
+    color: var(--color-primary-80);
   }
 }
 </style>

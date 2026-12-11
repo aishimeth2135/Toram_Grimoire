@@ -17,15 +17,6 @@ export default {
   beforeEnter() {
     return initializePage({ data: [DataStoreIds.Glossary] })
   },
-  meta: {
-    leftMenuViewButtons: [
-      {
-        title: 'app.page-title.glossary-query',
-        icon: 'lucide:tag',
-        pathName: AppRouteNames.GlossaryQuery,
-      },
-    ],
-  },
   children: [
     {
       name: AppRouteNames.GlossaryQuery,
