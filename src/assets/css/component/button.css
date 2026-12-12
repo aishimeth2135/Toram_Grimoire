@@ -59,8 +59,8 @@
   }
 
   &.theme-secondary {
-    --button-color-main: var(--app-primary-30);
-    --button-color-main-light: var(--app-primary-20);
+    --button-color-main: var(--app-gray-60);
+    --button-color-main-light: var(--app-gray-40);
   }
 
   &.theme-cyan {

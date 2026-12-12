@@ -70,7 +70,7 @@ const handleClick = async (
   display: flex;
   align-items: center;
   gap: --spacing(4);
-  padding-inline: --spacing(4);
+  padding-inline: --spacing(4.5);
   padding-block: --spacing(2.5);
   width: 100%;
   color: var(--color-primary-90);

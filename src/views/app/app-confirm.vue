@@ -1,20 +1,20 @@
 <template>
-  <div v-if="store.confirmItems.length !== 0" class="z-100 fixed left-0 top-0 size-full">
-    <div class="-z-1 absolute size-full bg-black opacity-30" />
+  <div v-if="store.confirmItems.length !== 0" class="fixed top-0 left-0 z-100 size-full">
+    <div class="absolute -z-1 size-full bg-black opacity-30" />
     <div class="flex size-full items-center justify-center">
       <div
         class="app-confirm-slide-up border-primary-30 m-4 max-h-full w-full max-w-sm overflow-y-auto border bg-white p-6"
       >
         <div class="mb-6 flex">
           <div>
-            <cy-icon :icon="item.icon" icon-width="2rem" class="mr-4 shrink-0" />
+            <cy-icon :icon="item.icon" width="2rem" class="mr-4 shrink-0" />
           </div>
           <div>
             {{ item.message }}
           </div>
         </div>
         <div class="flex items-center justify-end">
-          <cy-button-action icon="line-md:confirm-circle" @click="confirm">
+          <cy-button-action icon="lucide:circle-check" @click="confirm">
             {{ t('global.confirm') }}
           </cy-button-action>
           <cy-button-action icon="lucide:circle-x" color="secondary" @click="cancel">
@@ -39,6 +39,7 @@ const item = computed<ConfirmItem>(() => store.confirmItems[0])
 
 const confirm = () => {
   item.value.confirm?.()
+  store.nextItem()
 }
 
 const cancel = () => store.nextItem()
