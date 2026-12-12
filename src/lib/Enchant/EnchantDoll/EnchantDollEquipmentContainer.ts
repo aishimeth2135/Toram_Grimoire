@@ -431,11 +431,17 @@ export default class EnchantDollEquipmentContainer {
       let cur = lastElement(originalPotentialList)
       const allSteps = ceq.steps()
       const firstStep = allSteps[0]
-      const checkStepsRemainingPotential = () => allSteps.every(step => step.remainingPotential > 0)
+      const checkStepsRemainingPotential = () => {
+        let remaining = ceq.originalPotential
+        return allSteps.every(step => {
+          remaining -= step.potentialCost
+          return remaining > 0
+        })
+      }
 
       while (originalPotentialList.length !== 0) {
         const pstat = positiveStats.find(stat => stat.equals(cur.stat))!
-        while (checkStepsRemainingPotential() && pstat.value !== 0) {
+        while (pstat.value !== 0 && checkStepsRemainingPotential()) {
           if (cur.type === 'step') {
             cur.stat.value += 1
             pstat.value -= 1
@@ -661,6 +667,8 @@ export default class EnchantDollEquipmentContainer {
           }
           const pstat = newDollEq.positiveStats.find(stat => stat.equals(find)) as EnchantStat
           if (pstat.value > 0) {
+            // 分次附只會改變新步驟，前面所有步驟的剩餘潛力固定。
+            const remaining = ceq.stepRemainingPotential()
             const tstep = ceq.appendStep()
             tstep.type = EnchantStepTypes.Each
             const tstat = tstep.appendStat(pstat.itemBase, pstat.type, 0) as EnchantStepStat
@@ -669,13 +677,13 @@ export default class EnchantDollEquipmentContainer {
             const prev = preStat ? preStat.value : 0
             while (
               (!checkPotentialConvertThreshold || prev + tstat.value < potentialConvertThreshold) &&
-              ceq.stepRemainingPotential() > 0 &&
-              pstat.value > 0
+              pstat.value > 0 &&
+              tstep.potentialCost < remaining
             ) {
               tstat.value += 1
               pstat.value -= 1
             }
-            if (ceq.stepRemainingPotential() <= 0) {
+            if (tstep.potentialCost >= remaining) {
               tstat.value -= 1
               pstat.value += 1
             }

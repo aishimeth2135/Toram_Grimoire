@@ -33,6 +33,7 @@
 import {
   type Ref,
   computed,
+  markRaw,
   nextTick,
   provide,
   reactive,
@@ -165,79 +166,69 @@ const disabledItems = computed(() => {
   return []
 })
 
-const autoFindNegaitveStats = async (
-  manuallyStats: EnchantStat[],
-  originalPotentialUnknow = false
-) => {
-  autoNegativeStatsResult.value = null
-  loading.show()
-  await nextTick()
-  setTimeout(() => {
-    try {
-      if (originalPotentialUnknow) {
-        autoNegativeStatsResult.value = doll.value.autoFindNegaitveStats(manuallyStats, 100)
-        // if (this.autoNegativeStatsData.realSuccessRate >= 100) {
-        //   this.autoFindPotentialMinimumEquipment();
-        //   this.autoNegativeStatsData = doll.value.autoFindNegaitveStats(manuallyStats);
-        // }
-      } else {
-        autoNegativeStatsResult.value = doll.value.autoFindNegaitveStats(manuallyStats)
-      }
-    } catch (err) {
-      CommonLogger.start('autoFindNegaitveStats', 'unknown error when auto find negative stats')
-        .warn(err)
-        .end()
-      notify(t('enchant-doll.tips.unknown-error-when-calc'))
-    } finally {
-      nextTick(() => loading.hide())
-    }
-  }, 50)
-}
+let negativeSearchId = 0
 
-const updateAutoFindNegativeStats = (value: boolean) => {
-  if (value) {
-    const manuallyStats = negativeStatsState.manually
-    if (equipmentState.autoFindPotentialMinimum) {
-      autoFindNegaitveStats(manuallyStats, true)
-      return
+const updateAutoFindNegativeStats = async (value: boolean) => {
+  negativeSearchId += 1
+  const searchId = negativeSearchId
+  autoNegativeStatsResult.value = null
+  if (!value) {
+    return
+  }
+
+  loading.show()
+  try {
+    await nextTick()
+    const result = await doll.value.autoFindNegaitveStats(
+      negativeStatsState.manually,
+      equipmentState.autoFindPotentialMinimum ? 100 : 0
+    )
+    if (searchId === negativeSearchId) {
+      autoNegativeStatsResult.value = result
     }
-    autoFindNegaitveStats(manuallyStats)
-  } else {
-    autoNegativeStatsResult.value = null
+  } catch (err) {
+    CommonLogger.start('autoFindNegaitveStats', 'unknown error when auto find negative stats')
+      .warn(err)
+      .end()
+    notify(t('enchant-doll.tips.unknown-error-when-calc'))
+  } finally {
+    if (searchId === negativeSearchId || !negativeStatsState.auto) {
+      loading.hide()
+    }
   }
 }
 
-const autoFindPotentialMinimumEquipment = () => {
-  // if (autoNegativeStatsResult.value?.equipment) {
-  //   const result = autoNegativeStatsResult.value
-  //   if (result.realSuccessRate >= 100) {
-  //     currentEquipment.value.originalPotential =
-  //       result.equipment!.originalPotential
-  //     return result.equipment
-  //   }
-  // }
+const autoFindPotentialMinimumEquipment = async () => {
+  // 保留兩個邊界的完整候選，搜尋結束後可直接顯示選中的那一組。
+  const calculate = (potential: number) => doll.value.calcResults(negativeStats.value, potential)
+  let left = 1
+  let right = AUTO_FIND_POTENTIAL_MIMUMUM_UPPER_LIMIT
+  let lower: EnchantEquipment[] | undefined
+  let upper: EnchantEquipment[] | undefined
 
-  let left = 1,
-    right = AUTO_FIND_POTENTIAL_MIMUMUM_UPPER_LIMIT,
-    mid = Math.floor((left + right) / 2)
-  let cur = doll.value.calc(negativeStats.value, mid)!
   while (right - left > 1) {
-    if (cur.realSuccessRate <= 100) {
+    const mid = Math.floor((left + right) / 2)
+    const candidates = await calculate(mid)
+    const best = candidates[0]
+    if (!best) {
+      return []
+    }
+
+    if (best.realSuccessRate <= 100) {
       left = mid
+      lower = candidates
     } else {
       right = mid
+      upper = candidates
     }
-    mid = Math.floor((left + right) / 2)
-    cur = doll.value.calc(negativeStats.value, mid)!
   }
 
-  if (cur.realSuccessRate < 100) {
-    cur = doll.value.calc(negativeStats.value, right)!
+  lower ??= await calculate(left)
+  if (!lower.length || lower[0].realSuccessRate >= 100) {
+    return lower
   }
 
-  currentEquipment.value.originalPotential = cur.originalPotential
-
-  return cur
+  return upper ?? calculate(right)
 }
 
 const reset = async () => {
@@ -283,31 +274,29 @@ const nextStep = async () => {
   } else if (currentStep.value === StepIds.SelectNegativeStat) {
     loading.show()
     await nextTick()
-    setTimeout(async () => {
-      try {
-        if (equipmentState.autoFindPotentialMinimum) {
-          resultEquipment.value = autoFindPotentialMinimumEquipment()
-        } else {
-          resultEquipment.value = doll.value.calc(negativeStats.value)
-        }
-        if (!resultEquipment.value) {
-          notify(t('enchant-doll.tips.unknown-error-when-calc'))
-          return
-        }
-
-        doll.value.optimizeResults()
-        await nextTick()
-        currentStep.value = StepIds.Result
-      } catch (err) {
-        CommonLogger.start('nextStep', 'some error when auto find potential minimum')
-          .warn(err)
-          .end()
+    try {
+      const results = equipmentState.autoFindPotentialMinimum
+        ? await autoFindPotentialMinimumEquipment()
+        : await doll.value.calcResults(negativeStats.value)
+      // 候選裝備只供切換與顯示，匯出時才會複製成可編輯的配置。
+      doll.value.lastResults = results.map(equipment => markRaw(equipment))
+      resultEquipment.value = results[0] ?? null
+      if (!resultEquipment.value) {
         notify(t('enchant-doll.tips.unknown-error-when-calc'))
-      } finally {
-        await nextTick()
-        loading.hide()
+        return
       }
-    }, 50)
+
+      currentEquipment.value.originalPotential = resultEquipment.value.originalPotential
+      doll.value.optimizeResults()
+      await nextTick()
+      currentStep.value = StepIds.Result
+    } catch (err) {
+      CommonLogger.start('nextStep', 'some error when auto find potential minimum').warn(err).end()
+      notify(t('enchant-doll.tips.unknown-error-when-calc'))
+    } finally {
+      await nextTick()
+      loading.hide()
+    }
     return
   }
   currentStep.value += 1

@@ -164,12 +164,14 @@ class EnchantEquipment {
   }
 
   get lastStep(): EnchantStep | null {
+    let remaining = this.originalPotential
     return (
       this.steps().find((step, idx, ary) => {
         if (idx === ary.length - 1) {
           return true
         }
-        return step.remainingPotential < 1 || !step.belongEquipment.checkStats(step.index)
+        remaining -= step.potentialCost
+        return remaining < 1 || !this.checkStats(step.index)
       }) || null
     )
   }
@@ -200,20 +202,24 @@ class EnchantEquipment {
    * @returns Percentage of success rate
    */
   get realSuccessRate(): number {
-    if (!this.lastStep) {
+    const lastStep = this.lastStep
+    if (!lastStep) {
       return 160
     }
-    const lastIndex = this.lastStep.index
-    const pot = this.stepRemainingPotential(lastIndex)
-    const previewStepPot = Math.max(this.stepRemainingPotential(lastIndex - 1), this.basePotential)
+
+    const previous = this.stepRemainingPotential(lastStep.index - 1)
+    const pot = previous - lastStep.potentialCost
+    const previewStepPot = Math.max(previous, this.basePotential)
     return Math.max(160 + (pot * 230) / previewStepPot, 0)
   }
 
   get operationStepsQuantity() {
-    if (!this.lastStep) {
+    const lastStep = this.lastStep
+    if (!lastStep) {
       return 0
     }
-    return this.steps(this.lastStep.index).reduce((cur, step) => {
+
+    return this.steps(lastStep.index).reduce((cur, step) => {
       if (!step.firstStat) {
         return cur
       }
@@ -498,8 +504,8 @@ class EnchantStep {
     if (this.stats.length === 0) {
       return 0
     }
-    const er = this.potentialExtraRate
     if (this.type === EnchantStepTypes.Normal) {
+      const er = this.potentialExtraRate
       const potentialCostBast = this.stats.reduce((cur, stat) => cur + stat.potentialCost, 0)
       return this.realPotentialCost((potentialCostBast * er) / 100)
     }

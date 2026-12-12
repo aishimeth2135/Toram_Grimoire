@@ -80,10 +80,10 @@ class EnchantDoll {
     return this.getPositiveStat(itemBase, type) ? true : false
   }
 
-  calc(
+  async calcResults(
     originalNegativeStats: EnchantStat[],
     originalPotential: number = 0
-  ): EnchantEquipment | null {
+  ): Promise<EnchantEquipment[]> {
     // 暫存要附的能力，如果能力都被拿完了表示已經計算完畢
     const negativeStats = originalNegativeStats.map(item => item.clone())
     const positiveStats = this._positiveStats.map(item => item.clone())
@@ -91,12 +91,12 @@ class EnchantDoll {
       negativeStats.find(stat => stat.value === 0) ||
       positiveStats.find(stat => stat.value === 0)
     ) {
-      CommonLogger.warn('EnchantDoll.calc', 'value of some given stats is zero.')
-      return null
+      CommonLogger.warn('EnchantDoll.calcResults', 'value of some given stats is zero.')
+      return []
     }
     if (negativeStats.length > 7) {
-      CommonLogger.warn('EnchantDoll.calc', 'number given negative stats cannot exceed 7.')
-      return null
+      CommonLogger.warn('EnchantDoll.calcResults', 'number given negative stats cannot exceed 7.')
+      return []
     }
 
     /**
@@ -120,11 +120,19 @@ class EnchantDoll {
       dollEq.equipment.originalPotential = originalPotential
     }
 
+    // 分批處理候選，避免搜尋期間持續佔用主執行緒。
+    let startedAt = performance.now()
+    const yieldIfNeeded = async () => {
+      if (performance.now() - startedAt >= 12) {
+        await new Promise<void>(resolve => setTimeout(resolve, 0))
+        startedAt = performance.now()
+      }
+    }
+
     const firstResultEqs = [dollEq]
     firstResultEqs.push(...dollEq.beforeFillNegative())
 
     let resultEqs = firstResultEqs.filter(eq => eq.flags.error === null)
-    const errorEqs = firstResultEqs.filter(eq => eq.flags.error !== null)
 
     const clearRepeatEquipment = () => {
       const results = resultEqs
@@ -136,8 +144,9 @@ class EnchantDoll {
           .filter((step, idx) => idx === steps.length - 1 || step.stats[0].value < 0)
           .map(step => step.stats.map(stat => stat.statId + stat.value).join(','))
           .join('->')
-        const pre = eq.lastStep
-          ? `${eq.lastStep.remainingPotential}/${eq.lastStep.potentialExtraRate}`
+        const lastStep = eq.lastStep
+        const pre = lastStep
+          ? `${lastStep.remainingPotential}/${lastStep.potentialExtraRate}`
           : 'none'
         const id = `${pre}/${steps.length}::${stepsId}`
         if (!map.has(id)) {
@@ -159,26 +168,15 @@ class EnchantDoll {
     //   console.groupEnd()
     // }
 
-    const sortResult = (
-      build1: EnchantDollEquipmentContainer,
-      build2: EnchantDollEquipmentContainer
-    ) => {
-      const sr2 = Math.floor(build2.equipment.realSuccessRate)
-      const sr1 = Math.floor(build1.equipment.realSuccessRate)
-      if (sr2 === sr1) {
-        // 步驟少的
-        return build1.equipment.operationStepsQuantity - build2.equipment.operationStepsQuantity
-      }
-      // 成功率高的
-      return sr2 - sr1
-    }
-
     if (resultEqs.length !== 0) {
       // logResultEqs('0', resultEqs)
       resultEqs.forEach(cdollEq => cdollEq.clearVirtualStats())
       clearRepeatEquipment()
 
-      resultEqs.forEach(cdollEq => resultEqs.push(...cdollEq.mostUseRemainingPotential()))
+      for (const candidate of resultEqs.slice()) {
+        await yieldIfNeeded()
+        resultEqs.push(...candidate.mostUseRemainingPotential())
+      }
       clearRepeatEquipment()
       // logResultEqs('1', resultEqs)
 
@@ -188,47 +186,30 @@ class EnchantDoll {
       resultEqs.forEach(cdollEq => cdollEq.fillNegative())
       // logResultEqs('2', resultEqs);
 
-      resultEqs.forEach(cdollEq => resultEqs.push(...cdollEq.checkStepTypeEach()))
+      for (const candidate of resultEqs.slice()) {
+        await yieldIfNeeded()
+        resultEqs.push(...candidate.checkStepTypeEach())
+      }
       // logResultEqs('3', resultEqs);
-
-      // 正屬和剩下來的負屬全上
-      resultEqs.forEach(cdollEq => cdollEq.finalFill())
-      // logResultEqs('4', resultEqs);
-
-      // 回傳成功率最高的裝備
-      resultEqs.sort(sortResult)
-
-      // console.group(`%c  %c${resultEqs.length} results\n%c  %c${errorEqs.length} error results`,
-      //   'background-color: #e8caed; border-radius: 50%; margin-right: 12px; font-size: 12px',
-      //   'color: #e8caed',
-      //   'background-color: red; border-radius: 50%; margin-right: 12px; font-size: 12px',
-      //   'color: #e8caed')
-      // resultEqs.forEach(deq => {
-      //   console.group(`[ ${deq.equipment.successRate} ] [steps: ${deq.equipment.operationStepsQuantity}]`)
-      //   deq.equipment.steps().forEach(step => console.log(step.toString()))
-      //   console.groupEnd()
-      // })
-      // console.groupEnd()
-
-      this.lastResults = resultEqs.slice(0, 11).map(res => res.equipment)
-      return this.lastResults[0]
-    } else {
-      errorEqs.forEach(item => item.finalFill())
-      errorEqs.sort(sortResult)
-
-      // console.group(`%c  %c${errorEqs.length} kinds of results`,
-      //   'background-color: red; border-radius: 50%; margin-right: 12px',
-      //   'color: #e8caed');
-      // errorEqs.forEach(deq => {
-      //   console.group(`[ ${deq.equipment.successRate} ]`);
-      //   deq.equipment.steps().forEach(step => console.log(step.toString()));
-      //   console.groupEnd();
-      // });
-      // console.groupEnd();
-
-      this.lastResults = resultEqs.slice(0, 11).map(res => res.equipment)
-      return this.lastResults[0]
     }
+
+    // 補完剩餘能力後，每個候選只計算一次排序用的成功率與步驟數。
+    const ranked = []
+    for (const candidate of resultEqs) {
+      await yieldIfNeeded()
+      candidate.finalFill()
+      const { equipment } = candidate
+      ranked.push({
+        equipment,
+        rate: Math.floor(equipment.realSuccessRate),
+        steps: equipment.operationStepsQuantity,
+      })
+    }
+
+    return ranked
+      .sort((first, second) => second.rate - first.rate || first.steps - second.steps)
+      .slice(0, 11)
+      .map(result => result.equipment)
   }
 
   optimizeResults() {
@@ -238,10 +219,10 @@ class EnchantDoll {
     })
   }
 
-  autoFindNegaitveStats(
+  async autoFindNegaitveStats(
     manuallyStats: EnchantStat[] = [],
     originalPotential: number = 0
-  ): AutoFindNegaitveStatsResult {
+  ): Promise<AutoFindNegaitveStatsResult | null> {
     const limit = this.numNegativeStats
     const categorys = Grimoire.Enchant.categorys
 
@@ -343,11 +324,14 @@ class EnchantDoll {
           materialPoint: materialPointSum,
         }
       }
-      const statsMap = new Map()
+      const statsMap = new Map<
+        string,
+        { potentialEffect: number; materialPoint: number; stats: EnchantStat[] }
+      >()
       originalNegativeStatsList.forEach(stats => {
         const { categorysId, potentialEffect, materialPoint } = parseStats(stats)
-        if (statsMap.has(categorysId)) {
-          const data = statsMap.get(categorysId)
+        const data = statsMap.get(categorysId)
+        if (data) {
           if (data.potentialEffect === potentialEffect && data.materialPoint <= materialPoint) {
             // 退潛量一樣時，保留素材耗量較低的，否則覆蓋
             return
@@ -363,22 +347,20 @@ class EnchantDoll {
           stats,
         })
       })
-      const negativeStatsList = Array.from(statsMap, el => el[1].stats)
-      const finaleList = negativeStatsList
-        .map(stats => {
-          const _stats = [...stats, ...manuallyStats]
-          const eq = this.calc(_stats, originalPotential)
-          if (!eq) {
-            return null
-          }
-          return {
-            realSuccessRate: eq.realSuccessRate,
-            stats: _stats,
-            equipment: eq,
-          }
-        })
-        .filter(item => item !== null) as AutoFindNegaitveStatsResult[]
-      return finaleList.sort((item1, item2) => item2.realSuccessRate - item1.realSuccessRate)[0]
+      let best: AutoFindNegaitveStatsResult | null = null
+      for (const candidate of statsMap.values()) {
+        const stats = [...candidate.stats, ...manuallyStats]
+        const [equipment] = await this.calcResults(stats, originalPotential)
+        if (!equipment) {
+          continue
+        }
+
+        const realSuccessRate = equipment.realSuccessRate
+        if (!best || realSuccessRate > best.realSuccessRate) {
+          best = { realSuccessRate, stats, equipment }
+        }
+      }
+      return best
     }
 
     return {
