@@ -8,9 +8,10 @@ import { EnchantItem } from '@/lib/Enchant/Enchant'
 
 export const StepIds = {
   Equipment: 0,
-  SelectPositiveStat: 1,
-  SelectNegativeStat: 2,
-  Result: 3,
+  Potential: 1,
+  SelectPositiveStat: 2,
+  SelectNegativeStat: 3,
+  Result: 4,
 } as const
 export type StepIds = (typeof StepIds)[keyof typeof StepIds]
 
@@ -93,7 +94,7 @@ export function setupParseEnchantShorthand(shorthandStr: Ref<string>) {
           let value = null
           let limit = origin.getLimit(type)
           if (m1) {
-            value = toInt(value) ?? 0
+            value = toInt(m1) ?? 0
             if (type === StatTypes.Multiplier && value > limit.max) {
               type = StatTypes.Constant
               limit = origin.getLimit(type)

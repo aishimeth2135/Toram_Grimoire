@@ -1,196 +1,11 @@
-<template>
-  <EnchantDollStepWrapper :step-id="StepIds.SelectNegativeStat">
-    <div>
-      <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
-        {{ t('enchant-doll.select-negatives.title') }}
-      </div>
-    </div>
-    <div class="mt-1 pb-2 pl-4 text-sm">
-      {{ t('enchant-doll.select-negatives.caption') }}
-    </div>
-    <div class="ml-4 mr-2 mt-1">
-      <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="lucide:info" small class="text-blue-30" />
-        {{ t('enchant-doll.tips.performance.auto-find-negatives') }}
-      </div>
-    </div>
-    <div v-if="currentEquipmentType !== 1" class="ml-4 mr-2 mt-1">
-      <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="lucide:info" small class="text-blue-30" />
-        {{ t('enchant-doll.select-negatives.tips-1') }}
-      </div>
-    </div>
-    <div v-if="equipmentState.autoFindPotentialMinimum" class="ml-4 mr-2 mt-1">
-      <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="lucide:info" small class="text-blue-30" />
-        <span>
-          <!-- prettier-ignore -->
-          {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum-and-auto-find-negatives') }}
-        </span>
-      </div>
-    </div>
-    <div class="mb-6 mt-4 flex flex-col items-center">
-      <div>
-        <cy-button-check v-model:selected="negativeStatsState.auto">
-          {{ t('enchant-doll.select-negatives.auto-select') }}
-        </cy-button-check>
-      </div>
-      <div>
-        <cy-button-toggle
-          v-if="currentEquipmentType !== 1"
-          v-model:selected="doll.config.containsNaturalMpRegenConstant"
-        >
-          <span class="text-primary-30">
-            <!-- prettier-ignore -->
-            {{ t('enchant-doll.select-negatives.contains-natural-mp-regen-constant') }}
-          </span>
-        </cy-button-toggle>
-      </div>
-    </div>
-    <template v-if="negativeStatsState.auto">
-      <template v-if="currentEquipmentType === 1">
-        <div>
-          <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-            <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
-            <span>
-              <!-- prettier-ignore -->
-              {{ t('enchant-doll.select-negatives.select-config.base-type.title') }}
-            </span>
-          </div>
-        </div>
-        <div class="mt-1 pl-4 text-sm">
-          <!-- prettier-ignore -->
-          {{ t('enchant-doll.select-negatives.select-config.base-type.caption') }}
-        </div>
-        <cy-button-radio-group
-          v-model:value="doll.config.baseType"
-          :options="
-            dollConfigOptions.baseType.map(value => ({
-              value,
-              text: t(
-                'enchant-doll.select-negatives.select-config.base-type.option-texts.' + value
-              ),
-            }))
-          "
-          class="justify-center py-4 pl-2"
-        />
-      </template>
-      <div>
-        <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-          <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
-          <span>
-            <!-- prettier-ignore -->
-            {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.title') }}
-          </span>
-        </div>
-      </div>
-      <div class="mt-1 pl-4 text-sm">
-        <!-- prettier-ignore -->
-        {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.caption') }}
-      </div>
-      <cy-button-radio-group
-        v-model:value="doll.config.autoFindNegaitveStatsType"
-        :options="
-          dollConfigOptions.autoFindNegaitveStatsType.map(value => ({
-            value,
-            text: t(
-              'enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.' +
-                value
-            ),
-          }))
-        "
-        class="justify-center py-4 pl-2"
-      />
-    </template>
-    <div
-      v-if="negativeStatsState.auto && autoNegativeStats.length < doll.numNegativeStats"
-      class="mt-4 flex justify-center"
-    >
-      <div>
-        <div class="gap-icon text-primary-90 mr-4 inline-flex items-center text-sm">
-          <cy-icon small class="text-blue-60" />
-          {{ t('enchant-doll.select-negatives.auto-select') }}
-        </div>
-        <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-          <cy-icon small class="text-primary-30" />
-          {{ t('enchant-doll.select-negatives.manually-selected') }}
-        </div>
-      </div>
-    </div>
-    <div class="mb-4 flex justify-center">
-      <div class="border-fuchsia-60 mt-2 max-w-xs border">
-        <template v-if="negativeStats.length !== 0">
-          <cy-list-item v-for="stat in negativeStats" :key="stat.statId">
-            <div
-              class="gap-icon inline-flex w-full items-center"
-              :class="stat.value >= 0 ? 'text-primary-90' : 'text-orange-60'"
-            >
-              <cy-icon
-                :class="autoNegativeStats.includes(stat) ? 'text-blue-60' : 'text-primary-30'"
-              />
-              {{ stat.showAmount() }}
-            </div>
-            <div class="mt-1 flex w-full flex-wrap items-center">
-              <cy-input-counter
-                v-model:value="stat.value"
-                :disabled="autoNegativeStats.includes(stat)"
-                inline
-                max-button
-                min-button
-                :range="[stat.limit.min, -1]"
-              />
-              <cy-button-icon
-                :disabled="autoNegativeStats.includes(stat)"
-                icon="lucide:circle-x"
-                color="gray"
-                class="ml-auto"
-                @click="removeNegativeStat(stat)"
-              />
-            </div>
-          </cy-list-item>
-        </template>
-        <cy-default-tips v-else icon="lucide:leaf" class="mx-6 my-4">
-          {{ t('enchant-doll.tips.no-stat-selected') }}
-        </cy-default-tips>
-      </div>
-    </div>
-    <div
-      v-if="!negativeStatsState.auto || negativeStats.length < doll.numNegativeStats"
-      class="text-center"
-    >
-      <cy-button-action icon="lucide:circle-plus" @click="openSelectItem(SelectItemModes.Negative)">
-        {{ t('enchant-doll.select-item') }}
-      </cy-button-action>
-      <div
-        v-if="negativeStatsState.auto && autoNegativeStats.length < doll.numNegativeStats"
-        class="mt-2"
-      >
-        <div>
-          <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-            <cy-icon icon="lucide:info" small class="text-blue-30" />
-            <span>
-              <!-- prettier-ignore -->
-              {{ t('enchant-doll.select-negatives.stats-from-auto-not-enough.0') }}
-            </span>
-          </div>
-        </div>
-        <div class="text-blue-60 text-sm">
-          {{ t('enchant-doll.select-negatives.stats-from-auto-not-enough.1') }}
-        </div>
-      </div>
-    </div>
-  </EnchantDollStepWrapper>
-</template>
-
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { inject } from 'vue'
+import { computed, inject } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
 import { AutoFindNegaitveStatsTypes, EnchantDollBaseTypes } from '@/lib/Enchant/EnchantDoll'
 
+import EnchantDollStatList from './enchant-doll-stat-list.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 
 import { EnchantDollInjectionKey } from './injection-keys'
@@ -215,11 +30,94 @@ const dollConfigOptions = {
   ],
 }
 
-const currentEquipmentType = computed(() => {
-  const eq = doll.value.build.equipment
-  if (eq?.fieldType === EnchantEquipmentTypes.MainWeapon) {
-    return eq.isOriginalElement ? 2 : 0
-  }
-  return 1
+const isWeapon = computed(
+  () => doll.value.build.equipment.fieldType === EnchantEquipmentTypes.MainWeapon
+)
+
+const reply = computed(() => {
+  const mode = negativeStatsState.auto ? 'auto-selected' : 'manually-selected'
+  const stats = negativeStats.value.map(stat => stat.showAmount()).join(t('global.split-string'))
+  return t('enchant-doll.select-negatives.' + mode) + ' · ' + stats
 })
 </script>
+
+<template>
+  <EnchantDollStepWrapper
+    :step-id="StepIds.SelectNegativeStat"
+    :question="t('enchant-doll.select-negatives.title')"
+    :caption="t('enchant-doll.select-negatives.caption', { count: doll.numNegativeStats })"
+    :reply="reply"
+    :send-label="t('enchant-doll.calculate')"
+  >
+    <div class="flex flex-wrap justify-center gap-2">
+      <cy-button-check v-model:selected="negativeStatsState.auto">
+        {{ t('enchant-doll.select-negatives.auto-select') }}
+      </cy-button-check>
+      <cy-button-action
+        v-if="!negativeStatsState.auto || autoNegativeStats.length < doll.numNegativeStats"
+        icon="lucide:circle-plus"
+        @click="openSelectItem(SelectItemModes.Negative)"
+      >
+        {{ t('enchant-doll.select-item') }}
+      </cy-button-action>
+    </div>
+    <div v-if="negativeStatsState.auto" class="bg-violet-5 mt-3 space-y-3 rounded-xl p-3">
+      <cy-button-toggle
+        v-if="isWeapon"
+        v-model:selected="doll.config.containsNaturalMpRegenConstant"
+      >
+        {{ t('enchant-doll.select-negatives.contains-natural-mp-regen-constant') }}
+      </cy-button-toggle>
+      <div v-else>
+        <p class="text-violet-80 mb-1 text-sm">
+          {{ t('enchant-doll.select-negatives.select-config.base-type.title') }}
+        </p>
+        <cy-button-radio-group
+          v-model:value="doll.config.baseType"
+          :options="
+            dollConfigOptions.baseType.map(value => ({
+              value,
+              text: t(
+                'enchant-doll.select-negatives.select-config.base-type.option-texts.' + value
+              ),
+            }))
+          "
+        />
+      </div>
+      <div>
+        <p class="text-violet-80 mb-1 text-sm">
+          {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.title') }}
+        </p>
+        <cy-button-radio-group
+          v-model:value="doll.config.autoFindNegaitveStatsType"
+          :options="
+            dollConfigOptions.autoFindNegaitveStatsType.map(value => ({
+              value,
+              text: t(
+                'enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.' +
+                  value
+              ),
+            }))
+          "
+        />
+      </div>
+      <p v-if="negativeStats.length < doll.numNegativeStats" class="text-orange-70 text-sm">
+        {{ t('enchant-doll.select-negatives.stats-from-auto-not-enough.0') }}
+      </p>
+    </div>
+    <EnchantDollStatList :stats="negativeStats" negative @remove="removeNegativeStat" />
+    <div class="mt-3 space-y-1 text-sm text-gray-50">
+      <p v-if="equipmentState.autoFindPotentialMinimum">
+        {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum') }}
+      </p>
+      <p v-else>{{ t('enchant-doll.tips.performance.auto-find-negatives') }}</p>
+      <p v-if="equipmentState.autoFindPotentialMinimum && negativeStatsState.auto">
+        {{
+          t(
+            'enchant-doll.tips.performance.auto-find-original-potential-minimum-and-auto-find-negatives'
+          )
+        }}
+      </p>
+    </div>
+  </EnchantDollStepWrapper>
+</template>

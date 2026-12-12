@@ -12,6 +12,8 @@ interface EnchantDollInjection {
   autoNegativeStats: Ref<EnchantStat[]>
   resultEquipment: Ref<EnchantEquipment | null>
 
+  nextStep: () => void
+  nextStepDisabled: Ref<boolean>
   backToStep: (stepId: StepIds) => void
   openSelectItem: (mode: SelectItemModes) => void
   removeNegativeStat: (stat: EnchantStat) => void

@@ -1,14 +1,10 @@
 <template>
-  <EnchantDollStepWrapper v-if="resultEquipment" :step-id="StepIds.Result">
-    <div>
-      <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
-        {{ t('enchant-doll.result.title') }}
-      </div>
-    </div>
-    <div class="mt-1 pl-4 text-sm">
-      {{ t('enchant-doll.result.caption') }}
-    </div>
+  <EnchantDollStepWrapper
+    v-if="resultEquipment"
+    :step-id="StepIds.Result"
+    :question="t('enchant-doll.result.title')"
+    :caption="t('enchant-doll.result.caption')"
+  >
     <div
       v-if="equipmentState.autoFindPotentialMinimum"
       class="mt-6 flex items-center justify-center"
@@ -18,7 +14,7 @@
         {{ t('enchant-doll.result.current-potential-is') }}
       </div>
       <span class="text-fuchsia-60">
-        {{ doll.build.equipment.originalPotential }}
+        {{ resultEquipment.originalPotential }}
       </span>
     </div>
     <div
@@ -38,51 +34,17 @@
         }}
       </div>
     </div>
-    <div class="mb-4 mt-6 flex justify-center">
-      <div class="border-fuchsia-60 rounded-lg border-2 bg-white pb-5 pl-4 pr-6 pt-3">
-        <EnchantResult :equipment="resultEquipment" />
-      </div>
-    </div>
-    <div class="mt-6">
-      <div class="gap-icon text-fuchsia-60 inline-flex items-center">
-        <cy-icon icon="lucide:text-align-start" class="text-primary-30" />
-        {{ t('enchant-doll.export-result.title') }}
-      </div>
-    </div>
-    <div class="mt-1 pl-4 text-sm">
-      {{ t('enchant-doll.export-result.caption') }}
-    </div>
-    <div class="mt-4 flex justify-center">
-      <cy-title-input
-        v-if="!exportState.hasExport"
-        v-model:value="exportState.name"
-        class="max-w-sm"
-      />
-    </div>
-    <div class="my-2 flex justify-center">
-      <cy-button-action
-        v-if="!exportState.hasExport"
-        icon="lucide:save"
-        color="cyan"
-        @click="exportResult"
-      >
-        {{ t('global.export') }}
-      </cy-button-action>
-      <cy-button-action
-        v-else
-        icon="lucide:external-link"
-        color="cyan"
-        @click="router.replace({ name: AppRouteNames.EnchantSimulator })"
-      >
-        {{ t('enchant-doll.export-result.redirect-to-enchant-simulator') }}
-      </cy-button-action>
+    <div
+      class="border-violet-20 overflow-x-auto rounded-2xl rounded-tl-sm border bg-white p-3 sm:ml-15 sm:p-5"
+    >
+      <EnchantResult :equipment="resultEquipment" />
     </div>
     <template v-if="doll.lastResults.length > 1">
-      <div class="flex justify-center pt-4">
+      <div class="flex justify-center">
         <cy-button-plain
           v-model:selected="selectOtherResults"
           :icon="selectOtherResults ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
-          color="secondary"
+          color="violet"
         >
           {{ t('enchant-doll.result.select-other-result') }}
         </cy-button-plain>
@@ -101,6 +63,33 @@
         </CardRowsWrapper>
       </cy-button-radio-group>
     </template>
+    <div class="border-primary-20 ml-auto max-w-lg rounded-2xl rounded-tr-sm border bg-white p-4">
+      <div class="gap-icon text-primary-70 flex items-center text-lg">
+        <cy-icon icon="lucide:save" class="text-primary-50" />
+        {{ t('enchant-doll.export-result.title') }}
+      </div>
+      <p class="text-gray-60 mt-1 text-sm">{{ t('enchant-doll.export-result.caption') }}</p>
+      <div class="mt-2 flex flex-wrap items-center justify-end">
+        <template v-if="!exportState.hasExport">
+          <cy-title-input
+            v-model:value="exportState.name"
+            class="min-w-32 flex-1"
+            icon="lucide:pencil"
+          />
+          <cy-button-action icon="lucide:save" @click="exportResult">
+            {{ t('global.export') }}
+          </cy-button-action>
+        </template>
+        <cy-button-action
+          v-else
+          icon="lucide:external-link"
+          color="cyan"
+          @click="router.replace({ name: AppRouteNames.EnchantSimulator })"
+        >
+          {{ t('enchant-doll.export-result.redirect-to-enchant-simulator') }}
+        </cy-button-action>
+      </div>
+    </div>
   </EnchantDollStepWrapper>
 </template>
 
@@ -138,17 +127,18 @@ const selectedResultIndex = computed(() => {
   return index === -1 ? undefined : index
 })
 
-const selectResult = (index: number) => {
-  const result = doll.value.lastResults[index]
-  if (result) {
-    resultEquipment.value = result
-  }
-}
-
 const exportState = reactive({
   hasExport: false,
   name: t('enchant-doll.export-result.build-default-name'),
 })
+
+const selectResult = (index: number) => {
+  const result = doll.value.lastResults[index]
+  if (result) {
+    resultEquipment.value = result
+    exportState.hasExport = false
+  }
+}
 
 const exportResult = () => {
   if (!resultEquipment.value) {

@@ -1,55 +1,20 @@
 <template>
   <AppLayoutMain class="pb-6">
-    <EnchantDollStepEquipment />
-    <cy-transition @after-enter="stepAfterEnter">
-      <EnchantDollStepPositiveStats v-if="currentStep >= StepIds.SelectPositiveStat" />
-    </cy-transition>
-    <cy-transition @after-enter="stepAfterEnter">
-      <EnchantDollStepNegativeStats v-if="currentStep >= StepIds.SelectNegativeStat" />
-    </cy-transition>
-    <cy-transition @after-enter="stepAfterEnter">
-      <EnchantDollStepResult v-if="currentStep >= StepIds.Result" />
-    </cy-transition>
-    <div class="border-fuchsia-60 relative mt-12 flex items-center justify-center border-t pt-4">
-      <cy-button-action
-        v-if="currentStep !== StepIds.Result"
-        icon="lucide:leaf"
-        :disabled="nextStepDisabled"
-        color="orange"
-        @click="nextStep"
-      >
-        {{ t('enchant-doll.next-step') }}
-      </cy-button-action>
-      <span
-        :class="{
-          'absolute': currentStep !== StepIds.Result,
-          'right-0': currentStep !== StepIds.Result,
-        }"
-      >
-        <cy-button-action icon="lucide:rotate-ccw" color="gray" @click="reset">
-          {{ t('global.reset') }}
-        </cy-button-action>
-      </span>
-    </div>
     <div
-      v-if="equipmentState.autoFindPotentialMinimum && currentStep === StepIds.SelectNegativeStat"
-      class="my-2 flex justify-center"
+      class="mx-auto w-full max-w-2xl px-3 sm:px-5"
+      :class="currentStep === StepIds.Equipment ? 'pt-10 sm:pt-20' : 'pt-5 sm:pt-8'"
     >
-      <div class="gap-icon text-blue-60 inline-flex items-center text-sm">
-        <cy-icon icon="lucide:info" small class="text-blue-30" />
-        <span>
-          <!-- prettier-ignore -->
-          {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum') }}
-        </span>
+      <div ref="conversation" class="space-y-6">
+        <EnchantDollStepEquipment />
+        <EnchantDollStepPositiveStats v-if="currentStep >= StepIds.SelectPositiveStat" />
+        <EnchantDollStepNegativeStats v-if="currentStep >= StepIds.SelectNegativeStat" />
+        <EnchantDollStepResult v-if="currentStep === StepIds.Result" />
       </div>
-    </div>
-    <div
-      v-if="currentStep === StepIds.Equipment"
-      ref="top"
-      class="text-primary-50 space-y-2 p-8 text-center text-sm"
-    >
-      <div>{{ t('enchant-doll.top-caption.0') }}</div>
-      <div>{{ t('enchant-doll.top-caption.1') }}</div>
+      <div v-if="currentStep !== StepIds.Equipment" class="mt-4 flex justify-end">
+        <cy-button-plain color="gray" icon="lucide:rotate-ccw" @click="reset">
+          {{ t('global.reset') }}
+        </cy-button-plain>
+      </div>
     </div>
     <EnchantSelectItem
       :visible="selectItemVisible"
@@ -65,7 +30,17 @@
 </template>
 
 <script lang="ts" setup>
-import { type Ref, computed, nextTick, provide, reactive, readonly, ref, watch } from 'vue'
+import {
+  type Ref,
+  computed,
+  nextTick,
+  provide,
+  reactive,
+  readonly,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useEnchantStore } from '@/stores/views/enchant'
@@ -98,6 +73,8 @@ import { AUTO_FIND_POTENTIAL_MIMUMUM_UPPER_LIMIT, SelectItemModes, StepIds } fro
 defineOptions({
   name: 'EnchantDollView',
 })
+
+const conversation = useTemplateRef('conversation')
 
 const selectItemVisible = ref(false)
 const toggleSelectItemVisible = useToggle(selectItemVisible)
@@ -140,15 +117,24 @@ const equipmentIsWeapon = computed(
   () => currentEquipment.value.fieldType === EnchantEquipmentTypes.MainWeapon
 )
 
-const autoNegativeStats = computed(() =>
+const autoNegativeStats = computed<EnchantStat[]>(() =>
   autoNegativeStatsResult.value ? autoNegativeStatsResult.value.stats : []
 )
 
-const negativeStats = computed(() => {
-  if (negativeStatsState.auto) {
-    return autoNegativeStats.value
+const negativeStats = computed<EnchantStat[]>(() => {
+  const manual = negativeStatsState.manually
+  if (!negativeStatsState.auto) {
+    return manual
   }
-  return negativeStatsState.manually
+
+  const auto = autoNegativeStats.value
+  const remaining = doll.value.numNegativeStats - auto.length
+  if (remaining <= 0) {
+    return auto
+  }
+
+  const extras = manual.filter(stat => !auto.some(item => item.statId === stat.statId))
+  return [...auto, ...extras.slice(0, remaining)]
 })
 
 const nextStepDisabled = computed(() => {
@@ -156,7 +142,7 @@ const nextStepDisabled = computed(() => {
     return negativeStats.value.length === 0
   }
   if (currentStep.value === StepIds.SelectPositiveStat) {
-    return doll.value.positiveStats.length === 0
+    return doll.value.numPositiveStats === 0 || doll.value.numNegativeStats === 0
   }
   return false
 })
@@ -168,13 +154,13 @@ const toItem = (stat: EnchantStat) => ({
 
 const selectedItems = computed(() => {
   const posItems = doll.value.positiveStats.map(toItem)
-  const negItems = negativeStatsState.auto ? [] : negativeStatsState.manually.map(toItem)
+  const negItems = negativeStats.value.map(toItem)
   return [...posItems, ...negItems] as EnchantStatOptionBase[]
 })
 
 const disabledItems = computed(() => {
   if (currentStep.value === StepIds.SelectNegativeStat) {
-    return doll.value.positiveStats.map(toItem)
+    return [...doll.value.positiveStats, ...autoNegativeStats.value].map(toItem)
   }
   return []
 })
@@ -257,7 +243,11 @@ const autoFindPotentialMinimumEquipment = () => {
 const reset = async () => {
   if (await confirm(t('enchant-doll.tips.reset-confirm'))) {
     doll.value = EnchantDoll.create()
-    currentStep.value = 0
+    currentStep.value = StepIds.Equipment
+    equipmentState.autoFindPotentialMinimum = false
+    positiveStatsState.autoFill = true
+    resultEquipment.value = null
+    autoNegativeStatsResult.value = null
     negativeStatsState.manually = []
     negativeStatsState.auto = false
   }
@@ -266,10 +256,16 @@ const reset = async () => {
 const removeNegativeStat = (stat: EnchantStat) => {
   const manually = negativeStatsState.manually
   const index = manually.indexOf(stat)
-  manually.splice(index, 1)
+  if (index !== -1) {
+    manually.splice(index, 1)
+  }
 }
 
 const nextStep = async () => {
+  if (nextStepDisabled.value || currentStep.value === StepIds.Result) {
+    return
+  }
+
   if (currentStep.value === StepIds.SelectPositiveStat) {
     const physicals = ['atk', 'physical_pierce']
     const magic = ['matk', 'magic_pierce']
@@ -294,9 +290,14 @@ const nextStep = async () => {
         } else {
           resultEquipment.value = doll.value.calc(negativeStats.value)
         }
+        if (!resultEquipment.value) {
+          notify(t('enchant-doll.tips.unknown-error-when-calc'))
+          return
+        }
+
         doll.value.optimizeResults()
         await nextTick()
-        currentStep.value += 1
+        currentStep.value = StepIds.Result
       } catch (err) {
         CommonLogger.start('nextStep', 'some error when auto find potential minimum')
           .warn(err)
@@ -312,9 +313,13 @@ const nextStep = async () => {
   currentStep.value += 1
 }
 
-const stepAfterEnter = (el: Element) => {
-  nextTick(() => el.scrollIntoView({ behavior: 'smooth' }))
-}
+watch(
+  currentStep,
+  () => {
+    conversation.value?.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  },
+  { flush: 'post' }
+)
 
 const openSelectItem = (mode: SelectItemModes) => {
   selectItemMode.value = mode
@@ -359,31 +364,21 @@ const selectItem = (item: EnchantStatOptionBase) => {
 const backToStep = (id: StepIds) => {
   currentStep.value = id
   resultEquipment.value = null
-  if (currentStep.value < StepIds.SelectNegativeStat) {
-    negativeStatsState.auto = false
-  }
+
   if (id < StepIds.SelectNegativeStat) {
+    negativeStatsState.auto = false
     negativeStatsState.manually = []
   }
 }
 
 watch(
-  computed(() => negativeStatsState.auto),
-  newv => {
-    updateAutoFindNegativeStats(newv)
-  }
-)
-watch(
-  computed(() => doll.value.config.containsNaturalMpRegenConstant),
-  () => {
-    updateAutoFindNegativeStats(negativeStatsState.auto)
-  }
-)
-watch(
-  computed(() => doll.value.config.baseType),
-  () => {
-    updateAutoFindNegativeStats(negativeStatsState.auto)
-  }
+  [
+    () => negativeStatsState.auto,
+    () => doll.value.config.containsNaturalMpRegenConstant,
+    () => doll.value.config.baseType,
+    () => doll.value.config.autoFindNegaitveStatsType,
+  ],
+  () => updateAutoFindNegativeStats(negativeStatsState.auto)
 )
 
 provide(EnchantDollInjectionKey, {
@@ -393,6 +388,8 @@ provide(EnchantDollInjectionKey, {
   autoNegativeStats,
   resultEquipment,
 
+  nextStep,
+  nextStepDisabled,
   backToStep,
   openSelectItem,
   removeNegativeStat,
