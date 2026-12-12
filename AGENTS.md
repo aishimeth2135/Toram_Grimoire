@@ -250,23 +250,3 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
-
-## Context Optimization
-
-- Prefer CodeGraph for:
-  - Project architecture exploration
-  - Cross-file dependency analysis
-  - Function callers and callees
-  - Change impact analysis
-
-- Prefer LeanCTX for:
-  - Focused file reading
-  - Large test/build command outputs
-  - Repeated reads and context recovery
-  - Cross-session knowledge retrieval
-
-- Avoid redundant tool calls:
-  - Do not repeat searches already answered by CodeGraph.
-  - Do not reread source already supplied in sufficient detail.
-  - Retrieve exact implementation when necessary for editing.
-  - Preserve test failures, diagnostics and command exit codes.
