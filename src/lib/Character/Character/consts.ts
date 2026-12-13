@@ -1,1 +1,1 @@
-export const CHARACTER_MAX_LEVEL = 320
+export const CHARACTER_MAX_LEVEL = 330
