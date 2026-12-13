@@ -1,9 +1,8 @@
 import Grimoire from '@/shared/Grimoire'
 import { isNumberString } from '@/shared/utils/string'
+import { lookupTranslationKey } from '@/shared/utils/translation'
 
 import { ResultContainerTypes } from '../../common/ResultContainer'
-import { SkillBranchNames } from '../Skill'
-import { SkillBranchItemSuffix } from '../SkillComputing/SkillBranchItem'
 import { SkillBranchResult } from '../SkillComputing/SkillBranchResult'
 import { normalizeBooleanProperty } from './Boolean'
 import {
@@ -12,15 +11,16 @@ import {
   computeBranchValue,
 } from './Formula'
 
-interface OptionsPropertyConfig {
-  rootKey?: SkillBranchNames
-  type?: 'auto' | 'normal' | 'value' | 'boolean'
+type OptionsPropertyConfig = {
   afterHandle?: ((value: string) => string) | null
   handleAsText?: boolean
-}
+} & (
+  | { type: 'value'; keys: Readonly<Record<'positive' | 'negative', string>> }
+  | { type?: 'auto' | 'normal' | 'boolean'; keys: Readonly<Record<string, string>> }
+)
 
 export interface OptionsPropertyMap {
-  [key: string]: OptionsPropertyConfig | null
+  [key: string]: OptionsPropertyConfig
 }
 
 export type OptionsPropertyResults<PropertyMap extends OptionsPropertyMap> = {
@@ -37,11 +37,7 @@ export function handleOptionsProperties<PropertyMap extends OptionsPropertyMap>(
   const results = {} as Record<keyof PropertyMap, SkillBranchResult>
 
   ;(Object.keys(propertyMap) as (keyof PropertyMap)[]).forEach(propertyKey => {
-    const {
-      type = 'auto',
-      rootKey,
-      afterHandle = null,
-    } = (propertyMap[propertyKey] || {}) as OptionsPropertyConfig
+    const { type = 'auto', keys, afterHandle } = propertyMap[propertyKey]
     const value = properties.get(propertyKey as string)
     if (!value) {
       return
@@ -56,10 +52,7 @@ export function handleOptionsProperties<PropertyMap extends OptionsPropertyMap>(
         const sign =
           isNumberString(formulaValue) && parseFloat(formulaValue) < 0 ? 'negative' : 'positive'
         const normalizedValue = sign === 'negative' ? -1 * parseFloat(formulaValue) : formulaValue
-        return t(
-          `skill-query.branch.${rootKey ?? branchItem.getTranslationKey()}.${String(propertyKey)}.${sign}`,
-          { value: normalizedValue.toString() }
-        )
+        return t(keys[sign], { value: normalizedValue.toString() })
       }
       resultValue = computeBranchValue(value, helper)
       originalFormulaValue = computeBranchOriginalFormula(value, helper)
@@ -68,18 +61,8 @@ export function handleOptionsProperties<PropertyMap extends OptionsPropertyMap>(
     } else {
       const normalizedValue =
         type === 'auto' || type === 'boolean' ? normalizeBooleanProperty(value) : value
-      let translationRoot: string
-      if (rootKey) {
-        translationRoot = rootKey
-      } else {
-        translationRoot = branchItem.getTranslationKey()
-        if (branchItem instanceof SkillBranchItemSuffix) {
-          translationRoot = branchItem.mainBranch.getTranslationKey() + ': ' + translationRoot
-        }
-      }
-      const translatedValue = t(
-        `skill-query.branch.${translationRoot}.${String(propertyKey)}.${normalizedValue}`
-      )
+      const key = lookupTranslationKey(keys, normalizedValue)
+      const translatedValue = key ? t(key) : value
       displayValue = afterHandle ? afterHandle(translatedValue) : translatedValue
     }
 

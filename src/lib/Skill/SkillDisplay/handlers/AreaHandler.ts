@@ -7,6 +7,7 @@ import {
 import { FormulaDisplayModes } from '@/lib/Skill/SkillComputing'
 
 import { type HandleBranchValuePropsMap } from '../compute'
+import { areaTranslations, damageAreaKeys } from '../translationKeys/area'
 import {
   type HandleBranchLangPropsMap,
   type HandleDisplayDataOptionFilters,
@@ -47,11 +48,18 @@ export default function AreaHandler<BranchItem extends SkillBranchItem>(
     valuePropsMap.set('radius', 'm')
   }
 
-  const langAttrsMap = new MapContainer<HandleBranchLangPropsMap>({
-    effective_area: null,
-    start_position_offsets: { type: 'value' },
-    end_position_offsets: { type: 'value' },
-  })
+  const root = branchItem.getTranslationKey()
+  const { shapes, titles } =
+    root === SkillBranchNames.Heal
+      ? areaTranslations.heal
+      : root === SkillBranchNames.Effect
+        ? areaTranslations.effect
+        : areaTranslations.damage
+  const langs: HandleBranchLangPropsMap = {
+    effective_area: { keys: shapes },
+    start_position_offsets: { type: 'value', keys: damageAreaKeys.start_position_offsets },
+    end_position_offsets: { type: 'value', keys: damageAreaKeys.end_position_offsets },
+  }
 
   const pureValues = []
   const range = props.get('@range') ?? ''
@@ -59,21 +67,12 @@ export default function AreaHandler<BranchItem extends SkillBranchItem>(
     pureValues.push('@range')
   }
 
-  const titles = [
-    'effective_area',
-    'radius',
-    'move_distance',
-    'angle',
-    'start_position_offsets',
-    'end_position_offsets',
-  ]
-
   const pureDatas = ['target_offsets', 'end_position']
 
   return handleDisplayData(computing, branchItem, props, {
     filters: filters.value,
     values: valuePropsMap.value,
-    langs: langAttrsMap.value,
+    langs,
     titles,
     pureValues,
     pureDatas,

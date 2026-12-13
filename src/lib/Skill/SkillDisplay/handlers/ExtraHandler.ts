@@ -5,6 +5,7 @@ import { SkillBranchNames } from '@/lib/Skill/Skill'
 import { SkillBranchItemSuffix, SkillComputingContainer } from '@/lib/Skill/SkillComputing'
 
 import type { HandleBranchTextPropsMap, HandleBranchValuePropsMap } from '../compute'
+import { damageOptionKeys } from '../translationKeys/damage'
 import {
   type HandleBranchLangPropsMap,
   type HandleDisplayDataOptionFilters,
@@ -39,7 +40,7 @@ export default function ExtraHandler<BranchItem extends SkillBranchItemSuffix>(
   const filters = new MapContainer<HandleDisplayDataOptionFilters>()
   const valuePropsMap = new MapContainer<HandleBranchValuePropsMap>()
   const textPropsMap = new MapContainer<HandleBranchTextPropsMap>()
-  const langPropsMap = new MapContainer<HandleBranchLangPropsMap>()
+  const langs: HandleBranchLangPropsMap = {}
   const pureValues = []
 
   if (mainBranch.isA(SkillBranchNames.Damage)) {
@@ -53,12 +54,12 @@ export default function ExtraHandler<BranchItem extends SkillBranchItemSuffix>(
     filters.set('ailment_name', value => !!value)
 
     filters.set('caption', value => !!value)
-    filters.set('element', value => !!value)
+    filters.set('element', value => !!value && value !== 'none')
     textPropsMap.append('caption', 'condition')
-    langPropsMap.append('element')
+    langs.element = { keys: damageOptionKeys.element }
 
-    filters.set('dual_element', value => !!value)
-    langPropsMap.set('dual_element', { rootKey: SkillBranchNames.Damage })
+    filters.set('dual_element', value => !!value && value !== 'none')
+    langs.dual_element = { keys: damageOptionKeys.dual_element }
   } else if (
     [
       SkillBranchNames.Effect,
@@ -75,7 +76,7 @@ export default function ExtraHandler<BranchItem extends SkillBranchItemSuffix>(
     values: valuePropsMap.value,
     texts: textPropsMap.value,
     filters: filters.value,
-    langs: langPropsMap.value,
+    langs,
     pureValues,
     pureDatas: ['target'],
   })

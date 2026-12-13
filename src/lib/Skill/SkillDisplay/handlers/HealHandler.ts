@@ -7,6 +7,7 @@ import { parseListProperty } from '@/lib/Skill/Properties'
 import { SkillBranchItem, SkillComputingContainer } from '@/lib/Skill/SkillComputing'
 
 import { type HandleBranchValuePropsMap } from '../compute'
+import { healOptionKeys } from '../translationKeys/heal'
 import {
   type HandleBranchLangPropsMap,
   type HandleDisplayDataOptionFilters,
@@ -40,7 +41,9 @@ export default function HealHandler<BranchItem extends SkillBranchItem>(
   ])
   valuePropsMap.set('frequency', t('global.times'))
 
-  const langAttrsMap = new MapContainer<HandleBranchLangPropsMap>(['type'])
+  const langs: HandleBranchLangPropsMap = {
+    type: { keys: healOptionKeys.type },
+  }
 
   const extraItems: HealExtraItem[] = []
   if (props.has('extra_value') && props.has('extra_text')) {
@@ -67,7 +70,7 @@ export default function HealHandler<BranchItem extends SkillBranchItem>(
 
   const displayData = handleDisplayData(computing, branchItem, props, {
     values: valuePropsMap.value,
-    langs: langAttrsMap.value,
+    langs,
     filters: filters.value,
     pureDatas,
     sources: Object.fromEntries(

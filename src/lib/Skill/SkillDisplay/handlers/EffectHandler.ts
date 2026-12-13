@@ -8,6 +8,7 @@ import {
 } from '@/lib/Skill/SkillComputing'
 
 import type { HandleBranchTextPropsMap, HandleBranchValuePropsMap } from '../compute'
+import { effectOptionKeys } from '../translationKeys/effect'
 import {
   type HandleBranchLangPropsMap,
   type HandleDisplayDataOptionFilters,
@@ -64,13 +65,16 @@ export default function EffectHandler<BranchItem extends SkillBranchItem>(
     target: value => !!value,
   })
 
-  const langAttrsMap = new MapContainer<HandleBranchLangPropsMap>(['is_place', 'type'])
+  const langs: HandleBranchLangPropsMap = {
+    is_place: { keys: effectOptionKeys.is_place },
+    type: { keys: effectOptionKeys.type },
+  }
   if (['auto', 'hit'].includes(props.get('condition')!)) {
     textPropsMap.remove('condition')
     if (props.get('condition') === 'auto' && branchItem.isExactly(SkillBranchNames.Next)) {
       props.set('condition', '@next')
     }
-    langAttrsMap.append('condition')
+    langs.condition = { keys: effectOptionKeys.condition }
   }
 
   const pureDatas = ['name', 'target']
@@ -78,7 +82,7 @@ export default function EffectHandler<BranchItem extends SkillBranchItem>(
   return handleDisplayData(computing, branchItem, props, {
     values: valuePropsMap.value,
     texts: textPropsMap.value,
-    langs: langAttrsMap.value,
+    langs,
     filters: filters.value,
     pureDatas,
   })

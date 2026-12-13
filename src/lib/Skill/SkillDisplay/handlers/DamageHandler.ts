@@ -9,6 +9,7 @@ import {
 } from '@/lib/Skill/SkillComputing'
 
 import type { HandleBranchTextPropsMap, HandleBranchValuePropsMap } from '../compute'
+import { damageOptionKeys } from '../translationKeys/damage'
 import ProrationHandler from './ProrationHandler'
 import {
   type HandleBranchLangPropsMap,
@@ -66,19 +67,19 @@ export default function DamageHandler<BranchItem extends SkillBranchItem>(
   if (branchItem.prop('target_offset') !== 'auto') {
     valuePropsMap.append('target_offset')
   }
-  const langAttrsMap = new MapContainer<HandleBranchLangPropsMap>([
-    'damage_type',
-    'type',
-    'title',
-    'element',
-    'dual_element',
-    'range_damage',
-    'unsheathe_damage',
-    'judgment',
-    'frequency_judgment',
-    'is_place',
-    'combo_rate',
-  ])
+  const langs: HandleBranchLangPropsMap = {
+    damage_type: { keys: damageOptionKeys.damage_type },
+    type: { keys: damageOptionKeys.type },
+    title: { keys: damageOptionKeys.title },
+    element: { keys: damageOptionKeys.element },
+    dual_element: { keys: damageOptionKeys.dual_element },
+    range_damage: { keys: damageOptionKeys.range_damage },
+    unsheathe_damage: { keys: damageOptionKeys.unsheathe_damage },
+    judgment: { keys: damageOptionKeys.judgment },
+    frequency_judgment: { keys: damageOptionKeys.frequency_judgment },
+    is_place: { keys: damageOptionKeys.is_place },
+    combo_rate: { keys: damageOptionKeys.combo_rate },
+  }
 
   const textPropsMap = new MapContainer<HandleBranchTextPropsMap>([])
   const pureDatas = ['name', 'ailment_name', 'end_condition']
@@ -103,12 +104,15 @@ export default function DamageHandler<BranchItem extends SkillBranchItem>(
       if (baseSuffix.prop('type') !== 'custom') {
         props.set('@custom-base-caption', baseSuffix.prop('type'))
         props.set('base', `@custom.${baseSuffix.prop('type')}`)
-        langAttrsMap.append('base')
-        langAttrsMap.set('@custom-base-caption', { handleAsText: true })
+        langs.base = { keys: damageOptionKeys.base }
+        langs['@custom-base-caption'] = {
+          keys: damageOptionKeys['@custom-base-caption'],
+          handleAsText: true,
+        }
       } else {
         if (baseSuffix.prop('title') === 'auto') {
           props.set('base', '@custom.default')
-          langAttrsMap.append('base')
+          langs.base = { keys: damageOptionKeys.base }
         } else {
           props.set('base', baseSuffix.prop('title'))
           pureDatas.push('base')
@@ -121,10 +125,10 @@ export default function DamageHandler<BranchItem extends SkillBranchItem>(
     } else {
       sources.base.push({ branch: branchItem, key: 'damage_type' })
       props.set('base', props.get('damage_type') === 'physical' ? 'atk' : 'matk')
-      langAttrsMap.append('base')
+      langs.base = { keys: damageOptionKeys.base }
     }
   } else {
-    langAttrsMap.append('base')
+    langs.base = { keys: damageOptionKeys.base }
   }
 
   if (props.get('frequency_judgment') === 'auto') {
@@ -138,7 +142,7 @@ export default function DamageHandler<BranchItem extends SkillBranchItem>(
   const result = handleDisplayData(computing, branchItem, props, {
     values: valuePropsMap.value,
     texts: textPropsMap.value,
-    langs: langAttrsMap.value,
+    langs,
     filters: filters.value,
     pureDatas,
     sources,

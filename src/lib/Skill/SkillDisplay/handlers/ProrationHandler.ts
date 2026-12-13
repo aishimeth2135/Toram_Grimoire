@@ -1,12 +1,11 @@
-import { SkillBranchNames } from '@/lib/Skill/Skill'
 import {
   type SkillBranchItemBaseChilds,
   SkillComputingContainer,
   resolveProrationValue,
 } from '@/lib/Skill/SkillComputing'
 
+import { prorationOptionKeys, prorationTitleKeys } from '../translationKeys/proration'
 import { type HandleBranchLangPropsMap, cloneBranchProps, handleDisplayData } from './handle'
-import MapContainer from './handle/MapContainer'
 
 export default function ProrationHandler<BranchItem extends SkillBranchItemBaseChilds>(
   computing: SkillComputingContainer,
@@ -14,15 +13,14 @@ export default function ProrationHandler<BranchItem extends SkillBranchItemBaseC
 ) {
   const props = cloneBranchProps(branchItem)
   props.set('proration', resolveProrationValue(props))
-  const langAttrsMap = new MapContainer<HandleBranchLangPropsMap>({
-    damage: { rootKey: SkillBranchNames.Proration },
-    proration: { rootKey: SkillBranchNames.Proration },
-  })
-  const titles = ['damage', 'proration']
+  const langs: HandleBranchLangPropsMap = {
+    damage: { keys: prorationOptionKeys.damage },
+    proration: { keys: prorationOptionKeys.proration },
+  }
 
   return handleDisplayData(computing, branchItem, props, {
-    langs: langAttrsMap.value,
-    titles,
+    langs,
+    titles: prorationTitleKeys,
     sources:
       branchItem.prop('proration') === 'auto'
         ? {

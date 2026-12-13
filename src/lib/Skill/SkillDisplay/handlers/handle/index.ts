@@ -69,7 +69,7 @@ interface HandleDisplayDataOptions {
   filters?: HandleDisplayDataOptionFilters
   pureValues?: readonly string[]
   pureDatas?: readonly string[]
-  titles?: readonly string[]
+  titles?: Readonly<Record<string, string>>
   formulaDisplayMode?: FormulaDisplayModes
   sources?: Readonly<Record<string, readonly SkillBranchResultSource[]>>
 }
@@ -93,7 +93,7 @@ function handleDisplayData<Branch extends SkillBranchItemBaseChilds>(
   const filters = options.filters ?? {}
   const pureValues = [...(options.pureValues ?? [])]
   const pureDatas = [...(options.pureDatas ?? [])]
-  const titles = [...(options.titles ?? [])]
+  const titles = { ...options.titles }
 
   Object.keys(texts).forEach(key => {
     const sources = options.sources?.[key]
@@ -145,10 +145,7 @@ function handleDisplayData<Branch extends SkillBranchItemBaseChilds>(
     delete values[key]
     delete langs[key]
     delete texts[key]
-    const idxTitle = titles.indexOf(key)
-    if (idxTitle > -1) {
-      titles.splice(idxTitle, 1)
-    }
+    delete titles[key]
     const idxPureValues = pureValues.indexOf(key)
     if (idxPureValues > -1) {
       pureValues.splice(idxPureValues, 1)
@@ -327,8 +324,8 @@ function handleDisplayData<Branch extends SkillBranchItemBaseChilds>(
     container.storeStatResultData({ title, sign })
   })
 
-  titles.forEach(key => {
-    titlesResult.set(key, t(`skill-query.branch.${branchItem.getTranslationKey()}.${key}: title`))
+  Object.entries(titles).forEach(([key, titleKey]) => {
+    titlesResult.set(key, t(titleKey))
   })
 
   const containers = new Map([
