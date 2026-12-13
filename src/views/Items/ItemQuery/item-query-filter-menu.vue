@@ -11,6 +11,7 @@ import {
   SubArmorTypeList,
   SubWeaponTypeList,
 } from '@/lib/Character/CharacterEquipment'
+import { type ObtainType, obtainTypeKeys } from '@/lib/Items/BagItem'
 
 import { type CommonOption, handleOptions } from './setup'
 
@@ -88,7 +89,7 @@ const toggleAllEquipmentFilters = (value: boolean) => {
 }
 
 const obtainOptions = reactive(
-  handleOptions([
+  handleOptions<ObtainType>([
     'smith',
     'boss',
     'mini_boss',
@@ -213,7 +214,7 @@ watchEffect(() => {
           v-model:selected="obtain.selected"
           class="mr-1"
         >
-          {{ t('common.Equipment.obtain.' + obtain.value) }}
+          {{ t(obtainTypeKeys[obtain.value]) }}
         </cy-button-check>
       </div>
     </div>

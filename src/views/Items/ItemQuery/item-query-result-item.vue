@@ -299,7 +299,7 @@ import { useToggle } from '@/shared/composables/State'
 
 import { CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
 import { StatRestriction } from '@/lib/Character/Stat'
-import { type BagItemObtain } from '@/lib/Items/BagItem'
+import { type BagItemObtain, getObtainTypeKey } from '@/lib/Items/BagItem'
 
 import CardRow from '@/components/card/card-row.vue'
 import ShowStat from '@/components/common/show-stat.vue'
@@ -341,7 +341,7 @@ const obtainsDataConvert = (obtains: BagItemObtain[]) => {
     ex_skill: 'lucide:diamond',
   }
   return obtains.map((item, idx) => {
-    const type = t('common.Equipment.obtain.' + item.type)
+    const type = t(getObtainTypeKey(item.type))
     const icon = icons[item.type!] ?? ''
     const name =
       item.type !== 'smith' ? item.name : t('item-query.equipment-detail.production-equipment')

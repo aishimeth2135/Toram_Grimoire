@@ -121,12 +121,66 @@ import type { CharacterStatResultWithId } from '@/stores/views/character/setup'
 import { lastElement } from '@/shared/utils/array'
 import { type TextWithId, getTextsWithId } from '@/shared/utils/data/text'
 import { numberToFixed } from '@/shared/utils/number'
+import { lookupTranslationKey } from '@/shared/utils/translation'
 
 import type { CharacterStatResultConditionBase } from '@/lib/Character/Character'
 import { StatTypes } from '@/lib/Character/Stat'
 
 import CharacterStatDetailEquipments from './character-stat-detail-equipments.vue'
 import CharacterStatRecordedDetails from './character-stat-recorded-details.vue'
+
+type EquipmentCondition =
+  | '1h_sword'
+  | '2h_sword'
+  | 'bow'
+  | 'bowgun'
+  | 'staff'
+  | 'magic_device'
+  | 'knuckle'
+  | 'dual_sword'
+  | 'halberd'
+  | 'katana'
+  | 'main.none'
+  | 'sub.magic_device'
+  | 'sub.knuckle'
+  | 'sub.arrow'
+  | 'sub.dagger'
+  | 'sub.shield'
+  | 'armor.normal'
+  | 'armor.dodge'
+  | 'armor.defense'
+  | 'armor.none'
+
+const conditionKeys = {
+  '1h_sword': 'character-simulator.character-stat-detail.equipment-restriction-text.1h_sword',
+  '2h_sword': 'character-simulator.character-stat-detail.equipment-restriction-text.2h_sword',
+  'bow': 'character-simulator.character-stat-detail.equipment-restriction-text.bow',
+  'bowgun': 'character-simulator.character-stat-detail.equipment-restriction-text.bowgun',
+  'staff': 'character-simulator.character-stat-detail.equipment-restriction-text.staff',
+  'magic_device':
+    'character-simulator.character-stat-detail.equipment-restriction-text.magic_device',
+  'knuckle': 'character-simulator.character-stat-detail.equipment-restriction-text.knuckle',
+  'dual_sword': 'character-simulator.character-stat-detail.equipment-restriction-text.dual_sword',
+  'halberd': 'character-simulator.character-stat-detail.equipment-restriction-text.halberd',
+  'katana': 'character-simulator.character-stat-detail.equipment-restriction-text.katana',
+  'main.none': 'character-simulator.character-stat-detail.equipment-restriction-text.main.none',
+  'sub.magic_device':
+    'character-simulator.character-stat-detail.equipment-restriction-text.sub.magic_device',
+  'sub.knuckle': 'character-simulator.character-stat-detail.equipment-restriction-text.sub.knuckle',
+  'sub.arrow': 'character-simulator.character-stat-detail.equipment-restriction-text.sub.arrow',
+  'sub.dagger': 'character-simulator.character-stat-detail.equipment-restriction-text.sub.dagger',
+  'sub.shield': 'character-simulator.character-stat-detail.equipment-restriction-text.sub.shield',
+  'armor.normal':
+    'character-simulator.character-stat-detail.equipment-restriction-text.armor.normal',
+  'armor.dodge': 'character-simulator.character-stat-detail.equipment-restriction-text.armor.dodge',
+  'armor.defense':
+    'character-simulator.character-stat-detail.equipment-restriction-text.armor.defense',
+  'armor.none': 'character-simulator.character-stat-detail.equipment-restriction-text.armor.none',
+} as const satisfies {
+  [
+    K in EquipmentCondition
+  ]: `character-simulator.character-stat-detail.equipment-restriction-text.${K}`
+}
 
 interface Props {
   characterStatResult: CharacterStatResultWithId
@@ -161,8 +215,9 @@ const handleConditional = (conditionBase: CharacterStatResultConditionBase): Det
       .replace(/\s+/g, '')
       .replace(/(?:&&|\|\|)#[a-zA-Z0-9._]+/g, '')
       .replace(/#[a-zA-Z0-9._]+(?:&&|\|\|)/g, '')
-      .replace(/@([a-zA-Z0-9._]+)/g, (_match, p1) => {
-        return t(`character-simulator.character-stat-detail.equipment-restriction-text.${p1}`) + ','
+      .replace(/@([a-zA-Z0-9._]+)/g, (match, conditionId: string) => {
+        const key = lookupTranslationKey(conditionKeys, conditionId)
+        return (key ? t(key) : match) + ','
       })
       .replace(/&&|\|\|/g, match => (match === '&&' ? '+,' : '/,'))
       .replace(/\(|\)/g, match => match + ',')

@@ -3,6 +3,7 @@ import { markRaw } from 'vue'
 import Grimoire from '@/shared/Grimoire'
 import { CommonLogger } from '@/shared/services/Logger'
 import { splitComma } from '@/shared/utils/string'
+import { lookupTranslationKey } from '@/shared/utils/translation'
 
 import {
   BodyArmorTypeList,
@@ -13,6 +14,66 @@ import {
 } from '../CharacterEquipment/enums'
 import { Stat, StatBase } from './StatBase'
 import { StatTypes } from './enums'
+
+const restrictionKeys = {
+  main: {
+    'one-hand-sword': 'common.Equipment.stat-restriction.one-hand-sword',
+    'two-hand-sword': 'common.Equipment.stat-restriction.two-hand-sword',
+    'dual-sword': 'common.Equipment.stat-restriction.dual-sword',
+    'bow': 'common.Equipment.stat-restriction.bow',
+    'bowgun': 'common.Equipment.stat-restriction.bowgun',
+    'staff': 'common.Equipment.stat-restriction.staff',
+    'magic-device': 'common.Equipment.stat-restriction.magic-device',
+    'knuckle': 'common.Equipment.stat-restriction.knuckle',
+    'halberd': 'common.Equipment.stat-restriction.halberd',
+    'katana': 'common.Equipment.stat-restriction.katana',
+  } as const satisfies {
+    [
+      K in
+        | 'one-hand-sword'
+        | 'two-hand-sword'
+        | 'dual-sword'
+        | 'bow'
+        | 'bowgun'
+        | 'staff'
+        | 'magic-device'
+        | 'knuckle'
+        | 'halberd'
+        | 'katana'
+    ]: `common.Equipment.stat-restriction.${K}`
+  },
+  sub: {
+    'arrow': 'common.Equipment.stat-restriction.sub.arrow',
+    'shield': 'common.Equipment.stat-restriction.sub.shield',
+    'dagger': 'common.Equipment.stat-restriction.sub.dagger',
+    'katana': 'common.Equipment.stat-restriction.sub.katana',
+    'magic-device': 'common.Equipment.stat-restriction.sub.magic-device',
+    'knuckle': 'common.Equipment.stat-restriction.sub.knuckle',
+    'one-hand-sword': 'common.Equipment.stat-restriction.sub.one-hand-sword',
+    'ninjutsu-scroll': 'common.Equipment.stat-restriction.sub.ninjutsu-scroll',
+  } as const satisfies {
+    [
+      K in
+        | 'arrow'
+        | 'shield'
+        | 'dagger'
+        | 'katana'
+        | 'magic-device'
+        | 'knuckle'
+        | 'one-hand-sword'
+        | 'ninjutsu-scroll'
+    ]: `common.Equipment.stat-restriction.sub.${K}`
+  },
+  body: {
+    'body-dodge': 'common.Equipment.stat-restriction.body.body-dodge',
+    'body-defense': 'common.Equipment.stat-restriction.body.body-defense',
+    'body-normal': 'common.Equipment.stat-restriction.body.body-normal',
+  } as const satisfies {
+    [
+      K in 'body-dodge' | 'body-defense' | 'body-normal'
+    ]: `common.Equipment.stat-restriction.body.${K}`
+  },
+} satisfies Record<EquipmentRestrictionsBaseKeys, Partial<Record<EquipmentTypes, string>>>
 
 class StatRestriction extends Stat {
   readonly restriction: EquipmentRestrictions | null
@@ -70,32 +131,24 @@ class StatRestriction extends Stat {
   }
 
   restrictionTexts(): string[] {
-    const showData: string[] = []
-    if (this.restriction !== null) {
-      const restriction = this.restriction
-      const items = [
-        {
-          key: 'main',
-          value: restriction.main,
-        },
-        {
-          key: 'sub',
-          value: restriction.sub,
-        },
-        {
-          key: 'body',
-          value: restriction.body,
-        },
-      ] as const
-      items
-        .filter(item => item.value !== null)
-        .forEach(item => {
-          const [instance, originalType] = (item.value as string).split('|')
-          const type = originalType ? originalType : instance
-          showData.push((item.key === 'main' ? '' : item.key + '.') + type)
-        })
+    const restriction = this.restriction
+    if (!restriction) {
+      return []
     }
-    return showData.map(item => Grimoire.i18n.t('common.Equipment.stat-restriction.' + item))
+
+    const texts: string[] = []
+    for (const field of ['main', 'sub', 'body'] as const) {
+      const value = restriction[field]
+      if (value === null) {
+        continue
+      }
+
+      const [instance, originalType] = value.split('|')
+      const type = originalType || instance
+      const key = lookupTranslationKey(restrictionKeys[field], type)
+      texts.push(key ? Grimoire.i18n.t(key) : type)
+    }
+    return texts
   }
 
   static from(stat: Stat, restriction?: EquipmentRestrictions | null): StatRestriction {

@@ -3,7 +3,7 @@ import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { StatRestriction } from '@/lib/Character/Stat'
-import type { BagItemObtain, BagConsumable } from '@/lib/Items/BagItem'
+import { type BagItemObtain, type BagConsumable, getObtainTypeKey } from '@/lib/Items/BagItem'
 
 import CardRow from '@/components/card/card-row.vue'
 import ShowStat from '@/components/common/show-stat.vue'
@@ -103,7 +103,7 @@ const obtainsDataConvert = (obtains: BagItemObtain[]) => {
     const label = Object.hasOwn(obtainLabels, typeId)
       ? obtainLabels[typeId as keyof typeof obtainLabels]
       : undefined
-    const type = label ? t(obtainKeys[label]) : t('common.Equipment.obtain.' + typeId)
+    const type = label ? t(obtainKeys[label]) : t(getObtainTypeKey(typeId))
     const icon = icons[item.type ?? 'unknown'] ?? icons.unknown
     const name = item.name
     const { map = null, dye = null } = item
