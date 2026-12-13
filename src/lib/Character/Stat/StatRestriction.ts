@@ -5,6 +5,7 @@ import { CommonLogger } from '@/shared/services/Logger'
 import { splitComma } from '@/shared/utils/string'
 
 import {
+  BodyArmorTypeList,
   EquipmentTypes,
   MainWeaponTypeList,
   SubArmorTypeList,
@@ -123,9 +124,7 @@ class StatRestriction extends Stat {
       ...SubWeaponTypeList,
       ...SubArmorTypeList,
 
-      EquipmentTypes.BodyDodge,
-      EquipmentTypes.BodyDefense,
-      EquipmentTypes.BodyNormal,
+      ...BodyArmorTypeList,
     ]
 
     const newOriginRestriction = EquipmentRestrictions.create()
@@ -141,14 +140,17 @@ class StatRestriction extends Stat {
         ? _restriction
         : restrictionMapping[_restriction]
       let eqType = _eqType as 'main' | 'sub' | 'body'
-      if (
-        !hasEquipmentCategory &&
-        (SubWeaponTypeList.includes(restriction as EquipmentTypes) ||
+      if (!hasEquipmentCategory) {
+        if (
+          SubWeaponTypeList.includes(restriction as EquipmentTypes) ||
           SubArmorTypeList.includes(restriction as EquipmentTypes) ||
           (MainWeaponTypeList.includes(parentEquipmentType) &&
-            MainWeaponTypeList.includes(restriction as EquipmentTypes)))
-      ) {
-        eqType = 'sub'
+            MainWeaponTypeList.includes(restriction as EquipmentTypes))
+        ) {
+          eqType = 'sub'
+        } else if (BodyArmorTypeList.includes(restriction as EquipmentTypes)) {
+          eqType = 'body'
+        }
       }
 
       if (!['main', 'sub', 'body'].includes(eqType) || !restriction) {
