@@ -11,7 +11,7 @@
             <cy-icon :icon="mainIcon" class="text-red-30" />
           </div>
         </div>
-        <div class="pl-3.5 pr-2 pt-1">
+        <div class="pt-1 pr-2 pl-3.5">
           <div v-if="mainTitle" class="flex items-center">
             <div class="text-primary-80" v-html="mainTitle"></div>
             <div v-if="nameProps" class="text-emerald-60 flex space-x-2 pl-3 text-sm">
@@ -30,7 +30,7 @@
         class="flex items-start py-1.5 pl-2.5"
       >
         <IconCircle icon="lucide:question-mark" />
-        <div class="border-y border-transparent pl-3.5 pr-2 pt-1">
+        <div class="border-y border-transparent pt-1 pr-2 pl-3.5">
           <span
             v-for="contentData in subContentDatas"
             :key="contentData.key"
@@ -62,7 +62,7 @@
       </div>
       <div v-if="actionFrameData" class="flex items-start py-1.5 pl-2.5">
         <IconCircle icon="lucide:timer" />
-        <div class="pl-3.5 pr-2 pt-1">
+        <div class="pt-1 pr-2 pl-3.5">
           <div class="mb-1 flex items-center text-sm text-red-50">
             <div>{{ t('skill-query.branch.action-frame.title') }}</div>
             <span class="text-gray-30 ml-2">60F/1s</span>
@@ -106,7 +106,7 @@
     </div>
     <template v-if="extraColumns.length > 0 || extraColumnsEmpty">
       <div class="border-primary-20 ml-7 h-3 border-l-2" />
-      <div class="border-primary-20 rounded-sm border-2 bg-white pb-2 pt-2.5">
+      <div class="border-primary-20 rounded-sm border-2 bg-white pt-2.5 pb-2">
         <slot name="extra-columns-start" />
         <SkillBranchExtraColumn
           v-for="suffixData in extraColumns"
@@ -154,7 +154,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  nameIcon: 'mdi-checkbox-multiple-blank-circle',
+  nameIcon: 'mdi:checkbox-multiple-blank-circle',
   hasArea: false,
   extraColumns: () => [],
 })

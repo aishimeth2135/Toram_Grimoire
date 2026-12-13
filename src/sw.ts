@@ -49,22 +49,6 @@ registerRoute(
   })
 )
 
-// iconify
-registerRoute(
-  /https:\/\/api\.iconify\.design\/(?:[^/.]+)\.json/,
-  new CacheFirst({
-    cacheName: handleCacheName('iconify-icon-cache'),
-    plugins: [
-      new CacheableResponsePlugin({
-        statuses: [0, 200],
-      }),
-      new ExpirationPlugin({
-        maxAgeSeconds: daysToSeconds(90),
-      }),
-    ],
-  })
-)
-
 // image
 registerRoute(
   /.*\.(?:png|jpg|jpeg|svg|gif)/,

@@ -1,5 +1,3 @@
-import { type IconifyIcon, getIcon, iconLoaded, loadIcon } from '@iconify/vue'
-
 /**
  * Get custom icon by icon ID.
  */
@@ -51,17 +49,3 @@ export default function Icons(name: string): string {
   }
   return ''
 }
-
-function loadIconifyData(name: string): Promise<IconifyIcon | null | undefined> {
-  return new Promise(resolve => {
-    if (iconLoaded(name)) {
-      resolve(getIcon(name))
-      return
-    }
-    loadIcon(name).then(data => {
-      resolve(data)
-    })
-  })
-}
-
-export { loadIconifyData }

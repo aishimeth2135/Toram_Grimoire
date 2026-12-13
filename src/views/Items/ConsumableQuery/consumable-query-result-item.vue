@@ -93,7 +93,7 @@ const obtainsDataConvert = (obtains: BagItemObtain[]) => {
     smith: 'lucide:hammer',
     unknown: 'lucide:file-question-mark',
     other: 'lucide:diamond',
-    box: 'mdi-treasure-chest',
+    box: 'mdi:treasure-chest',
     exchange: 'lucide:shopping-bag',
     ex_skill: 'lucide:diamond',
     raid: 'lucide:diamond',

@@ -1,3 +1,4 @@
+import { iconifyBundlePlugin } from '@kirchdev/vite-plugin-iconify-bundle'
 import ViteYaml from '@modyfi/vite-plugin-yaml'
 import tailwindcss from '@tailwindcss/vite'
 import legacy from '@vitejs/plugin-legacy'
@@ -20,6 +21,12 @@ export default defineConfig(({ mode }) => {
   const plugins: PluginOption[] = [
     vue(),
     vueJsx(),
+    // Only complete 'prefix:name' literals in .vue and .ts files are bundled.
+    iconifyBundlePlugin({
+      sourceDir: 'src',
+      collections: ['lucide', 'mdi', 'ant-design', 'fa-solid', 'game-icons', 'icon-park-outline'],
+      runtime: '@iconify/vue/offline',
+    }),
     vueDevTools(),
     tailwindcss(),
     VitePWA({

@@ -5,7 +5,8 @@
 </template>
 
 <script lang="ts" setup>
-import { Icon } from '@iconify/vue'
+import { Icon } from '@iconify/vue/offline'
+import 'virtual:iconify-bundle'
 import { computed } from 'vue'
 
 import SvgIcon from './svg-icon.vue'

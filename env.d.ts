@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 /// <reference types="vite-plugin-pwa/client" />
+/// <reference types="@kirchdev/vite-plugin-iconify-bundle/client" />
 /// <reference types="@modyfi/vite-plugin-yaml/modules" />
 import type { RouteLocationNormalized } from 'vue-router'
 

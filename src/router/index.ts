@@ -4,7 +4,6 @@ import { useMainStore } from '@/stores/app/main'
 import { type NavItem, useNavStore } from '@/stores/app/nav'
 
 import Book from './Book'
-import Bubble from './Bubble'
 import Character from './Character'
 import DamageCalculation from './DamageCalculation'
 import Dev from './Dev'
@@ -38,7 +37,6 @@ export default function createAppRouter() {
     Glossary,
     Book,
     Page404,
-    Bubble,
     DamageCalculation,
     Registlet,
     Quest,

@@ -6,26 +6,13 @@
         :key="column.id"
         class="cy--about-column hover:border-primary-30 flex overflow-x-auto rounded-md border-2 border-transparent bg-white p-4 duration-200"
       >
-        <router-link
-          v-if="column.id === 'author'"
-          v-slot="{ navigate }"
-          :to="{ name: AppRouteNames.Bubble, params: { iconName: 'potum' } }"
-          custom
-        >
-          <div class="mb-4 mr-3 shrink-0 rounded-full" @click="navigate">
-            <div class="text-primary-70 px-4">
-              {{ t(column.titleKey) }}
-            </div>
-            <div class="bg-primary-30 mt-0.5 h-1 rounded-full" />
-          </div>
-        </router-link>
-        <div v-else class="mb-4 mr-3 shrink-0 rounded-full">
+        <div class="mr-3 mb-4 shrink-0 rounded-full">
           <div class="text-primary-70 px-4">
             {{ t(column.titleKey) }}
           </div>
           <div class="bg-primary-30 mt-0.5 h-1 rounded-full" />
         </div>
-        <div class="pl-4 pr-2 pt-2">
+        <div class="pt-2 pr-2 pl-4">
           <template v-if="column.id === 'partnership'">
             <div class="relative w-96 rounded-b-lg shadow-lg">
               <div
@@ -36,7 +23,7 @@
                     : '',
                 }"
               />
-              <cy-icon icon="mdi:discord" class="absolute right-2 top-2" width="2rem" />
+              <cy-icon icon="mdi:discord" class="absolute top-2 right-2" width="2rem" />
               <div class="bg-primary-20 flex w-full items-center rounded-b-lg px-4 py-2.5">
                 <div class="overflow-hidden rounded-sm">
                   <img :src="discordGroupData.iconUrl" alt="#" width="50" height="50" />
@@ -75,14 +62,14 @@
                     </template>
                     <span
                       v-else
-                      class="relative inline-flex pl-4 pr-3"
+                      class="relative inline-flex pr-3 pl-4"
                       :class="
                         typeof value === 'string' && value.endsWith('@hide')
                           ? 'opacity-0 hover:opacity-100 hover:delay-500 hover:duration-150'
                           : ''
                       "
                     >
-                      <div class="bg-primary-30 absolute left-0 top-1 size-2 rounded-full" />
+                      <div class="bg-primary-30 absolute top-1 left-0 size-2 rounded-full" />
                       <span v-if="typeof value === 'string'">
                         {{ value.endsWith('@hide') ? value.slice(0, -5) : value }}
                       </span>
@@ -108,7 +95,7 @@
                 <cy-icon icon="mdi:github" width="2rem" class="text-cyan-60 mr-2.5" />
                 {{ t('app.about.author.github-message') }}
                 <span
-                  class="border-cyan-60/50 gap-icon-tight ml-3 inline-flex items-center rounded-full border-2 py-0.5 pl-2 pr-4"
+                  class="border-cyan-60/50 gap-icon-tight ml-3 inline-flex items-center rounded-full border-2 py-0.5 pr-4 pl-2"
                 >
                   <cy-icon icon="lucide:star" width="1.375rem" class="text-cyan-60" />
                   Star
@@ -123,7 +110,7 @@
               <a
                 href="https://buymeacoffee.com/cyteria"
                 target="_blank"
-                class="bg-primary-50 hover:bg-primary-70 rounded-full py-2 pl-3 pr-3.5 text-sm text-white duration-300"
+                class="bg-primary-50 hover:bg-primary-70 rounded-full py-2 pr-3.5 pl-3 text-sm text-white duration-300"
               >
                 ☕ Buy Me A Coffee
               </a>
@@ -132,7 +119,7 @@
         </div>
       </div>
     </section>
-    <section class="px-5 pb-12 pt-5">
+    <section class="px-5 pt-5 pb-12">
       <i18n-t keypath="app.about.disclaimer" tag="div" class="content" scope="global">
         <template #link>
           <a class="text-primary-50 underline" href="https://asobimo.com/" target="_blank">
@@ -149,7 +136,6 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
-import { AppRouteNames } from '@/router/enums'
 
 defineOptions({
   name: 'AppAbout',

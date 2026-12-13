@@ -47,7 +47,7 @@ function resolvePagePath(pathname) {
     return '/character/skill-info' + (skillQuery[1] ?? '')
   }
 
-  if (pagePaths.has(lowerPath) || /^\/bubble(?:\/[^/]+){1,3}$/i.test(pagePath)) {
+  if (pagePaths.has(lowerPath)) {
     return pagePath
   }
 

@@ -98,7 +98,7 @@ function selectMode(id: SearchMode) {
     >
       <template #title>
         <div
-          class="border-primary-30 hover:bg-primary-10 flex cursor-pointer items-center self-stretch rounded-l-full border border-r-0 bg-white pl-3.5 pr-2.5 duration-150"
+          class="border-primary-30 hover:bg-primary-10 flex cursor-pointer items-center self-stretch rounded-l-full border border-r-0 bg-white pr-2.5 pl-3.5 duration-150"
         >
           <cy-icon icon="lucide:arrow-left-right" />
         </div>
@@ -114,7 +114,7 @@ function selectMode(id: SearchMode) {
       class="border-primary-30 focus-within:border-primary-60 min-w-0 grow rounded-r-full border bg-white"
     >
       <template v-if="state.currentMode === 'normal'">
-        <div class="flex w-full items-center pl-2.5 pr-2">
+        <div class="flex w-full items-center pr-2 pl-2.5">
           <div class="relative flex w-full items-center">
             <cy-icon icon="lucide:search" class="shrink-0" />
             <input
@@ -137,7 +137,7 @@ function selectMode(id: SearchMode) {
         </div>
       </template>
       <template v-else-if="state.currentMode === 'stat'">
-        <div class="min-w-68 border-primary-20 inline-flex sm:border-r">
+        <div class="border-primary-20 inline-flex min-w-68 sm:border-r">
           <CommonSearchableItemsPopover
             v-model:search-text="statMode.state.statSearchText"
             :placeholder="t('item-query.options-stat.select-stat.search-placeholder')"
@@ -145,7 +145,7 @@ function selectMode(id: SearchMode) {
             :selected-item-ids="selectedStatIds"
             placement="top"
             expand-to-viewport
-            class="pr-4.5 py-2 pl-3.5"
+            class="py-2 pr-4.5 pl-3.5"
             @select-item="selectStat"
           >
             <div v-if="statMode.state.currentStats.length === 0" class="text-primary-30 text-sm">
@@ -168,7 +168,7 @@ function selectMode(id: SearchMode) {
         </div>
       </template>
       <template v-else-if="state.currentMode === 'item-level'">
-        <div class="flex items-center py-2 pl-3 pr-2">
+        <div class="flex items-center py-2 pr-2 pl-3">
           <cy-icon icon="lucide:hammer" />
           <input
             v-model="itemLevelMinimum"
@@ -176,7 +176,7 @@ function selectMode(id: SearchMode) {
             placeholder="0"
             class="inline-block w-14 border-0 bg-transparent p-0 text-center"
           />
-          <cy-icon icon="mdi-tilde" />
+          <cy-icon icon="mdi:tilde" />
           <input
             v-model="itemLevelMaximum"
             type="text"

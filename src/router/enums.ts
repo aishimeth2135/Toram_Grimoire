@@ -38,8 +38,6 @@ export const AppRouteNames = {
   BookView: 'BookView',
   BookPreview: 'BookPreview',
 
-  Bubble: 'Bubble',
-
   UnrecognizedPath: 'UnrecognizedPath',
 } as const
 export type AppRouteNames = (typeof AppRouteNames)[keyof typeof AppRouteNames]

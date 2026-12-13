@@ -56,9 +56,9 @@ const ATTR_DATAS: {
   {
     key: 'in_combo',
     icon: {
-      '1': 'mdi-selection-ellipse-arrow-inside',
+      '1': 'mdi:selection-ellipse-arrow-inside',
       '0': 'lucide:octagon',
-      'not_lead': 'mdi-numeric-1-circle-outline',
+      'not_lead': 'mdi:numeric-1-circle-outline',
     },
   },
   {

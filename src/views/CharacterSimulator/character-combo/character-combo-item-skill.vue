@@ -19,7 +19,7 @@
       </div>
       <cy-button-icon
         icon="lucide:trash"
-        class="absolute right-0 top-0"
+        class="absolute top-0 right-0"
         @click="comboSkillState.comboSkill.remove()"
       />
     </div>
@@ -91,29 +91,21 @@ const { t } = useI18n()
 const currentSkill = computed(() => props.comboSkillState.comboSkill.skill)
 
 const ComboSkillTagOptions = [
-  null,
-  CharacterComboTags.Consecutive,
-  CharacterComboTags.Smite,
-  CharacterComboTags.Save,
-  CharacterComboTags.Swift,
-  CharacterComboTags.MindsEye,
-  CharacterComboTags.Tough,
-  CharacterComboTags.Tenacity,
-  CharacterComboTags.Invincible,
-  CharacterComboTags.Bloodsucker,
-  CharacterComboTags.Reflection,
-].map(value => ({
-  id: value === null ? 'none' : value,
-  value,
-}))
+  { value: null, icon: 'lucide:circle-dashed' },
+  { value: CharacterComboTags.Consecutive, icon: 'mdi:numeric-2-circle-outline' },
+  { value: CharacterComboTags.Smite, icon: 'mdi:numeric-3-circle-outline' },
+  { value: CharacterComboTags.Save, icon: 'mdi:numeric-4-circle-outline' },
+  { value: CharacterComboTags.Swift, icon: 'mdi:numeric-5-circle-outline' },
+  { value: CharacterComboTags.MindsEye, icon: 'mdi:numeric-6-circle-outline' },
+  { value: CharacterComboTags.Tough, icon: 'mdi:numeric-7-circle-outline' },
+  { value: CharacterComboTags.Tenacity, icon: 'mdi:numeric-8-circle-outline' },
+  { value: CharacterComboTags.Invincible, icon: 'mdi:numeric-9-circle-outline' },
+  { value: CharacterComboTags.Bloodsucker, icon: 'mdi:numeric-10-circle-outline' },
+  { value: CharacterComboTags.Reflection, icon: 'lucide:circle-dashed' },
+].map(item => ({ ...item, id: item.value ?? 'none' }))
 
-const getTagIcon = (tag: CharacterComboTags | null) => {
-  if (tag === null) {
-    return 'lucide:circle-dashed'
-  }
-  const idx = ComboSkillTagOptions.findIndex(item => item.value === tag)
-  return idx > -1 ? `mdi:numeric-${idx + 1}-circle-outline` : 'lucide:circle-dashed'
-}
+const getTagIcon = (tag: CharacterComboTags | null) =>
+  ComboSkillTagOptions.find(item => item.value === tag)?.icon ?? 'lucide:circle-dashed'
 
 const skillIconPath = computed(() =>
   currentSkill.value ? getSkillIconPath(currentSkill.value) : null

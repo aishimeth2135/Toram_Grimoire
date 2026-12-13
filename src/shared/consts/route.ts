@@ -74,7 +74,7 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
         pathName: AppRouteNames.ChromaticTransSimulator,
       },
       {
-        icon: 'mdi-cube-scan',
+        icon: 'mdi:cube-scan',
         pathName: AppRouteNames.EnchantSimulator,
       },
       {

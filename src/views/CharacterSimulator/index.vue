@@ -53,7 +53,7 @@
         <!-- <cy-button-circle
           v-if="mainStore.devMode"
           :selected="mainContents.combo"
-          icon="mdi-selection-ellipse-arrow-inside"
+          icon="mdi:selection-ellipse-arrow-inside"
           color="emerald"
           float
           toggle
