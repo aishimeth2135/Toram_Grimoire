@@ -56,7 +56,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const { t } = useI18n()
+const { tm } = useI18n()
 
 const { rootState } = inject(EnchantSimulatorInjectionKey)!
 
@@ -66,8 +66,9 @@ const potentialEffect = computed(() =>
 
 const materialPoint = computed(() => {
   const mp = props.stat.materialPointCost
+  const titles = tm('enchant-simulator.material-point-type-list') as string[]
   return {
-    title: t(`enchant-simulator.material-point-type-list.${mp.type}`),
+    title: titles[mp.type],
     value: mp.value,
   }
 })
