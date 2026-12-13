@@ -75,7 +75,7 @@ const handleClick = async (
   width: 100%;
   color: var(--color-primary-90);
 
-  > :first-child {
+  & > :first-child {
     flex-shrink: 0;
   }
 
