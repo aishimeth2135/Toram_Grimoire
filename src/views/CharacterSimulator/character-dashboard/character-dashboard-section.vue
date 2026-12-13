@@ -40,7 +40,7 @@ const expanded = ref(props.defaultExpanded)
         </div>
         <span class="gap-icon text-primary-30 ml-auto flex items-center text-sm">
           <cy-icon small :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
-          {{ t(expanded ? 'global.collapse' : 'global.expand') }}
+          {{ expanded ? t('global.collapse') : t('global.expand') }}
         </span>
       </button>
     </div>

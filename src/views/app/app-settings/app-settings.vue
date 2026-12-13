@@ -112,6 +112,7 @@
 </template>
 
 <script lang="ts" setup>
+import { type AppLocale } from '@/shared/services/Locale'
 import { storeToRefs } from 'pinia'
 import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -129,6 +130,14 @@ import { AppRouteNames } from '@/router/enums'
 
 import AppSettingsRow from './app-settings-row.vue'
 import AppSettingsWarningText from './app-settings-warning-text.vue'
+
+const languageKeys = {
+  'auto': 'app.settings.primary-language.lang-title.auto',
+  'en': 'app.settings.primary-language.lang-title.en',
+  'zh-TW': 'app.settings.primary-language.lang-title.zh-TW',
+  'ja': 'app.settings.primary-language.lang-title.ja',
+  'zh-CN': 'app.settings.primary-language.lang-title.zh-CN',
+} as const satisfies { [K in AppLocale | 'auto']: `app.settings.primary-language.lang-title.${K}` }
 
 defineOptions({
   name: 'AppSettings',
@@ -150,13 +159,13 @@ const getBaseLanguageOptions = () => {
   }))
 }
 const primaryLanguageOptions = [
-  { value: AppStorageService.LOCALE_AUTO, key: 'auto' },
+  { value: AppStorageService.LOCALE_AUTO, key: 'auto' as const },
   ...getBaseLanguageOptions(),
 ]
 const fallbackLanguageOptions = getBaseLanguageOptions()
 
-const getLanguageOption = ({ key, value }: { key: string; value: number }) => ({
-  text: t('app.settings.primary-language.lang-title.' + key),
+const getLanguageOption = ({ key, value }: { key: AppLocale | 'auto'; value: number }) => ({
+  text: t(languageKeys[key]),
   value,
 })
 
@@ -238,11 +247,9 @@ const loadLocalStorage = () => {
           key => !key.startsWith('iconify')
         )
         notify(
-          t(
-            result.success
-              ? 'app.settings.storage-backup.load-success-tips'
-              : 'app.settings.storage-backup.load-failed-tips'
-          )
+          result.success
+            ? t('app.settings.storage-backup.load-success-tips')
+            : t('app.settings.storage-backup.load-failed-tips')
         )
       } catch (_error) {
         notify(t('app.settings.storage-backup.load-failed-tips'))

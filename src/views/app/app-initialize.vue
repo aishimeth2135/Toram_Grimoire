@@ -23,7 +23,7 @@
             <template v-if="viewStatusVisible">
               <div
                 v-for="item in initItems"
-                :key="item.message"
+                :key="item.messageKey"
                 class="gap-icon mb-2 flex items-center pl-1 text-sm"
               >
                 <cy-icon
@@ -36,7 +36,7 @@
                   class="icon-first-line"
                 />
                 <span class="text-primary-70 w-full">
-                  {{ t(item.message) }}
+                  {{ t(item.messageKey) }}
                 </span>
               </div>
               <div v-if="status === InitializeStatus.Error" class="flex flex-col text-center">
@@ -48,7 +48,9 @@
                   :disabled="retrying"
                   @click="initializeStore.retryInit()"
                 >
-                  {{ t(retrying ? 'app.loading-message.retrying' : 'app.loading-message.retry') }}
+                  {{
+                    retrying ? t('app.loading-message.retrying') : t('app.loading-message.retry')
+                  }}
                 </cy-button-plain>
                 <cy-button-plain
                   v-if="canCancel"

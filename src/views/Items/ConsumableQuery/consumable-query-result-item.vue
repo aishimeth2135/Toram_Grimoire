@@ -11,6 +11,33 @@ import ItemQueryDyeDisplay from '@/views/Items/ItemQuery/item-query-dye-display.
 
 import type { PreviewMode, StatOptionItem } from './setup'
 
+const obtainKeys = {
+  'synthesist': 'consumable-query.obtain-types.synthesist',
+  'raid': 'consumable-query.obtain-types.raid',
+  'trade': 'consumable-query.obtain-types.trade',
+  'world-drop': 'consumable-query.obtain-types.world-drop',
+} as const satisfies {
+  [K in (typeof obtainLabels)[keyof typeof obtainLabels]]: `consumable-query.obtain-types.${K}`
+}
+
+const recipeKeys = {
+  item_level: 'consumable-query.recipe.item_level',
+  item_difficulty: 'consumable-query.recipe.item_difficulty',
+  potential: 'consumable-query.recipe.potential',
+  set: 'consumable-query.recipe.set',
+} as const satisfies { [K in (typeof recipeFields)[number]]: `consumable-query.recipe.${K}` }
+
+const healKeys = {
+  hp: 'consumable-query.heal.hp',
+  mp: 'consumable-query.heal.mp',
+} as const satisfies { [K in (typeof healResources)[number]]: `consumable-query.heal.${K}` }
+
+const restrictionKeys = {
+  tradable: 'consumable-query.restrictions.tradable',
+  sellable: 'consumable-query.restrictions.sellable',
+  storable: 'consumable-query.restrictions.storable',
+} as const satisfies { [K in (typeof restrictions)[number]]: `consumable-query.restrictions.${K}` }
+
 interface Props {
   consumable: BagConsumable
   detailVisibleDefault: boolean
@@ -30,15 +57,15 @@ const caption = computed(() => props.consumable.extra?.caption ?? '')
 const restrictionLabels = computed(() =>
   restrictions
     .filter(flag => !props.consumable[flag])
-    .map(flag => t('consumable-query.restrictions.' + flag))
+    .map(flag => t(restrictionKeys[flag]))
     .filter(label => label !== caption.value.trim())
 )
-const obtainLabels: Record<string, string> = {
+const obtainLabels = {
   synthesist: 'synthesist',
   raid: 'raid',
   trade: 'trade',
   world_drop: 'world-drop',
-}
+} as const
 
 const previewStats = computed<StatRestriction[]>(() => {
   const preview = props.previewStat
@@ -73,10 +100,10 @@ const obtainsDataConvert = (obtains: BagItemObtain[]) => {
   }
   return obtains.map((item, idx) => {
     const typeId = item.type ?? 'unknown'
-    const label = Object.hasOwn(obtainLabels, typeId) ? obtainLabels[typeId] : undefined
-    const type = label
-      ? t('consumable-query.obtain-types.' + label)
-      : t('common.Equipment.obtain.' + typeId)
+    const label = Object.hasOwn(obtainLabels, typeId)
+      ? obtainLabels[typeId as keyof typeof obtainLabels]
+      : undefined
+    const type = label ? t(obtainKeys[label]) : t('common.Equipment.obtain.' + typeId)
     const icon = icons[item.type ?? 'unknown'] ?? icons.unknown
     const name = item.name
     const { map = null, dye = null } = item
@@ -155,9 +182,7 @@ watchEffect(() => {
             </div>
             <template v-for="resource in healResources" :key="resource">
               <div v-if="consumable.heal[resource] !== undefined" class="py-1">
-                <span class="text-primary-50 text-sm">{{
-                  t('consumable-query.heal.' + resource)
-                }}</span>
+                <span class="text-primary-50 text-sm">{{ t(healKeys[resource]) }}</span>
                 <span class="text-primary-70 ml-2">{{ consumable.heal[resource] }}</span>
               </div>
             </template>
@@ -206,7 +231,7 @@ watchEffect(() => {
             >
               <template v-for="field in recipeFields" :key="field">
                 <div v-if="consumable.recipe[field] !== undefined" class="row-attr">
-                  <span>{{ t('consumable-query.recipe.' + field) }}</span>
+                  <span>{{ t(recipeKeys[field]) }}</span>
                   <span class="text-primary-50 ml-2">{{ consumable.recipe[field] }}</span>
                 </div>
               </template>

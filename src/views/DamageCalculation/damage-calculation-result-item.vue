@@ -2,7 +2,7 @@
   <div class="inline-flex cursor-pointer items-center">
     <div class="gap-icon text-primary-90 inline-flex items-center">
       <cy-icon :icon="resultItem.icon" class="text-primary-30" />
-      {{ t('damage-calculation.result.modes.' + resultItem.id) }}
+      {{ t(resultModeKeys[resultItem.id]) }}
     </div>
     <span
       v-if="typeof resultItem.value === 'object'"
@@ -21,6 +21,12 @@ import { toRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { ResultModeItem } from './setup'
+
+const resultModeKeys = {
+  'expected': 'damage-calculation.result.modes.expected',
+  'stability': 'damage-calculation.result.modes.stability',
+  'stability-with-graze': 'damage-calculation.result.modes.stability-with-graze',
+} as const satisfies { [K in ResultModeItem['id']]: `damage-calculation.result.modes.${K}` }
 
 interface Props {
   resultItem: ResultModeItem

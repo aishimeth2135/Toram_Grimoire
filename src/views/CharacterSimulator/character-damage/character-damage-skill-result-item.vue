@@ -89,7 +89,7 @@
       >
         <div
           :class="{ 'text-orange-60': !item.valueValid }"
-          v-html="markText(t('damage-calculation.item-base-titles.' + item.id))"
+          v-html="markText(t(damageItemTitleKeys[item.id]))"
         ></div>
         <div v-if="item.valueValid" class="text-primary-50">
           {{ item.value + item.unit }}
@@ -100,6 +100,7 @@
 </template>
 
 <script lang="ts" setup>
+import { damageItemTitleKeys } from '@/lib/Damage/DamageCalculation'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 

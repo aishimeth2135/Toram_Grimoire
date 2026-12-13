@@ -48,7 +48,7 @@
         <div class="space-y-3">
           <div v-for="{ key, value } in equipmentOptions" :key="key">
             <div class="text-primary-30 text-sm">
-              {{ t(`skill-query.equipment.${key}: title`) }}
+              {{ t(equipmentTitleKeys[key]) }}
             </div>
             <cy-button-radio-group
               :value="selectedEquipment[key]"
@@ -137,7 +137,7 @@ import { useToggle } from '@/shared/composables/State'
 
 import { CHARACTER_MAX_LEVEL } from '@/lib/Character/Character'
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
-import { EquipmentRestrictions } from '@/lib/Character/Stat'
+import { type EquipmentRestrictionsBaseKeys, EquipmentRestrictions } from '@/lib/Character/Stat'
 import { SkillTree } from '@/lib/Skill/Skill'
 import { SkillComputingContainer, SkillItem } from '@/lib/Skill/SkillComputing'
 import { FormulaDisplayModes } from '@/lib/Skill/SkillComputing'
@@ -150,6 +150,12 @@ import SkillSwitchEffectButtons from '../skill-switch-effect-buttons.vue'
 
 import { useSkillQueryState } from '../setup'
 import { setupEquipmentSelect, setupSkillLevel } from './setup'
+
+const equipmentTitleKeys = {
+  main: 'skill-query.equipment.main: title',
+  sub: 'skill-query.equipment.sub: title',
+  body: 'skill-query.equipment.body: title',
+} as const satisfies { [K in EquipmentRestrictionsBaseKeys]: `skill-query.equipment.${K}: title` }
 
 defineOptions({
   name: 'SkillQueryMenu',

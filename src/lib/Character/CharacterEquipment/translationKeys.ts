@@ -1,0 +1,25 @@
+import type { EquipmentTypes } from './enums'
+
+export const equipmentCategoryKeys = {
+  'one-hand-sword': 'common.Equipment.category.one-hand-sword',
+  'two-hand-sword': 'common.Equipment.category.two-hand-sword',
+  'bow': 'common.Equipment.category.bow',
+  'bowgun': 'common.Equipment.category.bowgun',
+  'staff': 'common.Equipment.category.staff',
+  'magic-device': 'common.Equipment.category.magic-device',
+  'knuckle': 'common.Equipment.category.knuckle',
+  'halberd': 'common.Equipment.category.halberd',
+  'katana': 'common.Equipment.category.katana',
+  'dual-sword': 'common.Equipment.category.dual-sword',
+  'arrow': 'common.Equipment.category.arrow',
+  'dagger': 'common.Equipment.category.dagger',
+  'ninjutsu-scroll': 'common.Equipment.category.ninjutsu-scroll',
+  'shield': 'common.Equipment.category.shield',
+  'body-normal': 'common.Equipment.category.body-normal',
+  'body-dodge': 'common.Equipment.category.body-dodge',
+  'body-defense': 'common.Equipment.category.body-defense',
+  'additional': 'common.Equipment.category.additional',
+  'special': 'common.Equipment.category.special',
+  'avatar': 'common.Equipment.category.avatar',
+  'empty': 'common.Equipment.category.empty',
+} as const satisfies { [K in EquipmentTypes]: `common.Equipment.category.${K}` }

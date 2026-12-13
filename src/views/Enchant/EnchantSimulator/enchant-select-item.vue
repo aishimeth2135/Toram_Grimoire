@@ -17,7 +17,7 @@
       />
       <div class="gap-icon text-fuchsia-60 inline-flex w-full items-center text-sm">
         <cy-icon small class="text-primary-30" />
-        {{ t(`enchant-simulator.category.${category.origin.id}`) }}
+        {{ t(categoryKeys[category.origin.id]) }}
       </div>
       <div>
         <cy-button-check
@@ -62,6 +62,20 @@ import { type StatNormalTypes, StatTypes } from '@/lib/Character/Stat'
 import { EnchantCategory, EnchantEquipment, EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
 
 import type { EnchantStatOptionBase } from './setup'
+
+const categoryKeys = {
+  'attributes': 'enchant-simulator.category.attributes',
+  'hp-mp': 'enchant-simulator.category.hp-mp',
+  'attack': 'enchant-simulator.category.attack',
+  'defense': 'enchant-simulator.category.defense',
+  'accuracy': 'enchant-simulator.category.accuracy',
+  'dodge': 'enchant-simulator.category.dodge',
+  'speed': 'enchant-simulator.category.speed',
+  'critical': 'enchant-simulator.category.critical',
+  'element': 'enchant-simulator.category.element',
+  'special': 'enchant-simulator.category.special',
+  'element-awakening': 'enchant-simulator.category.element-awakening',
+} as const satisfies { [K in EnchantCategory['id']]: `enchant-simulator.category.${K}` }
 
 interface Props {
   visible: boolean

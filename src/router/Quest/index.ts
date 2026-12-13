@@ -8,6 +8,7 @@ import { initializePage } from '@/shared/services/ViewInit'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 
 const MainQuestCalcView = () => import('@/views/Quest/main-quest-calc.vue')
 
@@ -27,7 +28,7 @@ export default {
       path: '',
       component: MainQuestCalcView,
       meta: {
-        title: 'app.page-title.main-quest-calc',
+        title: PAGE_TITLE_KEYS[AppRouteNames.MainQuestCalc],
         wideLayout: true,
       },
     },

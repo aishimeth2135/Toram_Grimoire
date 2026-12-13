@@ -1,6 +1,6 @@
 import Grimoire from '@/shared/Grimoire'
 
-import { parseSkillSelfBuffs } from '@/lib/Skill/Properties'
+import { type SkillSelfBuff, parseSkillSelfBuffs } from '@/lib/Skill/Properties'
 import { SkillBranchNames } from '@/lib/Skill/Skill'
 import { SkillBranchItemSuffix, SkillComputingContainer } from '@/lib/Skill/SkillComputing'
 
@@ -12,6 +12,11 @@ import {
   handleDisplayData,
 } from './handle'
 import MapContainer from './handle/MapContainer'
+
+const selfBuffKeys = {
+  guaranteed_critical: 'skill-query.branch.damage:extra.self_buffs.guaranteed_critical',
+  guaranteed_hit: 'skill-query.branch.damage:extra.self_buffs.guaranteed_hit',
+} as const satisfies { [K in SkillSelfBuff]: `skill-query.branch.damage:extra.self_buffs.${K}` }
 
 export default function ExtraHandler<BranchItem extends SkillBranchItemSuffix>(
   computing: SkillComputingContainer,
@@ -40,7 +45,7 @@ export default function ExtraHandler<BranchItem extends SkillBranchItemSuffix>(
   if (mainBranch.isA(SkillBranchNames.Damage)) {
     parseSkillSelfBuffs(branchItem.prop('self_buffs')).forEach(buff => {
       const key = `self_buffs/${buff}`
-      props.set(key, t(`skill-query.branch.damage:extra.self_buffs.${buff}`))
+      props.set(key, t(selfBuffKeys[buff]))
       textPropsMap.append(key)
     })
     pureValues.push('ailment_name')

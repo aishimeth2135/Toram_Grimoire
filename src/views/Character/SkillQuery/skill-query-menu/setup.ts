@@ -2,7 +2,7 @@ import { type Ref, computed, ref, watch } from 'vue'
 
 import Grimoire from '@/shared/Grimoire'
 
-import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+import { CharacterEquipment, equipmentCategoryKeys } from '@/lib/Character/CharacterEquipment'
 import { EquipmentTypes, isSubWeaponCompatible } from '@/lib/Character/CharacterEquipment'
 import { EquipmentRestrictions, type EquipmentRestrictionsBaseKeys } from '@/lib/Character/Stat'
 import { SkillTree } from '@/lib/Skill/Skill'
@@ -86,9 +86,7 @@ function setupEquipmentSelect(
   }
 
   const getEquipmentText = (value: EquipmentTypes | null) => {
-    return value !== null
-      ? t(`common.Equipment.category.${value}`)
-      : t('skill-query.equipment.no-select')
+    return value !== null ? t(equipmentCategoryKeys[value]) : t('skill-query.equipment.no-select')
   }
 
   const getEquipmentImagePath = (value: EquipmentTypes | null) => {

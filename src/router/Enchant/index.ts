@@ -8,6 +8,7 @@ import { initializePage } from '@/shared/services/ViewInit'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 
 const EnchantSimulatorView = () => import('@/views/Enchant/EnchantSimulator/index.vue')
 const EnchantDollView = () => import('@/views/Enchant/EnchantDoll/index.vue')
@@ -28,7 +29,7 @@ export default {
       path: '',
       component: EnchantSimulatorView,
       meta: {
-        title: 'app.page-title.enchant-simulator',
+        title: PAGE_TITLE_KEYS[AppRouteNames.EnchantSimulator],
       },
     },
     {
@@ -36,7 +37,7 @@ export default {
       path: 'doll',
       component: EnchantDollView,
       meta: {
-        title: 'app.page-title.enchant-doll',
+        title: PAGE_TITLE_KEYS[AppRouteNames.EnchantDoll],
       },
     },
   ],

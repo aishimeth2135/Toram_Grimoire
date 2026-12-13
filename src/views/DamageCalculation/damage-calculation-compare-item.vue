@@ -20,11 +20,7 @@
         <div class="gap-icon text-primary-90 mr-2 inline-flex items-center text-sm">
           <cy-icon small class="text-primary-30" />
           <span>
-            <span
-              v-html="
-                markText(t('damage-calculation.item-base-titles.' + comparedItem.item.base.id))
-              "
-            ></span>
+            <span v-html="markText(t(damageItemTitleKeys[comparedItem.item.base.id]))"></span>
           </span>
         </div>
         <span :class="comparedItem.value >= 0 ? 'text-blue-60' : 'text-red-60'" class="text-sm">
@@ -44,7 +40,7 @@ import { useI18n } from 'vue-i18n'
 import { numberToFixed } from '@/shared/utils/number'
 import { markText } from '@/shared/utils/view'
 
-import { CalcItem, Calculation } from '@/lib/Damage/DamageCalculation'
+import { damageItemTitleKeys, CalcItem, Calculation } from '@/lib/Damage/DamageCalculation'
 
 import { DamageCalculationRootInjectionKey } from './injection-keys'
 import { setupCalculationStoreState, setupExpectedResults } from './setup'

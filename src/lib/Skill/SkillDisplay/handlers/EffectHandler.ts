@@ -1,7 +1,11 @@
 import Grimoire from '@/shared/Grimoire'
 
 import { SkillBranchNames } from '@/lib/Skill/Skill'
-import { SkillBranchItem, SkillComputingContainer } from '@/lib/Skill/SkillComputing'
+import {
+  SkillBranchItem,
+  type SkillBuffs,
+  SkillComputingContainer,
+} from '@/lib/Skill/SkillComputing'
 
 import type { HandleBranchTextPropsMap, HandleBranchValuePropsMap } from '../compute'
 import {
@@ -11,6 +15,11 @@ import {
   handleDisplayData,
 } from './handle'
 import MapContainer from './handle/MapContainer'
+
+const buffKeys = {
+  guaranteed_critical: 'skill-query.branch.effect.buffs.guaranteed_critical',
+  mp_cost_half: 'skill-query.branch.effect.buffs.mp_cost_half',
+} as const satisfies { [K in SkillBuffs]: `skill-query.branch.effect.buffs.${K}` }
 
 export default function EffectHandler<BranchItem extends SkillBranchItem>(
   computing: SkillComputingContainer,
@@ -40,7 +49,7 @@ export default function EffectHandler<BranchItem extends SkillBranchItem>(
   if (branchItem.isA(SkillBranchNames.Buff)) {
     branchItem.buffs?.items.forEach(buff => {
       const key = `buffs/${buff}`
-      props.set(key, t(`skill-query.branch.effect.buffs.${buff}`))
+      props.set(key, t(buffKeys[buff]))
       textPropsMap.append(key)
     })
   }

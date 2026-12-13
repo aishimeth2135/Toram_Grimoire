@@ -7,6 +7,7 @@ import { initializePage } from '@/shared/services/ViewInit'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 
 const GlossaryView = () => import('@/views/GlossaryQuery/index.vue')
 
@@ -23,7 +24,7 @@ export default {
       path: '',
       component: GlossaryView,
       meta: {
-        title: 'app.page-title.glossary-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.GlossaryQuery],
       },
     },
   ],

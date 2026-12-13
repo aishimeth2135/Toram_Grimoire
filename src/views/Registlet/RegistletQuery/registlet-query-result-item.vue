@@ -16,7 +16,7 @@
           </div>
         </div>
         <div v-if="registletQueryState.displayMode === 'category'" class="text-primary-40 text-sm">
-          {{ t(`registlet-query.category.${item.category.id}`) }}
+          {{ t(registletCategoryKeys[item.category.id]) }}
         </div>
         <template v-else-if="registletQueryState.displayMode === 'obtain-level'">
           <div v-if="item.obtainLevels.length > 0" class="flex items-center space-x-2 text-sm">
@@ -92,7 +92,7 @@
 import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
+import { registletCategoryKeys, RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 
 import CardRow from '@/components/card/card-row.vue'
 import RegistletCaption from '@/components/common/registlet-caption.vue'

@@ -1,7 +1,11 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
 
-import { CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
+import {
+  equipmentCategoryKeys,
+  CharacterEquipment,
+  EquipmentKinds,
+} from '@/lib/Character/CharacterEquipment'
 
 import CommonPropInput from '../common/common-prop-input.vue'
 import CommonPropNumberInput from '../common/common-prop-number-input.vue'
@@ -33,7 +37,7 @@ const { t } = useI18n()
         v-model:value="equipment.type"
         :options="
           equipment.customTypeList.map(item => ({
-            text: t('common.Equipment.category.' + item),
+            text: t(equipmentCategoryKeys[item]),
             value: item,
           }))
         "

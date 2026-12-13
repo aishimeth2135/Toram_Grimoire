@@ -4,16 +4,17 @@
       :href="href"
       :class="{ selected }"
       class="app-router-link"
-      :title="t(data.title)"
+      :title="t(PAGE_TITLE_KEYS[data.pathName])"
       @click="handleClick($event, navigate)"
     >
       <cy-icon :icon="data.icon" />
-      <span class="min-w-0 whitespace-normal">{{ t(data.title) }}</span>
+      <span class="min-w-0 whitespace-normal">{{ t(PAGE_TITLE_KEYS[data.pathName]) }}</span>
     </a>
   </router-link>
 </template>
 
 <script lang="ts" setup>
+import { PAGE_TITLE_KEYS } from '@/router/pageTitles'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {

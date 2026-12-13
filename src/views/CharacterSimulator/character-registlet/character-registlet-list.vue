@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 import Grimoire from '@/shared/Grimoire'
 
 import { RegistletBuild } from '@/lib/Character/RegistletBuild'
-import { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
+import { registletCategoryKeys, RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 
 import RegistletCaption from '@/components/common/registlet-caption.vue'
 
@@ -18,7 +18,7 @@ interface Props {
 interface RegistletOption {
   id: string
   name: string
-  categoryId: string
+  categoryId: RegistletItemBase['category']['id']
   base: RegistletItemBase
 }
 
@@ -75,7 +75,7 @@ const toggleDetailVisible = (itemId: string) => {
       @select-item="toggleItem"
     >
       <template #group="{ item }">
-        {{ t(`registlet-query.category.${item.categoryId}`) }}
+        {{ t(registletCategoryKeys[item.categoryId]) }}
       </template>
       <template #item="{ item }">
         <div class="min-w-0 grow">

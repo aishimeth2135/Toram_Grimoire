@@ -39,10 +39,10 @@
               :icon="getTagIcon(comboSkillState.comboSkill.tag)"
             />
           </template>
-          <template #item="{ id, value }">
+          <template #item="{ value }">
             <div class="gap-icon text-primary-90 inline-flex items-center">
               <cy-icon :icon="getTagIcon(value)" class="text-primary-30" />
-              {{ t('character-simulator.combo.tags.' + id) }}
+              {{ t(comboTagKeys[value ?? 'none']) }}
             </div>
           </template>
         </cy-options>
@@ -62,6 +62,20 @@ import { CharacterComboTags, type ComboSkillState } from '@/lib/Character/Charac
 import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 
 import { useCharacterSimulatorState } from '../setup'
+
+const comboTagKeys = {
+  'consecutive': 'character-simulator.combo.tags.consecutive',
+  'smite': 'character-simulator.combo.tags.smite',
+  'save': 'character-simulator.combo.tags.save',
+  'minds-eye': 'character-simulator.combo.tags.minds-eye',
+  'tenacity': 'character-simulator.combo.tags.tenacity',
+  'swift': 'character-simulator.combo.tags.swift',
+  'invincible': 'character-simulator.combo.tags.invincible',
+  'tough': 'character-simulator.combo.tags.tough',
+  'reflection': 'character-simulator.combo.tags.reflection',
+  'bloodsucker': 'character-simulator.combo.tags.bloodsucker',
+  'none': 'character-simulator.combo.tags.none',
+} as const satisfies { [K in CharacterComboTags | 'none']: `character-simulator.combo.tags.${K}` }
 
 interface Props {
   comboSkillState: ComboSkillState

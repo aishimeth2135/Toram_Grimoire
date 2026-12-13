@@ -13,6 +13,13 @@ import { useNormalSearchMode } from './modes/normal'
 import { useStatSearchMode } from './modes/stat'
 import { type SearchMode, type StatOption, searchModeOptions, useItemQueryState } from './setup'
 
+const modeKeys = {
+  'normal': 'item-query.modes.normal',
+  'stat': 'item-query.modes.stat',
+  'item-level': 'item-query.modes.item-level',
+  'dye': 'item-query.modes.dye',
+} as const satisfies { [K in SearchMode]: `item-query.modes.${K}` }
+
 defineOptions({ name: 'ItemQuerySearch' })
 
 const { t } = useI18n()
@@ -99,7 +106,7 @@ function selectMode(id: SearchMode) {
       <template #item="{ value }">
         <div class="gap-icon text-primary-90 inline-flex items-center">
           <cy-icon :icon="value.icon" class="text-primary-30" />
-          {{ t('item-query.modes.' + value.id) }}
+          {{ t(modeKeys[value.id]) }}
         </div>
       </template>
     </cy-options>

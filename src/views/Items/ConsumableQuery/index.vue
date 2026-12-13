@@ -20,6 +20,11 @@ import ConsumableQueryResultItem from './consumable-query-result-item.vue'
 
 import { type PreviewMode, type StatOptionItem } from './setup'
 
+const modeKeys = {
+  normal: 'consumable-query.modes.normal',
+  stat: 'consumable-query.modes.stat',
+} as const satisfies { [K in SearchMode]: `consumable-query.modes.${K}` }
+
 defineOptions({
   name: 'ConsumableQuery',
 })
@@ -205,7 +210,7 @@ const pageChanged = () => {
             <template #item="{ value }">
               <div class="gap-icon text-primary-90 inline-flex items-center">
                 <cy-icon :icon="value.icon" class="text-primary-30" />
-                {{ t('consumable-query.modes.' + value.id) }}
+                {{ t(modeKeys[value.id]) }}
               </div>
             </template>
           </cy-options>

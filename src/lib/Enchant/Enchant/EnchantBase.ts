@@ -9,7 +9,18 @@ import { EnchantEquipmentTypes, EnchantItemExtraOptions } from './enums'
 import { enchantStates } from './state'
 
 export interface EnchantCategoryDefinition {
-  readonly id: string
+  readonly id:
+    | 'attributes'
+    | 'hp-mp'
+    | 'attack'
+    | 'defense'
+    | 'accuracy'
+    | 'dodge'
+    | 'speed'
+    | 'critical'
+    | 'element'
+    | 'special'
+    | 'element-awakening'
   readonly weaponOnly?: boolean
   readonly items: readonly EnchantItemDefinition[]
 }
@@ -43,7 +54,7 @@ const defaultMaterialPointValues: Partial<Record<number, number>> = {
 }
 
 class EnchantCategory {
-  readonly id: string
+  readonly id: EnchantCategoryDefinition['id']
   readonly weaponOnly: boolean
   readonly items: EnchantItem[]
 

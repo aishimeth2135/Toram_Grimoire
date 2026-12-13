@@ -1,7 +1,3 @@
-import { AppRouteNames } from '@/router/enums'
+import type { RouteLinkData } from '@/shared/consts/route'
 
-export interface HomeRouteData {
-  title: string
-  icon: string
-  pathName: AppRouteNames
-}
+export type HomeRouteData = RouteLinkData

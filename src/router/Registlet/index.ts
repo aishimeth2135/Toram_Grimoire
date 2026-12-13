@@ -8,6 +8,7 @@ import { initializePage } from '@/shared/services/ViewInit'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 
 const RegistletQueryView = () => import('@/views/Registlet/RegistletQuery/index.vue')
 
@@ -27,7 +28,7 @@ export default {
       path: '',
       component: RegistletQueryView,
       meta: {
-        title: 'app.page-title.registlet-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.RegistletQuery],
       },
     },
   ],

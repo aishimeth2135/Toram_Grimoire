@@ -21,6 +21,26 @@ import CyButtonRadioGroupItem from '@/components/cyteria/cy-button/cy-button-rad
 import CharacterEquipmentsLabelSetting from './character-equipments-label-setting.vue'
 import CharacterEquipmentItemPlain from './character-equipments-manage-item.vue'
 
+const manageModeCaptionKeys = {
+  'mode-common': 'character-simulator.character-equipments-manage.mode-common-caption',
+  'mode-batch-move': 'character-simulator.character-equipments-manage.mode-batch-move-caption',
+  'mode-label': 'character-simulator.character-equipments-manage.mode-label-caption',
+} as const satisfies {
+  [
+    K in (typeof manageModeOptions)[number]['key']
+  ]: `character-simulator.character-equipments-manage.${K}-caption`
+}
+
+const manageModeKeys = {
+  'mode-common': 'character-simulator.character-equipments-manage.mode-common',
+  'mode-batch-move': 'character-simulator.character-equipments-manage.mode-batch-move',
+  'mode-label': 'character-simulator.character-equipments-manage.mode-label',
+} as const satisfies {
+  [
+    K in (typeof manageModeOptions)[number]['key']
+  ]: `character-simulator.character-equipments-manage.${K}`
+}
+
 const visible = defineModel<boolean>('visible', { required: true })
 
 const { t } = useI18n()
@@ -206,10 +226,10 @@ const sortAllEquipments = () => {
         >
           <div v-for="{ value, key } in manageModeOptions" :key="value">
             <CyButtonRadioGroupItem :value="value">
-              {{ t('character-simulator.character-equipments-manage.' + key) }}
+              {{ t(manageModeKeys[key]) }}
             </CyButtonRadioGroupItem>
             <ButtonRadioCaption>
-              {{ t('character-simulator.character-equipments-manage.' + key + '-caption') }}
+              {{ t(manageModeCaptionKeys[key]) }}
             </ButtonRadioCaption>
           </div>
         </cy-button-radio-group>

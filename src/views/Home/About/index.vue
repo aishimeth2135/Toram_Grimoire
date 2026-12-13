@@ -3,30 +3,30 @@
     <section class="space-y-4 px-3">
       <div
         v-for="column in columns"
-        :key="column.title"
+        :key="column.id"
         class="cy--about-column hover:border-primary-30 flex overflow-x-auto rounded-md border-2 border-transparent bg-white p-4 duration-200"
       >
         <router-link
-          v-if="column.title === 'author'"
+          v-if="column.id === 'author'"
           v-slot="{ navigate }"
           :to="{ name: AppRouteNames.Bubble, params: { iconName: 'potum' } }"
           custom
         >
           <div class="mb-4 mr-3 shrink-0 rounded-full" @click="navigate">
             <div class="text-primary-70 px-4">
-              {{ t(`app.about.${column.title}.title`) }}
+              {{ t(column.titleKey) }}
             </div>
             <div class="bg-primary-30 mt-0.5 h-1 rounded-full" />
           </div>
         </router-link>
         <div v-else class="mb-4 mr-3 shrink-0 rounded-full">
           <div class="text-primary-70 px-4">
-            {{ t(`app.about.${column.title}.title`) }}
+            {{ t(column.titleKey) }}
           </div>
           <div class="bg-primary-30 mt-0.5 h-1 rounded-full" />
         </div>
         <div class="pl-4 pr-2 pt-2">
-          <template v-if="column.title === 'partnership'">
+          <template v-if="column.id === 'partnership'">
             <div class="relative w-96 rounded-b-lg shadow-lg">
               <div
                 class="h-28 bg-cover bg-center bg-no-repeat"
@@ -58,12 +58,12 @@
           </template>
           <template v-else>
             <div class="text-gray-60 mb-6 text-sm">
-              <div>{{ t(`app.about.${column.title}.sub-title`) }}</div>
+              <div>{{ t(column.subtitleKey) }}</div>
             </div>
             <div class="space-y-2 pb-2">
-              <div v-for="item in column.list" :key="item.title">
-                <div v-if="!item.title.startsWith('@')" class="text-primary-50 text-sm">
-                  {{ t(`app.about.${column.title}.${item.title}`) }}
+              <div v-for="(item, index) in column.list" :key="item.titleKey ?? index">
+                <div v-if="item.titleKey" class="text-primary-50 text-sm">
+                  {{ t(item.titleKey) }}
                 </div>
                 <div class="py-2 pl-4">
                   <template
@@ -98,7 +98,7 @@
               </div>
             </div>
           </template>
-          <div v-if="column.title === 'author'" class="mt-3 flex flex-col space-y-2 px-3">
+          <div v-if="column.id === 'author'" class="mt-3 flex flex-col space-y-2 px-3">
             <div>
               <a
                 href="https://github.com/aishimeth2135/Toram_Grimoire"
@@ -157,52 +157,68 @@ defineOptions({
 
 const { t } = useI18n()
 
-const columns: {
-  title: string
-  list: {
-    title: string
-    list: (string | { main: string; sub: string })[]
-  }[]
-}[] = [
+type ColumnId = 'author' | 'team' | 'partnership' | 'sponsor' | 'words'
+
+type AboutColumn = {
+  [Id in ColumnId]: {
+    id: Id
+    titleKey: `app.about.${Id}.title`
+    subtitleKey: Id extends 'partnership' ? null : `app.about.${Id}.sub-title`
+    list: {
+      titleKey: Id extends 'words' ? null : `app.about.${Id}.${string}`
+      list: (string | { main: string; sub: string })[]
+    }[]
+  }
+}[ColumnId]
+
+const columns: AboutColumn[] = [
   {
-    title: 'author',
+    id: 'author',
+    titleKey: 'app.about.author.title',
+    subtitleKey: 'app.about.author.sub-title',
     list: [
       {
-        title: 'toram-id',
+        titleKey: 'app.about.author.toram-id',
         list: ['Cyteria'],
       },
       {
-        title: 'grimoire-email',
+        titleKey: 'app.about.author.grimoire-email',
         list: ['Cyteria.Grimoire@gmail.com'],
       },
     ],
   },
   {
-    title: 'team',
+    id: 'team',
+    titleKey: 'app.about.team.title',
+    subtitleKey: 'app.about.team.sub-title',
     list: [
       {
-        title: 'main',
+        titleKey: 'app.about.team.main',
         list: ['緋月音', '輕沂@hide'],
       },
       {
-        title: 'skill-data',
+        titleKey: 'app.about.team.skill-data',
         list: ["(Discord) Phantom's Library"],
       },
       {
-        title: 'equipment-data',
+        titleKey: 'app.about.team.equipment-data',
         list: ['真白', '萌月'],
       },
     ],
   },
   {
-    title: 'partnership',
+    id: 'partnership',
+    titleKey: 'app.about.partnership.title',
+    subtitleKey: null,
     list: [],
   },
   {
-    title: 'sponsor',
+    id: 'sponsor',
+    titleKey: 'app.about.sponsor.title',
+    subtitleKey: 'app.about.sponsor.sub-title',
     list: [
       {
-        title: 'group',
+        titleKey: 'app.about.sponsor.group',
         list: [
           {
             main: '藤邸',
@@ -231,7 +247,7 @@ const columns: {
         ],
       },
       {
-        title: 'personal',
+        titleKey: 'app.about.sponsor.personal',
         list: [
           {
             main: '繆絢ゞ',
@@ -283,18 +299,20 @@ const columns: {
     ],
   },
   {
-    title: 'words',
+    id: 'words',
+    titleKey: 'app.about.words.title',
+    subtitleKey: 'app.about.words.sub-title',
     list: [
       {
-        title: '@1',
+        titleKey: null,
         list: [t('app.about.words.contents.0')],
       },
       {
-        title: '@2',
+        titleKey: null,
         list: [t('app.about.words.contents.1')],
       },
       {
-        title: '@3',
+        titleKey: null,
         list: [t('app.about.words.contents.2')],
       },
     ],

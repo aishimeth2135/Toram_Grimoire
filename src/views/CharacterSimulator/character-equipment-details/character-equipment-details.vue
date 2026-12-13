@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import {
+  equipmentCategoryKeys,
   CharacterEquipment,
   EquipmentKinds,
   EquipmentTypes,
@@ -96,7 +97,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
               </span>
             </div>
             <div class="text-primary-50 text-sm">
-              {{ t('common.Equipment.category.' + equipment.type) }}
+              {{ t(equipmentCategoryKeys[equipment.type]) }}
             </div>
           </div>
           <div

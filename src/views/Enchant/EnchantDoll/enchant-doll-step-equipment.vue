@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { enchantEquipmentKeys } from '../translationKeys'
 import { storeToRefs } from 'pinia'
 import { computed, inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -44,7 +45,7 @@ const equipmentTypeOptions = [
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: true,
   },
-]
+] as const
 
 const currentEquipment = computed<EnchantEquipment>(() => doll.value.build.equipment)
 
@@ -53,7 +54,7 @@ const equipmentLabel = computed(() => {
   const option = equipmentTypeOptions.find(
     item => item.type === fieldType && item.isOriginalElement === isOriginalElement
   )
-  return t('enchant-simulator.equipment-types.' + option?.label)
+  return t(enchantEquipmentKeys[option?.label ?? fieldType])
 })
 
 const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
@@ -93,7 +94,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
         >
           <cy-icon class="text-inherit" :icon="item.icon" width="1.5rem" />
         </span>
-        <span>{{ t('enchant-simulator.equipment-types.' + item.label) }}</span>
+        <span>{{ t(enchantEquipmentKeys[item.label]) }}</span>
         <cy-icon icon="lucide:chevron-right" class="text-primary-40 ml-auto sm:hidden" />
       </button>
     </div>

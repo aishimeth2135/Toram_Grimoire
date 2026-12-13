@@ -8,7 +8,7 @@
           <cy-icon :icon="data.icon" width="2.5rem" class="text-blue-20" />
         </div>
         <div class="home-link-button-title">
-          {{ t('app.page-title.' + data.name) }}
+          {{ t(PAGE_TITLE_KEYS[data.pathName]) }}
         </div>
       </div>
     </router-link>
@@ -20,7 +20,7 @@
           <cy-icon :icon="data.icon" width="1.5rem" class="text-blue-20" />
         </div>
         <div class="home-link-button-title">
-          {{ t('app.page-title.' + data.name) }}
+          {{ t(PAGE_TITLE_KEYS[data.pathName]) }}
         </div>
       </div>
     </router-link>
@@ -28,6 +28,7 @@
 </template>
 
 <script lang="ts" setup>
+import { PAGE_TITLE_KEYS } from '@/router/pageTitles'
 import { useI18n } from 'vue-i18n'
 
 import { useDevice } from '@/shared/composables/Device'

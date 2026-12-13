@@ -6,6 +6,7 @@ import { LocaleViewNamespaces } from '@/stores/app/locale/enums'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 import { createCategoryViewInitGuard } from '../utils'
 import { CharacterSimulatorRouteNames } from './enums'
 
@@ -21,7 +22,7 @@ export default {
       path: '',
       component: () => import('@/views/CharacterSimulator/index.vue'),
       meta: {
-        title: 'app.page-title.character-simulator',
+        title: PAGE_TITLE_KEYS[AppRouteNames.CharacterSimulator],
         wideLayout: true,
       },
       redirect: {
@@ -106,7 +107,7 @@ export default {
       path: 'skill-info/:skillId?',
       component: () => import('@/views/Character/SkillQuery/index.vue'),
       meta: {
-        title: 'app.page-title.skill-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.SkillQuery],
       },
       beforeEnter: createCharacterViewInitGuard(
         [LocaleViewNamespaces.SkillQuery],

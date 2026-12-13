@@ -21,7 +21,7 @@ const pinned = ref(false)
       <button
         type="button"
         class="app-left-menu-toggle text-primary-70 hover:bg-primary-5 flex h-14 shrink-0 cursor-pointer items-center justify-center"
-        :title="t(pinned ? 'app.side-menu.unpin' : 'app.side-menu.pin')"
+        :title="pinned ? t('app.side-menu.unpin') : t('app.side-menu.pin')"
         @click="pinned = !pinned"
       >
         <cy-icon :icon="pinned ? 'lucide:panel-left-close' : 'lucide:panel-left-open'" />

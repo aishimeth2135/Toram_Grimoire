@@ -16,7 +16,7 @@
           </div>
         </div>
         <div class="text-primary-40 text-sm">
-          {{ t(`trait-query.category.${item.category}`) }}
+          {{ t(categoryKeys[item.category]) }}
         </div>
       </div>
     </div>
@@ -36,6 +36,11 @@ import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
 import CardRow from '@/components/card/card-row.vue'
 import EquipmentTraitCaption from '@/components/common/equipment-trait-caption.vue'
+
+const categoryKeys = {
+  stat: 'trait-query.category.stat',
+  special: 'trait-query.category.special',
+} as const satisfies { [K in EquipmentTraitItem['category']]: `trait-query.category.${K}` }
 
 const props = defineProps<{
   item: EquipmentTraitItem

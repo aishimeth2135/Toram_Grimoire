@@ -6,6 +6,7 @@ import { LocaleViewNamespaces } from '@/stores/app/locale/enums'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 import { createCategoryViewInitGuard } from '../utils'
 
 const ItemQueryView = () => import('@/views/Items/ItemQuery/index.vue')
@@ -26,7 +27,7 @@ export default {
       path: '',
       component: ItemQueryView,
       meta: {
-        title: 'app.page-title.item-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.ItemQuery],
       },
       beforeEnter: createItemsViewInitGuard(
         [LocaleViewNamespaces.ItemQuery],
@@ -39,7 +40,7 @@ export default {
       path: 'crystal',
       component: CrystalQueryView,
       meta: {
-        title: 'app.page-title.crystal-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.CrystalQuery],
       },
       beforeEnter: createItemsViewInitGuard(
         [LocaleViewNamespaces.CrystalQuery],
@@ -52,7 +53,7 @@ export default {
       path: 'chromatic-trans',
       component: ChromaticTransSimulatorView,
       meta: {
-        title: 'app.page-title.chromatic-trans-simulator',
+        title: PAGE_TITLE_KEYS[AppRouteNames.ChromaticTransSimulator],
       },
       beforeEnter: createItemsViewInitGuard([LocaleViewNamespaces.ChromaticTransSimulator]),
     },
@@ -61,7 +62,7 @@ export default {
       path: 'trait-query',
       component: TraitQueryView,
       meta: {
-        title: 'app.page-title.trait-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.TraitQuery],
       },
       beforeEnter: createItemsViewInitGuard(
         [LocaleViewNamespaces.TraitQuery, LocaleViewNamespaces.EquipmentTrait],
@@ -78,7 +79,7 @@ export default {
       path: 'consumables',
       component: ConsumableQueryView,
       meta: {
-        title: 'app.page-title.consumable-query',
+        title: PAGE_TITLE_KEYS[AppRouteNames.ConsumableQuery],
       },
       beforeEnter: createItemsViewInitGuard(
         [LocaleViewNamespaces.ConsumableQuery],

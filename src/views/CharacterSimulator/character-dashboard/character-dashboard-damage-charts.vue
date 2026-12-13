@@ -185,17 +185,16 @@ const createSweepDimensions = (physicalAndMagicResistanceValues: number[]) =>
 const sweepDimensionsWithResistance = createSweepDimensions(resistanceValues)
 const sweepDimensionsWithoutResistance = createSweepDimensions(zeroResistanceValues)
 
-const damageChartTips = computed(() =>
-  t(
-    includeResistance.value
-      ? 'character-simulator.character-dashboard.damage-chart.tips'
-      : 'character-simulator.character-dashboard.damage-chart.tips-without-resistance',
-    {
-      min: defenseValues.value[0],
-      max: defenseValues.value[defenseValues.value.length - 1],
-    }
-  )
-)
+const damageChartTips = computed(() => {
+  const range = {
+    min: defenseValues.value[0],
+    max: defenseValues.value[defenseValues.value.length - 1],
+  }
+
+  return includeResistance.value
+    ? t('character-simulator.character-dashboard.damage-chart.tips', range)
+    : t('character-simulator.character-dashboard.damage-chart.tips-without-resistance', range)
+})
 
 const calculators = new Map<InstanceId, DamageResultCalculator>()
 

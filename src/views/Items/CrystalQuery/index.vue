@@ -48,7 +48,7 @@
             <template #item="{ value }">
               <div class="gap-icon text-primary-90 inline-flex items-center">
                 <cy-icon :icon="value.icon" class="text-primary-30" />
-                {{ t('crystal-query.modes.' + value.id) }}
+                {{ t(modeKeys[value.id]) }}
               </div>
             </template>
           </cy-options>
@@ -137,7 +137,7 @@
               :key="option.category"
               v-model:selected="option.selected"
             >
-              {{ t('crystal-query.crystal-category.categorys.' + option.category) }}
+              {{ t(categoryKeys[option.category]) }}
             </cy-button-check>
           </div>
         </AppLayoutBottomContent>
@@ -168,6 +168,21 @@ import CommonSearchableItemsPopover from '@/views/CharacterSimulator/common/comm
 import CrystalQueryResultItem from './crystal-query-result-item.vue'
 
 import { type PreviewMode, type StatOptionItem } from './setup'
+
+const categoryKeys = {
+  '0': 'crystal-query.crystal-category.categorys.0',
+  '1': 'crystal-query.crystal-category.categorys.1',
+  '2': 'crystal-query.crystal-category.categorys.2',
+  '3': 'crystal-query.crystal-category.categorys.3',
+  '4': 'crystal-query.crystal-category.categorys.4',
+} as const satisfies {
+  [K in (typeof allCategories)[number]]: `crystal-query.crystal-category.categorys.${K}`
+}
+
+const modeKeys = {
+  normal: 'crystal-query.modes.normal',
+  stat: 'crystal-query.modes.stat',
+} as const satisfies { [K in SearchMode]: `crystal-query.modes.${K}` }
 
 defineOptions({
   name: 'CrystalQuery',
@@ -240,7 +255,7 @@ const selectMode = (id: SearchMode) => {
 }
 
 // Search filter
-const allCategories = [0, 1, 2, 3, 4]
+const allCategories = [0, 1, 2, 3, 4] as const
 
 const categoryOptions = reactive(
   allCategories.map(item => ({
@@ -270,7 +285,7 @@ crystals.forEach(_crystal => {
 
 // Search result
 const resultCrystals = computed(() => {
-  const selectedCategories = categoryOptions
+  const selectedCategories: number[] = categoryOptions
     .filter(option => option.selected)
     .map(option => option.category)
 

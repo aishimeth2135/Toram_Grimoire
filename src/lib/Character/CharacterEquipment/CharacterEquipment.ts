@@ -28,6 +28,7 @@ import {
   SubArmorTypeList,
   SubWeaponTypeList,
 } from './enums'
+import { equipmentCategoryKeys } from './translationKeys'
 
 type EquipmentOrigin = BagEquipment | null
 
@@ -197,7 +198,7 @@ abstract class CharacterEquipment implements InstanceWithId {
   }
 
   static getTypeText(type: EquipmentTypes): string {
-    return Grimoire.i18n.t('common.Equipment.category.' + type)
+    return Grimoire.i18n.t(equipmentCategoryKeys[type])
   }
 
   getAllStats(checkRestriction: (stat: StatRestriction) => boolean = () => true): StatRecorded[] {

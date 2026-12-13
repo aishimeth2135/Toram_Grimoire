@@ -17,6 +17,14 @@ import ChromaticTransColorTable from './chromatic-trans-color-table.vue'
 import ChromaticTransGemOption from './chromatic-trans-gem-option.vue'
 import ChromaticTransGrayscaleTable from './chromatic-trans-grayscale-table.vue'
 
+const groupKeys = {
+  base: 'chromatic-trans-simulator.base',
+  shade: 'chromatic-trans-simulator.shade',
+  grayscale: 'chromatic-trans-simulator.grayscale',
+  narrow: 'chromatic-trans-simulator.narrow',
+  mix: 'chromatic-trans-simulator.mix',
+} as const satisfies { [K in GemGroup['id']]: `chromatic-trans-simulator.${K}` }
+
 interface Props {
   container: ChromaticTransContainer
   step: ChromaticTransStep
@@ -31,7 +39,7 @@ const props = withDefaults(defineProps<Props>(), { expanded: false })
 const emit = defineEmits<Emits>()
 
 interface GemGroup {
-  id: string
+  id: 'base' | 'shade' | 'grayscale' | 'narrow' | 'mix'
   gems: ChromaticTransGem[]
 }
 
@@ -86,14 +94,16 @@ watch(
       </span>
       <div class="gap-icon text-primary-30 ml-auto flex items-center text-sm">
         <cy-icon small :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
-        {{ t('chromatic-trans-simulator.' + (expanded ? 'collapse' : 'expand')) }}
+        {{
+          expanded ? t('chromatic-trans-simulator.collapse') : t('chromatic-trans-simulator.expand')
+        }}
       </div>
     </div>
     <div v-if="expanded" class="flex flex-col gap-6 pb-2 sm:flex-row">
       <div class="sm:w-68 sm:max-w-68 min-w-0 shrink-0 grow space-y-3">
         <div v-for="group in groups" :key="group.id">
           <h3 class="text-primary-60 mb-2 text-sm">
-            {{ t('chromatic-trans-simulator.' + group.id) }}
+            {{ t(groupKeys[group.id]) }}
           </h3>
           <CardRowsWrapper :class="group.id === 'mix' ? 'max-h-32 overflow-y-auto' : ''">
             <CardRows>

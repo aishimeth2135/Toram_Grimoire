@@ -61,7 +61,7 @@
             {{ t('item-query.equipment-detail.content-titles.recipe') }}
           </div>
           <div v-for="field in recipeFields" :key="field.key" class="text-primary-60 pl-4">
-            {{ t('item-query.equipment-detail.recipe.' + field.label) }} {{ field.value }}
+            {{ t(recipeLabelKeys[field.label]) }} {{ field.value }}
           </div>
           <div
             v-for="(material, index) in crystal.origin.recipe.materials"
@@ -96,6 +96,17 @@ import CardRow from '@/components/card/card-row.vue'
 import ShowStat from '@/components/common/show-stat.vue'
 
 import { type PreviewMode, type StatOptionItem } from './setup'
+
+const recipeLabelKeys = {
+  'item-level': 'item-query.equipment-detail.recipe.item-level',
+  'item-difficulty': 'item-query.equipment-detail.recipe.item-difficulty',
+  'base-potential': 'item-query.equipment-detail.recipe.base-potential',
+  'spina': 'item-query.equipment-detail.recipe.spina',
+} as const satisfies {
+  [
+    K in 'item-level' | 'item-difficulty' | 'base-potential' | 'spina'
+  ]: `item-query.equipment-detail.recipe.${K}`
+}
 
 interface Props {
   crystal: EquipmentCrystal

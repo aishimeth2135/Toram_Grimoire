@@ -13,7 +13,7 @@
       </div>
       <div v-if="container.branchItem.buffs" class="space-x-3">
         <div v-for="buff in container.branchItem.buffs.items" :key="buff" class="text-orange-60">
-          {{ t(`skill-query.skill-buffs.${buff}.title`) }}
+          {{ t(buffTitleKeys[buff]) }}
         </div>
       </div>
       <div>
@@ -48,6 +48,7 @@
 </template>
 
 <script lang="ts" setup>
+import { type SkillBuffs } from '@/lib/Skill/SkillComputing'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -55,6 +56,11 @@ import { useCharacterStore } from '@/stores/views/character'
 import type { SkillResult } from '@/stores/views/character/setup'
 
 import CharacterSkillItemStats from '../character-skill/character-skill-tab/character-skill-item-stats.vue'
+
+const buffTitleKeys = {
+  guaranteed_critical: 'skill-query.skill-buffs.guaranteed_critical.title',
+  mp_cost_half: 'skill-query.skill-buffs.mp_cost_half.title',
+} as const satisfies { [K in SkillBuffs]: `skill-query.skill-buffs.${K}.title` }
 
 interface Props {
   result: SkillResult

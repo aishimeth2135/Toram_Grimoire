@@ -45,7 +45,7 @@
               <template #title>
                 <span
                   v-if="!item.isCustom()"
-                  v-html="markText(t('damage-calculation.item-base-titles.' + item.base.id))"
+                  v-html="markText(t(damageItemTitleKeys[item.base.id]))"
                 ></span>
                 <template v-else>
                   {{ (item as CalcItemCustom).name }}
@@ -139,6 +139,7 @@ import { numberToFixed } from '@/shared/utils/number'
 import { markText } from '@/shared/utils/view'
 
 import {
+  damageItemTitleKeys,
   CalcItem,
   CalcItemContainer,
   CalcItemCustom,
@@ -246,9 +247,7 @@ const createCustomItem = () => {
   }
   const newItem = currentContainer.value.createCustomItem()
   if (newItem) {
-    newItem.name = t(
-      'damage-calculation.item-base-titles.' + currentContainer.value.currentItem.base.id
-    )
+    newItem.name = t(damageItemTitleKeys[currentContainer.value.currentItem.base.id])
   }
 }
 const removeCustomItem = (item: CalcItemCustom) => {

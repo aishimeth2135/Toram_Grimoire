@@ -8,6 +8,7 @@ import { initializePage } from '@/shared/services/ViewInit'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 
 const BookPreview = () => import('@/views/Book/book-preview.vue')
 const BookMain = () => import('@/views/Book/book-main.vue')
@@ -29,7 +30,7 @@ export default {
       path: '',
       component: BookMain,
       meta: {
-        title: 'app.page-title.book-main',
+        title: PAGE_TITLE_KEYS[AppRouteNames.BookView],
       },
     },
     {
@@ -37,7 +38,7 @@ export default {
       path: 'preview',
       component: BookPreview,
       meta: {
-        title: 'app.page-title.book-preview',
+        title: PAGE_TITLE_KEYS[AppRouteNames.BookPreview],
         twoColumnsLayout: true,
       },
     },

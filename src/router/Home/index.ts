@@ -7,6 +7,7 @@ import HomeView from '@/views/Home/Home/index.vue'
 import ViewWrapper from './view-wrapper.vue'
 
 import { AppRouteNames } from '../enums'
+import { PAGE_TITLE_KEYS } from '../pageTitles'
 
 const AboutView = () => import('@/views/Home/About/index.vue')
 
@@ -28,7 +29,7 @@ export default {
       path: 'about',
       component: AboutView,
       meta: {
-        title: 'app.page-title.about',
+        title: PAGE_TITLE_KEYS[AppRouteNames.About],
       },
     },
   ],

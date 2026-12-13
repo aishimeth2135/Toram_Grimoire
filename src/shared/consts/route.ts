@@ -1,13 +1,13 @@
 import { AppRouteNames } from '@/router/enums'
+import type { PAGE_TITLE_KEYS } from '@/router/pageTitles'
 
 export interface RouteLinkData {
-  name: string
   icon: string
-  pathName: AppRouteNames
+  pathName: keyof typeof PAGE_TITLE_KEYS
 }
 
 interface RouteLinkGroup {
-  id: string
+  id: 'main' | 'search' | 'other'
   icon: string
   color: 'fuchsia' | 'emerald' | 'gray'
   links: RouteLinkData[]
@@ -20,17 +20,14 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
     color: 'fuchsia',
     links: [
       {
-        name: 'character-simulator',
         icon: '@potum',
         pathName: AppRouteNames.CharacterSimulator,
       },
       {
-        name: 'enchant-doll',
         icon: 'lucide:square-sparkles',
         pathName: AppRouteNames.EnchantDoll,
       },
       {
-        name: 'main-quest-calc',
         icon: 'lucide:book-search',
         pathName: AppRouteNames.MainQuestCalc,
       },
@@ -42,32 +39,26 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
     color: 'emerald',
     links: [
       {
-        name: 'skill-query',
         icon: 'lucide:book-open',
         pathName: AppRouteNames.SkillQuery,
       },
       {
-        name: 'item-query',
         icon: 'lucide:swords',
         pathName: AppRouteNames.ItemQuery,
       },
       {
-        name: 'crystal-query',
         icon: 'lucide:box',
         pathName: AppRouteNames.CrystalQuery,
       },
       {
-        name: 'consumable-query',
         icon: 'lucide:flask-round',
         pathName: AppRouteNames.ConsumableQuery,
       },
       {
-        name: 'registlet-query',
         icon: 'lucide:blend',
         pathName: AppRouteNames.RegistletQuery,
       },
       {
-        name: 'trait-query',
         icon: 'lucide:pentagon',
         pathName: AppRouteNames.TraitQuery,
       },
@@ -79,22 +70,18 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
     color: 'gray',
     links: [
       {
-        name: 'chromatic-trans-simulator',
         icon: 'lucide:palette',
         pathName: AppRouteNames.ChromaticTransSimulator,
       },
       {
-        name: 'enchant-simulator',
         icon: 'mdi-cube-scan',
         pathName: AppRouteNames.EnchantSimulator,
       },
       {
-        name: 'glossary-query',
         icon: 'lucide:tag',
         pathName: AppRouteNames.GlossaryQuery,
       },
       {
-        name: 'damage-calculation',
         icon: 'lucide:sword',
         pathName: AppRouteNames.DamageCalculation,
       },

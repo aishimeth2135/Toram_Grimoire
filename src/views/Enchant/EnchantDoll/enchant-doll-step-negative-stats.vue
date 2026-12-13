@@ -11,6 +11,34 @@ import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 import { EnchantDollInjectionKey } from './injection-keys'
 import { SelectItemModes, StepIds } from './setup'
 
+const autoFindKeys = {
+  'success-rate':
+    'enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.success-rate',
+  'material':
+    'enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.material',
+} as const satisfies {
+  [
+    K in AutoFindNegaitveStatsTypes
+  ]: `enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.${K}`
+}
+
+const baseTypeKeys = {
+  physical: 'enchant-doll.select-negatives.select-config.base-type.option-texts.physical',
+  magic: 'enchant-doll.select-negatives.select-config.base-type.option-texts.magic',
+  none: 'enchant-doll.select-negatives.select-config.base-type.option-texts.none',
+} as const satisfies {
+  [
+    K in EnchantDollBaseTypes
+  ]: `enchant-doll.select-negatives.select-config.base-type.option-texts.${K}`
+}
+
+const negativeModeKeys = {
+  'auto-selected': 'enchant-doll.select-negatives.auto-selected',
+  'manually-selected': 'enchant-doll.select-negatives.manually-selected',
+} as const satisfies {
+  [K in 'auto-selected' | 'manually-selected']: `enchant-doll.select-negatives.${K}`
+}
+
 const {
   doll,
   openSelectItem,
@@ -37,7 +65,7 @@ const isWeapon = computed(
 const reply = computed(() => {
   const mode = negativeStatsState.auto ? 'auto-selected' : 'manually-selected'
   const stats = negativeStats.value.map(stat => stat.showAmount()).join(t('global.split-string'))
-  return t('enchant-doll.select-negatives.' + mode) + ' · ' + stats
+  return t(negativeModeKeys[mode]) + ' · ' + stats
 })
 </script>
 
@@ -77,9 +105,7 @@ const reply = computed(() => {
           :options="
             dollConfigOptions.baseType.map(value => ({
               value,
-              text: t(
-                'enchant-doll.select-negatives.select-config.base-type.option-texts.' + value
-              ),
+              text: t(baseTypeKeys[value]),
             }))
           "
         />
@@ -93,10 +119,7 @@ const reply = computed(() => {
           :options="
             dollConfigOptions.autoFindNegaitveStatsType.map(value => ({
               value,
-              text: t(
-                'enchant-doll.select-negatives.select-config.auto-find-negatives.option-texts.' +
-                  value
-              ),
+              text: t(autoFindKeys[value]),
             }))
           "
         />

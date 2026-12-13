@@ -4,9 +4,25 @@ import { computed, readonly, ref } from 'vue'
 import { DataStoreIds } from '../datas'
 import { InitItemStatus, InitializeStatus } from './enums'
 
+const loadingMessageKeys = {
+  Items: 'app.loading-message.Items',
+  Crystals: 'app.loading-message.Crystals',
+  Stats: 'app.loading-message.Stats',
+  CharacterStats: 'app.loading-message.CharacterStats',
+  Glossary: 'app.loading-message.Glossary',
+  Skill: 'app.loading-message.Skill',
+  Food: 'app.loading-message.Food',
+  Enchant: 'app.loading-message.Enchant',
+  DamageCalculation: 'app.loading-message.DamageCalculation',
+  Registlet: 'app.loading-message.Registlet',
+  Consumables: 'app.loading-message.Consumables',
+  Quest: 'app.loading-message.Quest',
+  EquipmentTrait: 'app.loading-message.EquipmentTrait',
+} as const satisfies { [K in DataStoreIds]: `app.loading-message.${K}` }
+
 interface InitItem {
   id: DataStoreIds
-  message: string
+  messageKey: (typeof loadingMessageKeys)[DataStoreIds]
   status: InitItemStatus
 }
 
@@ -25,7 +41,7 @@ export const useInitializeStore = defineStore('app-initialize', () => {
     cancelHandler.value = undefined
     initItems.value = dataStoreIds.map(id => ({
       id,
-      message: 'app.loading-message.' + id,
+      messageKey: loadingMessageKeys[id],
       status: InitItemStatus.Loading,
     }))
   }

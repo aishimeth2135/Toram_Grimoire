@@ -2,7 +2,11 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { CharacterEquipment, EquipmentCrystal } from '@/lib/Character/CharacterEquipment'
+import {
+  equipmentCategoryKeys,
+  CharacterEquipment,
+  EquipmentCrystal,
+} from '@/lib/Character/CharacterEquipment'
 import type { CharacterEquipmentTrait } from '@/lib/Character/CharacterEquipment'
 import { StatRecorded, StatValueSourceTypes } from '@/lib/Character/Stat'
 import { BagConsumable } from '@/lib/Items/BagItem'
@@ -58,7 +62,7 @@ const displayedSources = computed(() => {
       </template>
       <template v-else-if="src.type === StatValueSourceTypes.Equipment">
         <div class="text-orange-30">
-          {{ t('common.Equipment.category.' + (src.src as CharacterEquipment).type) }}
+          {{ t(equipmentCategoryKeys[(src.src as CharacterEquipment).type]) }}
         </div>
         <div>
           {{ (src.src as CharacterEquipment).name }}

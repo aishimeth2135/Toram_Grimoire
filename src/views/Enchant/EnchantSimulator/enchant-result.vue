@@ -138,6 +138,7 @@
 </template>
 
 <script lang="ts" setup>
+import { enchantEquipmentKeys } from '../translationKeys'
 import { storeToRefs } from 'pinia'
 import { computed, toRefs } from 'vue'
 import { ref } from 'vue'
@@ -303,7 +304,7 @@ const copyEnchantResultText = () => {
       ? ''
       : `${t('enchant-simulator.equipment-base-potential')}｜${equipment.value.basePotential}\n`
   CY.copyToClipboard(
-    `✩ ${t('enchant-simulator.equipment-types.' + equipment.value.fieldType)}\n` +
+    `✩ ${t(enchantEquipmentKeys[equipment.value.fieldType])}\n` +
       `${t('enchant-simulator.equipment-original-potential')}｜${
         equipment.value.originalPotential
       }\n` +

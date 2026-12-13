@@ -6,6 +6,7 @@ import { LocaleViewNamespaces } from '@/stores/app/locale/enums'
 import { initializePage } from '@/shared/services/ViewInit'
 
 import { AppRouteNames } from '@/router/enums'
+import { PAGE_TITLE_KEYS } from '@/router/pageTitles'
 
 import ViewWrapper from './view-wrapper.vue'
 
@@ -27,7 +28,7 @@ export default {
       path: '',
       component: DamageCalculatiomView,
       meta: {
-        title: 'app.page-title.damage-calculation',
+        title: PAGE_TITLE_KEYS[AppRouteNames.DamageCalculation],
       },
     },
   ],

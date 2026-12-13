@@ -24,7 +24,7 @@
               :key="item.value"
               v-model:selected="item.selected"
             >
-              {{ t('item-query.options-normal.' + item.value) }}
+              {{ t(targetKeys[item.value]) }}
             </cy-button-check>
           </div>
         </AppLayoutBottomContent>
@@ -102,8 +102,31 @@ import {
   type SearchMode,
   type SearchModeHandler,
   type SortOption,
+  type SortOrder,
+  type NormalSearchTarget,
   useItemQueryState,
 } from './setup'
+
+const sortKeys = {
+  default: 'item-query.sort-options.options.default',
+  atk: 'item-query.sort-options.options.atk',
+  def: 'item-query.sort-options.options.def',
+  stability: 'item-query.sort-options.options.stability',
+  name: 'item-query.sort-options.options.name',
+  id: 'item-query.sort-options.options.id',
+} as const satisfies { [K in SortOption]: `item-query.sort-options.options.${K}` }
+
+const orderKeys = {
+  up: 'item-query.sort-options.order.up',
+  down: 'item-query.sort-options.order.down',
+} as const satisfies { [K in SortOrder]: `item-query.sort-options.order.${K}` }
+
+const targetKeys = {
+  'name': 'item-query.options-normal.name',
+  'material': 'item-query.options-normal.material',
+  'obtain-name': 'item-query.options-normal.obtain-name',
+  'map': 'item-query.options-normal.map',
+} as const satisfies { [K in NormalSearchTarget]: `item-query.options-normal.${K}` }
 
 defineOptions({ name: 'ItemQuery' })
 
@@ -130,14 +153,14 @@ const toggleOptionContents = useToggleGroup([
   toggleConditionOptionsVisible,
   toggleSortOptionsVisible,
 ])
-const sortOrderOptions = ['down', 'up'].map(id => ({
+const sortOrderOptions = (['down', 'up'] as const).map(id => ({
   value: id,
-  text: t('item-query.sort-options.order.' + id),
+  text: t(orderKeys[id]),
 }))
 
-const sortOptions = ['default', 'atk', 'def', 'stability', 'name', 'id'].map(id => ({
+const sortOptions = (['default', 'atk', 'def', 'stability', 'name', 'id'] as const).map(id => ({
   value: id,
-  text: t('item-query.sort-options.options.' + id),
+  text: t(sortKeys[id]),
 }))
 
 const currentMode = computed<SearchModeHandler<unknown>>(() => modes[state.currentMode])

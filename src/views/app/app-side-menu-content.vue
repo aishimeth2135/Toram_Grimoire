@@ -14,6 +14,14 @@ import AppRouterLink from './app-router-link.vue'
 
 import { type HomeRouteData } from './setup'
 
+const groupKeys = {
+  main: 'app.side-menu.groups.main',
+  search: 'app.side-menu.groups.search',
+  other: 'app.side-menu.groups.other',
+} as const satisfies {
+  [K in (typeof ROUTE_LINK_GROUPS)[number]['id']]: `app.side-menu.groups.${K}`
+}
+
 interface Emits {
   (evt: 'navigate'): void
   (evt: 'open-settings'): void
@@ -27,13 +35,11 @@ const mainStore = useMainStore()
 const storageAvailable = LocalStorageService.isAvailable()
 
 const homeRouteData: HomeRouteData = {
-  title: 'app.page-title.home',
   icon: 'lucide:house',
   pathName: AppRouteNames.Home,
 }
 
 const aboutRouteData: HomeRouteData = {
-  title: 'app.page-title.about',
   icon: 'lucide:star',
   pathName: AppRouteNames.About,
 }
@@ -76,11 +82,11 @@ const openSettings = () => {
           type="button"
           class="app-router-link cursor-pointer text-left"
           :class="{ selected: group.id === activeGroup?.id }"
-          :title="t('app.side-menu.groups.' + group.id)"
+          :title="t(groupKeys[group.id])"
           @click="toggleGroup(group.id)"
         >
           <cy-icon :icon="group.icon" :class="ROUTE_LINK_GROUP_ICON_CLASSES[group.color]" />
-          <span class="grow whitespace-nowrap">{{ t('app.side-menu.groups.' + group.id) }}</span>
+          <span class="grow whitespace-nowrap">{{ t(groupKeys[group.id]) }}</span>
           <cy-icon
             :icon="expandedGroupId === group.id ? 'lucide:chevron-up' : 'lucide:chevron-down'"
             class="text-primary-60"
@@ -91,7 +97,7 @@ const openSettings = () => {
           <AppRouterLink
             v-for="link in group.links"
             :key="link.pathName"
-            :data="{ ...link, title: 'app.page-title.' + link.name }"
+            :data="link"
             @navigate="emit('navigate')"
           />
         </div>

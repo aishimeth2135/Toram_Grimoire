@@ -12,7 +12,7 @@
             :selected="containerOption.container.currentItem === item"
             @click="containerOption.container.selectItem(item.base.id)"
           >
-            {{ t('damage-calculation.item-base-titles.' + item.base.id) }}
+            {{ t(damageItemTitleKeys[item.base.id]) }}
           </cy-button-check>
         </div>
         <cy-hr />
@@ -58,7 +58,7 @@
             <div>
               <div class="gap-icon text-primary-30 ml-6 inline-flex items-start text-sm">
                 <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-                {{ t('damage-calculation.result.modes-caption.' + modeItem.id) }}
+                {{ t(resultCaptionKeys[modeItem.id]) }}
               </div>
             </div>
           </template>
@@ -176,13 +176,13 @@
               @click="selectCalcMode(modeItem.id)"
             >
               <cy-button-check :selected="modeItem === calcMode">
-                {{ t('damage-calculation.calc-mode.modes.' + modeItem.id) }}
+                {{ t(calcModeKeys[modeItem.id]) }}
               </cy-button-check>
             </div>
             <div>
               <div class="gap-icon text-primary-30 ml-6 inline-flex items-start text-sm">
                 <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-                {{ t('damage-calculation.calc-mode.modes-caption.' + modeItem.id) }}
+                {{ t(calcCaptionKeys[modeItem.id]) }}
               </div>
             </div>
           </template>
@@ -210,7 +210,7 @@ import { useAutoSave } from '@/shared/composables/AutoSave'
 import { useExportBuild } from '@/shared/composables/ExportBuild'
 import { useToggle, useToggleGroup } from '@/shared/composables/State'
 
-import { parseCalculationSaveData } from '@/lib/Damage/DamageCalculation'
+import { damageItemTitleKeys, parseCalculationSaveData } from '@/lib/Damage/DamageCalculation'
 
 import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
 import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
@@ -222,11 +222,31 @@ import DamageCalculationResultItem from './damage-calculation-result-item.vue'
 
 import { DamageCalculationRootInjectionKey } from './injection-keys'
 import {
+  type ResultModeItem,
+  type CalcModeItem,
   setupCalcMode,
   setupCalculationCalcOptions,
   setupCalculationStore,
   setupResultMode,
 } from './setup'
+
+const calcCaptionKeys = {
+  common: 'damage-calculation.calc-mode.modes-caption.common',
+  critical: 'damage-calculation.calc-mode.modes-caption.critical',
+} as const satisfies {
+  [K in CalcModeItem['id']]: `damage-calculation.calc-mode.modes-caption.${K}`
+}
+
+const calcModeKeys = {
+  common: 'damage-calculation.calc-mode.modes.common',
+  critical: 'damage-calculation.calc-mode.modes.critical',
+} as const satisfies { [K in CalcModeItem['id']]: `damage-calculation.calc-mode.modes.${K}` }
+
+const resultCaptionKeys = {
+  'expected': 'damage-calculation.result.modes-caption.expected',
+  'stability': 'damage-calculation.result.modes-caption.stability',
+  'stability-with-graze': 'damage-calculation.result.modes-caption.stability-with-graze',
+} as const satisfies { [K in ResultModeItem['id']]: `damage-calculation.result.modes-caption.${K}` }
 
 defineOptions({
   name: 'DamageCalculation',
