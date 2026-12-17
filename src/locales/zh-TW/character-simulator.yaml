@@ -49,21 +49,35 @@ character-dashboard:
 character-equipments-manage:
   title: 管理所有裝備
   mode-selections-title: 選擇檢視模式
-  mode-common: 一般模式
-  mode-common-caption: 此模式下，可以透過拖曳裝備來調整排序。
-  mode-batch-move: 多選移動模式
-  mode-batch-move-caption: 此模式下分成兩個步驟。第一步為勾選要移動的裝備，可複選；第二步選擇勾選的裝備要移動的位置。
+  mode-common: 拖曳排序
+  mode-common-caption: 拖曳裝備旁的握把來調整順序。
+  mode-batch-move: 多選移動
+  mode-batch-move-caption: 先選要移動的裝備，再選擇要放在哪件裝備後方。
   mode-batch-move-steps:
     step-select-caption: 請選擇要移動的裝備。
     move-to-head-caption: 請選擇要移動的位置。目前沒有選擇，會移動至最前方。
     move-to-equipment-behind-caption: 請選擇要移動的位置。目前為移動至{name}後面。
-  mode-label: 修改標籤模式
-  mode-label-caption: 此模式下，於標籤列表選擇一個標籤後，點擊裝備可以新增/移除該裝備的標籤。
+  mode-label: 修改標籤
+  mode-label-caption: 先選一個標籤，再點裝備來加入或移除標籤。
   batch-sorting-title: 批量排序
   batch-sorting-by-equipment-type: 以裝備類型排序
   batch-sorting-by-label: 以標籤排序，有標籤的排前方
   batch-sorting-by-label-end: 以標籤排序，有標籤的排後方
 browse-equipments:
+  search: 搜尋裝備
+  search-scope: 可搜尋名稱、類型、能力或鍛晶
+  reset-filters: 重設搜尋與篩選
+  no-labels: 尚未建立裝備標籤
+  incompatible: 不相容
+  custom: 自訂
+  by-name: 名稱
+  by-stat: 能力
+  sort-value: 依數值排序
+  stat-search: 搜尋能力
+  selected-count: '已選 {num} 件'
+  change-color: 變更標籤色彩
+  choose: 選擇
+  adjust: 調整
   append-equipments: 新增裝備
   equip-label: 裝備
   equip-cancel-label: 取消裝備
@@ -96,7 +110,7 @@ equipment-info:
   stability: 穩定度
   refining: 精鍊值
   stat-empty: 此裝備沒有能力
-  crystal-empty: 此裝備沒有緞晶
+  crystal-empty: 此裝備沒有鍛晶
   trait-empty: 此裝備沒有裝備特性
 equipment-basic-editor:
   title: 裝備設定
@@ -118,14 +132,14 @@ select-stats:
   quick-replace-positive: 快速替換正屬
   quick-replace-negative: 快速替換負屬
   quick-replace-success: 快速替換成功。
-  stat-empty-tips: 此裝備還沒有能力，點選右上角的按鈕來新增。
+  stat-empty-tips: 此裝備還沒有能力，切換到「選擇」即可新增。
 select-crystals:
   missing-crystal: '找不到鍛晶：{name}'
   title: 選擇鍛晶
   show-crystal-stats: 顯示鍛晶能力
   filter-all-crystal: 全部鍛晶
   filter-last-crystal: 高階鍛晶
-  search-placeholder: 搜尋緞晶
+  search-placeholder: 搜尋鍛晶
   selected-crystals: 已選擇的鍛晶
   category-title:
     - 武器
@@ -134,11 +148,11 @@ select-crystals:
     - 特殊裝備
     - 通用
   equipment-type-not-support-crystal-tips: 此裝備類型不支援鍛晶。
-  crystal-empty-tips: 此裝備還沒有鍛晶，點選右上角的按鈕來新增。
+  crystal-empty-tips: 此裝備還沒有鍛晶，切換到「選擇」即可新增。
 select-trait:
   trait-stack: 層數
   equipment-type-not-support-trait-tips: 此裝備類型不支援裝備特性。
-  trait-empty-tips: 此裝備還沒有裝備特性，點選右上角的按鈕來新增。
+  trait-empty-tips: 此裝備還沒有裝備特性，切換到「選擇」即可新增。
 skill-build:
   title: 技能
   passive-skills: 被動技能
@@ -195,7 +209,13 @@ character-damage:
   element-none: 無設定
   no-result: 傷害公式待更新
   range-damage-title: 目標距離判定
-  no-any-skill-tips: 目前還沒有任何傷害技能～請在技能配置中配置傷害技能以使用傷害計算器0.0
+  no-any-skill-tips: 目前的技能配置沒有傷害技能。請先學習傷害技能，再回來查看結果。
+  go-to-skills: 前往技能配置
+  limit-reached: 已達技能選取上限。請先取消一個已選技能，再選取其他技能。
+  skill-settings: 技能設定
+  search-buffs: 搜尋技能、托環或目標異常狀態
+  breakdown: 計算明細
+  excluded: 未計入
   test-version-tips: 此功能目前還在測試階段，某些技能的例外狀況還在補齊資料中，可能導致計算結果有誤。
   basic-tips:
     - 傷害計算的結果皆為考慮穩定度、命中率、暴擊率等所計算出的傷害期望值。

@@ -1,48 +1,46 @@
 <script lang="ts" setup>
 import { useVirtualizer } from '@tanstack/vue-virtual'
-import { computed, nextTick, onMounted, useTemplateRef } from 'vue'
+import { computed, nextTick, onMounted, onUpdated, useTemplateRef } from 'vue'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
-
-import CardRows from '@/components/card/card-rows.vue'
 
 import BrowseEquipmentsListItem from './browse-equipments-list-item.vue'
 
 interface Props {
   equipments: CharacterEquipment[]
-  selectedEquipment: CharacterEquipment | null
   currentEquipment: CharacterEquipment | null
-  allowEquip: boolean
   checkEquipmentValid: (equipment: CharacterEquipment) => boolean
 }
 
 interface Emits {
-  (evt: 'select', equipment: CharacterEquipment): void
-  (evt: 'equip', equipment: CharacterEquipment): void
-  (evt: 'equip-cancel'): void
+  (evt: 'copy'): void
+  (evt: 'remove'): void
 }
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
+const selectedEquipment = defineModel<CharacterEquipment | null>('selectedEquipment', {
+  required: true,
+})
+
 const equipmentsContainer = useTemplateRef('equipmentsContainer')
-const getEquipmentKey = (index: number) => props.equipments[index]!.id
 const equipmentsVirtualizer = useVirtualizer(
   computed(() => ({
     count: props.equipments.length,
     getScrollElement: () => equipmentsContainer.value,
-    getItemKey: getEquipmentKey,
+    getItemKey: (index: number) => props.equipments[index]!.id,
     estimateSize: () => 72,
     overscan: 5,
   }))
 )
 
 onMounted(async () => {
-  if (!props.selectedEquipment) {
+  if (!selectedEquipment.value) {
     return
   }
 
-  const selectedIndex = props.equipments.indexOf(props.selectedEquipment)
+  const selectedIndex = props.equipments.indexOf(selectedEquipment.value)
   if (selectedIndex === -1) {
     return
   }
@@ -50,33 +48,32 @@ onMounted(async () => {
   await nextTick()
   equipmentsVirtualizer.value.scrollToIndex(selectedIndex, { align: 'center' })
 })
+
+// Vue clears row refs before detaching their nodes. Prune the virtualizer's
+// observers after the DOM update so removed rows cannot report a zero size.
+onUpdated(() => equipmentsVirtualizer.value.measureElement(null))
 </script>
 
 <template>
-  <div ref="equipmentsContainer" class="min-h-0 grow overflow-y-auto">
-    <CardRows
-      class="relative w-full"
-      :style="{ height: `${equipmentsVirtualizer.getTotalSize()}px` }"
-    >
+  <div ref="equipmentsContainer" class="min-h-0 grow overflow-y-auto overscroll-contain">
+    <div class="relative w-full" :style="{ height: `${equipmentsVirtualizer.getTotalSize()}px` }">
       <div
         v-for="virtualItem in equipmentsVirtualizer.getVirtualItems()"
         :key="equipments[virtualItem.index]!.id"
-        :ref="element => equipmentsVirtualizer.measureElement(element as Element)"
+        :ref="element => element && equipmentsVirtualizer.measureElement(element as Element)"
         :data-index="virtualItem.index"
-        class="absolute left-0 top-0 w-full"
+        class="absolute top-0 left-0 w-full"
         :style="{ transform: `translateY(${virtualItem.start}px)` }"
       >
         <BrowseEquipmentsListItem
+          v-model:selected-equipment="selectedEquipment"
           :equipment="equipments[virtualItem.index]!"
-          :selected="selectedEquipment === equipments[virtualItem.index]"
           :equipped="currentEquipment === equipments[virtualItem.index]"
           :invalid="!checkEquipmentValid(equipments[virtualItem.index]!)"
-          :allow-equip="allowEquip"
-          @click="emit('select', equipments[virtualItem.index]!)"
-          @equip="emit('equip', $event)"
-          @equip-cancel="emit('equip-cancel')"
+          @copy="emit('copy')"
+          @remove="emit('remove')"
         />
       </div>
-    </CardRows>
+    </div>
   </div>
 </template>

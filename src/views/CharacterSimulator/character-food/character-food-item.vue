@@ -1,5 +1,5 @@
 <template>
-  <CardRow class="flex items-center justify-between gap-1 py-2">
+  <div class="flex items-center justify-between border-b border-(--sim-line) py-2 pl-2">
     <button
       type="button"
       class="flex min-h-11 min-w-0 grow cursor-pointer items-center gap-2 text-left"
@@ -17,7 +17,7 @@
       <div class="hidden text-sm text-(--sim-muted) sm:block">Lv.</div>
       <SimulatorCounter v-model:value="level" compact :min="0" :max="10" />
     </div>
-  </CardRow>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -27,8 +27,6 @@ import { useI18n } from 'vue-i18n'
 import { useNotify } from '@/shared/composables/Notify'
 
 import { Food, FoodsBuild } from '@/lib/Character/FoodBuild'
-
-import CardRow from '@/components/card/card-row.vue'
 
 import SimulatorCounter from '../common/simulator-counter.vue'
 

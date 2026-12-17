@@ -4,10 +4,15 @@
   --sim-muted: #74677b;
   --sim-line: #ebdfe0;
   --sim-gold: #bb8b46;
+  --sim-rule: #d8be9c;
+  --sim-tabs: #f2e7e9;
+  --sim-adjust: #f8eaee;
+  --sim-shadow: 0 3px 12px #7143560b, 0 1px 2px #55243a05;
   --sim-positive: #18746e;
   --sim-loss: #ae3548;
   --sim-haze: #fbf6f5;
   --sim-alpha: 100%;
+  --sim-title-text: var(--sim-muted);
   color: var(--sim-ink);
   font-weight: 400;
   font-synthesis: none;
@@ -20,13 +25,15 @@
   --sim-muted: #cbbecd;
   --sim-line: #514354;
   --sim-gold: #d4ab71;
+  --sim-rule: #997954;
+  --sim-tabs: #453746;
+  --sim-adjust: #503445;
   --sim-positive: #77daca;
   --sim-loss: #ffa0ad;
   --sim-haze: #1f1925;
 }
 
 .sim-background {
-  background-color: var(--sim-haze);
   background:
     linear-gradient(
       var(--sim-haze) 0,
@@ -34,6 +41,14 @@
       var(--sim-haze) 480px
     ),
     url('./sky.webp') 53% 0 / auto 480px no-repeat var(--sim-haze);
+}
+
+@media (width >= 880px) {
+  .sim-background {
+    background:
+      linear-gradient(transparent, var(--sim-haze) 480px),
+      url('./sky.webp') 50% 0 / 100% auto no-repeat var(--sim-haze);
+  }
 }
 
 .theme--night-mode .sim-background {
@@ -47,21 +62,14 @@
 }
 
 .sim-paper {
-  box-shadow:
-    0 3px 12px #7143560b,
-    0 1px 2px #55243a05;
+  box-shadow: var(--sim-shadow);
   border: 1px solid var(--sim-line);
-  border-radius: 18px;
+  border-radius: 14px;
 }
 
 @supports (backdrop-filter: blur(8px)) {
   .sim-theme {
     --sim-alpha: 85%;
-  }
-
-  .sim-header,
-  .sim-nav {
-    backdrop-filter: blur(14px);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -73,18 +81,39 @@
 
 .sim-title {
   display: flex;
+  flex: 1;
   align-items: center;
   gap: 10px;
-  font-weight: 400;
-  font-size: 1.25rem;
+  color: var(--sim-title-text);
+  font-weight: normal;
+  font-size: 1rem;
 }
 
 .sim-title::before {
   flex: none;
+  clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
+  background: linear-gradient(115deg, #d7a95a, var(--sim-gold));
+  width: 13px;
+  height: 17px;
+  content: '';
+}
+
+.sim-rule {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(90deg, var(--sim-rule), transparent);
+  min-width: 12px;
+  height: 1px;
+}
+
+.sim-rule::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
   transform: rotate(45deg);
-  background: var(--sim-gold);
-  width: 7px;
-  height: 7px;
+  background: var(--sim-rule);
+  width: 5px;
+  height: 5px;
   content: '';
 }
 
@@ -118,6 +147,60 @@
   cursor: default;
 }
 
+.sim-tabs {
+  border-radius: 11px;
+  background: var(--sim-tabs);
+  padding: 3px;
+}
+
+.sim-tabs > .sim-action {
+  border-radius: 8px;
+  padding-inline: 4px;
+  min-width: 0;
+  color: var(--sim-muted);
+  font-size: 15px;
+}
+
+.sim-tabs > .sim-action:hover {
+  color: var(--app-primary-80);
+}
+
+.sim-tabs > .sim-action.active {
+  box-shadow: 0 1px 5px #482a3914;
+  background: var(--sim-paper);
+  color: var(--app-primary-80);
+}
+
+.sim-adjust .sim-tabs {
+  background: var(--sim-adjust);
+  padding: 2px;
+}
+
+.sim-adjust .sim-action {
+  padding: 0;
+}
+
+.sim-adjust .sim-action.active {
+  background: #a91956;
+  color: #fff;
+}
+
+@container book (width >= 1150px) {
+  .sim-adjust {
+    padding: 4px;
+  }
+
+  .sim-adjust .sim-action {
+    min-height: 36px;
+  }
+}
+
+@media (width < 365px) {
+  .sim-tabs > .sim-action {
+    font-size: 14px;
+  }
+}
+
 .sim-search {
   display: flex;
   align-items: center;
@@ -147,8 +230,19 @@
   align-items: center;
   gap: 8px;
   z-index: 19;
-  border-bottom: 1px solid var(--sim-line);
+  border: 1px solid var(--sim-line);
+  border-radius: 3px;
   padding: 6px 12px;
+}
+
+.sim-tools .sim-action {
+  border: 1px solid color-mix(in srgb, var(--sim-line), var(--app-primary-30) 30%);
+  border-radius: 12px 6px;
+  background: var(--sim-paper);
+}
+
+.sim-tools .sim-action:hover {
+  background: var(--app-primary-10);
 }
 
 .sim-avatar {
@@ -180,6 +274,7 @@
 
 .sim-nav button {
   display: flex;
+  position: relative;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -189,6 +284,30 @@
   min-height: 56px;
   color: var(--sim-muted);
   font-size: 14px;
+}
+
+.sim-nav button.active {
+  background: linear-gradient(var(--app-primary-10), transparent);
+}
+
+.sim-nav button.active::before {
+  position: absolute;
+  inset: -1px 15% auto;
+  border-radius: 0 0 4px 4px;
+  background: var(--app-primary-70);
+  height: 3px;
+  content: '';
+}
+
+.sim-nav button.active::after {
+  position: absolute;
+  top: -4px;
+  transform: rotate(45deg);
+  border: 1px solid var(--sim-paper);
+  background: var(--app-primary-70);
+  width: 9px;
+  height: 9px;
+  content: '';
 }
 
 .sim-wide .sim-workspace {
@@ -204,8 +323,8 @@
   position: sticky;
   top: 68px;
   grid-template-columns: 1fr;
-  border-radius: 18px;
-  padding: 8px;
+  border-radius: 18px 6px;
+  padding: 16px 8px;
   max-height: calc(100dvh - 80px);
   overflow: auto;
 }
@@ -214,9 +333,25 @@
   flex-direction: row;
   justify-content: start;
   gap: 10px;
-  padding-inline: 8px;
+  border-radius: 7px;
+  padding-inline: 12px 4px;
   min-height: 48px;
   font-size: 15px;
+}
+
+.sim-wide .sim-nav button.active {
+  background: linear-gradient(90deg, var(--app-primary-10), var(--app-primary-5));
+}
+
+.sim-wide .sim-nav button.active::before {
+  inset: 7px auto 7px 0;
+  border-radius: 3px;
+  width: 3px;
+  height: auto;
+}
+
+.sim-wide .sim-nav button.active::after {
+  display: none;
 }
 
 @media (width<880px) {
@@ -256,7 +391,7 @@
     font-size: 16px;
   }
 
-  .sim-header .ml-auto .sim-action > :first-child {
+  .sim-tools .sim-action > :first-child {
     display: none;
   }
 }
@@ -283,8 +418,35 @@
   border-radius: 0;
 }
 
-.sim-theme article.sim-paper {
-  border-color: var(--sim-gold);
+.sim-equipment {
+  position: relative;
+  box-shadow:
+    var(--sim-shadow),
+    inset 0 0 0 4px var(--sim-paper),
+    inset 0 0 0 5px #ebd6b496;
+  border-color: color-mix(in srgb, var(--sim-gold) 60%, var(--sim-paper));
+  border-radius: 19px 7px;
+  background-image: radial-gradient(
+    circle at top left,
+    color-mix(in srgb, var(--app-primary-10) 68%, transparent),
+    transparent 40%
+  );
+}
+
+.sim-equipment::before,
+.sim-equipment::after {
+  position: absolute;
+  transform: rotate(45deg);
+  inset: 1px 1px auto auto;
+  border: 1px solid var(--sim-paper);
+  background: #d2ad73;
+  width: 6px;
+  height: 6px;
+  content: '';
+}
+
+.sim-equipment::after {
+  inset: auto auto 1px 1px;
 }
 
 .sim-book .sim-nav button:hover {
@@ -293,14 +455,6 @@
 
 .sim-book .sim-nav button.active > svg {
   color: var(--app-primary-70);
-}
-
-.sim-book .sim-nav button.active {
-  box-shadow: inset 0 -2px var(--app-primary-70);
-}
-
-.sim-theme:not(main) article.sim-paper {
-  background: var(--sim-paper);
 }
 
 .sim-theme .sim-primary:hover {

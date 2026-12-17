@@ -11,8 +11,6 @@ import {
 } from '@/lib/Character/CharacterEquipment'
 import { StatRestriction } from '@/lib/Character/Stat'
 
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-
 import { type EquipmentStatCombination, useEquipmentStatCombinations } from './setup'
 
 interface Props {
@@ -99,26 +97,25 @@ const replaceStats = (combination: EquipmentStatCombination, sectionId: SectionI
 
 <template>
   <div v-if="currentSection" class="flex h-full flex-col gap-2 overflow-y-auto pr-1">
-    <div
-      class="flex shrink-0 cursor-pointer items-center gap-3 text-sm"
-      @click="currentSectionId = currentSectionId === 'positive' ? 'negative' : 'positive'"
-    >
-      <div
+    <div class="sim-tabs grid shrink-0 grid-cols-2">
+      <button
         v-for="section in replacementSections"
         :key="section.id"
-        :class="section.id === currentSectionId ? 'text-primary-70' : 'text-primary-40'"
+        class="sim-action"
+        :class="{ active: section.id === currentSectionId }"
+        @click="currentSectionId = section.id"
       >
         {{ section.title }}
-      </div>
+      </button>
     </div>
     <div class="flex min-h-0 grow flex-col">
-      <CardRowsWrapper class="divide-primary-10 max-h-full divide-y overflow-y-auto">
+      <div class="max-h-full divide-y divide-(--sim-line) overflow-y-auto">
         <button
           v-for="combination in currentSection.combinations"
           :key="combination.id"
           type="button"
-          class="hover:bg-primary-5 flex w-full cursor-pointer flex-wrap items-center gap-x-3 px-4 py-2"
-          :class="currentSectionId === 'positive' ? 'text-primary-80' : 'text-primary-50'"
+          class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-3 px-4 py-2"
+          :class="currentSectionId === 'positive' ? 'text-primary-80' : 'text-(--sim-loss)'"
           @click="replaceStats(combination, currentSection.id)"
         >
           <span v-for="(stat, idx) in combination.stats" :key="idx">
@@ -127,11 +124,11 @@ const replaceStats = (combination: EquipmentStatCombination, sectionId: SectionI
         </button>
         <div
           v-if="currentSection.combinations.length === 0"
-          class="text-primary-30 px-4 py-2 text-sm"
+          class="px-4 py-2 text-sm text-(--sim-muted)"
         >
           {{ t('common.tips.search-no-result') }}
         </div>
-      </CardRowsWrapper>
+      </div>
     </div>
   </div>
 </template>

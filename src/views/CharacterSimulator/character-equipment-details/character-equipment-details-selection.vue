@@ -13,7 +13,11 @@ const emit = defineEmits<Emits>()
 </script>
 
 <template>
-  <cy-tab :value="mode" class="hover:bg-primary-5/50 w-full" @click="emit('edit', mode)">
+  <cy-tab
+    :value="mode"
+    class="hover:bg-primary-5 data-[state=active]:bg-primary-10 min-h-11 w-full rounded-lg"
+    @click="emit('edit', mode)"
+  >
     <slot />
   </cy-tab>
 </template>

@@ -10,7 +10,10 @@ import Draggable from 'vuedraggable'
 import { type CommonItem } from '@/lib/common/Items'
 import { useI18n } from 'vue-i18n'
 
+import SimulatorSelect from './simulator-select.vue'
+
 interface Props {
+  icon?: string
   currentBuild: Build
   buildsReadonly?: boolean
 }
@@ -33,6 +36,7 @@ const selectedBuild = defineModel<Build>('selectedBuild', {
 const builds = defineModel<Build[]>('builds', { required: true })
 
 const props = withDefaults(defineProps<Props>(), {
+  icon: 'lucide:layers',
   buildsReadonly: false,
 })
 const emit = defineEmits<Emits>()
@@ -60,14 +64,20 @@ const buildName = computed<string>({
   <div class="min-w-0">
     <section class="sim-paper mb-3 p-3">
       <div class="flex items-center gap-2">
-        <select
+        <SimulatorSelect
           v-model="selectedBuild"
-          class="min-h-11 min-w-0 grow cursor-pointer rounded-xl border border-(--sim-line) bg-(--sim-paper) px-2 text-lg"
+          :icon="icon"
+          :items="builds"
+          by="id"
+          menu-class="min-w-[min(24rem,calc(100vw-24px))]"
+          class="flex-1"
         >
-          <option v-for="item in builds" :key="item.id" :value="item">
-            {{ item.name }}{{ item.id === currentBuild.id ? ' ✓' : '' }}
-          </option>
-        </select>
+          <template #badge="{ item }">
+            <span v-if="item.id === currentBuild.id" class="shrink-0 text-sm text-(--sim-positive)">
+              {{ t('character-simulator.workbench.using') }}
+            </span>
+          </template>
+        </SimulatorSelect>
         <span v-if="active" class="flex shrink-0 items-center gap-1 text-sm text-(--sim-positive)"
           ><cy-icon icon="lucide:check" />{{ t('character-simulator.workbench.using') }}</span
         >

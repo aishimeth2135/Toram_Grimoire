@@ -1,51 +1,37 @@
 <script lang="ts" setup>
+import type { VNodeChild } from 'vue'
+
 import { useDevice } from '@/shared/composables/Device'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import CardRow from '@/components/card/card-row.vue'
-
 import BrowseEquipmentInfoSimplified from '../browse-equipments/browse-equipment-info-simplified.vue'
 import BrowseEquipmentsItemWrapper from '../browse-equipments/browse-equipments-item-wrapper.vue'
 import EquipmentBrowseTitle from '../browse-equipments/equipment-browse-title.vue'
-import CharacterEquipmentLabels from '../character-equipment-details/character-equipment-labels.vue'
-import CommonEquipmentIconCircle from '../common/common-equipment-icon-circle.vue'
-
 interface Props {
   equipment: CharacterEquipment
   selected?: boolean
+}
+
+interface Slots {
+  'current-action'(): VNodeChild
 }
 
 withDefaults(defineProps<Props>(), {
   selected: false,
 })
 
+defineSlots<Slots>()
+
 const { device } = useDevice()
 </script>
 
 <template>
-  <BrowseEquipmentsItemWrapper :equipment="equipment" :equipped="false">
-    <CardRow
-      class="cursor-pointer rounded-sm border"
-      :class="selected ? 'border-primary-50' : 'border-transparent'"
-      hover
-    >
-      <div class="flex">
-        <slot name="current-action" />
-        <div>
-          <div class="flex px-3.5 py-2.5">
-            <CommonEquipmentIconCircle :equipment="equipment" :equipped="false" class="mr-2.5" />
-            <div class="grow">
-              <EquipmentBrowseTitle :equipment="equipment" class="mr-5" />
-              <CharacterEquipmentLabels :equipment="equipment" class="px-1 pb-0.5" />
-            </div>
-          </div>
-          <BrowseEquipmentInfoSimplified
-            v-if="selected && device.isMobile"
-            :equipment="equipment"
-          />
-        </div>
-      </div>
-    </CardRow>
+  <BrowseEquipmentsItemWrapper :equipment="equipment" :equipped="false" :selected="selected">
+    <div class="flex min-h-16 cursor-pointer items-center gap-1 p-2">
+      <slot name="current-action" />
+      <EquipmentBrowseTitle :equipment="equipment" />
+    </div>
+    <BrowseEquipmentInfoSimplified v-if="selected && device.isMobile" :equipment="equipment" />
   </BrowseEquipmentsItemWrapper>
 </template>

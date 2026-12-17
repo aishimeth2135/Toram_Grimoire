@@ -11,6 +11,7 @@ import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 import SkillEquipmentRequirements from '../skill-equipment-requirements.vue'
 
 import { useSkillTreeLevelOptions } from './setup'
+import SimulatorCounter from '@/views/CharacterSimulator/common/simulator-counter.vue'
 
 interface Props {
   skillBuild: SkillBuild
@@ -35,13 +36,6 @@ const bound = computed(() => store.currentCharacterState.skillBuild === props.sk
 const invalid = computed(
   () => bound.value && !store.skillItemStates.get(props.skill)?.effectItem.value
 )
-
-const input = (el: HTMLInputElement) => {
-  if (el.value && Number.isFinite(el.valueAsNumber)) {
-    emit('adjust', Math.min(10, Math.max(0, Math.trunc(el.valueAsNumber))))
-  }
-  el.value = String(level.value)
-}
 </script>
 
 <template>
@@ -61,32 +55,13 @@ const input = (el: HTMLInputElement) => {
       </div>
       <SkillEquipmentRequirements v-if="invalid" :skill="skill" />
     </div>
-    <div class="ml-auto flex items-center">
-      <button
-        class="sim-action w-9"
-        :disabled="!level"
-        @click="emit('adjust', level - skillLevelIncreaseStep)"
-      >
-        <cy-icon icon="lucide:minus" />
-      </button>
-      <input
-        :value="level"
-        type="number"
-        inputmode="numeric"
-        min="0"
-        max="10"
-        class="h-11 w-9 [appearance:textfield] rounded-lg border border-(--sim-line) bg-(--sim-paper) text-center [&::-webkit-inner-spin-button]:appearance-none"
-        @focus="($event.target as HTMLInputElement).select()"
-        @change="input($event.target as HTMLInputElement)"
-        @keydown.enter="($event.target as HTMLInputElement).blur()"
-      />
-      <button
-        class="sim-action w-9"
-        :disabled="level === 10"
-        @click="emit('adjust', level + skillLevelIncreaseStep)"
-      >
-        <cy-icon icon="lucide:plus" />
-      </button>
-    </div>
+    <SimulatorCounter
+      :value="level"
+      :min="1"
+      :max="10"
+      :step="skillLevelIncreaseStep"
+      compact
+      @update:value="emit('adjust', $event)"
+    />
   </div>
 </template>

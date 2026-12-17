@@ -11,20 +11,20 @@ defineProps<Props>()
 </script>
 
 <template>
-  <div v-if="equipment.labels.length > 0" class="flex flex-wrap items-center text-xs">
-    <div
+  <span
+    v-if="equipment.labels.length"
+    class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--sim-muted)"
+  >
+    <span
       v-for="label in equipment.labels"
       :key="label.id"
-      class="mr-2.5 flex items-center"
-      :class="getEquipmentLabelColorClasses(label.color).text"
+      class="inline-flex min-w-0 items-center gap-1.5 wrap-anywhere"
     >
-      <div
-        class="shadow-xs mr-1 size-2.5"
+      <span
+        class="size-2.5 shrink-0 rounded-sm"
         :class="getEquipmentLabelColorClasses(label.color).background"
       />
-      <div class="px-0.5">
-        {{ label.text }}
-      </div>
-    </div>
-  </div>
+      {{ label.text }}
+    </span>
+  </span>
 </template>

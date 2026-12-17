@@ -76,7 +76,7 @@ const confirm = () => {
 
 <template>
   <div>
-    <div class="mb-2 grid grid-cols-3">
+    <div class="sim-tabs mb-2 grid grid-cols-3">
       <button
         v-for="mode in modes"
         :key="mode"

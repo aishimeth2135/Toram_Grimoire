@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, useTemplateRef, watch, nextTick } from 'vue'
+import { computed, ref, useTemplateRef, watch, nextTick, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -18,7 +18,7 @@ import CharacterEquipmentDetailsFloat from './character-equipment-details/charac
 import CharacterStats from './character-stats/index.vue'
 import SimulatorPanel from './common/simulator-panel.vue'
 
-import { useSimulatorBack, useCharacterSimulatorState } from './setup'
+import { useCharacterSimulatorState } from './setup'
 
 defineOptions({ name: 'CharacterSimulator' })
 
@@ -31,22 +31,20 @@ const panel = ref<'more' | 'players' | 'stats' | 'damage' | null>(null)
 const book = useTemplateRef('book')
 const wide = ref(false)
 
-useResizeObserver(book, () => {
+const updateLayout = () => {
   wide.value = (book.value?.clientWidth ?? 0) >= 1000
-})
+}
+
+onMounted(updateLayout)
+
+// Switching columns also changes the observed container's height.
+useResizeObserver(book, () => requestAnimationFrame(updateLayout))
 
 watch(wide, () => {
   if (panel.value === 'stats' || panel.value === 'more') {
     panel.value = null
   }
 })
-
-useSimulatorBack(
-  () => !!editedCurrentEquipment.value,
-  () => {
-    editedCurrentEquipment.value = null
-  }
-)
 
 const navigate = async (name: string) => {
   panel.value = null
@@ -145,9 +143,9 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
       <header class="sim-header">
         <button class="sim-action min-w-0" @click="panel = 'players'">
           <span class="sim-avatar"><cy-icon icon="lucide:user-round" width="1.25rem" /></span>
-          <span class="truncate text-lg text-(--sim-ink)">{{
-            characterStore.currentCharacter.name
-          }}</span>
+          <span class="truncate text-lg text-(--sim-ink)">
+            {{ characterStore.currentCharacter.name }}
+          </span>
           <span class="shrink-0 text-sm">Lv. {{ characterStore.currentCharacter.level }}</span>
           <cy-icon icon="lucide:chevron-down" />
         </button>
@@ -164,11 +162,11 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             <cy-icon :icon="link.icon" /><span class="truncate">{{ link.build.name }}</span>
           </button>
         </template>
-        <div class="ml-auto flex shrink-0 gap-1">
+        <div class="sim-tools ml-auto flex shrink-0 gap-1">
           <button v-if="!wide" class="sim-action" @click="panel = 'stats'">
             <cy-icon icon="lucide:contact-round" />{{ t('character-simulator.workbench.stats') }}
           </button>
-          <button class="sim-action bg-primary-10" @click="panel = 'damage'">
+          <button class="sim-action" @click="panel = 'damage'">
             <cy-icon icon="lucide:calculator" />{{
               wide
                 ? t('character-simulator.character-damage.title')
@@ -204,7 +202,9 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
           v-if="wide"
           class="sim-paper sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain p-4"
         >
-          <h2 class="sim-title mb-3">{{ t('character-simulator.character-stats') }}</h2>
+          <h2 class="sim-title mb-3">
+            {{ t('character-simulator.character-stats') }}<span class="sim-rule" />
+          </h2>
           <CharacterStats />
         </aside>
       </div>

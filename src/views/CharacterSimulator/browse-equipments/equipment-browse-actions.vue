@@ -1,71 +1,23 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
-
-import { useCharacterSimulatorState } from '../setup'
-import { useEquipmentActions } from './setup'
-
-interface Props {
-  equipment: CharacterEquipment
-  equipped: boolean
-  equipDisabled?: boolean
-}
 interface Emits {
-  (evt: 'equip', equipment: CharacterEquipment): void
-  (evt: 'equip-cancel'): void
+  (evt: 'copy'): void
+  (evt: 'remove'): void
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  equipDisabled: false,
-})
 const emit = defineEmits<Emits>()
 
 const { t } = useI18n()
-
-const current = computed(() => props.equipment)
-const { copyEquipment, removeEquipment } = useEquipmentActions(current)
-
-const { editEquipment } = useCharacterSimulatorState()
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center py-0.5 pl-4 pr-2" @click.stop>
-    <template v-if="!equipDisabled">
-      <template v-if="!equipped">
-        <div
-          class="border-primary-20 text-primary-30 hover:border-primary-50 hover:text-primary-60 flex size-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full border duration-150"
-          @click="emit('equip', equipment)"
-        >
-          <cy-icon icon="lucide:circle-check" class="text-inherit" />
-        </div>
-        <span class="text-primary-30 ml-2 text-sm">
-          {{ t('character-simulator.browse-equipments.equip-label') }}
-        </span>
-      </template>
-      <template v-else>
-        <div
-          class="border-primary-20 text-primary-30 hover:border-primary-50 hover:text-primary-60 flex size-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full border duration-150"
-          @click="emit('equip-cancel')"
-        >
-          <cy-icon icon="lucide:x" class="text-inherit" />
-        </div>
-        <span class="text-primary-30 ml-2 text-sm">
-          {{ t('character-simulator.browse-equipments.equip-cancel-label') }}
-        </span>
-      </template>
-    </template>
-    <div class="ml-auto flex items-center">
-      <cy-button-icon
-        v-if="!equipDisabled"
-        class="mr-2.5"
-        icon="lucide:pencil"
-        small
-        @click="editEquipment(current)"
-      />
-      <cy-button-icon icon="lucide:copy" class="mr-2.5" small @click="copyEquipment" />
-      <cy-button-icon icon="lucide:trash" @click="removeEquipment" />
-    </div>
+  <div class="flex items-center justify-end gap-3 border-t border-(--sim-line) px-3 text-sm">
+    <button class="sim-action" @click="emit('copy')">
+      <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+    </button>
+    <button class="sim-action text-(--sim-loss)!" @click="emit('remove')">
+      <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
+    </button>
   </div>
 </template>

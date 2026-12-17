@@ -8,7 +8,9 @@ import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEqu
 
 import CharacterEquipmentAppend from '../character-equipment-append/character-equipment-append.vue'
 
-import { useSimulatorBack, useCharacterSimulatorState } from '../setup'
+import SimulatorMenu from '../common/simulator-menu.vue'
+
+import { useCharacterSimulatorState } from '../setup'
 import { useEquipmentsDisplayedItems } from './setup'
 
 const characterStore = useCharacterStore()
@@ -18,13 +20,6 @@ const { t } = useI18n()
 const { editEquipment } = useCharacterSimulatorState()
 
 const equipmentAppendVisible = ref(false)
-
-useSimulatorBack(
-  () => equipmentAppendVisible.value,
-  () => {
-    equipmentAppendVisible.value = false
-  }
-)
 
 const getEquipmentTypeImage = CharacterEquipment.getImagePath
 
@@ -43,38 +38,39 @@ const { displayedItems } = useEquipmentsDisplayedItems()
 </script>
 
 <template>
-  <div class="flex items-center">
-    <button class="sim-action mr-1 text-sm" @click="equipmentAppendVisible = true">
+  <div class="flex items-center text-sm">
+    <button class="sim-action" @click="equipmentAppendVisible = true">
       <cy-icon icon="lucide:plus" />{{
         t('character-simulator.browse-equipments.append-equipments')
       }}
     </button>
-    <cy-popover placement="bottom-end">
-      <cy-button-circle icon="lucide:pencil" small />
-      <template #popper="{ hide }">
-        <div class="space-y-2.5 px-2 py-3">
-          <div
-            v-for="[category, types] of displayedItems"
-            :key="category"
-            class="flex flex-wrap items-center"
-          >
-            <div
-              v-for="item of types"
-              :key="item"
-              class="border-primary-10 hover:border-primary-40 m-1.5 flex size-12 cursor-pointer items-center justify-center rounded-full border-2 duration-150"
-              hover
-              @click="(createCustomEquipment(item), hide())"
-            >
-              <cy-icon :icon="getEquipmentTypeImage(item)" width="1.5rem" />
-            </div>
-          </div>
-        </div>
-        <div class="px-4 py-3 text-sm text-gray-50">
+    <SimulatorMenu :title="t('character-simulator.custom-equipment.button-title')">
+      <template #trigger="{ shown }">
+        <button class="sim-action" :class="{ active: shown }">
+          <cy-icon icon="lucide:pencil" />{{ t('character-simulator.browse-equipments.custom') }}
+        </button>
+      </template>
+      <template #default="{ hide }">
+        <p class="px-2 py-1 text-sm text-(--sim-muted)">
           {{ t('character-simulator.create-custom-equipment.select-equipment-type-message') }}
+        </p>
+        <div
+          v-for="[category, types] of displayedItems"
+          :key="category"
+          class="grid grid-cols-2 gap-1 border-b border-(--sim-line) py-1 last:border-0"
+        >
+          <button
+            v-for="item in types"
+            :key="item"
+            class="sim-action justify-start! text-left"
+            @click="(hide(), createCustomEquipment(item))"
+          >
+            <cy-icon :icon="getEquipmentTypeImage(item)" width="1.4rem" />
+            {{ CharacterEquipment.getTypeText(item) }}
+          </button>
         </div>
       </template>
-    </cy-popover>
-
+    </SimulatorMenu>
     <CharacterEquipmentAppend v-model:visible="equipmentAppendVisible" />
   </div>
 </template>

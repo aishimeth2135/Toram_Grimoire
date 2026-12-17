@@ -50,7 +50,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
 
 <template>
   <div class="flex size-full flex-col py-2">
-    <div class="flex shrink-0 justify-end">
+    <div class="mb-3 flex shrink-0 justify-end">
       <CommonEditModeButton v-model:is-editing="isEditing" />
     </div>
     <div v-if="!isEditing">
@@ -60,7 +60,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
           // eslint-disable-next-line vue/no-mutating-props
           equipment.stats
         "
-        class="space-y-6 px-1"
+        class="space-y-3 px-1"
         :item-key="getStatKey"
         handle=".drag-handle"
       >
@@ -68,13 +68,9 @@ const getStatKey = (stat: StatRestriction) => stat.statId
           <EquipmentPropInputContainer>
             <CommonPropNumberInput v-model:value="stat.value" :title="stat.title" />
             <template #append>
-              <cy-button-icon
-                icon="lucide:circle-x"
-                small
-                color="gray"
-                class="ml-4"
-                @click="equipment.removeStat(stat)"
-              />
+              <button class="sim-action ml-auto w-11 shrink-0" @click="equipment.removeStat(stat)">
+                <cy-icon icon="lucide:x" />
+              </button>
             </template>
             <template #end>
               <cy-icon icon="lucide:grip-vertical" class="drag-handle shrink-0 cursor-pointer" />
@@ -82,7 +78,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
           </EquipmentPropInputContainer>
         </template>
       </Draggable>
-      <div v-else class="text-primary-60 py-2 text-sm">
+      <div v-else class="py-2 text-sm text-(--sim-muted)">
         {{ t('character-simulator.select-stats.stat-empty-tips') }}
       </div>
     </div>

@@ -80,7 +80,7 @@ const addRegistletBuild = () => {
       </div>
     </template>
     <template #content>
-      <div class="mt-2 grid grid-cols-2">
+      <div class="sim-tabs mt-2 grid grid-cols-2">
         <button class="sim-action" :class="{ active: currentTab === 0 }" @click="currentTab = 0">
           {{ t('character-simulator.workbench.settings') }}
         </button>

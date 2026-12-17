@@ -1,21 +1,51 @@
 <script lang="ts" setup>
-import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+import { useI18n } from 'vue-i18n'
+
+import { type CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
+
+import CharacterEquipmentLabels from '../character-equipment-details/character-equipment-labels.vue'
+import CommonEquipmentIconCircle from '../common/common-equipment-icon-circle.vue'
 
 interface Props {
   equipment: CharacterEquipment
+  equipped?: boolean
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), { equipped: false })
+
+const { t } = useI18n()
 </script>
 
 <template>
-  <div class="text-primary-80 flex min-h-9 flex-wrap items-center wrap-anywhere">
-    {{ equipment.name }}
-    <span v-if="equipment.supportRefining" class="text text-blue-70 ml-2 inline-flex items-center">
-      <span class="text-primary-60 mr-0.5">
-        {{ equipment.basicValue }}
+  <span class="flex min-w-0 grow items-center gap-3">
+    <CommonEquipmentIconCircle :equipment="equipment" :equipped="equipped" />
+    <span class="min-w-0 grow wrap-anywhere">
+      <span class="text-(--sim-ink)"
+        >{{ equipment.name }}
+        <span
+          v-if="equipment.supportRefining && equipment.refining > 0"
+          class="text-primary-80 whitespace-nowrap"
+          >+{{ equipment.refiningText }}</span
+        >
       </span>
-      <span v-if="equipment.refining > 0">{{ `+${equipment.refiningText}` }}</span>
+      <span
+        class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--sim-muted) tabular-nums"
+      >
+        <span v-if="equipped" class="text-(--sim-positive)">{{
+          t('character-simulator.browse-equipments.equipped')
+        }}</span>
+        <span v-if="equipment.supportRefining"
+          >{{ equipment.is(EquipmentKinds.Weapon) ? 'ATK' : 'DEF' }}
+          {{ equipment.basicValue }}</span
+        >
+        <span
+          v-for="crystal in equipment.crystals"
+          :key="crystal.id"
+          class="inline-flex min-w-0 items-center gap-1"
+          ><cy-icon :icon="crystal.crystalIconPath" small />{{ crystal.name }}</span
+        >
+        <CharacterEquipmentLabels :equipment="equipment" />
+      </span>
     </span>
-  </div>
+  </span>
 </template>
