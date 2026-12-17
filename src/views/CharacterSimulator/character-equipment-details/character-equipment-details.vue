@@ -20,6 +20,7 @@ import { CharacterEquipmentEditModes } from './setup'
 
 interface Props {
   equipment: CharacterEquipment | null
+  compact?: boolean
   isSub?: boolean
   equipped?: boolean
   currentEditMode?: CharacterEquipmentEditModes | null
@@ -29,6 +30,7 @@ interface Emits {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  compact: false,
   isSub: false,
   equipped: false,
 })
@@ -67,17 +69,102 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
 </script>
 
 <template>
-  <div v-if="equipment" class="w-66 relative flex shrink-0 flex-col">
+  <article
+    v-if="equipment && compact"
+    class="sim-paper p-4"
+    :class="equipped ? 'border-(--sim-gold)' : 'bg-(--sim-paper)'"
+  >
+    <div class="flex items-start gap-3">
+      <div
+        class="bg-primary-5 ring-primary-5/60 relative mt-1 grid size-14 shrink-0 place-items-center rounded-full border border-(--sim-gold) ring-4"
+      >
+        <CommonEquipmentIcon :equipment="equipment" width="2.25rem" /><span
+          class="absolute -bottom-1 size-2 rotate-45 bg-(--sim-gold)"
+        />
+      </div>
+      <div class="min-w-0 grow">
+        <div
+          class="flex items-center gap-1 text-sm"
+          :class="equipped ? 'text-(--sim-positive)' : 'text-(--sim-muted)'"
+        >
+          <cy-icon :icon="equipped ? 'lucide:circle-check' : 'lucide:arrow-right-left'" />{{
+            equipped
+              ? t('character-simulator.browse-equipments.equipped')
+              : t('character-simulator.workbench.candidate')
+          }}
+        </div>
+        <h1 class="my-1 text-xl leading-tight wrap-anywhere">
+          {{ equipment.name }}
+          <span
+            v-if="equipment.supportRefining && equipment.refining > 0"
+            class="text-primary-80 whitespace-nowrap"
+            >+{{ equipment.refiningText }}</span
+          >
+        </h1>
+      </div>
+      <button
+        v-if="equipped"
+        class="sim-action -mt-2 -mr-2"
+        :title="t('character-simulator.workbench.edit')"
+        @click="goEdit(CharacterEquipmentEditModes.Basic)"
+      >
+        <cy-icon icon="lucide:pencil" width="1.2rem" />
+      </button>
+    </div>
+    <div
+      v-if="equipment.is(EquipmentKinds.Weapon) || equipment.is(EquipmentKinds.Armor)"
+      class="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-(--sim-muted)"
+    >
+      {{ equipment.is(EquipmentKinds.Weapon) ? 'ATK' : 'DEF'
+      }}<span class="text-lg text-(--sim-ink)"
+        >{{ equipment.basicValue
+        }}<span v-if="refiningAdditionAmount > 0" class="text-(--sim-positive)">
+          +{{ refiningAdditionAmount }}</span
+        ></span
+      >
+      <template v-if="equipment.supportStability"
+        ><span class="mx-1 h-4 border-l border-(--sim-line)" />{{
+          t('character-simulator.equipment-info.stability')
+        }}
+        <span class="text-lg text-(--sim-ink)">{{ equipment.stability }}%</span></template
+      >
+    </div>
+    <div class="mt-2 grid grid-cols-2 gap-x-3 border-t border-(--sim-line) py-2">
+      <CharacterEquipmentDetailsStat
+        v-for="stat in equipment.stats"
+        :key="stat.statId"
+        :stat="stat"
+      />
+      <span v-if="!equipment.stats.length" class="col-span-2 text-sm text-(--sim-muted)">{{
+        t('character-simulator.equipment-info.stat-empty')
+      }}</span>
+    </div>
+    <div
+      v-if="equipment.crystals.length"
+      class="flex flex-wrap gap-x-4 gap-y-1 border-t border-(--sim-line) pt-2 text-sm"
+    >
+      <span v-for="crystal in equipment.crystals" :key="crystal.id" class="flex items-center gap-1"
+        ><cy-icon :icon="crystal.crystalIconPath" />{{ crystal.name }}</span
+      >
+    </div>
+    <CharacterEquipmentTraitTitle
+      v-if="equipment.trait"
+      class="mt-2"
+      :equipment-trait="equipment.trait"
+    />
+    <CharacterEquipmentLabels v-if="equipment.labels.length" :equipment="equipment" class="mt-2" />
+  </article>
+  <div v-else-if="equipment" class="relative flex w-66 shrink-0 flex-col">
     <cy-tabs
       v-model="innerEditMode"
       direction="vertical"
       plain
-      class="z-5 border-primary-20 relative w-full border bg-white pb-3 pt-2"
+      class="border-primary-20 relative z-5 w-full border bg-white pt-2 pb-3"
     >
       <cy-icon
         v-if="equipped"
         icon="lucide:circle-check"
-        class="text-red-60 absolute -right-3 -top-3 bg-white"
+        class="text-red-60 absolute -top-3 -right-3 bg-white"
         width="1.5rem"
       />
       <CharacterEquipmentDetailsSelection
@@ -184,11 +271,11 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       </CharacterEquipmentDetailsSelection>
       <CharacterEquipmentLabels
         :equipment="equipment"
-        class="mt-0.5 w-full justify-end py-1 pl-6 pr-1"
+        class="mt-0.5 w-full justify-end py-1 pr-1 pl-6"
       />
     </cy-tabs>
   </div>
-  <div v-else class="w-66 border-primary-10 flex justify-center border py-8">
+  <div v-else class="border-primary-10 flex w-66 justify-center border py-8">
     <cy-icon icon="lucide:ellipsis" width="2rem" />
   </div>
 </template>

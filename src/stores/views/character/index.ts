@@ -498,9 +498,12 @@ export const useCharacterStore = defineStore('view-character', () => {
     setupOptions
   )
 
-  const setupCharacterComparedStatCategoryResults = (comparedCharacter: Ref<Character>) => {
+  const setupCharacterComparedStatCategoryResults = (
+    comparedCharacter: Ref<Character>,
+    bindingCharacter: Ref<Character> = comparedCharacter
+  ) => {
     const buildsContext = computed<CharacterBuildsContext>(() =>
-      getCharacterState(comparedCharacter.value)
+      getCharacterState(bindingCharacter.value)
     )
     const skillBuild = computed<SkillBuild>(() => buildsContext.value.skillBuild)
     const { skillItemStates: comparedSkillItemStates } = setupCharacterSkillItems(

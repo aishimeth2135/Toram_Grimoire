@@ -1,5 +1,5 @@
 import { reactive, shallowReactive, shallowRef } from 'vue'
-import { useRouter } from 'vue-router'
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 import { defineViewState } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
@@ -39,3 +39,15 @@ export const useCharacterSimulatorState = defineViewState(ViewNames.CharacterSim
     setCurrentTab: (pathName: string) => router.push({ name: pathName }),
   }
 })
+
+export function useSimulatorBack(isOpen: () => boolean, close: () => void) {
+  const dismiss = () => {
+    if (isOpen()) {
+      close()
+      return false
+    }
+  }
+
+  onBeforeRouteLeave(dismiss)
+  onBeforeRouteUpdate(dismiss)
+}

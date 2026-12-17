@@ -15,7 +15,7 @@
           <cy-icon :icon="skillIconPath" width="1.5rem" />
         </div>
       </div>
-      <div class="grow pt-1 pr-3" :class="{ 'opacity-50': !enabled }">
+      <div class="min-w-0 grow pt-1 pr-3" :class="{ 'opacity-50': !enabled }">
         <div>
           <div class="flex items-center">
             <div class="flex cursor-pointer items-center" @click="enabled = !enabled">
@@ -30,9 +30,11 @@
               <CharacterSkillItemOptions :skill-results-state="skillResultsState" />
             </div>
           </div>
-          <div v-if="invalid" class="text-gray-40 py-2 text-sm">
-            {{ t('character-simulator.skill-build.skill-invalid') }}
-          </div>
+          <SkillEquipmentRequirements
+            v-if="invalid"
+            class="py-2"
+            :skill="skillResultsState.skill"
+          />
           <div v-else-if="skillResultsState.results.length > 0">
             <div v-if="isMutipleItem" class="text-primary-30 py-1">
               {{ t('character-simulator.skill-build.skill-multiple-effects') }}
@@ -68,6 +70,7 @@ import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 
 import CardRow from '@/components/card/card-row.vue'
 
+import SkillEquipmentRequirements from '../skill-equipment-requirements.vue'
 import CharacterSkillItemOptions from './character-skill-item-options.vue'
 import CharacterSkillResultItem from './character-skill-result-item.vue'
 

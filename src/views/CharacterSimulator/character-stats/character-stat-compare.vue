@@ -1,40 +1,8 @@
-<template>
-  <div>
-    <template v-if="comparedStatsDatas.length != 0">
-      <div v-for="data in comparedStatsDatas" :key="data.id" class="flex items-center">
-        <template v-if="!data.isBoolStat">
-          <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-            <cy-icon small class="text-primary-30" />
-            {{ data.text }}
-          </div>
-          <span class="text-primary-50 ml-1 text-sm" :class="{ 'text-gray': data.negative }">
-            {{ data.displayValue }}
-          </span>
-        </template>
-        <div
-          v-else
-          class="gap-icon inline-flex items-center text-sm"
-          :class="data.negative ? 'text-gray-60' : 'text-primary-50'"
-        >
-          <cy-icon small class="text-primary-30" />
-          {{ data.text }}
-        </div>
-      </div>
-    </template>
-    <cy-default-tips v-else icon="lucide:ghost">
-      {{ t('character-simulator.main-tips.character-stats-compare-no-result') }}
-    </cy-default-tips>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import type {
-  CharacterStatCategoryResult,
-  CharacterStatResultWithId,
-} from '@/stores/views/character/setup'
+import type { CharacterStatCategoryResult } from '@/stores/views/character/setup'
 
 interface Props {
   before: CharacterStatCategoryResult[]
@@ -42,43 +10,125 @@ interface Props {
 }
 
 const props = defineProps<Props>()
-
 const { t } = useI18n()
+const query = ref('')
+const changedOnly = ref(true)
 
-const comparedStatsDatas = computed(() => {
-  const before = props.before.map(result => result.stats).flat(),
-    after = props.after.map(result => result.stats).flat()
+interface ComparisonRow {
+  id: string
+  name: string
+  group: string
+  value: string
+  difference: string
+  changed: boolean
+  delta: number
+}
 
-  const handle = (stat: CharacterStatResultWithId, value: number, hidden: boolean) => {
-    const isBoolStat = stat.origin.isBoolStat
-    return {
-      id: stat.id,
-      text: isBoolStat ? (value >= 0 ? '+' : '-') + stat.name : stat.name,
-      value,
-      displayValue: (value >= 0 ? '+' : '') + stat.origin.getDisplayValue(value),
-      negative: value < 0,
-      isBoolStat,
-      hidden,
-    }
-  }
-
-  const res = after.map(afterStat => {
-    let value = afterStat.resultValue
-    const idx = before.findIndex(stat => stat.id === stat.id)
-    let hidden = afterStat.hidden
-    if (idx !== -1) {
-      const beforeStat = before[idx]
-      value = value - beforeStat.resultValue
-      before.splice(idx, 1)
-      hidden = afterStat.hidden && beforeStat.hidden
-    }
-    return handle(afterStat, value, hidden)
-  })
-
-  res.push(
-    ...before.map(beforeStat => handle(beforeStat, -1 * beforeStat.value, beforeStat.hidden))
+// Include stats that appear or disappear when switching equipment.
+const rows = computed<ComparisonRow[]>(() => {
+  const before = new Map(
+    props.before.flatMap(group => group.stats.map(stat => [stat.id, stat] as const))
   )
+  return props.after.flatMap(group =>
+    group.stats.flatMap(stat => {
+      const old = before.get(stat.id)
+      if (!old || (old.hidden && stat.hidden)) {
+        return []
+      }
 
-  return res.filter(item => !item.hidden).filter(item => item.value !== 0)
+      const delta = stat.resultValue - old.resultValue
+      const changed = delta !== 0 || old.hidden !== stat.hidden
+      const value = stat.origin.isBoolStat ? (old.hidden ? '—' : '✓') : old.displayValue
+      const difference = stat.origin.isBoolStat
+        ? changed
+          ? stat.hidden
+            ? '−'
+            : '+'
+          : '—'
+        : (delta > 0 ? '+' : '') + stat.origin.getDisplayValue(delta)
+      return [
+        { id: stat.id, name: stat.name, group: group.name, value, difference, changed, delta },
+      ]
+    })
+  )
 })
+
+const changes = computed<ComparisonRow[]>(() => rows.value.filter(row => row.changed))
+const filtered = computed<ComparisonRow[]>(() =>
+  (changedOnly.value ? changes.value : rows.value).filter(row =>
+    (row.name + row.group + row.id).toLowerCase().includes(query.value.trim().toLowerCase())
+  )
+)
+const higherIsBetter = new Set([
+  'atk',
+  'matk',
+  'max_hp',
+  'max_mp',
+  'str',
+  'dex',
+  'int',
+  'agi',
+  'vit',
+  'def',
+  'mdef',
+  'critical_rate',
+  'critical_damage',
+  'physical_pierce',
+  'magic_pierce',
+])
 </script>
+
+<template>
+  <div>
+    <div class="mb-2 flex gap-1">
+      <button class="sim-action" :class="{ active: changedOnly }" @click="changedOnly = true">
+        {{ t('character-simulator.workbench.changed') }} {{ changes.length }}
+      </button>
+      <button class="sim-action" :class="{ active: !changedOnly }" @click="changedOnly = false">
+        {{ t('global.all') }} {{ rows.length }}
+      </button>
+    </div>
+    <label class="sim-search"
+      ><cy-icon icon="lucide:search" /><input
+        v-model="query"
+        type="search"
+        :placeholder="t('character-simulator.workbench.search-stats')"
+    /></label>
+    <div
+      class="mt-3 grid grid-cols-[1fr_minmax(4rem,auto)_minmax(4rem,auto)] items-center gap-x-2 text-right tabular-nums"
+    >
+      <div class="text-left text-sm text-(--sim-muted)">
+        {{ t('character-simulator.workbench.stats') }}
+      </div>
+      <div class="text-sm text-(--sim-muted)">{{ t('character-simulator.workbench.before') }}</div>
+      <div class="text-sm text-(--sim-muted)">{{ t('character-simulator.workbench.delta') }}</div>
+      <template v-for="(row, i) in filtered" :key="row.id">
+        <div
+          v-if="filtered[i - 1]?.group !== row.group"
+          class="bg-primary-5 text-primary-80 col-span-3 mt-2 rounded-lg px-2 py-1 text-left text-sm"
+        >
+          {{ row.group }}
+        </div>
+        <span class="py-2 text-left">{{ row.name }}</span>
+        <span>{{ row.value }}</span>
+        <span
+          :class="
+            higherIsBetter.has(row.id) && row.delta !== 0
+              ? row.delta > 0
+                ? 'text-(--sim-positive)'
+                : 'text-(--sim-loss)'
+              : ''
+          "
+          >{{ row.difference }}</span
+        >
+      </template>
+    </div>
+    <p v-if="!filtered.length" class="py-4 text-(--sim-muted)">
+      {{
+        !query && changedOnly
+          ? t('character-simulator.main-tips.character-stats-compare-no-result')
+          : t('character-simulator.main-tips.no-result')
+      }}
+    </p>
+  </div>
+</template>

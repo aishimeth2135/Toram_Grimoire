@@ -7,7 +7,7 @@
       @click="item.remove()"
     />
     <div class="flex flex-wrap items-center">
-      <div class="mr-auto flex items-center" style="min-width: 14rem">
+      <div class="mr-auto flex min-h-11 min-w-0 items-center pr-7">
         <cy-button-check
           v-model:selected="
             // eslint-disable-next-line vue/no-mutating-props

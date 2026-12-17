@@ -102,7 +102,7 @@ export function useEquipmentsForSearch() {
   const equipmentSearchListMap = computed(() => {
     const searchListMap = new Map<number, string[]>()
     characterStore.equipments.forEach(eq => {
-      const searchList: string[] = [eq.name]
+      const searchList: string[] = [eq.name, CharacterEquipment.getTypeText(eq.type)]
       searchList.push(...eq.stats.map(stat => stat.title))
       searchList.push(...eq.crystals.map(crystal => crystal.name))
       searchListMap.set(eq.instanceId, searchList)
@@ -111,7 +111,7 @@ export function useEquipmentsForSearch() {
   })
 
   const getEquipmentSearchList = (equipment: CharacterEquipment): string[] => {
-    return equipmentSearchListMap.value.get(equipment.id)!
+    return equipmentSearchListMap.value.get(equipment.instanceId) ?? []
   }
 
   const allEquipments = computed(() => characterStore.equipments)

@@ -1,13 +1,21 @@
 <template>
-  <CardRow class="flex flex-wrap items-center px-1.5 py-2.5">
-    <div class="flex pl-0.5">
-      <cy-button-check v-model:selected="selected" inline style="min-width: 15rem">
-        {{ food.stat().show() }}
-      </cy-button-check>
-    </div>
-    <div class="ml-10 flex items-center">
-      <div class="text-primary-30">Lv.</div>
-      <cy-input-counter v-model:value="level" :range="foodLevelRange" inline />
+  <CardRow class="flex items-center justify-between gap-1 py-2">
+    <button
+      type="button"
+      class="flex min-h-11 min-w-0 grow cursor-pointer items-center gap-2 text-left"
+      :class="{ 'text-(--sim-positive)': selected }"
+      @click="selected = !selected"
+    >
+      <cy-icon
+        :icon="selected ? 'lucide:circle-check' : 'lucide:circle'"
+        width="1.1rem"
+        class="shrink-0"
+      />
+      <span class="min-w-0 wrap-anywhere">{{ food.stat().show() }}</span>
+    </button>
+    <div class="flex shrink-0 items-center gap-1">
+      <div class="hidden text-sm text-(--sim-muted) sm:block">Lv.</div>
+      <SimulatorCounter v-model:value="level" compact :min="0" :max="10" />
     </div>
   </CardRow>
 </template>
@@ -22,6 +30,8 @@ import { Food, FoodsBuild } from '@/lib/Character/FoodBuild'
 
 import CardRow from '@/components/card/card-row.vue'
 
+import SimulatorCounter from '../common/simulator-counter.vue'
+
 interface Props {
   foodBuild: FoodsBuild
   food: Food
@@ -31,8 +41,6 @@ const props = defineProps<Props>()
 
 const { t } = useI18n()
 const notify = useNotify()
-
-const foodLevelRange = [0, 10]
 
 const foodBuild = computed(() => props.foodBuild)
 

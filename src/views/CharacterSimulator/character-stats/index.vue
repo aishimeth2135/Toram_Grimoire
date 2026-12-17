@@ -1,39 +1,36 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 
-import SideFloat from '@/components/app-layout/side-float/side-float.vue'
+import type { CharacterStatCategoryResult } from '@/stores/views/character/setup'
 
 import CharacterStatItem from './character-stat-item.vue'
 
 import { useCharacterSimulatorState } from '../setup'
-
-interface Props {
-  visible: boolean
-}
-interface Emits {
-  (evt: 'close'): void
-}
-
-defineProps<Props>()
-const emit = defineEmits<Emits>()
 
 defineOptions({
   name: 'CharacterStats',
 })
 
 const { t } = useI18n()
+const query = ref('')
 
 const { characterStatCategoryResults } = storeToRefs(useCharacterStore())
 
-const categoryResults = computed(() => {
+const categoryResults = computed<CharacterStatCategoryResult[]>(() => {
   return characterStatCategoryResults.value
     .map(result => ({
       name: result.name,
-      stats: result.stats.filter(stat => !stat.hidden),
+      stats: result.stats.filter(
+        stat =>
+          !stat.hidden &&
+          (stat.name + stat.id + result.name)
+            .toLowerCase()
+            .includes(query.value.trim().toLowerCase())
+      ),
     }))
     .filter(item => item.stats.length > 0)
 })
@@ -42,32 +39,30 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
 </script>
 
 <template>
-  <SideFloat :visible="visible" @close="emit('close')">
-    <div class="overflow-x-auto">
-      <div class="min-w-xs wd:w-lg wd:px-6 px-4 py-2">
-        <div v-for="data in categoryResults" :key="data.name" class="mb-4 px-2">
-          <div class="text-primary-30 py-1 text-sm">
-            {{ data.name }}
-          </div>
-          <CharacterStatItem
-            v-for="stat in data.stats"
-            :key="data.name + stat.id"
-            :character-stat-result="stat"
-            :preview-visible="characterSimulatorOptions.characterStatsDetailPreviewVisible"
-          />
-        </div>
-      </div>
+  <label class="sim-search"
+    ><cy-icon icon="lucide:search" /><input
+      v-model="query"
+      type="search"
+      :placeholder="t('character-simulator.workbench.search-stats')"
+  /></label>
+  <div class="py-2">
+    <cy-button-toggle
+      v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
+      >{{ t('character-simulator.character-stat-detail.show-detail-preview') }}</cy-button-toggle
+    >
+  </div>
+  <div v-if="!categoryResults.length" class="py-4 text-sm text-(--sim-muted)">
+    {{ t('character-simulator.main-tips.no-result') }}
+  </div>
+  <div v-for="data in categoryResults" :key="data.name" class="mb-4">
+    <div class="text-primary-80 bg-primary-5 rounded-lg px-2 py-1 text-sm">
+      {{ data.name }}
     </div>
-    <div class="text-gray-40 flex items-center px-4 pb-4 text-sm">
-      <cy-icon icon="lucide:info" class="text-gray-40 mr-2" />
-      {{ t('character-simulator.character-stat-detail.toggle-detail-visibility-caption') }}
-    </div>
-    <div class="border-primary-10 border-t px-2.5 pb-5 pt-3">
-      <cy-button-toggle
-        v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
-      >
-        {{ t('character-simulator.character-stat-detail.show-detail-preview') }}
-      </cy-button-toggle>
-    </div>
-  </SideFloat>
+    <CharacterStatItem
+      v-for="stat in data.stats"
+      :key="data.name + stat.id"
+      :character-stat-result="stat"
+      :preview-visible="characterSimulatorOptions.characterStatsDetailPreviewVisible"
+    />
+  </div>
 </template>

@@ -8,13 +8,13 @@
     </template>
     <template #default>
       <template v-for="datasItem in exportDatasDisplay" :key="datasItem.id">
-        <div class="z-1 sticky top-0 flex items-center bg-white">
+        <div class="sticky top-0 z-1 flex items-center bg-white">
           <cy-button-check
             :selected="datasItem.items.size === datasItem.originalItems.length"
             color="orange"
             @click="toggleItemAll(datasItem)"
           >
-            {{ datasItem.title }}
+            {{ datasItem.title }}　{{ datasItem.items.size }} / {{ datasItem.originalItems.length }}
           </cy-button-check>
           <div class="ml-auto">
             <cy-button-icon

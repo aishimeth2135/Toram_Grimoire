@@ -8,7 +8,7 @@ import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEqu
 
 import CharacterEquipmentAppend from '../character-equipment-append/character-equipment-append.vue'
 
-import { useCharacterSimulatorState } from '../setup'
+import { useSimulatorBack, useCharacterSimulatorState } from '../setup'
 import { useEquipmentsDisplayedItems } from './setup'
 
 const characterStore = useCharacterStore()
@@ -18,6 +18,13 @@ const { t } = useI18n()
 const { editEquipment } = useCharacterSimulatorState()
 
 const equipmentAppendVisible = ref(false)
+
+useSimulatorBack(
+  () => equipmentAppendVisible.value,
+  () => {
+    equipmentAppendVisible.value = false
+  }
+)
 
 const getEquipmentTypeImage = CharacterEquipment.getImagePath
 
@@ -37,12 +44,11 @@ const { displayedItems } = useEquipmentsDisplayedItems()
 
 <template>
   <div class="flex items-center">
-    <cy-button-circle
-      small
-      icon="lucide:square-plus"
-      class="mr-2"
-      @click="equipmentAppendVisible = true"
-    />
+    <button class="sim-action mr-1 text-sm" @click="equipmentAppendVisible = true">
+      <cy-icon icon="lucide:plus" />{{
+        t('character-simulator.browse-equipments.append-equipments')
+      }}
+    </button>
     <cy-popover placement="bottom-end">
       <cy-button-circle icon="lucide:pencil" small />
       <template #popper="{ hide }">

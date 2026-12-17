@@ -33,7 +33,7 @@ const expanded = ref(
   <div>
     <button
       type="button"
-      class="bg-primary-5/50 text-primary-60 border-primary-10 flex w-full cursor-pointer items-center border-y px-3 py-1.5 text-left text-sm"
+      class="bg-primary-5/50 text-primary-60 border-primary-10 flex min-h-11 w-full cursor-pointer items-center border-y px-3 py-2 text-left"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >

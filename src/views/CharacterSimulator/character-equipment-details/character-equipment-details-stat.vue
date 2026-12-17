@@ -15,7 +15,7 @@ defineProps<Props>()
         {{ text }}
       </span>
     </div>
-    <div :class="stat.value > 0 ? 'text-primary-90' : 'text-red-40'">
+    <div :class="stat.value > 0 ? 'text-primary-90' : 'text-red-70'">
       {{ stat.show() }}
     </div>
   </div>

@@ -210,7 +210,7 @@ export function setupEquipments(currentCharacter: Ref<Character>) {
       return lastElement(equipments.value)
     }
     equipments.value.splice(index, 0, equip)
-    return equipments.value[index + 1]
+    return equipments.value[index]
   }
 
   const appendEquipments = (eqs: CharacterEquipment[], index = -1, checkLimit = true) => {

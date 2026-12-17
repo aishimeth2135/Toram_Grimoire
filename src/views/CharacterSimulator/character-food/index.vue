@@ -89,7 +89,13 @@ const addFoodBuild = () => {
     @remove-build="removeSelectedFoodBuild"
   >
     <template #header>
-      <div>
+      <div
+        class="sticky top-14 z-5 flex items-center justify-between rounded-xl bg-(--sim-paper) px-2 py-1"
+      >
+        <span class="text-primary-80"
+          >{{ t('character-simulator.workbench.selection') }}
+          {{ selectedBuild.selectedFoods.length }} / 5</span
+        >
         <cy-button-toggle v-model:selected="disableAll">
           {{ t('character-simulator.food-build.disable-foods') }}
         </cy-button-toggle>
@@ -98,17 +104,17 @@ const addFoodBuild = () => {
     <template #content>
       <div>
         <div class="mt-1 pl-2">
-          <div class="gap-icon text-primary-50 mr-2 inline-flex items-center text-sm">
+          <div class="gap-icon mr-2 inline-flex items-center text-sm text-(--sim-muted)">
             <cy-icon icon="lucide:info" small class="text-primary-30" />
             {{ t('character-simulator.food-build.introduction.0') }}
           </div>
-          <div class="gap-icon text-primary-50 inline-flex items-center text-sm">
+          <div class="gap-icon inline-flex items-center text-sm text-(--sim-muted)">
             <cy-icon icon="lucide:info" small class="text-primary-30" />
             {{ t('character-simulator.food-build.introduction.1') }}
           </div>
         </div>
       </div>
-      <CardRowsWrapper v-if="selectedBuild" class="mt-3 max-w-xl">
+      <CardRowsWrapper v-if="selectedBuild" class="mt-3">
         <CardRows :class="{ 'opacity-50': disableAll }">
           <CharacterFoodItem
             v-for="food in selectedBuild.foods"

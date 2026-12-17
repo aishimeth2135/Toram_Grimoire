@@ -10,7 +10,7 @@
           {{ t('character-simulator.save-load-control.export-save-data-tips[0]') }}
         </div>
       </div>
-      <div class="flex items-center py-2">
+      <div class="flex flex-wrap items-center gap-2 py-2">
         <cy-button-action icon="lucide:upload" @click="toggleExportSaveDataVisible(true)">
           {{ t('character-simulator.save-load-control.export-save-data-title') }}
         </cy-button-action>
@@ -23,7 +23,7 @@
       <div>
         {{ t('character-simulator.save-load-control.manual-save-load-caption') }}
       </div>
-      <div class="pb-2 pt-4">
+      <div class="flex flex-wrap gap-2 pt-4 pb-2">
         <cy-button-action icon="lucide:save" @click="store.saveCharacterSimulator()">
           {{ t('character-simulator.save-load-control.manual-save-button-title') }}
         </cy-button-action>
@@ -32,43 +32,51 @@
         </cy-button-action>
       </div>
     </CharacterSaveRow>
-    <CharacterSaveRow icon="lucide:apple">
-      <div>
-        {{ t('character-simulator.save-load-control.deleta-all-data-caption.0') }}
-      </div>
-      <div class="py-2">
-        <div class="gap-icon text-primary-50 mt-2 inline-flex items-center text-sm">
-          <cy-icon icon="lucide:info" small class="text-primary-30" />
-          {{ t('character-simulator.save-load-control.deleta-all-data-caption.1') }}
+    <details class="sim-paper" @toggle="deleteCounter = 0">
+      <summary class="cursor-pointer p-4 text-(--sim-loss)">
+        {{ t('character-simulator.save-load-control.deleta-all-data-title') }}
+      </summary>
+      <CharacterSaveRow icon="lucide:trash">
+        <div>
+          {{ t('character-simulator.save-load-control.deleta-all-data-caption.0') }}
         </div>
-        <div class="gap-icon text-primary-50 mt-2 inline-flex items-center text-sm">
-          <cy-icon icon="lucide:info" small class="text-primary-30" />
-          {{ t('character-simulator.save-load-control.deleta-all-data-caption.2') }}
+        <div class="py-2">
+          <div class="gap-icon text-primary-50 mt-2 inline-flex items-center text-sm">
+            <cy-icon icon="lucide:info" small class="text-primary-30" />
+            {{ t('character-simulator.save-load-control.deleta-all-data-caption.1') }}
+          </div>
+          <div class="gap-icon text-primary-50 mt-2 inline-flex items-center text-sm">
+            <cy-icon icon="lucide:info" small class="text-primary-30" />
+            {{ t('character-simulator.save-load-control.deleta-all-data-caption.2') }}
+          </div>
         </div>
-      </div>
-      <div class="py-2">
-        <cy-input-counter v-model:value="deleteCounter">
-          <template #title>
-            <div class="gap-icon text-primary-90 inline-flex items-center">
-              <cy-icon icon="lucide:trash" class="text-primary-30" />
-              {{ t('character-simulator.save-load-control.deleta-all-data-counter-title') }}
-            </div>
-          </template>
-        </cy-input-counter>
-        <div class="mt-2">
-          <cy-button-action
-            v-if="deleteCounter === 10"
-            icon="lucide:trash"
-            @click="
-              (store.deleteAllSavedData(),
-              notify(t('character-simulator.save-load-control.deleta-all-data-success-tips')))
-            "
-          >
-            {{ t('character-simulator.save-load-control.deleta-all-data-title') }}
-          </cy-button-action>
+        <div class="py-2">
+          <cy-input-counter v-model:value="deleteCounter">
+            <template #title>
+              <div class="gap-icon text-primary-90 inline-flex items-center">
+                <cy-icon icon="lucide:trash" class="text-primary-30" />
+                {{ t('character-simulator.save-load-control.deleta-all-data-counter-title') }}
+              </div>
+            </template>
+          </cy-input-counter>
+          <div class="mt-2">
+            <cy-button-action
+              v-if="deleteCounter === 10"
+              icon="lucide:trash"
+              @click="
+                (store.deleteAllSavedData(),
+                notify(t('character-simulator.save-load-control.deleta-all-data-success-tips')))
+              "
+            >
+              {{ t('character-simulator.save-load-control.deleta-all-data-title') }}
+            </cy-button-action>
+          </div>
         </div>
-      </div>
-    </CharacterSaveRow>
+      </CharacterSaveRow>
+    </details>
+    <p v-if="store.autoSaveDisabled" class="text-(--sim-loss)">
+      {{ t('character-simulator.save-load-control.deleta-all-data-caption.2') }}
+    </p>
     <CharacterSaveExport :visible="exportSaveDataVisible" @close="toggleExportSaveDataVisible" />
   </div>
   <cy-default-tips v-else icon="lucide:ghost">
@@ -90,6 +98,8 @@ import Cyteria from '@/shared/utils/Cyteria'
 import CharacterSaveExport from './character-save-export.vue'
 import CharacterSaveRow from './character-save-row.vue'
 
+import { useSimulatorBack } from '../setup'
+
 defineOptions({
   name: 'CharacterSave',
 })
@@ -102,6 +112,11 @@ const store = useCharacterStore()
 
 const exportSaveDataVisible = ref(false)
 const toggleExportSaveDataVisible = useToggle(exportSaveDataVisible)
+
+useSimulatorBack(
+  () => exportSaveDataVisible.value,
+  () => toggleExportSaveDataVisible(false)
+)
 
 const storageAvailable = LocalStorageService.isAvailable()
 

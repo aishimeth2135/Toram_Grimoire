@@ -23,7 +23,7 @@ const expanded = ref(props.defaultExpanded)
 </script>
 
 <template>
-  <section class="border-primary-20 shadow-xs border">
+  <section class="sim-paper min-w-0 overflow-clip">
     <div class="border-primary-10 border-b">
       <button
         type="button"
@@ -38,7 +38,7 @@ const expanded = ref(props.defaultExpanded)
           <cy-icon :icon="titleIcon" />
           {{ title }}
         </div>
-        <span class="gap-icon text-primary-30 ml-auto flex items-center text-sm">
+        <span class="gap-icon ml-auto flex shrink-0 items-center text-sm text-(--sim-muted)">
           <cy-icon small :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
           {{ expanded ? t('global.collapse') : t('global.expand') }}
         </span>
