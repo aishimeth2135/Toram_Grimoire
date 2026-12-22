@@ -14,6 +14,12 @@ character-comparison:
   compare-characters: 除了當前角色，最多可選擇{num}個角色進行比較。
   table-limits: 已選取 {selected}/{selectionLimit} 個表格，共 {total}/{totalLimit} 個表格。
   shared-tables-tips: 表格由所有角色共用，編輯或刪除會套用到所有使用此表格的角色。
+  edit-table: 編輯對照表格
+  table-name: 表格名稱
+  delete-table: 刪除「{name}」後，所有角色都會失去這份表格，且無法復原。
+  choose-characters: 選擇對照角色
+  no-match: 找不到符合的角色能力，請更換搜尋字或清除搜尋。
+  no-selection: 尚未選擇角色能力。
 build-limit-reached: 此配置數量不可以超過{num}。
 custom-equipment:
   button-title: 自訂裝備
@@ -31,7 +37,14 @@ character-basic:
 character-dashboard:
   title: 總覽
   character-build-title: 角色配置
-  no--any-equipment-tips: 還沒有裝備任何裝備。可到「裝備」選擇。
+  no-points: 尚未分配能力點數，可編輯角色設定來配點。
+  no--any-equipment-tips: 目前沒有穿戴裝備，可編輯裝備來選擇。
+  disabled: 已停用
+  disabled-group: '{name}已停用'
+  no-skill: 目前沒有可顯示的主動或被動技能效果，可編輯技能配置查看。
+  no-food: 尚未選取料理，可編輯料理配置來選擇。
+  no-consumable: 目前沒有已啟用且提供能力的消耗品，可編輯消耗品配置查看。
+  no-registlet: 目前沒有已啟用的能力類托環，可編輯托環配置查看。
   damage-chart:
     title: 傷害計算圖表
     include-resistance: 計算雙抗
@@ -43,6 +56,7 @@ character-dashboard:
     y-axis-title: 傷害期望值 (m)
     damage-title: 傷害量
     comparison-title: 傷害比較
+    ratio-tips: 以平均傷害最高的技能為 100%。
     tips: 雙抗取0~30%，雙防取{min}~{max}。
     tips-without-resistance: 雙抗固定為0%，雙防取{min}~{max}。
     no-skill-tips: 目前沒有可以計算的傷害技能，請到傷害計算面板中進行啟用。

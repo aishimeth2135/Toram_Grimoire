@@ -4,29 +4,29 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
-
 import type { Character } from '@/lib/Character/Character'
-
+import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterComparison from '../character-comparison/character-comparison.vue'
+import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
 import CharacterDashboardDamageCharts from './character-dashboard-damage-charts.vue'
 import CharacterDashboardEquipmentField from './character-dashboard-equipment-field.vue'
 import CharacterDashboardFoodBuild from './character-dashboard-food-build.vue'
 import CharacterDashboardConsumableBuild from './character-dashboard-consumable-build.vue'
 import CharacterDashboardRegistletBuild from './character-dashboard-registlet-build.vue'
 import CharacterDashboardSection from './character-dashboard-section.vue'
+import CharacterDashboardSideWrapper from './character-dashboard-side-wrapper.vue'
 import CharacterDashboardSkillBuild from './character-dashboard-skill-build.vue'
 
 import { useCharacterSimulatorState } from '../setup'
 
-defineOptions({
-  name: 'CharacterDashboard',
-})
+defineOptions({ name: 'CharacterDashboard' })
 
 const { t } = useI18n()
-const characterStore = useCharacterStore()
-const { currentCharacter: character } = storeToRefs(characterStore)
+const { currentCharacter: character, currentCharacterState: builds } =
+  storeToRefs(useCharacterStore())
+const { setCurrentTab } = useCharacterSimulatorState()
 
 const validBaseStats = computed<Character['baseStats']>(() =>
   character.value.baseStats
@@ -34,87 +34,91 @@ const validBaseStats = computed<Character['baseStats']>(() =>
     .sort((left, right) => right.value - left.value)
 )
 
-const characterState = computed(() => characterStore.getCharacterState(character.value))
+interface EquippedSlot {
+  index: number
+  equipment: CharacterEquipment
+}
 
-const { setCurrentTab } = useCharacterSimulatorState()
+const equipped = computed<EquippedSlot[]>(() =>
+  character.value.equipmentFields.flatMap(({ equipment }, index) =>
+    equipment ? [{ equipment, index }] : []
+  )
+)
 </script>
 
 <template>
-  <div class="flex min-w-0 flex-col gap-3">
-    <div class="sim-paper p-4">
-      <button
-        class="sim-title w-full cursor-pointer text-left"
-        @click="setCurrentTab(CharacterSimulatorRouteNames.Basic)"
-      >
-        {{ character.name }} · Lv. {{ character.level }}
-        <span class="sim-rule" />
-        <cy-icon icon="lucide:pencil" />
-      </button>
-      <div v-if="validBaseStats.length" class="mt-3 flex flex-wrap gap-2">
-        <div
-          v-for="stat in validBaseStats"
-          :key="stat.name"
-          class="bg-primary-5 flex items-center gap-3 rounded-lg px-3 py-1 text-sm"
+  <div class="@container flex min-w-0 flex-col gap-3">
+    <section class="sim-paper py-2 pr-2 pl-4">
+      <div class="flex items-center gap-2">
+        <h2 class="sim-title min-w-0">
+          <span class="text-lg text-(--sim-ink)">{{ character.name }}</span>
+          <span class="text-primary-80 shrink-0 text-sm tabular-nums"
+            >Lv. {{ character.level }}</span
+          >
+          <span class="sim-rule" />
+        </h2>
+        <button
+          type="button"
+          class="sim-action shrink-0 text-sm"
+          @click="setCurrentTab(CharacterSimulatorRouteNames.Basic)"
         >
-          {{ stat.name }} <span class="text-primary-80 text-lg">{{ stat.value }}</span>
-        </div>
+          <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
+        </button>
       </div>
-    </div>
+      <div v-if="validBaseStats.length" class="mb-1 flex flex-wrap items-baseline gap-x-4">
+        <span class="text-sm text-(--sim-muted)">{{
+          t('character-simulator.character-basic.character-stat-points')
+        }}</span>
+        <dl class="flex flex-wrap gap-x-4 gap-y-1">
+          <div v-for="stat in validBaseStats" :key="stat.name" class="flex items-baseline gap-2">
+            <dt class="text-sm text-(--sim-muted)">{{ stat.name }}</dt>
+            <dd class="text-primary-80 text-lg tabular-nums">{{ stat.value }}</dd>
+          </div>
+        </dl>
+      </div>
+      <p v-else class="pb-2 text-sm text-(--sim-muted)">
+        {{ t('character-simulator.character-dashboard.no-points') }}
+      </p>
+    </section>
     <CharacterDashboardSection
       default-expanded
       :title="t('character-simulator.character-dashboard.character-build-title')"
-      title-icon="lucide:layout-dashboard"
     >
-      <div class="grid min-w-0 @min-[1120px]:grid-cols-2">
-        <div class="relative w-full min-w-0 border-b border-(--sim-line) py-2">
-          <details>
-            <summary class="text-primary-80 cursor-pointer px-4 py-2">
-              {{ t('character-simulator.equipment-info.equipment') }} ·
-              {{ character.equipmentFields.filter(field => !field.isEmpty).length }} /
-              {{ character.equipmentFields.length }}
-            </summary>
-            <template v-if="character.equipmentFields.some(field => !field.isEmpty)">
-              <CharacterDashboardEquipmentField
-                v-for="(equipmentField, idx) in character.equipmentFields.filter(
-                  field => field.equipment
-                )"
-                :key="equipmentField.fieldId"
-                :equipment-field="equipmentField"
-                :class="idx % 2 !== 0 ? 'bg-primary-5/50' : ''"
+      <div class="divide-y divide-(--sim-line) px-2">
+        <CharacterDashboardSideWrapper
+          icon="lucide:swords"
+          :label="t('character-simulator.equipment-info.equipment')"
+          :title="`${equipped.length} / ${character.equipmentFields.length}`"
+          :tab-path-name="CharacterSimulatorRouteNames.Equipment"
+          :empty-text="
+            equipped.length
+              ? ''
+              : t('character-simulator.character-dashboard.no--any-equipment-tips')
+          "
+        >
+          <template #summary>
+            <span class="hidden flex-wrap items-center gap-2 @xl:flex">
+              <CommonEquipmentIcon
+                v-for="slot in equipped"
+                :key="slot.index"
+                :equipment="slot.equipment"
+                :title="slot.equipment.name"
               />
-            </template>
-            <div v-else class="text-primary-40 px-4 py-2 text-sm">
-              {{ t('character-simulator.character-dashboard.no--any-equipment-tips') }}
-            </div>
-          </details>
-          <button
-            class="sim-action absolute top-2 right-2"
-            @click="setCurrentTab(CharacterSimulatorRouteNames.Equipment)"
-          >
-            <cy-icon icon="lucide:square-pen" />
-          </button>
-        </div>
-        <div class="flex w-full min-w-0 flex-col items-start">
-          <CharacterDashboardSkillBuild
-            v-if="characterState.skillBuild"
-            :skill-build="characterState.skillBuild"
-          />
-          <CharacterDashboardFoodBuild
-            v-if="characterState.foodBuild"
-            class="border-primary-10 border-t"
-            :food-build="characterState.foodBuild"
-          />
-          <CharacterDashboardConsumableBuild
-            v-if="characterState.consumableBuild"
-            class="border-primary-10 border-t"
-            :consumable-build="characterState.consumableBuild"
-          />
-          <CharacterDashboardRegistletBuild
-            v-if="characterState.registletBuild"
-            class="border-primary-10 border-t"
-            :registlet-build="characterState.registletBuild"
-          />
-        </div>
+            </span>
+          </template>
+          <div class="divide-y divide-(--sim-line)">
+            <CharacterDashboardEquipmentField
+              v-for="slot in equipped"
+              :key="slot.index"
+              :equipment="slot.equipment"
+              :index="slot.index"
+            />
+          </div>
+        </CharacterDashboardSideWrapper>
+        <CharacterDashboardSkillBuild :skill-build="builds.skillBuild" />
+        <CharacterDashboardFoodBuild :food-build="builds.foodBuild" />
+        <CharacterDashboardConsumableBuild :consumable-build="builds.consumableBuild" />
+        <CharacterDashboardRegistletBuild :registlet-build="builds.registletBuild" />
       </div>
     </CharacterDashboardSection>
     <CharacterDashboardDamageCharts />

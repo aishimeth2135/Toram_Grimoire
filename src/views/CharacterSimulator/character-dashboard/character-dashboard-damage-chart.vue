@@ -22,48 +22,60 @@ const numberFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 2,
 })
 
-const options: ChartOptions<'line'> = {
-  responsive: true,
-  maintainAspectRatio: false,
-  interaction: {
-    intersect: false,
-    mode: 'index',
-  },
-  plugins: {
-    legend: {
-      display: false,
+const getOptions = (element: HTMLCanvasElement): ChartOptions<'line'> => {
+  const theme = getComputedStyle(element)
+  const labelColor = theme.getPropertyValue('--sim-muted').trim()
+  const gridColor = theme.getPropertyValue('--sim-line').trim()
+
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: {
+      intersect: false,
+      mode: 'index',
     },
-    tooltip: {
-      callbacks: {
-        title(tooltipItems) {
-          return tooltipItems.at(0)?.label.split(',').join('/') ?? ''
-        },
-        label(context) {
-          return `${context.dataset.label}: ${numberFormatter.format(context.parsed.y ?? 0)}m`
-        },
+    plugins: {
+      legend: {
+        display: false,
       },
-    },
-  },
-  scales: {
-    x: {
-      title: {
-        display: true,
-        text: props.xAxisTitle,
-      },
-    },
-    y: {
-      beginAtZero: true,
-      title: {
-        display: true,
-        text: props.yAxisTitle,
-      },
-      ticks: {
-        callback(value) {
-          return `${numberFormatter.format(Number(value))}m`
+      tooltip: {
+        callbacks: {
+          title(tooltipItems) {
+            return tooltipItems.at(0)?.label.split(',').join('/') ?? ''
+          },
+          label(context) {
+            return `${context.dataset.label}: ${numberFormatter.format(context.parsed.y ?? 0)}m`
+          },
         },
       },
     },
-  },
+    scales: {
+      x: {
+        grid: { color: gridColor },
+        ticks: { color: labelColor },
+        title: {
+          color: labelColor,
+          display: true,
+          text: props.xAxisTitle,
+        },
+      },
+      y: {
+        grid: { color: gridColor },
+        beginAtZero: true,
+        title: {
+          color: labelColor,
+          display: true,
+          text: props.yAxisTitle,
+        },
+        ticks: {
+          color: labelColor,
+          callback(value) {
+            return `${numberFormatter.format(Number(value))}m`
+          },
+        },
+      },
+    },
+  }
 }
 
 const chartData = computed<ChartData<'line'>>(() => ({
@@ -99,7 +111,7 @@ onMounted(() => {
   chart = new Chart(canvas.value, {
     type: 'line',
     data: copyData(chartData.value),
-    options,
+    options: getOptions(canvas.value),
   })
 })
 
@@ -120,6 +132,7 @@ watch(chartData, data => {
     const previous = remainingDatasets.splice(previousIndex, 1)[0]
     return Object.assign(previous, dataset)
   })
+  chart.options = getOptions(chart.canvas)
   chart.update()
 })
 
@@ -129,7 +142,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="h-96 min-h-72 w-full">
+  <div class="relative h-72 w-full min-w-64 @min-[30rem]:h-80">
     <canvas ref="canvas"></canvas>
   </div>
 </template>

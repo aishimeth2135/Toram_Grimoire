@@ -1,4 +1,4 @@
-import { reactive, shallowReactive, shallowRef } from 'vue'
+import { reactive, ref, shallowReactive, shallowRef } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 import { defineViewState } from '@/shared/composables/State'
@@ -11,6 +11,7 @@ import type { CharacterEquipmentEditModes } from './character-equipment-details/
 
 export const useCharacterSimulatorState = defineViewState(ViewNames.CharacterSimulator, () => {
   const router = useRouter()
+  const panel = ref<'more' | 'players' | 'stats' | 'damage' | null>(null)
 
   const editedCurrentEquipment = shallowRef<CharacterEquipment | null>(null)
   const editedEquipmentEditMode = shallowRef<CharacterEquipmentEditModes | null>(null)
@@ -31,6 +32,7 @@ export const useCharacterSimulatorState = defineViewState(ViewNames.CharacterSim
   })
 
   return {
+    panel,
     editedCurrentEquipment,
     editedEquipmentEditMode,
     editEquipment,

@@ -1,11 +1,10 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
-
-import { SkillBuild } from '@/lib/Character/SkillBuild'
+import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
-
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterDashboardSideWrapper from './character-dashboard-side-wrapper.vue'
@@ -16,52 +15,76 @@ interface Props {
 
 const props = defineProps<Props>()
 
+const { t } = useI18n()
 const characterStore = useCharacterStore()
 
-const allSkillLevels = computed(() => props.skillBuild.allSkillLevels)
+interface SkillGroup {
+  name: string
+  enabled: boolean
+  skills: SkillBuild['allSkillLevels']
+}
 
-const displayedSkills = computed(() => {
-  return allSkillLevels.value.filter(item => item.enabled && item.skillLevel > 0)
+const groups = computed<SkillGroup[]>(() => {
+  const learned = props.skillBuild.allSkillLevels.filter(
+    item => item.enabled && item.skillLevel > 0
+  )
+
+  return [
+    {
+      name: t('character-simulator.skill-build.active-skills'),
+      enabled: characterStore.setupOptions.handleActiveSkill,
+      skills: learned.filter(
+        item => characterStore.allActiveSkillResultStatesMap.get(item.skill)?.results.length
+      ),
+    },
+    {
+      name: t('character-simulator.skill-build.passive-skills'),
+      enabled: characterStore.setupOptions.handlePassiveSkill,
+      skills: learned.filter(
+        item => characterStore.allPassiveSkillResultStatesMap.get(item.skill)?.results.length
+      ),
+    },
+  ]
 })
 
-const passiveSkills = computed(() => {
-  return displayedSkills.value.filter(item => {
-    const resultState = characterStore.allPassiveSkillResultStatesMap.get(item.skill)
-    return resultState && resultState.results.length > 0
-  })
-})
-
-const activeSkills = computed(() => {
-  return displayedSkills.value.filter(item => {
-    const resultState = characterStore.allActiveSkillResultStatesMap.get(item.skill)
-    return resultState && resultState.results.length > 0
-  })
-})
+const disabledText = computed(() =>
+  groups.value
+    .filter(group => !group.enabled)
+    .map(group => t('character-simulator.character-dashboard.disabled-group', { name: group.name }))
+    .join(t('global.split-string'))
+)
 </script>
 
 <template>
   <CharacterDashboardSideWrapper
-    icon="lucide:layers"
+    icon="lucide:network"
+    :label="t('character-simulator.skill-build.title')"
     :title="skillBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Skill"
+    :disabled-text="disabledText"
+    :empty-text="
+      groups.some(group => group.skills.length)
+        ? ''
+        : t('character-simulator.character-dashboard.no-skill')
+    "
   >
-    <div class="space-y-1.5">
-      <div v-for="item in activeSkills" :key="item.skill.skillId" class="flex items-center">
-        <cy-icon :icon="getSkillIconPath(item.skill)" class="mr-2" />
-        {{ item.skill.name }}
-        <div class="text-primary-60 ml-2">
-          {{ `Lv.${item.skillLevel}` }}
-        </div>
+    <template v-for="group in groups" :key="group.name">
+      <div v-if="group.skills.length" class="py-1">
+        <h3 class="mb-1 text-(--sim-muted)">{{ group.name }}</h3>
+        <ul class="grid gap-x-6 @xl:grid-cols-2">
+          <li
+            v-for="item in group.skills"
+            :key="item.skill.skillId"
+            class="flex items-center gap-2 py-1.5"
+          >
+            <cy-icon :icon="getSkillIconPath(item.skill)" class="shrink-0" />
+            {{ item.skill.name }}
+            <span class="ml-auto shrink-0 text-(--sim-muted) tabular-nums"
+              >Lv. {{ item.skillLevel }}</span
+            >
+          </li>
+        </ul>
       </div>
-    </div>
-    <div class="mt-3 space-y-1.5">
-      <div v-for="item in passiveSkills" :key="item.skill.skillId" class="flex items-center">
-        <cy-icon :icon="getSkillIconPath(item.skill)" class="mr-2" />
-        {{ item.skill.name }}
-        <div class="text-primary-60 ml-2">
-          {{ `Lv.${item.skillLevel}` }}
-        </div>
-      </div>
-    </div>
+    </template>
   </CharacterDashboardSideWrapper>
 </template>

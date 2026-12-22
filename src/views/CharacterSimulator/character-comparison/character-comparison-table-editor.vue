@@ -14,8 +14,9 @@ import {
   type CharacterComparisonTableBuild,
 } from '@/lib/Character/CharacterComparisonTable'
 
-import CommonEditModeButton from '../common/common-edit-mode-button.vue'
-import CommonSearchableItemsPopover from '../common/common-searchable-items-popover.vue'
+import SimulatorChoice from '../common/simulator-choice.vue'
+import SimulatorPanel from '../common/simulator-panel.vue'
+import SimulatorSearch from '../common/simulator-search.vue'
 
 interface Props {
   table: CharacterComparisonTable
@@ -50,84 +51,135 @@ const selectedStats = computed<CharacterStat[]>(() => {
     .map(id => available.find(stat => stat.id === id && stat.options.hidden !== 0))
     .filter((stat): stat is CharacterStat => !!stat)
 })
+const confirmingDelete = ref(false)
+
+const close = () => {
+  isEditing.value = false
+  confirmingDelete.value = false
+}
+
+const copyTable = () => {
+  characterStore.appendComparisonTable(props.table.clone())
+  close()
+}
 </script>
 
 <template>
-  <div
-    class="pb-4.5 flex gap-2 rounded-sm border p-3"
-    :class="selected ? 'border-primary-50' : 'border-primary-20'"
-  >
-    <div v-if="isEditing" class="grow">
-      <div class="flex flex-wrap items-center gap-3">
-        <cy-title-input
+  <div class="py-2">
+    <div class="flex items-center gap-2">
+      <SimulatorChoice
+        class="grow"
+        :selected="selected"
+        :disabled="!selected && build.tables.length >= CHARACTER_COMPARISON_BUILD_TABLE_LIMIT"
+        @click="build.toggleTable(table)"
+      >
+        {{ table.name || t('character-simulator.character-comparison.new-table') }}
+      </SimulatorChoice>
+      <button type="button" class="sim-action shrink-0 text-sm" @click="isEditing = true">
+        <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
+      </button>
+    </div>
+    <p class="pr-2 pb-1 pl-9 text-sm leading-relaxed text-(--sim-muted)">
+      {{
+        selectedStats.map(stat => stat.name).join(t('global.split-string')) ||
+        t('character-simulator.character-comparison.no-selection')
+      }}
+    </p>
+    <SimulatorPanel
+      v-if="isEditing"
+      :title="t('character-simulator.character-comparison.edit-table')"
+      @close="close"
+    >
+      <p class="mb-3 text-sm text-(--sim-muted)">
+        {{ t('character-simulator.character-comparison.shared-tables-tips') }}
+      </p>
+      <label class="sim-search focus-within:border-primary-50!">
+        <span class="shrink-0 text-sm">{{
+          t('character-simulator.character-comparison.table-name')
+        }}</span>
+        <input
+          type="text"
+          maxlength="64"
           :value="table.name"
-          icon="lucide:file-pen-line"
-          @update:value="emit('update:name', $event)"
+          @input="emit('update:name', ($event.target as HTMLInputElement).value)"
         />
-        <cy-button-circle
-          icon="lucide:copy"
-          small
-          :disabled="characterStore.comparisonTables.length >= CHARACTER_COMPARISON_TABLE_LIMIT"
-          @click="characterStore.appendComparisonTable(table.clone())"
-        />
-        <cy-button-circle
-          icon="lucide:trash"
-          color="secondary"
-          small
-          @click="characterStore.removeComparisonTable(table)"
-        />
-      </div>
-      <div class="mt-2 flex flex-col items-start px-1">
-        <div class="border-primary-20 rounded-full border">
-          <CommonSearchableItemsPopover
-            v-model:search-text="searchText"
-            :items="statOptions"
-            :selected-item-ids="table.characterStatIds"
-            class="pl-4.5 py-1.5 pr-4"
-            @select-item="table.toggleCharacterStatIds($event.id)"
+      </label>
+      <div class="my-3">
+        <div v-if="selectedStats.length" class="flex flex-wrap gap-x-1">
+          <button
+            v-for="stat in selectedStats"
+            :key="stat.id"
+            type="button"
+            class="sim-action text-sm"
+            @click="table.toggleCharacterStatIds(stat.id)"
           >
-            <span class="text-primary-60 text-sm">
-              {{ t('character-simulator.character-comparison.select-stats') }}
-            </span>
-            <template #item="{ item }">{{ item.name }}</template>
-          </CommonSearchableItemsPopover>
+            {{ stat.name }}<cy-icon icon="lucide:x" small />
+          </button>
         </div>
+        <p v-else class="text-sm text-(--sim-muted)">
+          {{ t('character-simulator.character-comparison.no-selection') }}
+        </p>
       </div>
-      <div class="mt-4 flex flex-wrap gap-2 px-2">
-        <button
-          v-for="stat in selectedStats"
+      <div class="sticky -top-4 z-10 bg-(--sim-paper) pb-2">
+        <h3 class="sim-title mb-2">
+          {{ t('character-simulator.character-comparison.select-stats') }}<span class="sim-rule" />
+        </h3>
+        <SimulatorSearch
+          v-model="searchText"
+          :placeholder="t('character-simulator.workbench.search-stats')"
+        />
+      </div>
+      <div v-if="statOptions.length" class="divide-y divide-(--sim-line)">
+        <SimulatorChoice
+          v-for="stat in statOptions"
           :key="stat.id"
-          type="button"
-          class="border-primary-20 text-primary-60 hover:border-primary-40 gap-icon flex cursor-pointer items-center rounded-sm border px-2 py-1 text-sm duration-150"
+          class="w-full"
+          :selected="table.characterStatIds.includes(stat.id)"
           @click="table.toggleCharacterStatIds(stat.id)"
         >
           {{ stat.name }}
-          <cy-icon icon="lucide:x" small />
-        </button>
+        </SimulatorChoice>
       </div>
-    </div>
-    <div v-else class="grow">
-      <div>
-        <cy-button-toggle
-          :selected="selected"
-          :disabled="!selected && build.tables.length >= CHARACTER_COMPARISON_BUILD_TABLE_LIMIT"
-          @click="build.toggleTable(table)"
-        >
-          {{ table.name }}
-        </cy-button-toggle>
-      </div>
-      <div class="mt-1 flex flex-wrap gap-2 px-2">
-        <span
-          v-for="stat in selectedStats"
-          :key="stat.id"
-          class="border-primary-20 text-primary-60 rounded-sm border px-2 py-1 text-sm"
-        >
-          {{ stat.name }}
-        </span>
-      </div>
-    </div>
-    <div class="shrink-0">
-      <CommonEditModeButton v-model:is-editing="isEditing" vertical />
-    </div>
+      <p v-else class="py-3 text-sm text-(--sim-muted)">
+        {{ t('character-simulator.character-comparison.no-match') }}
+      </p>
+      <template #actions>
+        <div v-if="confirmingDelete" class="min-w-0 grow">
+          <p class="mb-2 text-sm text-(--sim-loss)">
+            {{ t('character-simulator.character-comparison.delete-table', { name: table.name }) }}
+          </p>
+          <div class="flex justify-end gap-2">
+            <button type="button" class="sim-action" @click="confirmingDelete = false">
+              {{ t('global.cancel') }}
+            </button>
+            <button
+              type="button"
+              class="sim-action text-(--sim-loss)!"
+              @click="characterStore.removeComparisonTable(table)"
+            >
+              <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
+            </button>
+          </div>
+        </div>
+        <template v-else>
+          <button
+            type="button"
+            class="sim-action mr-auto text-(--sim-loss)!"
+            @click="confirmingDelete = true"
+          >
+            <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
+          </button>
+          <button
+            type="button"
+            class="sim-action"
+            :disabled="characterStore.comparisonTables.length >= CHARACTER_COMPARISON_TABLE_LIMIT"
+            @click="copyTable"
+          >
+            <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+          </button>
+          <button type="button" class="sim-action" @click="close">{{ t('global.close') }}</button>
+        </template>
+      </template>
+    </SimulatorPanel>
   </div>
 </template>
