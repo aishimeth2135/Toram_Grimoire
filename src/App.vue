@@ -82,7 +82,7 @@ const { device } = useDevice()
 const { currentRoute } = useRouter()
 const showSideMenu = computed(() => {
   const { name } = currentRoute.value
-  return !!name && name !== AppRouteNames.Home
+  return !!name && name !== AppRouteNames.Home && name !== AppRouteNames.About
 })
 const mobileMenuVisible = ref(false)
 const topControlsVisible = ref(true)

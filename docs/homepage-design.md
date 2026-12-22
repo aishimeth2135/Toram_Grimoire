@@ -2,17 +2,17 @@
 
 首頁是網站的封面，也是回訪玩家選工具的地方。玩家應能直接認出目的地並點進去。左側書房負責品牌辨識，右側迴廊讓入口文字保持清楚。三張紙箋只表達分類，沿用相同的紙面、字級和操作方式。插畫可以比工具頁豐富，裝飾集中在場景與卡片邊緣。
 
-本文記錄[首頁](../src/views/Home/Home/index.vue)現況。跨頁的色彩、字體、點按與間距原則見 [UI/UX 設計準則](./ui-ux-guidelines.md)。
+本文記錄[首頁](../src/views/Home/Home/index.vue)和[關於本站](../src/views/Home/About/index.vue)共用的庭院場景與紙箋。跨頁的色彩、字體、點按與間距原則見 [UI/UX 設計準則](./ui-ux-guidelines.md)。
 
 ## 維護入口
 
-| 想調整的內容     | 先看哪裡                                                                                                   | 需一起核對                                                                                                     |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 入口和順序       | [ROUTE_LINK_GROUPS](../src/shared/consts/route.ts)                                                         | 分類是共用資料，改動後也要看側欄。只改首頁外觀可留在[紙箋元件](../src/views/Home/Home/home-main-section.vue)。 |
-| 入口名稱與圖示   | [PAGE_TITLE_KEYS](../src/router/pageTitles.ts)、[繁中 app.yaml](../src/locales/zh-TW/app.yaml)             | 入口名取自頁面標題。圖示先查首頁的 `homeIcons`，沒有覆寫才用 `link.icon`。                                     |
-| 標題與場景       | [home-title.vue](../src/views/Home/Home/home-title.vue)、[index.vue](../src/views/Home/Home/index.vue)     | 標題和底圖共用寬版條件與水平位移。改動其中一處時檢查另一處。                                                   |
-| 紙面、配色與互動 | [paper.css](../src/assets/css/component/paper.css)、[首頁樣式](../src/views/Home/Home/index.vue)           | 首頁使用 `.paper-theme`，首頁專屬差異限定在 `.home-*`，避免影響其他工具頁。                                    |
-| 底圖與接縫       | [images](../src/views/Home/Home/images/)、[柱子遮罩](../src/views/Home/Home/images/arcade-column-mask.svg) | 日夜版須共用座標。改畫柱頭、柱腳或欄杆時，連同遮罩一起校準。                                                   |
+| 想調整的內容     | 先看哪裡                                                                                                                                                   | 需一起核對                                                                                                     |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 入口和順序       | [ROUTE_LINK_GROUPS](../src/shared/consts/route.ts)                                                                                                         | 分類是共用資料，改動後也要看側欄。只改入口排列可留在[首頁目錄](../src/views/Home/Home/home-main-section.vue)。 |
+| 入口名稱與圖示   | [PAGE_TITLE_KEYS](../src/router/pageTitles.ts)、[繁中 app.yaml](../src/locales/zh-TW/app.yaml)                                                             | 入口名取自頁面標題。圖示先查首頁的 `homeIcons`，沒有覆寫才用 `link.icon`。                                     |
+| 標題與場景       | [home-title.vue](../src/views/Home/Home/home-title.vue)、[庭院版面](../src/views/Home/courtyard-layout.vue)                                                | 標題和底圖共用寬版條件與水平位移。改動其中一處時檢查另一處。                                                   |
+| 紙面、配色與章節 | [paper.css](../src/assets/css/component/paper.css)、[星葉紙箋](../src/views/Home/courtyard-paper.vue)、[章節標題](../src/views/Home/courtyard-heading.vue) | 兩頁共用金框、角花、星芒和標題線。入口尺寸留在首頁，長文排版留在關於本站。                                     |
+| 底圖與接縫       | [images](../src/views/Home/Home/images/)、[柱子遮罩](../src/views/Home/Home/images/arcade-column-mask.svg)                                                 | 日夜版須共用座標。改畫柱頭、柱腳或欄杆時，連同遮罩一起校準。                                                   |
 
 ## 入口與互動
 
@@ -71,6 +71,14 @@
 
 首頁容器高度低於 560px 時，紙箋上下內距改為 6px 和 8px，圖文垂直間距縮至 3px，行高由 1.4 調為 1.3。入口保留最小高度，讓較長的翻譯仍可換行。
 
+## 關於本站
+
+[關於本站](../src/views/Home/About/index.vue)（`/about`）使用一張星葉紙箋，最大寬度 54rem。作者、團隊、合作、贊助與雜談沿用首頁的星芒標題線。章節之間以留白分隔，整張紙箋一起捲動。
+
+- [庭院版面](../src/views/Home/courtyard-layout.vue)啟用 `fixed-background` 時，只有覆蓋整個視窗的 `.home-content` 捲動。寬版保留左側書房，直式從桌緣下方起排，捲動時紙箋會蓋過固定的插畫與品牌標題。首頁直式仍由外層連同封面一起捲動。
+- [全站導覽](../src/App.vue)在這兩頁收起側欄與浮動選單。長卡片頂端有回首頁和設定入口，底部另有回首頁連結。設定沿用首頁的儲存可用性判斷。
+- 紙箋內容寬度達 440px 時，作者和團隊的欄名與內容並排。達 540px 時，贊助名單分兩欄。[合作社群](../src/views/Home/About/about-partnership.vue)無法載入 Discord 資訊時仍保留社群名稱與邀請連結。
+
 ## 底圖與拼接
 
 所有座標都以[原圖](../src/views/Home/Home/images/)的像素計算。場景保留布偶、淡粉與淡藍魔法書、庭院拱廊、零星花瓣與柱邊雙花。白天用藍天與粉色長毯，夜間用月亮、燈光與靛紫長毯。桌面和直式各自構圖。
@@ -102,6 +110,7 @@
 
 ## 回歸檢查
 
+- [ ] 從首頁前往[關於本站](http://localhost:9039/about)，在日夜模式各捲至末尾。確認背景與品牌位置不變，五章、長名稱、社群與免責聲明不用橫捲即可讀取，頁首和頁尾都能返回首頁。
 - [ ] 以 [本機首頁](http://localhost:9039/) 切換日夜。檢查 13 個目的地、入口整格點按、滑過與焦點、關於本站、設定及返回路徑。更動入口後同步更新本文清單。
 - [ ] 日夜模式分別重新進入首頁，以 320 × 480、320 × 568、375 × 667、390 × 844、430 × 932 檢查直式首屏。未捲動時，前兩張紙箋的外框和九個入口均須完整可見。再向下捲動，確認能操作其他工具和頁尾。
 - [ ] 檢查 1366 × 768 寬版，以及外層 560px、寬高比 1.15 及紙箋 433px、551px 兩側。使用長翻譯確認換行、箭頭及欄線，捲到底能點到末列。

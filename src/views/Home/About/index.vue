@@ -1,343 +1,232 @@
-<template>
-  <AppLayoutMain>
-    <section class="space-y-4 px-3">
-      <div
-        v-for="column in columns"
-        :key="column.id"
-        class="cy--about-column hover:border-primary-30 flex overflow-x-auto rounded-md border-2 border-transparent bg-white p-4 duration-200"
-      >
-        <div class="mr-3 mb-4 shrink-0 rounded-full">
-          <div class="text-primary-70 px-4">
-            {{ t(column.titleKey) }}
-          </div>
-          <div class="bg-primary-30 mt-0.5 h-1 rounded-full" />
-        </div>
-        <div class="pt-2 pr-2 pl-4">
-          <template v-if="column.id === 'partnership'">
-            <div class="relative w-96 rounded-b-lg shadow-lg">
-              <div
-                class="h-28 bg-cover bg-center bg-no-repeat"
-                :style="{
-                  backgroundImage: discordGroupData.splashUrl
-                    ? `url('${discordGroupData.splashUrl}')`
-                    : '',
-                }"
-              />
-              <cy-icon icon="mdi:discord" class="absolute top-2 right-2" width="2rem" />
-              <div class="bg-primary-20 flex w-full items-center rounded-b-lg px-4 py-2.5">
-                <div class="overflow-hidden rounded-sm">
-                  <img :src="discordGroupData.iconUrl" alt="#" width="50" height="50" />
-                </div>
-                <div class="pl-4">
-                  <div class="text-primary-90 text-xl">Toram's Pelulu</div>
-                  <div class="text-fuchsia-80 flex items-center text-sm">
-                    <cy-icon class="mr-1 text-fuchsia-50" icon="lucide:user-round" small />
-                    {{ discordGroupData.memberNumbers }}
-                  </div>
-                </div>
-                <a href="https://discord.com/invite/FKG6RVT975" target="_blank" class="ml-auto">
-                  <cy-button-action>
-                    {{ t('app.about.partnership.join') }}
-                  </cy-button-action>
-                </a>
-              </div>
-            </div>
-          </template>
-          <template v-else>
-            <div class="text-gray-60 mb-6 text-sm">
-              <div>{{ t(column.subtitleKey) }}</div>
-            </div>
-            <div class="space-y-2 pb-2">
-              <div v-for="(item, index) in column.list" :key="item.titleKey ?? index">
-                <div v-if="item.titleKey" class="text-primary-50 text-sm">
-                  {{ t(item.titleKey) }}
-                </div>
-                <div class="py-2 pl-4">
-                  <template
-                    v-for="value in item.list"
-                    :key="typeof value === 'object' ? `${value.main}|${value.sub}` : value"
-                  >
-                    <template v-if="typeof value === 'string' && value.startsWith('@')">
-                      <div v-if="value === '@line'" class="my-2.5" />
-                    </template>
-                    <span
-                      v-else
-                      class="relative inline-flex pr-3 pl-4"
-                      :class="
-                        typeof value === 'string' && value.endsWith('@hide')
-                          ? 'opacity-0 hover:opacity-100 hover:delay-500 hover:duration-150'
-                          : ''
-                      "
-                    >
-                      <div class="bg-primary-30 absolute top-1 left-0 size-2 rounded-full" />
-                      <span v-if="typeof value === 'string'">
-                        {{ value.endsWith('@hide') ? value.slice(0, -5) : value }}
-                      </span>
-                      <span v-else class="inline-flex flex-wrap items-center">
-                        <span>{{ value.main }}</span>
-                        <span class="text-blue-40 ml-2 text-sm">
-                          {{ value.sub }}
-                        </span>
-                      </span>
-                    </span>
-                  </template>
-                </div>
-              </div>
-            </div>
-          </template>
-          <div v-if="column.id === 'author'" class="mt-3 flex flex-col space-y-2 px-3">
-            <div>
-              <a
-                href="https://github.com/aishimeth2135/Toram_Grimoire"
-                target="_blank"
-                class="text-cyan-60 inline-flex items-center opacity-75 duration-150 hover:opacity-100"
-              >
-                <cy-icon icon="mdi:github" width="2rem" class="text-cyan-60 mr-2.5" />
-                {{ t('app.about.author.github-message') }}
-                <span
-                  class="border-cyan-60/50 gap-icon-tight ml-3 inline-flex items-center rounded-full border-2 py-0.5 pr-4 pl-2"
-                >
-                  <cy-icon icon="lucide:star" width="1.375rem" class="text-cyan-60" />
-                  Star
-                </span>
-              </a>
-            </div>
-            <div class="flex flex-wrap items-center gap-4 px-1.5">
-              <div class="gap-icon text-primary-30 flex items-center text-sm">
-                <cy-icon icon="lucide:coffee" />
-                小額贊助平台
-              </div>
-              <a
-                href="https://buymeacoffee.com/cyteria"
-                target="_blank"
-                class="bg-primary-50 hover:bg-primary-70 rounded-full py-2 pr-3.5 pl-3 text-sm text-white duration-300"
-              >
-                ☕ Buy Me A Coffee
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="px-5 pt-5 pb-12">
-      <i18n-t keypath="app.about.disclaimer" tag="div" class="content" scope="global">
-        <template #link>
-          <a class="text-primary-50 underline" href="https://asobimo.com/" target="_blank">
-            アソビモ株式会社（ASOBIMO,Inc.）
-          </a>
-        </template>
-      </i18n-t>
-    </section>
-  </AppLayoutMain>
-</template>
-
 <script lang="ts" setup>
-import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
+import { useMainStore } from '@/stores/app/main'
+
+import { LocalStorageService } from '@/shared/services/Storage'
+
+import { AppRouteNames } from '@/router/enums'
+
+import CourtyardHeading from '../courtyard-heading.vue'
+import CourtyardLayout from '../courtyard-layout.vue'
+import CourtyardPaper from '../courtyard-paper.vue'
+import AboutPartnership from './about-partnership.vue'
 
 defineOptions({
   name: 'AppAbout',
 })
 
 const { t } = useI18n()
+const mainStore = useMainStore()
+const storageAvailable = LocalStorageService.isAvailable()
 
-type ColumnId = 'author' | 'team' | 'partnership' | 'sponsor' | 'words'
+const chapters = ['author', 'team', 'partnership', 'sponsor', 'words'] as const
 
-type AboutColumn = {
-  [Id in ColumnId]: {
-    id: Id
-    titleKey: `app.about.${Id}.title`
-    subtitleKey: Id extends 'partnership' ? null : `app.about.${Id}.sub-title`
-    list: {
-      titleKey: Id extends 'words' ? null : `app.about.${Id}.${string}`
-      list: (string | { main: string; sub: string })[]
-    }[]
-  }
-}[ColumnId]
+const details = {
+  author: [
+    { label: 'toram-id', icon: 'lucide:user-round', values: ['Cyteria'] },
+    { label: 'grimoire-email', icon: 'lucide:mail', values: ['Cyteria.Grimoire@gmail.com'] },
+  ],
+  team: [
+    { label: 'main', icon: 'lucide:users-round', values: ['緋月音', '輕沂@hide'] },
+    { label: 'skill-data', icon: 'lucide:book-open', values: ["(Discord) Phantom's Library"] },
+    { label: 'equipment-data', icon: 'lucide:sword', values: ['真白', '萌月'] },
+  ],
+}
 
-const columns: AboutColumn[] = [
+const authorLinks = [
   {
-    id: 'author',
-    titleKey: 'app.about.author.title',
-    subtitleKey: 'app.about.author.sub-title',
-    list: [
-      {
-        titleKey: 'app.about.author.toram-id',
-        list: ['Cyteria'],
-      },
-      {
-        titleKey: 'app.about.author.grimoire-email',
-        list: ['Cyteria.Grimoire@gmail.com'],
-      },
-    ],
+    url: 'https://github.com/aishimeth2135/Toram_Grimoire',
+    icon: 'mdi:github',
+    caption: 'app.about.author.github-message',
+    name: 'Star',
+    star: true,
   },
   {
-    id: 'team',
-    titleKey: 'app.about.team.title',
-    subtitleKey: 'app.about.team.sub-title',
-    list: [
-      {
-        titleKey: 'app.about.team.main',
-        list: ['緋月音', '輕沂@hide'],
-      },
-      {
-        titleKey: 'app.about.team.skill-data',
-        list: ["(Discord) Phantom's Library"],
-      },
-      {
-        titleKey: 'app.about.team.equipment-data',
-        list: ['真白', '萌月'],
-      },
-    ],
-  },
-  {
-    id: 'partnership',
-    titleKey: 'app.about.partnership.title',
-    subtitleKey: null,
-    list: [],
-  },
-  {
-    id: 'sponsor',
-    titleKey: 'app.about.sponsor.title',
-    subtitleKey: 'app.about.sponsor.sub-title',
-    list: [
-      {
-        titleKey: 'app.about.sponsor.group',
-        list: [
-          {
-            main: '藤邸',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '曼珠沙華',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '被世人遺忘的角落',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '奇鴉譜月',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '地下酒吧',
-            sub: t('app.about.sponsor.spina'),
-          },
-        ],
-      },
-      {
-        titleKey: 'app.about.sponsor.personal',
-        list: [
-          {
-            main: '繆絢ゞ',
-            sub: t('app.about.sponsor.spina'),
-          },
-          {
-            main: '憂子迷',
-            sub: t('app.about.sponsor.spina'),
-          },
-          {
-            main: 'Miriam魚蔥',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '溫柔善良大方得體的匿名者',
-            sub: '單手劍穿孔0~2',
-          },
-          '@line',
-          {
-            main: '律',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '曄痕/櫻雨痕',
-            sub: t('app.about.sponsor.spina'),
-          },
-          {
-            main: '夜神散華 禮彌/（曄之妹）',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '✩cuxin',
-            sub: t('app.about.sponsor.spina'),
-          },
-          {
-            main: '紺野木綿季、優紀',
-            sub: t('app.about.sponsor.spina'),
-          },
-          '@line',
-          {
-            main: '梦月姬D、moon',
-            sub: t('app.about.sponsor.spina'),
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'words',
-    titleKey: 'app.about.words.title',
-    subtitleKey: 'app.about.words.sub-title',
-    list: [
-      {
-        titleKey: null,
-        list: [t('app.about.words.contents.0')],
-      },
-      {
-        titleKey: null,
-        list: [t('app.about.words.contents.1')],
-      },
-      {
-        titleKey: null,
-        list: [t('app.about.words.contents.2')],
-      },
-    ],
+    url: 'https://buymeacoffee.com/cyteria',
+    icon: 'lucide:coffee',
+    caption: 'app.about.author.coffee',
+    name: 'Buy Me a Coffee',
   },
 ]
 
-const discordGroupData = ref({
-  name: "Toram's Pelulu",
-  memberNumbers: '',
-  iconUrl: '#',
-  splashUrl: '#',
-  loaded: false,
-})
-
-const fetchDiscordData = async () => {
-  try {
-    const res = await fetch('https://discord.com/api/v9/invites/FKG6RVT975?with_counts=true')
-    const data = await res.json()
-    const guild = data.guild
-    discordGroupData.value = {
-      name: guild.name,
-      memberNumbers: data.approximate_member_count + '',
-      iconUrl: `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.webp?size=64`,
-      splashUrl: guild.splash
-        ? `https://cdn.discordapp.com/splashes/${guild.id}/${guild.splash}.jpg?size=512`
-        : '',
-      loaded: true,
-    }
-  } catch (_error) {
-    //
-  }
+interface SponsorGroup {
+  id: 'group' | 'personal'
+  members: { name: string; gift?: string }[]
 }
-fetchDiscordData()
+
+const sponsors: SponsorGroup[] = [
+  {
+    id: 'group',
+    members: [
+      { name: '藤邸' },
+      { name: '曼珠沙華' },
+      { name: '被世人遺忘的角落' },
+      { name: '奇鴉譜月' },
+      { name: '地下酒吧' },
+    ],
+  },
+  {
+    id: 'personal',
+    members: [
+      { name: '繆絢ゞ' },
+      { name: '憂子迷' },
+      { name: 'Miriam魚蔥' },
+      { name: '溫柔善良大方得體的匿名者', gift: '單手劍穿孔0~2' },
+      { name: '律' },
+      { name: '曄痕/櫻雨痕' },
+      { name: '夜神散華 禮彌/（曄之妹）' },
+      { name: '✩cuxin' },
+      { name: '紺野木綿季、優紀' },
+      { name: '梦月姬D、moon' },
+    ],
+  },
+]
 </script>
 
-<style>
-.cy--about-column {
-  @media screen and (max-width: 50rem) {
-    flex-wrap: wrap;
-  }
-}
-</style>
+<template>
+  <CourtyardLayout fixed-background>
+    <CourtyardPaper class="w-full max-w-216 justify-self-center text-base">
+      <div class="px-[clamp(20px,6cqw,60px)] pt-6 pb-4">
+        <header class="grid grid-cols-[1fr_auto_1fr] items-center text-sm">
+          <router-link
+            class="sim-action min-w-11 justify-self-start"
+            :to="{ name: AppRouteNames.Home }"
+            :title="t('app.page-title.home')"
+          >
+            <cy-icon icon="lucide:arrow-left" width="20px" class="text-(--home-icon)" />
+            <span class="hidden @min-[380px]:inline">{{ t('app.page-title.home') }}</span>
+          </router-link>
+          <h2
+            class="text-[clamp(1.3rem,5cqw,1.75rem)] font-normal tracking-[0.12em] text-(--home-heading)"
+          >
+            {{ t('app.home.about') }}
+          </h2>
+          <button
+            v-if="storageAvailable"
+            type="button"
+            class="sim-action min-w-11 justify-self-end"
+            :title="t('app.settings.title')"
+            @click="mainStore.toggleSetting(true)"
+          >
+            <cy-icon icon="lucide:settings" width="19px" class="text-(--home-icon)" />
+            <span class="hidden @min-[380px]:inline">{{ t('app.settings.title') }}</span>
+          </button>
+        </header>
+        <section v-for="chapter in chapters" :key="chapter" class="mt-7 first-of-type:mt-4">
+          <CourtyardHeading
+            tag="h3"
+            :title="t(`app.about.${chapter}.title`)"
+            class="mb-2 text-lg text-(--home-heading)"
+          />
+          <p
+            v-if="chapter !== 'partnership'"
+            class="mb-4 text-center text-sm leading-relaxed text-(--sim-muted)"
+          >
+            {{ t(`app.about.${chapter}.sub-title`) }}
+          </p>
+          <template v-if="chapter === 'author' || chapter === 'team'">
+            <dl class="grid items-center gap-x-5 gap-y-3 @min-[440px]:grid-cols-[9rem_1fr]">
+              <div
+                v-for="row in details[chapter]"
+                :key="row.label"
+                class="grid gap-1 @min-[440px]:contents"
+              >
+                <dt class="flex items-center gap-2 text-sm text-(--sim-muted)">
+                  <cy-icon :icon="row.icon" width="18px" class="text-(--home-icon)" />
+                  {{ t(`app.about.${chapter}.${row.label}`) }}
+                </dt>
+                <dd class="flex min-w-0 flex-wrap gap-x-5 pl-[26px] @min-[440px]:pl-0">
+                  <span
+                    v-for="value in row.values"
+                    :key="value"
+                    :class="{
+                      'opacity-0 hover:opacity-100 hover:delay-500 hover:duration-150':
+                        value.endsWith('@hide'),
+                    }"
+                  >
+                    {{ value.replace(/@hide$/, '') }}
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <div
+              v-if="chapter === 'author'"
+              class="mt-4 grid divide-y divide-(--sim-line) overflow-hidden rounded-xl bg-(--sim-haze)"
+            >
+              <a
+                v-for="link in authorLinks"
+                :key="link.url"
+                :href="link.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm hover:bg-(--sim-adjust) @min-[440px]:px-4"
+              >
+                <span class="flex items-center gap-2 text-balance text-(--sim-muted)">
+                  <cy-icon :icon="link.icon" width="20px" class="shrink-0 text-(--home-icon)" />
+                  {{ t(link.caption) }}
+                </span>
+                <span
+                  class="ml-auto flex min-h-8 items-center gap-1.5 text-(--home-heading) group-hover:underline"
+                >
+                  <cy-icon
+                    v-if="link.star"
+                    icon="lucide:star"
+                    width="17px"
+                    class="text-(--sim-gold)"
+                  />
+                  {{ link.name }}
+                  <cy-icon icon="lucide:arrow-up-right" width="16px" class="text-(--home-icon)" />
+                </span>
+              </a>
+            </div>
+          </template>
+          <AboutPartnership v-else-if="chapter === 'partnership'" />
+          <template v-else-if="chapter === 'sponsor'">
+            <div v-for="group in sponsors" :key="group.id" class="mt-4">
+              <h4 class="mb-2 text-sm font-normal text-(--home-heading)">
+                {{ t(`app.about.sponsor.${group.id}`) }}
+              </h4>
+              <ul class="grid gap-x-7 gap-y-2 @min-[540px]:grid-cols-2">
+                <li
+                  v-for="member in group.members"
+                  :key="member.name"
+                  class="flex items-baseline gap-2"
+                >
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rotate-45 bg-(--sim-rule)" />
+                  <span class="text-balance">{{ member.name }}</span>
+                  <span class="ml-auto shrink-0 text-sm text-(--sim-muted)">{{
+                    member.gift ?? t('app.about.sponsor.spina')
+                  }}</span>
+                </li>
+              </ul>
+            </div>
+          </template>
+          <div v-else class="space-y-3 leading-relaxed">
+            <p v-for="index in 3" :key="index">{{ t(`app.about.words.contents.${index - 1}`) }}</p>
+          </div>
+        </section>
+        <footer
+          class="mt-7 border-t border-(--sim-line) pt-5 text-center text-sm leading-relaxed text-(--sim-muted)"
+        >
+          <i18n-t keypath="app.about.disclaimer" tag="p" scope="global">
+            <template #link>
+              <a
+                class="text-(--home-heading) underline underline-offset-4"
+                href="https://asobimo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                アソビモ株式会社（ASOBIMO,Inc.）
+              </a>
+            </template>
+          </i18n-t>
+          <router-link class="sim-action mt-3" :to="{ name: AppRouteNames.Home }">
+            <cy-icon icon="lucide:house" width="18px" />
+            {{ t('app.page-title.home') }}
+          </router-link>
+        </footer>
+      </div>
+    </CourtyardPaper>
+  </CourtyardLayout>
+</template>
