@@ -1,5 +1,3 @@
-@import '@/assets/css/component/paper.css';
-
 .sim-background {
   background:
     linear-gradient(
@@ -251,9 +249,7 @@
   }
 }
 
-.sim-theme .sim-action > svg,
 .sim-theme .sim-nav button > svg,
-.sim-theme .sim-search > svg,
 .sim-theme .sim-avatar > svg {
   color: inherit;
 }
@@ -261,16 +257,6 @@
 .sim-theme input::placeholder {
   opacity: 0.85;
   color: var(--sim-muted);
-}
-
-.sim-book .sim-paper .cy-card-row:not(.row-selected, :hover) {
-  background: transparent;
-}
-
-.sim-book .sim-paper [data-index] .cy-card-row:not(:hover) {
-  border-color: transparent;
-  border-bottom-color: var(--sim-line);
-  border-radius: 0;
 }
 
 .sim-equipment {
@@ -310,12 +296,4 @@
 
 .sim-book .sim-nav button.active > svg {
   color: var(--app-primary-70);
-}
-
-.sim-theme .sim-primary:hover {
-  background: #a91956;
-}
-
-body:has(#app-float-pages .sim-theme) #app-root {
-  overflow-y: hidden;
 }

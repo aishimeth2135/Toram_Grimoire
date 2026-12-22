@@ -3,8 +3,8 @@ import { useI18n } from 'vue-i18n'
 
 import { type RegistletItemBase, registletCategoryKeys } from '@/lib/Registlet/RegistletItem'
 
-import RegistletCaption from '@/components/common/registlet-caption.vue'
-import QueryRow from '@/views/Items/common/query-row.vue'
+import RegistletCaption from '@/components/views/registlet/registlet-caption.vue'
+import QueryRow from '@/components/query/query-row.vue'
 
 import { useRegistletQueryState } from './setup'
 
@@ -32,10 +32,7 @@ const { registletQueryState: state } = useRegistletQueryState()
       </span>
       <template v-else>{{ t('registlet-query.detail.obtain-levels-all') }}</template>
     </template>
-    <RegistletCaption
-      :registlet-item="item"
-      rows-class="space-y-1 [&_.text-primary-40]:text-(--sim-muted) [&_.text-primary-50]:text-primary-80"
-    />
+    <RegistletCaption :registlet-item="item" rows-class="space-y-1" />
     <dl
       class="flex flex-wrap gap-x-6 gap-y-2 border-t border-(--sim-line) pt-2 text-sm text-(--sim-muted)"
     >

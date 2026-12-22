@@ -7,7 +7,7 @@ import { useToggleList } from '@/shared/composables/State'
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { StatRestriction } from '@/lib/Character/Stat'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
 
 interface Props {
@@ -68,13 +68,13 @@ const submit = () => {
   <div class="sim-theme wd-lg:grid-cols-[20rem_minmax(0,1fr)] grid w-full gap-3">
     <div class="sim-paper p-3">
       <template v-if="current">
-        <SimulatorChoice
+        <PaperChoice
           v-for="stat in currentPartStats.validStats"
           :key="stat.statId"
           class="w-full"
           :selected="itemSelected(stat)"
           @click="toggleItem(stat)"
-          >{{ stat.show() }}</SimulatorChoice
+          >{{ stat.show() }}</PaperChoice
         >
         <div
           v-for="stat in currentPartStats.invalidStats"

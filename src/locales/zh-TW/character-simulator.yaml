@@ -333,6 +333,13 @@ consumable-build:
   selection-tips: 每類只能啟用一項，再點一次可取消。
   default-tips: 這份配置還沒有消耗品。
 combo:
+  title: 連擊
+  add-combo: 新增連擊
+  add-skill: 新增技能
+  choose-skill: 選擇技能
+  unavailable: 技能無法使用
+  rate: 倍率
+  damage-ratio: 傷害占比
   tags:
     consecutive: 連擊
     smite: 增幅

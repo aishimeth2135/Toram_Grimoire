@@ -8,7 +8,7 @@ import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEqu
 
 import CharacterEquipmentAppend from '../character-equipment-append/character-equipment-append.vue'
 
-import SimulatorMenu from '../common/simulator-menu.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
 
 import { useCharacterSimulatorState } from '../setup'
 import { useEquipmentsDisplayedItems } from './setup'
@@ -44,7 +44,7 @@ const { displayedItems } = useEquipmentsDisplayedItems()
         t('character-simulator.browse-equipments.append-equipments')
       }}
     </button>
-    <SimulatorMenu :title="t('character-simulator.custom-equipment.button-title')">
+    <PaperMenu :title="t('character-simulator.custom-equipment.button-title')">
       <template #trigger="{ shown }">
         <button class="sim-action" :class="{ active: shown }">
           <cy-icon icon="lucide:pencil" />{{ t('character-simulator.browse-equipments.custom') }}
@@ -70,7 +70,7 @@ const { displayedItems } = useEquipmentsDisplayedItems()
           </button>
         </div>
       </template>
-    </SimulatorMenu>
+    </PaperMenu>
     <CharacterEquipmentAppend v-model:visible="equipmentAppendVisible" />
   </div>
 </template>

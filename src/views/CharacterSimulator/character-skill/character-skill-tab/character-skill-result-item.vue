@@ -1,6 +1,6 @@
 <template>
   <div class="py-0.5">
-    <SimulatorChoice
+    <PaperChoice
       v-if="!hideName"
       :selected="branchItemState.enabled"
       :disabled="
@@ -9,7 +9,7 @@
       @click="branchItemState.enabled = !branchItemState.enabled"
     >
       {{ container.get('name') || t('skill-query.branch.effect.base-name') }}
-    </SimulatorChoice>
+    </PaperChoice>
     <div :class="{ 'ml-2 border-l border-(--sim-line) pl-3': !hideName }">
       <div class="py-0.5">
         <SkillBranchPropValue
@@ -46,7 +46,7 @@ import type { SkillResult } from '@/stores/views/character/setup'
 
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
-import SimulatorChoice from '../../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterSkillItemStats from './character-skill-item-stats.vue'
 import CharacterSkillResultSuffixItem from './character-skill-result-suffix-item.vue'
 

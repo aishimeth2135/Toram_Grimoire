@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 import Grimoire from '@/shared/Grimoire'
 
-import CategoryQuery from '../common/category-query.vue'
+import CategoryQuery from '@/components/views/items/category-query.vue'
 import ConsumableQueryResultItem from './consumable-query-result-item.vue'
 
 defineOptions({ name: 'ConsumableQuery' })

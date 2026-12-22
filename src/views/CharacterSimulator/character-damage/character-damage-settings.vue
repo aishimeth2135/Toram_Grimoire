@@ -6,7 +6,7 @@ import { useCharacterStore } from '@/stores/views/character'
 import { CalculationItemIds } from '@/lib/Damage/DamageCalculation'
 import { EnemyElements } from '@/lib/Enemy/Enemy'
 
-import SimulatorNumberField from '../common/simulator-number-field.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 
 const store = useCharacterStore()
 const { t } = useI18n()
@@ -45,13 +45,13 @@ const elements = [
       <h3 class="sim-title mb-1">
         {{ t('character-simulator.character-damage.options-base-title') }}<span class="sim-rule" />
       </h3>
-      <SimulatorNumberField
+      <PaperNumberField
         v-model:value="store.calculationOptions.proration"
         :range="[50, 250]"
         :title="t('damage-calculation.item-base-titles.proration')"
         unit="%"
       />
-      <SimulatorNumberField
+      <PaperNumberField
         v-model:value="store.calculationOptions.comboRate"
         :range="[10, 150]"
         :title="t('damage-calculation.item-base-titles.combo_multiplier')"
@@ -63,7 +63,7 @@ const elements = [
         {{ t('character-simulator.character-damage.target-options-title')
         }}<span class="sim-rule" />
       </h3>
-      <SimulatorNumberField
+      <PaperNumberField
         v-for="[key, label, unit] in targetFields"
         :key="key"
         v-model:value="store.targetProperties[key]"

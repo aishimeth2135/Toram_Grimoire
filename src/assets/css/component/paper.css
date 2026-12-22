@@ -1,4 +1,4 @@
-:is(.sim-theme, .paper-theme) {
+:root {
   --sim-paper: #fffefd;
   --sim-primary-solid: #cf286b;
   --sim-ink: #352b40;
@@ -14,13 +14,16 @@
   --sim-haze: #fbf6f5;
   --sim-alpha: 100%;
   --sim-title-text: var(--sim-muted);
+}
+
+:is(.sim-theme, .paper-theme) {
   color: var(--sim-ink);
   font-weight: 400;
   font-synthesis: none;
   overflow-wrap: anywhere;
 }
 
-.theme--night-mode :is(.sim-theme, .paper-theme) {
+html.theme--night-mode {
   --sim-paper: #282330;
   --sim-ink: #f7ecf7;
   --sim-muted: #cbbecd;
@@ -92,7 +95,7 @@
   color: var(--app-primary-80);
 }
 
-.sim-action:hover,
+.sim-action:hover:where(:not(:disabled)),
 .sim-action.active {
   background: var(--app-primary-10);
   color: var(--app-primary-80);
@@ -101,6 +104,11 @@
 .sim-action.sim-primary {
   background: var(--sim-primary-solid);
   padding-inline: 18px;
+  color: #fff;
+}
+
+.sim-action.sim-primary:enabled:hover {
+  background: #a91956;
   color: #fff;
 }
 
@@ -149,4 +157,17 @@
   min-width: 0;
   min-height: 42px;
   color: var(--sim-ink);
+}
+
+.sim-action > svg,
+.sim-search > svg {
+  color: inherit;
+}
+
+:is(.sim-theme, .paper-theme, .sim-search) input::placeholder {
+  color: var(--sim-muted);
+}
+
+body:has(#app-float-pages .paper-overlay) #app-root {
+  overflow-y: hidden;
 }

@@ -1,6 +1,7 @@
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 
+import '@/assets/css/component/paper.css'
 import '@/assets/css/main.css'
 
 import AppView from './App.vue'

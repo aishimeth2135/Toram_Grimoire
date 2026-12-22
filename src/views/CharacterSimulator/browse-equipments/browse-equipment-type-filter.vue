@@ -6,8 +6,8 @@ import { useToggleList } from '@/shared/composables/State'
 
 import { CharacterEquipment, type EquipmentTypes } from '@/lib/Character/CharacterEquipment'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorMenu from '../common/simulator-menu.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
 
 import { useEquipmentsDisplayedItems } from './setup'
 
@@ -31,7 +31,7 @@ const changed = computed(
 </script>
 
 <template>
-  <SimulatorMenu :title="t('character-simulator.equipment-basic-editor.equipment-type')">
+  <PaperMenu :title="t('character-simulator.equipment-basic-editor.equipment-type')">
     <template #trigger="{ shown }">
       <button
         class="sim-action relative w-11"
@@ -52,7 +52,7 @@ const changed = computed(
         :key="key"
         class="grid grid-cols-2 gap-1 border-b border-(--sim-line) py-1 last:border-0"
       >
-        <SimulatorChoice
+        <PaperChoice
           v-for="type in options"
           :key="type"
           :selected="itemSelected(type)"
@@ -60,16 +60,14 @@ const changed = computed(
         >
           <cy-icon :icon="CharacterEquipment.getImagePath(type)" />
           {{ CharacterEquipment.getTypeText(type) }}
-        </SimulatorChoice>
+        </PaperChoice>
       </div>
     </template>
     <template #actions>
-      <SimulatorChoice
-        :selected="allSelected"
-        @click="types = allSelected ? [] : allTypes.slice()"
-        >{{ t('global.select-all') }}</SimulatorChoice
-      >
+      <PaperChoice :selected="allSelected" @click="types = allSelected ? [] : allTypes.slice()">{{
+        t('global.select-all')
+      }}</PaperChoice>
       <button class="sim-action" @click="types = defaults.slice()">{{ t('global.reset') }}</button>
     </template>
-  </SimulatorMenu>
+  </PaperMenu>
 </template>

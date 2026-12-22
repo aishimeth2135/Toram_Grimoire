@@ -11,7 +11,7 @@ import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 import SkillEquipmentRequirements from '../skill-equipment-requirements.vue'
 
 import { useSkillTreeLevelOptions } from './setup'
-import SimulatorCounter from '@/views/CharacterSimulator/common/simulator-counter.vue'
+import PaperCounter from '@/components/ui/form/paper-counter.vue'
 
 interface Props {
   skillBuild: SkillBuild
@@ -55,7 +55,7 @@ const invalid = computed(
       </div>
       <SkillEquipmentRequirements v-if="invalid" :skill="skill" />
     </div>
-    <SimulatorCounter
+    <PaperCounter
       :value="level"
       :min="1"
       :max="10"

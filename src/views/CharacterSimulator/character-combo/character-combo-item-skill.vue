@@ -1,56 +1,60 @@
 <template>
-  <div class="flex w-28 flex-col items-center">
-    <div class="relative flex w-full justify-center">
-      <div
-        class="combo-skill-circle"
-        :class="{
-          'combo-skill-invalid': !comboSkillState.valid && currentSkill,
-          'has-skill': !!currentSkill,
-        }"
+  <div class="w-44 shrink-0 border-r border-(--sim-line) pr-2">
+    <div class="flex items-start">
+      <button
+        type="button"
+        class="hover:bg-primary-5 flex min-h-11 min-w-0 grow items-center gap-2 rounded-xl p-1 text-left"
         @click="selectComboSkill(comboSkillState.comboSkill)"
       >
         <cy-icon
-          v-if="currentSkill"
-          :icon="skillIconPath!"
-          width="2.5rem"
-          class="cursor-pointer"
+          v-if="skillIconPath"
+          :icon="skillIconPath"
+          width="2rem"
           :class="{ 'opacity-50': !comboSkillState.valid }"
         />
-      </div>
+        {{ currentSkill?.name ?? t('character-simulator.combo.choose-skill') }}
+      </button>
       <cy-button-icon
-        icon="lucide:trash"
-        class="absolute top-0 right-0"
+        icon="lucide:trash-2"
+        color="gray"
+        :title="t('global.remove')"
         @click="comboSkillState.comboSkill.remove()"
       />
     </div>
-    <div v-if="currentSkill && comboSkillState.valid" class="mt-2 flex flex-col items-center">
-      <div class="mb-2">
-        <cy-options
-          v-model:value="
-            /* eslint-disable-next-line vue/no-mutating-props */
-            comboSkillState.comboSkill.tag
-          "
-          :options="ComboSkillTagOptions"
-        >
-          <template #title="{ shown }">
-            <cy-button-circle
-              :selected="shown"
-              small
-              :icon="getTagIcon(comboSkillState.comboSkill.tag)"
-            />
-          </template>
-          <template #item="{ value }">
-            <div class="gap-icon text-primary-90 inline-flex items-center">
-              <cy-icon :icon="getTagIcon(value)" class="text-primary-30" />
-              {{ t(comboTagKeys[value ?? 'none']) }}
-            </div>
-          </template>
-        </cy-options>
-      </div>
-      <div class="text-red-60">{{ comboSkillState.rate }}%</div>
-      <div class="text-blue-60">{{ comboSkillState.mpCost }}</div>
-      <div v-if="damageRatio !== null" class="text-violet-60">{{ damageRatio }}%</div>
-    </div>
+    <template v-if="currentSkill && comboSkillState.valid">
+      <CyOptions
+        v-model:value="
+          /* eslint-disable-next-line vue/no-mutating-props */
+          comboSkillState.comboSkill.tag
+        "
+        :options="ComboSkillTagOptions"
+      >
+        <template #title="{ shown }">
+          <button type="button" class="sim-action w-full" :class="{ active: shown }">
+            <cy-icon :icon="getTagIcon(comboSkillState.comboSkill.tag)" />
+            {{ t(comboTagKeys[comboSkillState.comboSkill.tag ?? 'none']) }}
+            <cy-icon icon="lucide:chevron-down" class="ml-auto" />
+          </button>
+        </template>
+        <template #item="{ value }">
+          <cy-icon :icon="getTagIcon(value)" />
+          {{ t(comboTagKeys[value ?? 'none']) }}
+        </template>
+      </CyOptions>
+      <dl class="grid grid-cols-[1fr_auto] gap-x-2 gap-y-1 px-2 text-sm tabular-nums">
+        <dt class="text-(--sim-muted)">{{ t('character-simulator.combo.rate') }}</dt>
+        <dd class="text-right">{{ comboSkillState.rate }}%</dd>
+        <dt class="text-(--sim-muted)">MP</dt>
+        <dd class="text-right">{{ comboSkillState.mpCost }}</dd>
+        <template v-if="damageRatio !== null">
+          <dt class="text-(--sim-muted)">{{ t('character-simulator.combo.damage-ratio') }}</dt>
+          <dd class="text-right">{{ damageRatio }}%</dd>
+        </template>
+      </dl>
+    </template>
+    <p v-else-if="currentSkill" class="text-sm text-(--sim-loss)">
+      {{ t('character-simulator.combo.unavailable') }}
+    </p>
   </div>
 </template>
 
@@ -60,6 +64,8 @@ import { useI18n } from 'vue-i18n'
 
 import { CharacterComboTags, type ComboSkillState } from '@/lib/Character/CharacterCombo'
 import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
+
+import CyOptions from '@/components/ui/overlay/cy-options.vue'
 
 import { useCharacterSimulatorState } from '../setup'
 
@@ -113,33 +119,3 @@ const skillIconPath = computed(() =>
 
 const { selectComboSkill } = useCharacterSimulatorState()
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.combo-skill-circle {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition-duration: 200ms;
-  cursor: pointer;
-  border-width: 2px;
-  border-color: var(--color-primary-30);
-  border-radius: calc(infinity * 1px);
-  background-color: var(--color-white);
-  width: --spacing(12);
-  height: --spacing(12);
-
-  &:hover {
-    border-color: var(--color-primary-50);
-  }
-
-  &.has-skill:not(.combo-skill-invalid) {
-    background: linear-gradient(to bottom, #fff, #ffd1ea, #ff9ed3);
-  }
-
-  &.combo-skill-invalid {
-    background-color: var(--color-white);
-  }
-}
-</style>

@@ -82,7 +82,6 @@
                 v-for="equip in value"
                 :key="equip ?? '--none--'"
                 :value="equip"
-                class="sq-choice"
               >
                 <span class="flex items-center gap-1">
                   <cy-icon v-if="equip !== null" :icon="getEquipmentImagePath(equip)" />
@@ -100,7 +99,6 @@
               v-model:value="skillLevel"
               :range="[1, 10]"
               inline
-              class="skill-counter"
               input-width="3.5rem"
             />
           </div>
@@ -114,7 +112,6 @@
               :range="[1, CHARACTER_MAX_LEVEL]"
               :step="10"
               inline
-              class="skill-counter"
               input-width="3.5rem"
             />
           </div>
@@ -122,14 +119,12 @@
             {{ t('skill-query.formula-display-mode.title') }}
           </div>
           <cy-button-radio-group v-model:value="formulaDisplayMode">
-            <CyButtonRadioGroupItem class="sq-choice" :value="FormulaDisplayModes.Normal">{{
+            <CyButtonRadioGroupItem :value="FormulaDisplayModes.Normal">{{
               t('skill-query.formula-display-mode.normal')
             }}</CyButtonRadioGroupItem>
-            <CyButtonRadioGroupItem
-              class="sq-choice"
-              :value="FormulaDisplayModes.OriginalFormula"
-              >{{ t('skill-query.formula-display-mode.original-formula') }}</CyButtonRadioGroupItem
-            >
+            <CyButtonRadioGroupItem :value="FormulaDisplayModes.OriginalFormula">{{
+              t('skill-query.formula-display-mode.original-formula')
+            }}</CyButtonRadioGroupItem>
           </cy-button-radio-group>
         </template>
       </cy-popover>
@@ -147,7 +142,7 @@ import { SkillTree } from '@/lib/Skill/Skill'
 import { SkillComputingContainer, SkillItem } from '@/lib/Skill/SkillComputing'
 import { FormulaDisplayModes } from '@/lib/Skill/SkillComputing'
 
-import CyButtonRadioGroupItem from '@/components/cyteria/cy-button/cy-button-radio-group-item.vue'
+import CyButtonRadioGroupItem from '@/components/ui/button/cy-button-radio-group-item.vue'
 
 import SkillSwitchEffectButtons from '../skill-switch-effect-buttons.vue'
 

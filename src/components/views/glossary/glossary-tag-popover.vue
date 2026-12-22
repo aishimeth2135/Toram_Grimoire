@@ -8,14 +8,14 @@
     :custom="!!popoverClass"
     :popper-content-class="popoverClass"
   >
-    <span class="text-orange-60 cursor-pointer underline">
+    <span class="text-primary-80 cursor-pointer underline underline-offset-2">
       {{ displayName ?? name }}
     </span>
     <template #popper>
       <GlossaryTagContent :tag="currentTag" />
     </template>
   </cy-popover>
-  <span v-else class="text-orange-60">
+  <span v-else class="text-(--sim-muted)">
     {{ displayName ?? name }}
   </span>
 </template>

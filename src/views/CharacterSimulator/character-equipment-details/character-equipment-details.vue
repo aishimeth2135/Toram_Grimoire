@@ -9,7 +9,7 @@ import {
   EquipmentTypes,
 } from '@/lib/Character/CharacterEquipment'
 
-import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
+import EquipmentIcon from '@/components/views/equipment/equipment-icon.vue'
 import CharacterEquipmentDetailsSelection from './character-equipment-details-selection.vue'
 import CharacterEquipmentDetailsStat from './character-equipment-details-stat.vue'
 import CharacterEquipmentLabels from './character-equipment-labels.vue'
@@ -78,7 +78,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       <div
         class="relative mt-1 grid size-15 shrink-0 place-items-center rounded-full border border-(--sim-rule) bg-radial from-(--sim-paper) from-40% to-(--sim-rule)/40 inset-ring-3 inset-ring-(--sim-paper)"
       >
-        <CommonEquipmentIcon :equipment="equipment" width="2.25rem" /><span
+        <EquipmentIcon :equipment="equipment" width="2.25rem" /><span
           class="absolute -bottom-1 size-2 rotate-45 bg-(--sim-gold)"
         />
       </div>
@@ -190,7 +190,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
           <div
             class="ml-auto flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-(--sim-line)"
           >
-            <CommonEquipmentIcon :equipment="equipment" width="1.5rem" />
+            <EquipmentIcon :equipment="equipment" width="1.5rem" />
           </div>
         </div>
         <div

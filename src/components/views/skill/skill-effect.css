@@ -24,20 +24,6 @@
   background: var(--skill-paper);
 }
 
-.skill-glossary {
-  & .text-primary-30 {
-    color: var(--skill-muted);
-  }
-
-  & .text-primary-20 {
-    color: var(--skill-gold);
-  }
-
-  & .bg-primary-30 {
-    background: var(--skill-rule);
-  }
-}
-
 .skill-action {
   display: inline-flex;
   justify-content: center;
@@ -56,33 +42,4 @@
 
 .skill-action > svg {
   color: inherit;
-}
-
-.skill-counter {
-  flex-shrink: 0;
-  border: 1px solid var(--skill-line);
-  border-radius: 12px;
-  background: var(--skill-paper);
-
-  &:focus-within {
-    border-color: var(--app-primary-50);
-  }
-
-  & .cy--input-counter.inline {
-    --input-counter-color: var(--app-primary-80);
-    padding: 0;
-  }
-
-  & .cy-button-icon {
-    justify-content: center;
-    margin: 0;
-    width: 44px;
-    height: 44px;
-  }
-
-  & input {
-    background: transparent;
-    height: 44px;
-    color: var(--skill-ink);
-  }
 }

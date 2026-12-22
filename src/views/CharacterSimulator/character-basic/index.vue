@@ -12,7 +12,7 @@ import { Character, type CharacterBaseStatTypes } from '@/lib/Character/Characte
 import { CHARACTER_COMPARISON_CHARACTER_LIMIT } from '@/lib/Character/CharacterComparisonTable'
 
 import CommonBuildPage from '../common/common-build-page.vue'
-import SimulatorCounter from '../common/simulator-counter.vue'
+import PaperCounter from '@/components/ui/form/paper-counter.vue'
 
 defineOptions({
   name: 'CharacterBasic',
@@ -128,7 +128,7 @@ const addCharacter = () => {
         <h2 class="sim-title">
           {{ t('character-simulator.character-basic.character-level') }}<span class="sim-rule" />
         </h2>
-        <SimulatorCounter
+        <PaperCounter
           v-model:value="selectedCharacter.level"
           :min="0"
           :max="350"
@@ -145,7 +145,7 @@ const addCharacter = () => {
         class="flex items-center justify-between border-b border-(--sim-line) py-2"
       >
         <span class="pl-2 text-lg">{{ stat.name }}</span>
-        <SimulatorCounter v-model:value="stat.value" :min="1" :max="900" />
+        <PaperCounter v-model:value="stat.value" :min="1" :max="900" />
       </div>
       <h3 class="sim-title my-3">
         {{ t('character-simulator.character-basic.character-optional-base-stat') }}
@@ -162,7 +162,7 @@ const addCharacter = () => {
       />
       <div v-if="selectedCharacter.optionalBaseStat" class="mt-3 flex items-center justify-between">
         {{ selectedCharacter.optionalBaseStat.name }}
-        <SimulatorCounter
+        <PaperCounter
           v-model:value="selectedCharacter.optionalBaseStat.value"
           :min="0"
           :max="255"

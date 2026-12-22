@@ -84,9 +84,9 @@
       >
         <cy-icon icon="lucide:wand-sparkles" />{{ t('enchant-simulator.step.auto-fill') }}
       </button>
-      <SimulatorChoice :selected="isTypeEach" @click="toggleStepType">{{
+      <PaperChoice :selected="isTypeEach" @click="toggleStepType">{{
         t('enchant-simulator.step.step-type-each')
-      }}</SimulatorChoice>
+      }}</PaperChoice>
       <div class="ml-auto flex items-center gap-2 py-2 text-sm text-(--sim-muted)">
         {{ t('enchant-simulator.remaining-potential') }}
         <span
@@ -97,7 +97,7 @@
       </div>
     </div>
     <div v-if="isTypeEach" class="border-t border-(--sim-line)">
-      <SimulatorNumberField
+      <PaperNumberField
         :value="step.step"
         :title="t('enchant-simulator.step.step-type-each-title')"
         @update:value="setStepSize"
@@ -115,8 +115,8 @@ import { useI18n } from 'vue-i18n'
 
 import { EnchantStep, EnchantStepTypes } from '@/lib/Enchant/Enchant'
 
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
-import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 
 import EnchantStepStatView from './enchant-step-stat.vue'
 

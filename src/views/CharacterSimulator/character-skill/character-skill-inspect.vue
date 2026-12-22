@@ -11,7 +11,7 @@ import type { SkillBranchItem, SkillEffectItem, SkillItem } from '@/lib/Skill/Sk
 import { ComputingContainerInjectionKey } from '@/components/views/skill/injection-keys'
 import SkillEffect from '@/components/views/skill/skill-effect.vue'
 
-import SimulatorPanel from '../common/simulator-panel.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
 import { setStackValue } from './character-skill-tab/utils'
 
@@ -101,7 +101,7 @@ provide(ComputingContainerInjectionKey, {
 </script>
 
 <template>
-  <SimulatorPanel :title="effectItem.parent.skill.name" wide @close="emit('close')">
+  <PaperPanel :title="effectItem.parent.skill.name" wide @close="emit('close')">
     <SkillEffect :effect-item="effectItem" />
-  </SimulatorPanel>
+  </PaperPanel>
 </template>

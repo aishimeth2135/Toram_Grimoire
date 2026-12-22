@@ -7,7 +7,7 @@ import Grimoire from '@/shared/Grimoire'
 import type { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import { registletCategoryKeys, type RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 
-import RegistletCaption from '@/components/common/registlet-caption.vue'
+import RegistletCaption from '@/components/views/registlet/registlet-caption.vue'
 
 import SimulatorBuildCatalog from '../common/simulator-build-catalog.vue'
 

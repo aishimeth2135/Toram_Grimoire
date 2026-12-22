@@ -9,12 +9,12 @@ import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon'
 
 import type { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
-import SimulatorSearch from '@/views/CharacterSimulator/common/simulator-search.vue'
-import QueryExpandTool from '@/views/Items/common/query-expand-tool.vue'
-import QueryPage from '@/views/Items/common/query-page.vue'
-import QueryTool from '@/views/Items/common/query-tool.vue'
-import QueryToolbar from '@/views/Items/common/query-toolbar.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
+import QueryExpandTool from '@/components/query/query-expand-tool.vue'
+import QueryPage from '@/components/query/query-page.vue'
+import QueryTool from '@/components/query/query-tool.vue'
+import QueryToolbar from '@/components/query/query-toolbar.vue'
 
 import RegistletQueryResultItem from './registlet-query-result-item.vue'
 
@@ -137,25 +137,25 @@ registViewStatesCleaning(ViewNames.RegistletQuery)
         @close="filterOpen = false"
       >
         <template #panel>
-          <SimulatorRadio
+          <PaperRadio
             class="w-full bg-(--sim-haze)"
             :selected="searchObtainLevel === null"
             @click="searchObtainLevel = null"
           >
             {{ t('registlet-query.detail.obtain-levels-all') }}
-          </SimulatorRadio>
+          </PaperRadio>
           <div class="mt-1 grid grid-cols-3 sm:grid-cols-5">
-            <SimulatorRadio
+            <PaperRadio
               v-for="level in obtainLevels"
               :key="level"
               :selected="searchObtainLevel === level"
               @click="searchObtainLevel = level"
             >
               {{ level }}
-            </SimulatorRadio>
+            </PaperRadio>
           </div>
         </template>
-        <SimulatorSearch
+        <PaperSearch
           v-model="searchText"
           class="flex-1 max-sm:gap-1! max-sm:px-2! max-[350px]:[&>svg]:hidden"
           :placeholder="t('registlet-query.search-placeholder')"

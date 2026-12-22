@@ -7,9 +7,9 @@ import Grimoire from '@/shared/Grimoire'
 import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import type { SkillTree, SkillTreeCategory } from '@/lib/Skill/Skill'
 
-import SimulatorChoice from '../../common/simulator-choice.vue'
-import SimulatorMenu from '../../common/simulator-menu.vue'
-import SimulatorSearch from '../../common/simulator-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 interface Props {
   skillBuild: SkillBuild
@@ -55,14 +55,14 @@ const confirmRemoval = () => {
 </script>
 
 <template>
-  <SimulatorMenu :title="t('character-simulator.skill-build.skill-trees-directory.title')">
+  <PaperMenu :title="t('character-simulator.skill-build.skill-trees-directory.title')">
     <template #trigger="{ shown }">
       <button class="sim-action" :class="{ active: shown }" @click="pendingRemoval = null">
         <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.add-tree') }}
       </button>
     </template>
     <div class="sticky top-0 z-1 bg-(--sim-paper) pb-2">
-      <SimulatorSearch
+      <PaperSearch
         v-model="query"
         :placeholder="t('character-simulator.skill-build.search-trees')"
         @update:model-value="pendingRemoval = null"
@@ -71,13 +71,13 @@ const confirmRemoval = () => {
     <section v-for="{ category, skillTrees } in groups" :key="category.id" class="pb-2">
       <h4 class="sim-title px-2 py-1">{{ category.name }}<span class="sim-rule" /></h4>
       <div v-for="tree in skillTrees" :key="tree.skillTreeId">
-        <SimulatorChoice
+        <PaperChoice
           class="w-full"
           :selected="skillBuild.hasSkillTree(tree)"
           @click="toggleTree(tree)"
         >
           {{ tree.name }}
-        </SimulatorChoice>
+        </PaperChoice>
         <div v-if="pendingRemoval === tree" class="p-2">
           <p class="text-sm text-(--sim-loss)">
             {{ t('character-simulator.skill-build.remove-tree-warning', { name: tree.name }) }}
@@ -96,5 +96,5 @@ const confirmRemoval = () => {
     <p v-if="!groups.length" class="py-3 text-center text-sm text-(--sim-muted)">
       {{ t('common.tips.search-no-result') }}
     </p>
-  </SimulatorMenu>
+  </PaperMenu>
 </template>

@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { CharacterStatCategoryResult } from '@/stores/views/character/setup'
 
-import SimulatorSearch from '../common/simulator-search.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 interface Props {
   before: CharacterStatCategoryResult[]
@@ -90,10 +90,7 @@ const higherIsBetter = new Set([
         {{ t('global.all') }} {{ rows.length }}
       </button>
     </div>
-    <SimulatorSearch
-      v-model="query"
-      :placeholder="t('character-simulator.workbench.search-stats')"
-    />
+    <PaperSearch v-model="query" :placeholder="t('character-simulator.workbench.search-stats')" />
     <div
       class="mt-3 grid grid-cols-[1fr_minmax(4rem,auto)_minmax(4rem,auto)] items-center gap-x-2 text-right tabular-nums"
     >

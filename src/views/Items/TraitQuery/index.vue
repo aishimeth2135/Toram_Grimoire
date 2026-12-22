@@ -7,13 +7,13 @@ import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon'
 
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
-import EquipmentTraitCaption from '@/components/common/equipment-trait-caption.vue'
-import SimulatorSearch from '@/views/CharacterSimulator/common/simulator-search.vue'
+import EquipmentTraitCaption from '@/components/views/equipment/equipment-trait-caption.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
-import QueryExpandTool from '../common/query-expand-tool.vue'
-import QueryPage from '../common/query-page.vue'
-import QueryRow from '../common/query-row.vue'
-import QueryToolbar from '../common/query-toolbar.vue'
+import QueryExpandTool from '@/components/query/query-expand-tool.vue'
+import QueryPage from '@/components/query/query-page.vue'
+import QueryRow from '@/components/query/query-row.vue'
+import QueryToolbar from '@/components/query/query-toolbar.vue'
 
 defineOptions({ name: 'TraitQuery' })
 
@@ -58,15 +58,12 @@ const currentItems = computed<EquipmentTraitItem[]>(() => {
         :expanded="expanded"
       >
         <template #summary>{{ t(`trait-query.category.${item.category}`) }}</template>
-        <EquipmentTraitCaption
-          :trait-item="item"
-          class="[&_.text-primary-50]:text-primary-80 space-y-1"
-        />
+        <EquipmentTraitCaption :trait-item="item" class="space-y-1" />
       </QueryRow>
     </template>
     <template #toolbar>
       <QueryToolbar>
-        <SimulatorSearch
+        <PaperSearch
           v-model="searchText"
           class="flex-1 max-sm:gap-1! max-sm:px-2!"
           :placeholder="t('trait-query.search-placeholder')"

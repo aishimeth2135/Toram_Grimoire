@@ -15,8 +15,8 @@ import type { CharacterComparisonTableSaveData } from '@/lib/Character/Character
 import { type FoodsBuildSaveData } from '@/lib/Character/FoodBuild'
 import { type SkillBuildSaveData } from '@/lib/Character/SkillBuild'
 
-import SimulatorPanel from '../common/simulator-panel.vue'
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 interface Props {
   visible: boolean
@@ -213,7 +213,7 @@ watch(
 </script>
 
 <template>
-  <SimulatorPanel
+  <PaperPanel
     v-if="visible"
     :title="t('character-simulator.save-load-control.export-save-data-title')"
     @close="emit('close')"
@@ -224,7 +224,7 @@ watch(
       class="border-b border-(--sim-line) last:border-0"
     >
       <div class="sticky -top-4 z-1 flex items-center bg-(--sim-paper)">
-        <SimulatorChoice
+        <PaperChoice
           class="flex-1"
           :selected="group.items.size === group.originalItems.length"
           @click="toggleItemAll(group)"
@@ -233,13 +233,13 @@ watch(
           <span class="ml-auto shrink-0 text-sm text-(--sim-muted) tabular-nums"
             >{{ group.items.size }} / {{ group.originalItems.length }}</span
           >
-        </SimulatorChoice>
+        </PaperChoice>
         <button type="button" class="sim-action w-11 shrink-0" @click="toggleItemCollapse(group)">
           <cy-icon :icon="group.collapse ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
         </button>
       </div>
       <div v-if="group.collapse" class="pl-4">
-        <SimulatorChoice
+        <PaperChoice
           v-for="item in group.originalItems"
           :key="item.id"
           class="w-full"
@@ -247,7 +247,7 @@ watch(
           @click="toggleItem(group, item.id)"
         >
           {{ item.origin.name }}
-        </SimulatorChoice>
+        </PaperChoice>
       </div>
     </section>
     <template #actions>
@@ -260,11 +260,11 @@ watch(
           />
         </label>
         <div class="flex flex-wrap items-center gap-1">
-          <SimulatorChoice
+          <PaperChoice
             class="mr-auto"
             :selected="allSelected"
             @click="allSelected = !allSelected"
-            >{{ t('global.select-all') }}</SimulatorChoice
+            >{{ t('global.select-all') }}</PaperChoice
           >
           <button class="sim-action" type="button" @click="emit('close')">
             {{ t('global.cancel') }}
@@ -280,5 +280,5 @@ watch(
         </div>
       </div>
     </template>
-  </SimulatorPanel>
+  </PaperPanel>
 </template>

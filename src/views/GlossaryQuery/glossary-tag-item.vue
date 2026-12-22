@@ -7,7 +7,7 @@ import Grimoire from '@/shared/Grimoire'
 import type { GlossaryTag } from '@/lib/Glossary/GlossaryTag'
 
 import GlossaryTagContentRows from '@/components/views/glossary/glossary-tag-content-rows.vue'
-import QueryRow from '@/views/Items/common/query-row.vue'
+import QueryRow from '@/components/query/query-row.vue'
 
 interface Props {
   tag: GlossaryTag
@@ -22,12 +22,7 @@ const includedTags = computed<GlossaryTag[]>(() => Grimoire.Glossary.getIncluded
 </script>
 
 <template>
-  <QueryRow
-    :name="tag.name"
-    icon="lucide:tag"
-    :expanded="expanded"
-    class="[&_.text-primary-50]:text-primary-80 [&_.text-primary-60]:text-primary-80 [&_.text-orange-60]:text-orange-80"
-  >
+  <QueryRow :name="tag.name" icon="lucide:tag" :expanded="expanded">
     <template #summary>{{ tag.categoryText }}</template>
     <GlossaryTagContentRows :tag="tag" class="leading-relaxed" />
     <section v-if="includedTags.length">

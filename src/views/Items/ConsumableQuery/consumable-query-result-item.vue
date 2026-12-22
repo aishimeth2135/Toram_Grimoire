@@ -4,11 +4,11 @@ import { useI18n } from 'vue-i18n'
 
 import { type BagConsumable, type BagItemObtain, getObtainTypeKey } from '@/lib/Items/BagItem'
 
-import CategoryQueryRow from '../common/category-query-row.vue'
-import QueryObtains from '../common/query-obtains.vue'
-import QueryRecipe from '../common/query-recipe.vue'
+import CategoryQueryRow from '@/components/views/items/category-query-row.vue'
+import QueryObtains from '@/components/views/items/query-obtains.vue'
+import QueryRecipe from '@/components/views/items/query-recipe.vue'
 
-import type { StatOption } from '../common/setup'
+import type { StatOption } from '@/components/views/items/setup'
 
 interface Props {
   consumable: BagConsumable

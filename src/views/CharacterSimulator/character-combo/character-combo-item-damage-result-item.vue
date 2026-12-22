@@ -1,14 +1,14 @@
 <template>
   <div>
     <div class="flex w-full flex-wrap items-center">
-      <cy-button-check v-model:selected="enabled" color="orange" inline>
+      <PaperChoice :selected="enabled" @click="enabled = !enabled">
         {{ result.container.get('name') }}
-      </cy-button-check>
-      <div class="ml-3 flex items-center space-x-0.5">
-        <div v-if="valid" class="text-primary-50">
+      </PaperChoice>
+      <div class="ml-auto flex items-center gap-1 tabular-nums">
+        <div v-if="valid" class="text-primary-80">
           {{ expectedResult }}
         </div>
-        <div v-else class="text-primary-30">
+        <div v-else class="text-(--sim-muted)">
           {{ t('character-simulator.character-damage.no-result') }}
         </div>
         <cy-icon v-if="frequencyVisible && result.container.get('frequency')" icon="lucide:x" />
@@ -18,9 +18,14 @@
           v-html="result.container.get('frequency')"
         />
       </div>
-      <cy-button-icon icon="lucide:list-checks" class="ml-auto" @click="toggleDetailVisible" />
+      <cy-button-icon
+        icon="lucide:list-checks"
+        :selected="detailVisible"
+        :title="t(detailVisible ? 'global.collapse' : 'global.expand')"
+        @click="toggleDetailVisible"
+      />
     </div>
-    <div v-if="statExtraContainers.length > 0" class="space-y-1 pb-1 pl-2 pt-2">
+    <div v-if="statExtraContainers.length > 0" class="space-y-1 pt-2 pb-1 pl-2">
       <div
         v-for="extraContainer in statExtraContainers"
         :key="extraContainer.instanceId"
@@ -36,18 +41,21 @@
         <CharacterSkillItemStats :stat-containers="extraContainer.statContainers" />
       </div>
     </div>
-    <div v-if="detailVisible" class="border-primary-30 mt-2 border-2 bg-white px-3 py-2 text-sm">
+    <div
+      v-if="detailVisible"
+      class="mt-2 rounded-xl border border-(--sim-line) bg-(--sim-paper) px-3 py-2 text-sm tabular-nums"
+    >
       <div
         v-for="item in calculationItems"
         :key="item.id"
-        class="flex items-center space-x-2"
+        class="flex items-center justify-between gap-2 py-1"
         :class="{ 'opacity-50': item.hidden }"
       >
         <div
-          :class="{ 'text-orange-60': !item.valueValid }"
+          :class="{ 'text-(--sim-loss)': !item.valueValid }"
           v-html="markText(t(damageItemTitleKeys[item.id]))"
         ></div>
-        <div v-if="item.valueValid" class="text-primary-50">
+        <div v-if="item.valueValid" class="text-primary-80">
           {{ item.value + item.unit }}
         </div>
       </div>
@@ -56,6 +64,7 @@
 </template>
 
 <script lang="ts" setup>
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import { damageItemTitleKeys } from '@/lib/Damage/DamageCalculation'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'

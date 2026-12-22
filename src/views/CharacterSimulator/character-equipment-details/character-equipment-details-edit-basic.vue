@@ -7,9 +7,9 @@ import {
   EquipmentKinds,
 } from '@/lib/Character/CharacterEquipment'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import CommonPropInput from '../common/common-prop-input.vue'
-import CommonPropNumberInput from '../common/common-prop-number-input.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperInput from '@/components/ui/form/paper-input.vue'
+import PaperNumberInput from '@/components/ui/form/paper-number-input.vue'
 import CharacterEquipmentDetailsEditLabel from './character-equipment-details-edit-label.vue'
 
 interface Props {
@@ -25,7 +25,7 @@ const { t } = useI18n()
 <template>
   <div class="w-full space-y-3">
     <div>
-      <CommonPropInput
+      <PaperInput
         v-model:value="equipment.name"
         :title="t('character-simulator.equipment-basic-editor.equipment-name')"
       />
@@ -47,8 +47,8 @@ const { t } = useI18n()
       </div>
     </div>
     <div v-if="equipment.is(EquipmentKinds.Weapon)" class="space-y-3">
-      <CommonPropNumberInput v-model:value="equipment.basicValue" title="ATK" />
-      <CommonPropNumberInput
+      <PaperNumberInput v-model:value="equipment.basicValue" title="ATK" />
+      <PaperNumberInput
         v-if="equipment.supportStability"
         v-model:value="equipment.stability"
         :title="t('character-simulator.equipment-info.stability')"
@@ -57,10 +57,10 @@ const { t } = useI18n()
       />
     </div>
     <div v-else-if="equipment.is(EquipmentKinds.Armor)">
-      <CommonPropNumberInput v-model:value="equipment.basicValue" title="DEF" range="0~9999" />
+      <PaperNumberInput v-model:value="equipment.basicValue" title="DEF" range="0~9999" />
     </div>
     <div v-if="equipment.supportRefining">
-      <CommonPropNumberInput
+      <PaperNumberInput
         v-model:value="equipment.refining"
         :title="t('character-simulator.equipment-info.refining')"
         range="0~15"
@@ -71,12 +71,9 @@ const { t } = useI18n()
       <CharacterEquipmentDetailsEditLabel :equipment="equipment" />
     </div>
     <div class="pb-1">
-      <SimulatorChoice
-        :selected="equipment.isCustom"
-        @click="equipment.isCustom = !equipment.isCustom"
-      >
+      <PaperChoice :selected="equipment.isCustom" @click="equipment.isCustom = !equipment.isCustom">
         {{ t('character-simulator.equipment-basic-editor.mark-as-custom-title') }}
-      </SimulatorChoice>
+      </PaperChoice>
       <div class="px-2.5 text-sm text-(--sim-muted)">
         {{ t('character-simulator.equipment-basic-editor.mark-as-custom-caption') }}
       </div>

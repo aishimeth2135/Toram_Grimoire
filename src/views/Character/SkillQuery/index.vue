@@ -172,7 +172,7 @@ import SkillQueryMenu from './skill-query-menu/index.vue'
 import SkillQueryNavigation from './skill-query-navigation.vue'
 import SkillQuerySearch from './skill-query-search.vue'
 import SkillSwitchEffectButtons from './skill-switch-effect-buttons.vue'
-import SkillTreeDiagram from './skill-tree-diagram.vue'
+import SkillTreeDiagram from '@/components/views/skill/skill-tree-diagram.vue'
 
 import { setupSkillQueryComputingContainer, useSkillQueryState } from './setup'
 

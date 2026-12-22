@@ -9,7 +9,7 @@ import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterComparison from '../character-comparison/character-comparison.vue'
-import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
+import EquipmentIcon from '@/components/views/equipment/equipment-icon.vue'
 import CharacterDashboardDamageCharts from './character-dashboard-damage-charts.vue'
 import CharacterDashboardEquipmentField from './character-dashboard-equipment-field.vue'
 import CharacterDashboardFoodBuild from './character-dashboard-food-build.vue'
@@ -98,7 +98,7 @@ const equipped = computed<EquippedSlot[]>(() =>
         >
           <template #summary>
             <span class="hidden flex-wrap items-center gap-2 @xl:flex">
-              <CommonEquipmentIcon
+              <EquipmentIcon
                 v-for="slot in equipped"
                 :key="slot.index"
                 :equipment="slot.equipment"

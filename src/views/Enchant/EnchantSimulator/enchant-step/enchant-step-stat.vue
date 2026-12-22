@@ -24,7 +24,6 @@
     <div class="ml-auto flex items-center">
       <cy-input-counter
         v-model:value="stat.value /* eslint-disable-line vue/no-mutating-props */"
-        class="enchant-counter"
         inline
         max-button
         min-button

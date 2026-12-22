@@ -10,9 +10,9 @@ import { LocalStorageService } from '@/shared/services/Storage'
 
 import { AppRouteNames } from '@/router/enums'
 
-import PaperCorner from '@/components/common/paper-corner.vue'
+import PaperCorner from '@/components/ui/paper-corner.vue'
 
-import AppNightModeToggle from './app-night-mode-toggle.vue'
+import AppNightModeToggle from '@/components/app-layout/app-night-mode-toggle.vue'
 import AppRouterLink from './app-router-link.vue'
 
 import { type HomeRouteData } from './setup'
@@ -141,8 +141,6 @@ const openSettings = () => {
     </div>
   </div>
 </template>
-
-<style src="@/assets/css/component/paper.css"></style>
 
 <style>
 .app-menu-paper {

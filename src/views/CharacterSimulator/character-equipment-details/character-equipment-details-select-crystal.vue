@@ -13,8 +13,8 @@ import {
 } from '@/lib/Character/CharacterEquipment'
 import { BagCrystal } from '@/lib/Items/BagItem'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorSearch from '../common/simulator-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 import CharacterEquipmentDetailsSelectCrystalOption from './character-equipment-details-select-crystal-option.vue'
 
 interface Props {
@@ -195,16 +195,16 @@ const currentEquipmentRelatedCrystals = computed(() => {
         {{ t('character-simulator.select-crystals.filter-last-crystal') }}
       </button>
     </div>
-    <SimulatorSearch
+    <PaperSearch
       v-model="searchText"
       class="shrink-0"
       :placeholder="t('character-simulator.select-crystals.search-placeholder')"
     />
-    <SimulatorChoice
+    <PaperChoice
       :selected="showCrystalStats"
       class="shrink-0"
       @click="showCrystalStats = !showCrystalStats"
-      >{{ t('character-simulator.select-crystals.show-crystal-stats') }}</SimulatorChoice
+      >{{ t('character-simulator.select-crystals.show-crystal-stats') }}</PaperChoice
     >
     <div class="min-h-0 grow space-y-3 overflow-y-auto">
       <div v-for="category in currentCrystalCategorys" :key="category.id">

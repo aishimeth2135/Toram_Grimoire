@@ -12,8 +12,8 @@ import {
   damageItemTitleKeys,
 } from '@/lib/Damage/DamageCalculation'
 
-import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 
 import type { FormulaTerm } from './setup'
 
@@ -100,7 +100,7 @@ const getContainerItems = (container: CalcItemContainer) => {
           :class="{ 'text-(--sim-muted)': !container.enabled || container.hidden }"
         >
           <div v-for="(item, index) in getContainerItems(container)" :key="item.base.id + index">
-            <SimulatorNumberField
+            <PaperNumberField
               v-model:value="item.value"
               :title="t(damageItemTitleKeys[item.base.id])"
               :range="[item.base.min, item.base.max]"
@@ -117,17 +117,17 @@ const getContainerItems = (container: CalcItemContainer) => {
                     :placeholder="t(damageItemTitleKeys[item.base.id])"
                   />
                 </label>
-                <SimulatorRadio
+                <PaperRadio
                   v-else-if="container.selectable"
                   class="-ml-1"
                   :selected="container.currentItem === item"
                   @click="container.selectItem(item.base.id)"
                 >
                   {{ t(damageItemTitleKeys[item.base.id]) }}
-                </SimulatorRadio>
+                </PaperRadio>
                 <span v-else v-html="markText(t(damageItemTitleKeys[item.base.id]))" />
               </template>
-            </SimulatorNumberField>
+            </PaperNumberField>
             <div v-if="item.isCustom()" class="flex justify-end">
               <button
                 class="sim-action text-(--sim-loss)!"

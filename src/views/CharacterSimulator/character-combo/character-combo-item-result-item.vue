@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div class="flex items-center">
-      <div class="mr-3 flex shrink-0">
+    <div class="flex flex-wrap items-center gap-1">
+      <div class="mr-2 flex min-w-0">
         <cy-button-toggle
           v-model:selected="branchItemState.enabled"
           :disabled="
@@ -12,7 +12,11 @@
         </cy-button-toggle>
       </div>
       <div v-if="container.branchItem.buffs" class="space-x-3">
-        <div v-for="buff in container.branchItem.buffs.items" :key="buff" class="text-orange-60">
+        <div
+          v-for="buff in container.branchItem.buffs.items"
+          :key="buff"
+          class="text-(--sim-muted)"
+        >
           {{ t(buffTitleKeys[buff]) }}
         </div>
       </div>
@@ -25,9 +29,9 @@
         v-for="suffixContainer in result.suffixContainers"
         :key="suffixContainer.instanceId"
         :container="suffixContainer"
-        class="flex items-center"
+        class="flex flex-wrap items-center gap-1"
       >
-        <div class="mr-3 flex shrink-0">
+        <div class="mr-2 flex min-w-0">
           <cy-button-toggle
             v-model:selected="
               characterStore.currentCharacterState.skillBuild.getSkillBranchState(

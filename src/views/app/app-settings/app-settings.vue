@@ -175,13 +175,9 @@ const appFontOptions = [
 </script>
 
 <template>
-  <cy-modal
-    v-model:visible="mainStore.settingVisible"
-    class="app-settings paper-theme"
-    width="wide"
-  >
+  <cy-modal v-model:visible="mainStore.settingVisible" class="app-settings" width="wide">
     <template #title>
-      <div class="flex w-full items-center gap-2 pr-12">
+      <div class="flex w-full min-w-0 items-center gap-2">
         <cy-icon icon="lucide:settings" class="text-primary-80" />
         <h2 class="text-lg text-(--sim-ink)">{{ t('app.settings.title') }}</h2>
         <span class="ml-auto text-sm text-(--sim-muted) tabular-nums"
@@ -274,10 +270,9 @@ const appFontOptions = [
   </cy-modal>
 </template>
 
-<style src="@/assets/css/component/paper.css"></style>
-
 <style>
-.cy--modal.app-settings {
+.app-settings {
+  --modal-wide-width: 38rem;
   --sim-title-text: var(--app-primary-90);
 
   .theme--night-mode & {
@@ -292,80 +287,6 @@ const appFontOptions = [
     color: color-mix(in srgb, var(--sim-ink) 60%, var(--sim-muted));
     font-size: 0.9375rem;
     line-height: 1.5;
-  }
-
-  > .modal-wrapper {
-    margin: 12px;
-    width: min(38rem, 100%);
-    height: auto;
-    max-height: 94dvh;
-
-    > .modal-container {
-      border: 1px solid var(--sim-line);
-      border-radius: 20px;
-      background: var(--sim-paper);
-      padding-top: 4px;
-      max-height: 94dvh;
-      overflow: hidden;
-
-      > :first-child {
-        flex: none;
-        border-bottom: 1px solid var(--sim-line);
-        padding-bottom: 4px;
-        min-height: 49px;
-      }
-
-      > :last-child {
-        padding-top: 12px;
-        padding-bottom: max(1rem, env(safe-area-inset-bottom));
-      }
-    }
-  }
-
-  .cy--modal--close-btn {
-    --button-color-icon: var(--app-primary-80);
-    top: 5px;
-    right: 4px;
-    justify-content: center;
-    margin: 0;
-    border-radius: 12px;
-    width: 44px;
-    height: 44px;
-
-    &:hover {
-      background: var(--app-primary-10);
-    }
-  }
-
-  .cy-button-radio {
-    --button-color-icon: var(--sim-muted);
-    --button-color-icon-hover: var(--app-primary-70);
-    margin-block: 0;
-    border-radius: 12px;
-    max-width: 100%;
-    min-height: 44px;
-    color: var(--sim-ink);
-
-    &:hover {
-      background: var(--app-primary-5);
-    }
-  }
-
-  .cy-button-radio.button-selected {
-    background: var(--app-primary-10);
-    color: var(--app-primary-80);
-  }
-
-  @media (width < 30rem) {
-    align-items: flex-end;
-
-    > .modal-wrapper {
-      margin: 0;
-
-      > .modal-container {
-        border-radius: 20px 20px 0 0;
-      }
-    }
   }
 }
 </style>

@@ -15,7 +15,7 @@
     </button>
     <div class="flex shrink-0 items-center gap-1">
       <div class="hidden text-sm text-(--sim-muted) sm:block">Lv.</div>
-      <SimulatorCounter v-model:value="level" compact :min="0" :max="10" />
+      <PaperCounter v-model:value="level" compact :min="0" :max="10" />
     </div>
   </div>
 </template>
@@ -28,7 +28,7 @@ import { useNotify } from '@/shared/composables/Notify'
 
 import { Food, FoodsBuild } from '@/lib/Character/FoodBuild'
 
-import SimulatorCounter from '../common/simulator-counter.vue'
+import PaperCounter from '@/components/ui/form/paper-counter.vue'
 
 interface Props {
   foodBuild: FoodsBuild

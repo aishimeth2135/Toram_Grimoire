@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { enchantEquipmentKeys } from '../translationKeys'
+import { enchantEquipmentKeys } from '@/components/views/enchant/translationKeys'
 import { storeToRefs } from 'pinia'
 import { computed, inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -9,10 +9,10 @@ import { useEnchantStore } from '@/stores/views/enchant'
 import { CHARACTER_MAX_LEVEL } from '@/lib/Character/Character'
 import { type EnchantEquipment, EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
 
-import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
-import EnchantCommonSetting from '../EnchantSimulator/enchant-common-setting.vue'
+import EnchantCommonSetting from '@/components/views/enchant/enchant-common-setting.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 
 import { EnchantDollInjectionKey } from './injection-keys'
@@ -128,7 +128,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
     :send-label="t('enchant-doll.send')"
   >
     <div class="flex flex-col items-center gap-3">
-      <SimulatorNumberField
+      <PaperNumberField
         v-if="!equipmentState.autoFindPotentialMinimum"
         v-model:value="currentEquipment.originalPotential"
         class="w-full"
@@ -136,12 +136,12 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
         :range="[1, 200]"
         :title="t('enchant-simulator.equipment-original-potential')"
       />
-      <SimulatorChoice
+      <PaperChoice
         :selected="equipmentState.autoFindPotentialMinimum"
         @click="equipmentState.autoFindPotentialMinimum = !equipmentState.autoFindPotentialMinimum"
       >
         {{ t('enchant-doll.equipment.original-potential.auto-find-minimum') }}
-      </SimulatorChoice>
+      </PaperChoice>
     </div>
   </EnchantDollStepWrapper>
 </template>

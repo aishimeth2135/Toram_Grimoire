@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { Calculation } from '@/lib/Damage/DamageCalculation'
 
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 import DamageCalculationCompareItem from './damage-calculation-compare-item.vue'
 
@@ -78,11 +78,11 @@ const toggle = (calc: Calculation) => {
           :key="calculations.indexOf(calc)"
           class="border-b border-(--sim-line) last:border-0"
         >
-          <SimulatorChoice class="w-full" :selected="compared.includes(calc)" @click="toggle(calc)">
+          <PaperChoice class="w-full" :selected="compared.includes(calc)" @click="toggle(calc)">
             {{
               calc.name || t('damage-calculation.build') + ' ' + (calculations.indexOf(calc) + 1)
             }}
-          </SimulatorChoice>
+          </PaperChoice>
           <DamageCalculationCompareItem
             v-if="compared.includes(calc)"
             :calculation="calc"

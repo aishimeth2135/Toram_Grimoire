@@ -13,8 +13,8 @@ import {
 } from '@/lib/Character/CharacterComparisonTable'
 
 import CharacterDashboardSection from '../character-dashboard/character-dashboard-section.vue'
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorPanel from '../common/simulator-panel.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 import CharacterComparisonTableEditor from './character-comparison-table-editor.vue'
 import CharacterComparisonTable from './character-comparison-table.vue'
 
@@ -106,7 +106,7 @@ const choosingCharacters = ref(false)
             }}
           </button>
         </div>
-        <SimulatorPanel
+        <PaperPanel
           v-if="choosingCharacters"
           :title="t('character-simulator.character-comparison.choose-characters')"
           @close="choosingCharacters = false"
@@ -124,7 +124,7 @@ const choosingCharacters = ref(false)
             }}
           </div>
           <div class="divide-y divide-(--sim-line)">
-            <SimulatorChoice
+            <PaperChoice
               v-for="character in otherCharacters"
               :key="character.id"
               class="w-full"
@@ -139,7 +139,7 @@ const choosingCharacters = ref(false)
               }}<span class="ml-auto shrink-0 text-sm text-(--sim-muted) tabular-nums"
                 >Lv. {{ character.level }}</span
               >
-            </SimulatorChoice>
+            </PaperChoice>
           </div>
           <template #actions>
             <span class="mr-auto self-center text-sm text-(--sim-muted) tabular-nums"
@@ -150,7 +150,7 @@ const choosingCharacters = ref(false)
               {{ t('global.close') }}
             </button>
           </template>
-        </SimulatorPanel>
+        </PaperPanel>
       </template>
       <template v-else>
         <div class="flex flex-wrap items-center justify-between gap-x-2">

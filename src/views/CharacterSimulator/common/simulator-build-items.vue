@@ -2,7 +2,7 @@
 import { computed, ref, type VNodeChild } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import SimulatorChoice from './simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 interface Props {
   items: { enabled: boolean }[]
@@ -62,13 +62,13 @@ const enabledCount = computed(() =>
   </div>
   <div v-show="!showList" class="mt-2">
     <template v-if="items.length">
-      <SimulatorChoice
+      <PaperChoice
         :selected="detailVisible"
         class="mb-1 text-sm"
         @click="detailVisible = !detailVisible"
       >
         {{ t('character-simulator.registlet-build.show-detail') }}
-      </SimulatorChoice>
+      </PaperChoice>
       <slot name="settings" :detail-visible="detailVisible" />
     </template>
     <div v-else class="space-y-3 py-6 text-center">

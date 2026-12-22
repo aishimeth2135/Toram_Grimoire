@@ -4,9 +4,9 @@ import { useI18n } from 'vue-i18n'
 import type { CharacterBuildLabel } from '@/lib/Character/Character'
 import type { EquipmentTypes } from '@/lib/Character/CharacterEquipment'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorMenu from '../common/simulator-menu.vue'
-import SimulatorSearch from '../common/simulator-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 import BrowseEquipmentTypeFilter from './browse-equipment-type-filter.vue'
 
 import { getEquipmentLabelColorClasses } from '../common/equipment-label-colors'
@@ -33,14 +33,14 @@ const toggleLabel = (label: CharacterBuildLabel) => {
 
 <template>
   <div class="flex shrink-0 items-center gap-1 border-b border-(--sim-line) p-2">
-    <SimulatorSearch
+    <PaperSearch
       v-model="query"
       class="grow"
       :placeholder="t('character-simulator.browse-equipments.search')"
       :title="t('character-simulator.browse-equipments.search-scope')"
     />
     <BrowseEquipmentTypeFilter v-model="types" :defaults="fieldTypes" />
-    <SimulatorMenu :title="t('character-simulator.equipment-basic-editor.equipment-label')">
+    <PaperMenu :title="t('character-simulator.equipment-basic-editor.equipment-label')">
       <template #trigger="{ shown }">
         <button
           class="sim-action relative w-11"
@@ -56,7 +56,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
         </button>
       </template>
       <template #default>
-        <SimulatorChoice
+        <PaperChoice
           v-for="label in labelOptions"
           :key="label.id"
           class="w-full"
@@ -68,7 +68,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
             :class="getEquipmentLabelColorClasses(label.color).background"
           />
           {{ label.text }}
-        </SimulatorChoice>
+        </PaperChoice>
         <p v-if="!labelOptions.length" class="p-3 text-sm text-(--sim-muted)">
           {{ t('character-simulator.browse-equipments.no-labels') }}
         </p>
@@ -78,6 +78,6 @@ const toggleLabel = (label: CharacterBuildLabel) => {
           {{ t('global.reset') }}
         </button>
       </template>
-    </SimulatorMenu>
+    </PaperMenu>
   </div>
 </template>

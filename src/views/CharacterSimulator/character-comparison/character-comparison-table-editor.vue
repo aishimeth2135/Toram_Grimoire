@@ -14,9 +14,9 @@ import {
   type CharacterComparisonTableBuild,
 } from '@/lib/Character/CharacterComparisonTable'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorPanel from '../common/simulator-panel.vue'
-import SimulatorSearch from '../common/simulator-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 interface Props {
   table: CharacterComparisonTable
@@ -67,14 +67,14 @@ const copyTable = () => {
 <template>
   <div class="py-2">
     <div class="flex items-center gap-2">
-      <SimulatorChoice
+      <PaperChoice
         class="grow"
         :selected="selected"
         :disabled="!selected && build.tables.length >= CHARACTER_COMPARISON_BUILD_TABLE_LIMIT"
         @click="build.toggleTable(table)"
       >
         {{ table.name || t('character-simulator.character-comparison.new-table') }}
-      </SimulatorChoice>
+      </PaperChoice>
       <button type="button" class="sim-action shrink-0 text-sm" @click="isEditing = true">
         <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
       </button>
@@ -85,7 +85,7 @@ const copyTable = () => {
         t('character-simulator.character-comparison.no-selection')
       }}
     </p>
-    <SimulatorPanel
+    <PaperPanel
       v-if="isEditing"
       :title="t('character-simulator.character-comparison.edit-table')"
       @close="close"
@@ -124,13 +124,13 @@ const copyTable = () => {
         <h3 class="sim-title mb-2">
           {{ t('character-simulator.character-comparison.select-stats') }}<span class="sim-rule" />
         </h3>
-        <SimulatorSearch
+        <PaperSearch
           v-model="searchText"
           :placeholder="t('character-simulator.workbench.search-stats')"
         />
       </div>
       <div v-if="statOptions.length" class="divide-y divide-(--sim-line)">
-        <SimulatorChoice
+        <PaperChoice
           v-for="stat in statOptions"
           :key="stat.id"
           class="w-full"
@@ -138,7 +138,7 @@ const copyTable = () => {
           @click="table.toggleCharacterStatIds(stat.id)"
         >
           {{ stat.name }}
-        </SimulatorChoice>
+        </PaperChoice>
       </div>
       <p v-else class="py-3 text-sm text-(--sim-muted)">
         {{ t('character-simulator.character-comparison.no-match') }}
@@ -180,6 +180,6 @@ const copyTable = () => {
           <button type="button" class="sim-action" @click="close">{{ t('global.close') }}</button>
         </template>
       </template>
-    </SimulatorPanel>
+    </PaperPanel>
   </div>
 </template>

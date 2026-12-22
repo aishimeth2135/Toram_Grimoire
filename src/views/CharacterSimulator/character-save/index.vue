@@ -11,7 +11,7 @@ import Cyteria from '@/shared/utils/Cyteria'
 import CharacterSaveExport from './character-save-export.vue'
 import CharacterSaveRow from './character-save-row.vue'
 
-import SimulatorNumberField from '../common/simulator-number-field.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 
 defineOptions({
   name: 'CharacterSave',
@@ -108,7 +108,7 @@ const importSaveData = () => {
         <p class="text-sm text-(--sim-muted)">
           {{ t('character-simulator.save-load-control.deleta-all-data-caption.1') }}
         </p>
-        <SimulatorNumberField
+        <PaperNumberField
           v-model:value="deleteCounter"
           :title="t('character-simulator.save-load-control.deleta-all-data-counter-title')"
         />

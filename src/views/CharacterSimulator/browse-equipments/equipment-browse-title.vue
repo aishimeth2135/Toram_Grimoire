@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { type CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
 
 import CharacterEquipmentLabels from '../character-equipment-details/character-equipment-labels.vue'
-import CommonEquipmentIconCircle from '../common/common-equipment-icon-circle.vue'
+import EquipmentIconCircle from '@/components/views/equipment/equipment-icon-circle.vue'
 
 interface Props {
   equipment: CharacterEquipment
@@ -18,7 +18,7 @@ const { t } = useI18n()
 
 <template>
   <span class="flex min-w-0 grow items-center gap-3">
-    <CommonEquipmentIconCircle :equipment="equipment" :equipped="equipped" />
+    <EquipmentIconCircle :equipment="equipment" :equipped="equipped" />
     <span class="min-w-0 grow wrap-anywhere">
       <span class="text-(--sim-ink)"
         >{{ equipment.name }}

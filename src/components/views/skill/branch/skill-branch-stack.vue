@@ -15,7 +15,6 @@
       <cy-input-counter
         v-if="stackEditable"
         v-model:value="stackValue"
-        class="skill-counter"
         inline
         :range="stackValueRange"
         :input-width="getStackInputWidth(container)"

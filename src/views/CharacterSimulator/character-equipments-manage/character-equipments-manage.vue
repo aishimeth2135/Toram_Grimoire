@@ -11,9 +11,9 @@ import type { CharacterBuildLabel } from '@/lib/Character/Character'
 import { AllEquipmentTypeCategorys, CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { Items } from '@/lib/common/Items'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorRadio from '../common/simulator-radio.vue'
-import SimulatorWorkspace from '../common/simulator-workspace.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperWorkspace from '@/components/ui/overlay/paper-workspace.vue'
 
 import CharacterEquipmentsLabelSetting from './character-equipments-label-setting.vue'
 import CharacterEquipmentItemPlain from './character-equipments-manage-item.vue'
@@ -228,7 +228,7 @@ const marked = (equipment: CharacterEquipment) => {
 </script>
 
 <template>
-  <SimulatorWorkspace
+  <PaperWorkspace
     v-if="visible"
     :title="t('character-simulator.character-equipments-manage.title')"
     @close="visible = false"
@@ -264,7 +264,7 @@ const marked = (equipment: CharacterEquipment) => {
             {{ t('character-simulator.character-equipments-manage.batch-sorting-title') }}
           </summary>
           <div class="my-2 grid gap-1">
-            <SimulatorRadio
+            <PaperRadio
               v-for="option in [
                 {
                   value: BatchSortMode.EquipmentType,
@@ -288,7 +288,7 @@ const marked = (equipment: CharacterEquipment) => {
               @click="currentBatchSortMode = option.value"
             >
               {{ option.text }}
-            </SimulatorRadio>
+            </PaperRadio>
           </div>
           <div class="flex justify-end gap-2">
             <button
@@ -372,7 +372,7 @@ const marked = (equipment: CharacterEquipment) => {
                   class="drag-handle grid size-11 shrink-0 cursor-move touch-none place-items-center text-(--sim-muted)"
                   ><cy-icon icon="lucide:grip-vertical"
                 /></span>
-                <SimulatorRadio
+                <PaperRadio
                   v-else-if="
                     currentEditedMode === ManageMode.BatchMove &&
                     batchMoveState.currentStep === BatchMoveStep.Confirm &&
@@ -381,7 +381,7 @@ const marked = (equipment: CharacterEquipment) => {
                   class="w-11 shrink-0 justify-center"
                   :selected="batchMoveState.moveTarget === equip"
                 />
-                <SimulatorChoice
+                <PaperChoice
                   v-else
                   class="w-11 shrink-0 justify-center"
                   :selected="marked(equip)"
@@ -395,5 +395,5 @@ const marked = (equipment: CharacterEquipment) => {
         </p>
       </section>
     </div>
-  </SimulatorWorkspace>
+  </PaperWorkspace>
 </template>

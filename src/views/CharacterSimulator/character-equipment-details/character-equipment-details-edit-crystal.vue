@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import CommonEditModeButton from '../common/common-edit-mode-button.vue'
+import EquipmentEditModeButton from './equipment-edit-mode-button.vue'
 import CharacterEquipmentDetailsCrystal from './character-equipment-details-crystal.vue'
 import CharacterEquipmentDetailsSelectCrystal from './character-equipment-details-select-crystal.vue'
 
@@ -29,7 +29,7 @@ watch(
   <div class="flex size-full flex-col py-2">
     <template v-if="equipment.supportCrystal">
       <div class="mb-3 flex justify-end">
-        <CommonEditModeButton v-model:is-editing="isEditing" />
+        <EquipmentEditModeButton v-model:is-editing="isEditing" />
       </div>
       <div v-if="equipment.missingCrystalRefs.length" class="mb-3 flex flex-col gap-1">
         <div

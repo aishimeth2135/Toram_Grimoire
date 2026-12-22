@@ -12,8 +12,8 @@ import {
 } from '@/lib/Character/CharacterEquipment'
 import { StatBase, StatRestriction, StatTypes } from '@/lib/Character/Stat'
 
-import SimulatorSearch from '../common/simulator-search.vue'
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterEquipmentDetailsQuickReplaceStat from './character-equipment-details-quick-replace-stat.vue'
 
 interface Props {
@@ -122,13 +122,13 @@ const toggleStat = (option: StatOption) => {
       </button>
     </div>
     <template v-if="currentTab === 'select' || !supportsReplacement">
-      <SimulatorSearch
+      <PaperSearch
         v-model="searchText"
         class="shrink-0"
         :placeholder="t('character-simulator.browse-equipments.stat-search')"
       />
       <div class="min-h-0 grow overflow-y-auto">
-        <SimulatorChoice
+        <PaperChoice
           v-for="option in statsSearchResult"
           :key="option.id"
           class="w-full"
@@ -136,7 +136,7 @@ const toggleStat = (option: StatOption) => {
           @click="toggleStat(option)"
         >
           {{ option.text }}
-        </SimulatorChoice>
+        </PaperChoice>
         <p v-if="!statsSearchResult.length" class="p-3 text-sm text-(--sim-muted)">
           {{ t('common.tips.search-no-result') }}
         </p>

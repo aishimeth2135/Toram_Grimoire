@@ -1,13 +1,13 @@
 <template>
   <div class="flex flex-wrap items-center gap-x-2 py-0.5">
-    <SimulatorChoice
+    <PaperChoice
       v-if="toggleable"
       :selected="branchItemState.enabled"
       :disabled="container.statContainers.length === 0"
       @click="branchItemState.enabled = !branchItemState.enabled"
     >
       <span v-html="container.get('condition')"></span>
-    </SimulatorChoice>
+    </PaperChoice>
     <div class="min-w-0">
       <SkillBranchPropValue
         v-if="container.statContainers.length === 0"
@@ -28,7 +28,7 @@ import { DisplayDataContainer } from '@/lib/Skill/SkillDisplay'
 
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
-import SimulatorChoice from '../../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterSkillItemStats from './character-skill-item-stats.vue'
 
 interface Props {

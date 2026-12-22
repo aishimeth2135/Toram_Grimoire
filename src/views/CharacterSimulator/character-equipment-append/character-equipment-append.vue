@@ -12,10 +12,10 @@ import { BagEquipment } from '@/lib/Items/BagItem'
 
 import BrowseEquipmentTypeFilter from '../browse-equipments/browse-equipment-type-filter.vue'
 import { useEquipmentsDisplayedItems } from '../browse-equipments/setup'
-import SimulatorMenu from '../common/simulator-menu.vue'
-import SimulatorPagination from '../common/simulator-pagination.vue'
-import SimulatorSearch from '../common/simulator-search.vue'
-import SimulatorWorkspace from '../common/simulator-workspace.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
+import PaperPagination from '@/components/ui/paper-pagination.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
+import PaperWorkspace from '@/components/ui/overlay/paper-workspace.vue'
 import CharacterEquipmentAppendItem from './character-equipment-append-item.vue'
 
 import { EquipmentSearchMode, useEquipmentsSearch } from './setup'
@@ -78,7 +78,7 @@ const submitSelectedEquipments = () => {
 </script>
 
 <template>
-  <SimulatorWorkspace
+  <PaperWorkspace
     v-if="visible"
     :title="t('character-simulator.append-equipments.title')"
     @close="emit('update:visible', false)"
@@ -114,13 +114,13 @@ const submitSelectedEquipments = () => {
             </button>
           </div>
           <div class="flex items-center gap-1">
-            <SimulatorSearch
+            <PaperSearch
               v-if="currentMode === EquipmentSearchMode.Normal"
               v-model="normalSearchText"
               class="grow"
               :placeholder="t('character-simulator.append-equipments.search-equipment-placeholder')"
             />
-            <SimulatorMenu
+            <PaperMenu
               v-else
               class="min-w-0 grow"
               :title="t('character-simulator.browse-equipments.by-stat')"
@@ -140,7 +140,7 @@ const submitSelectedEquipments = () => {
                 </button>
               </template>
               <template #default="{ hide }">
-                <SimulatorSearch
+                <PaperSearch
                   v-model="statSearchText"
                   class="sticky top-0 z-1"
                   :placeholder="t('character-simulator.browse-equipments.stat-search')"
@@ -158,7 +158,7 @@ const submitSelectedEquipments = () => {
                   {{ t('character-simulator.main-tips.no-result') }}
                 </p>
               </template>
-            </SimulatorMenu>
+            </PaperMenu>
             <BrowseEquipmentTypeFilter v-model="selectedEquipmentTypes" :defaults="allTypes" />
             <button
               class="sim-action w-11 shrink-0"
@@ -186,7 +186,12 @@ const submitSelectedEquipments = () => {
             }}
           </p>
         </div>
-        <SimulatorPagination v-if="maxPage > 1" v-model="page" :max-page="maxPage" />
+        <PaperPagination
+          v-if="maxPage > 1"
+          v-model:value="page"
+          class="shrink-0 border-t border-(--sim-line) py-1"
+          :max-page="maxPage"
+        />
       </section>
       <section class="sim-paper wd:max-h-full flex max-h-[28%] shrink-0 flex-col overflow-hidden">
         <h2 class="sim-title m-3 flex-none!">
@@ -215,5 +220,5 @@ const submitSelectedEquipments = () => {
         </div>
       </section>
     </div>
-  </SimulatorWorkspace>
+  </PaperWorkspace>
 </template>

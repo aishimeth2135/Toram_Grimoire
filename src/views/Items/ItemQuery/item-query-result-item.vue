@@ -8,9 +8,9 @@ import { CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEqu
 import type { StatRestriction } from '@/lib/Character/Stat'
 import { type BagItemObtain, getObtainTypeKey } from '@/lib/Items/BagItem'
 
-import ShowStat from '@/components/common/show-stat.vue'
+import ShowStat from '@/components/views/stat/show-stat.vue'
 
-import QueryObtains from '../common/query-obtains.vue'
+import QueryObtains from '@/components/views/items/query-obtains.vue'
 
 import { useDyeSearchMode } from './modes/dye'
 import { useStatSearchMode } from './modes/stat'

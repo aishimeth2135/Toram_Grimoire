@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import SimulatorWorkspace from '../common/simulator-workspace.vue'
+import PaperWorkspace from '@/components/ui/overlay/paper-workspace.vue'
 
 import BrowseEquipmentEquippedItems from '../browse-equipments/browse-equipment-equipped-items.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
@@ -65,7 +65,7 @@ const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
 </script>
 
 <template>
-  <SimulatorWorkspace
+  <PaperWorkspace
     v-if="equipment"
     :title="t('character-simulator.equipment-basic-editor.title')"
     @close="emit('close')"
@@ -130,5 +130,5 @@ const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
         <BrowseEquipmentsMain v-else v-model:selected-equipment="equipment" class="min-h-0 grow" />
       </section>
     </div>
-  </SimulatorWorkspace>
+  </PaperWorkspace>
 </template>

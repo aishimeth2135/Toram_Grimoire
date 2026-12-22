@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { ChromaticTransGem } from '@/lib/ChromaticTrans'
 
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 
 import ChromaticTransSwatch from './chromatic-trans-swatch.vue'
 import { gemKeys } from './setup'
@@ -26,7 +26,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <SimulatorRadio
+  <PaperRadio
     :selected="selected"
     class="@max-[380px]:gap-1 @max-[380px]:px-1"
     :class="{ 'bg-primary-10': selected }"
@@ -38,5 +38,5 @@ const { t } = useI18n()
   >
     <ChromaticTransSwatch :color="color" class="h-7 w-8" />
     <span class="text-balance" :class="{ 'text-primary-80': selected }">{{ t(gemKeys[gem]) }}</span>
-  </SimulatorRadio>
+  </PaperRadio>
 </template>

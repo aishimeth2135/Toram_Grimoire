@@ -62,13 +62,13 @@ import {
 
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
-import EnchantSelectItem from '../EnchantSimulator/enchant-select-item.vue'
+import EnchantSelectItem from '@/components/views/enchant/enchant-select-item.vue'
 import EnchantDollStepEquipment from './enchant-doll-step-equipment.vue'
 import EnchantDollStepNegativeStats from './enchant-doll-step-negative-stats.vue'
 import EnchantDollStepPositiveStats from './enchant-doll-step-positive-stats.vue'
 import EnchantDollStepResult from './enchant-doll-step-result.vue'
 
-import { type EnchantStatOptionBase } from '../EnchantSimulator/setup'
+import { type EnchantStatOptionBase } from '@/components/views/enchant/setup'
 import { EnchantDollInjectionKey } from './injection-keys'
 import { AUTO_FIND_POTENTIAL_MIMUMUM_UPPER_LIMIT, SelectItemModes, StepIds } from './setup'
 

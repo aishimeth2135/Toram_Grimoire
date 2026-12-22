@@ -20,7 +20,7 @@
 - **裝備以完整資訊優先**。分頁用小圖、文字與細底線，選取時保留菱形。手機約 50px 高，寬畫面 44px。主手與副手是欄位名稱，保留文字。弓、單手劍等類型由圖示表達，仍可用類型搜尋。十項是排版樣本，程式遍歷全部能力，沒有十項上限。以兩欄自然換行，名稱過長時讓該列增高。
 - **換裝比較分開兩種數值**。760px 起左側顯示候選裝備、精鍊、能力與鍛晶，右側顯示面板能力比較。手機先放裝備，再接比較，保留底部取消與更換。比較區只有能力名稱、原數值、帶正負號的差值。預設列出有變動的項目，亦可看全部與搜尋。百分比範例表示兩個百分數相減所得的百分點。70 個項目與各組示例值用於測試版面，正式資料以[面板能力資料](../../src/dev/assets/dev-data/character-stats-data.csv)與角色狀態為準。
 - **傷害計算需要足夠的橫向空間**。使用獨立面板，寬度最高 980px。桌機左側是技能、各段名稱、次數與可選增益，右側保留基本和目標設定。窄螢幕將數值排在分段名稱下方，並用分頁切換設定。範本只將勾選分段的示例值乘以次數後相加。BUFF 和目標輸入僅在面板內試操作，關閉後重設。正式版應沿用[技能分段](../../src/views/CharacterSimulator/character-damage/character-damage-skill-result-item.vue)與[增益選擇](../../src/views/CharacterSimulator/character-damage/character-damage-buffs.vue)的資料和計算。
-- **技能樹和清單共用狀態**。範本依[本站技能查詢](http://localhost:9039/character/skill-info)的射擊技能排列 25 個節點。全圖方便定位，放大後可橫向捲動查看名稱。點節點按目前模式增減等級或星石，連線標示前置路徑。普通等級連動多個節點時先列出變更，星石獨立調整。正式版沿用 [SkillTreeDiagram](../../src/views/Character/SkillQuery/skill-tree-diagram.vue) 和 [SkillBuild](../../src/lib/Character/SkillBuild/SkillBuild.ts)，範本的單棵樹不作為正式資料來源。
+- **技能樹和清單共用狀態**。範本依[本站技能查詢](http://localhost:9039/character/skill-info)的射擊技能排列 25 個節點。全圖方便定位，放大後可橫向捲動查看名稱。點節點按目前模式增減等級或星石，連線標示前置路徑。普通等級連動多個節點時先列出變更，星石獨立調整。正式版沿用 [SkillTreeDiagram](../../src/components/views/skill/skill-tree-diagram.vue) 和 [SkillBuild](../../src/lib/Character/SkillBuild/SkillBuild.ts)，範本的單棵樹不作為正式資料來源。
 
 ## 為什麼先調整動線
 

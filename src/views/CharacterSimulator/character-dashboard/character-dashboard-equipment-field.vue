@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import ShowStat from '@/components/common/show-stat.vue'
+import ShowStat from '@/components/views/stat/show-stat.vue'
 
 import EquipmentBrowseTitle from '../browse-equipments/equipment-browse-title.vue'
 import CharacterEquipmentTraitTitle from '../character-equipment-details/character-equipment-trait-title.vue'

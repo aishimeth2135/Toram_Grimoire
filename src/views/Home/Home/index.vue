@@ -6,7 +6,7 @@ import { useMainStore } from '@/stores/app/main'
 import { LocalStorageService } from '@/shared/services/Storage'
 
 import { AppRouteNames } from '@/router/enums'
-import AppNightModeToggle from '@/views/app/app-night-mode-toggle.vue'
+import AppNightModeToggle from '@/components/app-layout/app-night-mode-toggle.vue'
 
 import CourtyardLayout from '../courtyard-layout.vue'
 import HomeMainSection from './home-main-section.vue'

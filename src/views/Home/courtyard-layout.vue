@@ -35,8 +35,6 @@ defineSlots<Slots>()
 </template>
 
 <style>
-@import '@/assets/css/component/paper.css';
-
 .home-courtyard {
   container: home / size;
   --home-study: url('./Home/images/study.webp');

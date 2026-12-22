@@ -1,25 +1,14 @@
 <template>
-  <div class="border-primary-30 border-l-2 px-4 py-2">
-    <!-- <div class="flex items-center justify-center">
-      <div>
-        <div class="inline-flex items-center gap-icon text-red-60">
-  <cy-icon icon="lucide:sword" class="text-red-30" />
-  {{ expectedDamageSum }}
-</div>
-      </div>
-    </div> -->
-    <div class="flex max-w-full items-start overflow-x-auto">
-      <div class="text-primary-30">
-        <div class="mb-4">{{ `#${index + 1}` }}</div>
-        <cy-button-icon
-          icon="lucide:sword"
-          color="cyan"
-          :selected="damageCalcEnabled"
-          @click="
-            damageCalcEnabled = !damageCalcEnabled /* eslint-disable-line vue/no-mutating-props */
-          "
-        />
-      </div>
+  <section class="sim-paper min-w-0 p-3">
+    <header class="mb-2 flex flex-wrap items-center gap-2">
+      <h3 class="sim-title">
+        {{ t('character-simulator.combo.title') }} #{{ index + 1 }}<span class="sim-rule" />
+      </h3>
+      <cy-button-toggle v-model:selected="damageCalcEnabled">
+        {{ t('character-simulator.character-damage.title') }}
+      </cy-button-toggle>
+    </header>
+    <div class="flex items-start gap-2 overflow-x-auto overscroll-x-contain pb-2">
       <CharacterComboItemSkill
         v-for="state in comboSkillStates"
         :key="state.itemId"
@@ -30,25 +19,22 @@
             : null
         "
       />
-      <div class="flex w-28 justify-center">
-        <div
-          class="border-primary-30 hover:border-primary-50 flex size-12 cursor-pointer items-center justify-center rounded-full border-4 duration-200"
-          @click="selectComboSkill(combo.appendSkill())"
-        >
-          <cy-icon icon="lucide:plus" width="2.25rem" />
-        </div>
-      </div>
+      <button
+        type="button"
+        class="sim-action shrink-0 border border-(--sim-line)"
+        @click="selectComboSkill(combo.appendSkill())"
+      >
+        <cy-icon icon="lucide:plus" />
+        {{ t('character-simulator.combo.add-skill') }}
+      </button>
     </div>
-    <div v-if="damageCalcEnabled" class="mt-3">
-      <div class="border-violet-30 relative flex items-center border-b px-1 py-0.5">
-        <div class="gap-icon text-violet-30 inline-flex items-center text-sm">
-          <cy-icon icon="lucide:sword" small class="text-violet-30" />
-          {{ t('character-simulator.combo.damage-calc.damage-sum-title') }}
-        </div>
-        <span class="text-violet-60 ml-3">{{ expectedDamageSum }}</span>
-        <div class="bg-violet-30 absolute bottom-0 right-0 size-3" />
+    <div v-if="damageCalcEnabled" class="mt-2">
+      <div class="flex items-center gap-2 rounded-xl bg-(--sim-haze) px-3 py-2">
+        <cy-icon icon="lucide:sword" class="text-primary-70" />
+        {{ t('character-simulator.combo.damage-calc.damage-sum-title') }}
+        <span class="text-primary-80 ml-auto text-lg tabular-nums">{{ expectedDamageSum }}</span>
       </div>
-      <div class="divide-primary-30 mt-1 divide-y">
+      <div class="divide-y divide-(--sim-line)">
         <CharacterComboItemDamageItem
           v-for="{ resultsState, comboSkillState } in comboSkillStateItems"
           :key="resultsState.skill.skillId"
@@ -58,7 +44,7 @@
         />
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script lang="ts" setup>

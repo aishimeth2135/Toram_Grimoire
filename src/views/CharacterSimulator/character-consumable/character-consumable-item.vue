@@ -3,7 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { ConsumableItem } from '@/lib/Character/ConsumableBuild'
 
-import SimulatorRadio from '../common/simulator-radio.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 import ConsumableCaption from './consumable-caption.vue'
 
 interface Props {
@@ -19,13 +19,13 @@ const { t } = useI18n()
 <template>
   <div class="border-b border-(--sim-line) py-1 last:border-0">
     <div class="flex items-start">
-      <SimulatorRadio
+      <PaperRadio
         class="flex-1"
         :selected="item.enabled"
         @click="item.belongCategory.toggleItem(item.base)"
       >
         <span class="min-w-0">{{ item.base.name }}</span>
-      </SimulatorRadio>
+      </PaperRadio>
       <button
         type="button"
         class="sim-action w-11 shrink-0 text-(--sim-muted)!"

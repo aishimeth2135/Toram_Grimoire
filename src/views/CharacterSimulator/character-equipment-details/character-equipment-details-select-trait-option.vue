@@ -3,9 +3,9 @@ import { ref } from 'vue'
 
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
-import EquipmentTraitCaption from '@/components/common/equipment-trait-caption.vue'
+import EquipmentTraitCaption from '@/components/views/equipment/equipment-trait-caption.vue'
 
-import SimulatorRadio from '../common/simulator-radio.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 
 interface Props {
   traitItem: EquipmentTraitItem
@@ -25,9 +25,9 @@ const showDetail = ref(false)
 <template>
   <div class="border-b border-(--sim-line)">
     <div class="flex items-center">
-      <SimulatorRadio class="grow" :selected="selected" @click="emit('select')">
+      <PaperRadio class="grow" :selected="selected" @click="emit('select')">
         {{ traitItem.name }}
-      </SimulatorRadio>
+      </PaperRadio>
       <button class="sim-action w-11 shrink-0" @click="showDetail = !showDetail">
         <cy-icon :icon="showDetail ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
       </button>

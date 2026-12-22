@@ -45,7 +45,6 @@ const { autoNegativeStats } = inject(EnchantDollInjectionKey)!
       <div v-if="!autoNegativeStats.includes(stat)" class="ml-auto flex items-center">
         <cy-input-counter
           v-model:value="stat.value"
-          class="enchant-counter"
           input-width="3.25rem"
           inline
           max-button

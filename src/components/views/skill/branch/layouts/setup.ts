@@ -20,7 +20,7 @@ import {
   handleParseText,
 } from '@/lib/common/ResultContainer'
 
-import CyPopover from '@/components/cyteria/cy-popover/cy-popover.vue'
+import CyPopover from '@/components/ui/overlay/cy-popover.vue'
 import GlossaryTagPopover from '@/components/views/glossary/glossary-tag-popover.vue'
 
 import SkillLinkPopover from './skill-link-popover.vue'

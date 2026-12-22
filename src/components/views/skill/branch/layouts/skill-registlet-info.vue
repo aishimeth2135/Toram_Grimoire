@@ -48,7 +48,6 @@
         <cy-input-counter
           v-if="registletItemState.setLevel"
           v-model:value="level"
-          class="skill-counter"
           inline
           :range="[0, item.maxLevel]"
         />
@@ -62,7 +61,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import RegistletCaptionValue from '@/components/common/registlet-caption-value.vue'
+import RegistletCaptionValue from '@/components/views/registlet/registlet-caption-value.vue'
 
 import IconCircle from './skill-branch-layout-icon-circle.vue'
 

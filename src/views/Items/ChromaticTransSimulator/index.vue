@@ -12,8 +12,6 @@ defineOptions({ name: 'ChromaticTransSimulator' })
   </AppLayoutMain>
 </template>
 
-<style src="@/assets/css/component/paper.css"></style>
-
 <style>
 .chromatic-trans-page {
   background:
@@ -23,10 +21,6 @@ defineOptions({ name: 'ChromaticTransSimulator' })
 
 .chromatic-trans-page .app-layout-main--container {
   padding-bottom: 0;
-}
-
-.chromatic-trans-page .sim-action > svg {
-  color: inherit;
 }
 
 @media (width >= 880px) {

@@ -7,7 +7,7 @@ import { useCharacterStore } from '@/stores/views/character'
 
 import type { CharacterStatCategoryResult } from '@/stores/views/character/setup'
 
-import SimulatorSearch from '../common/simulator-search.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 import CharacterStatItem from './character-stat-item.vue'
 
@@ -47,7 +47,7 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
 </script>
 
 <template>
-  <SimulatorSearch v-model="query" :placeholder="t('character-simulator.workbench.search-stats')" />
+  <PaperSearch v-model="query" :placeholder="t('character-simulator.workbench.search-stats')" />
   <div v-if="showPreviewToggle" class="py-2">
     <cy-button-toggle
       v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"

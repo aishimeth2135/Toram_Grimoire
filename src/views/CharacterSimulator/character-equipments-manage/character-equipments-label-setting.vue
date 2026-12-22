@@ -9,7 +9,7 @@ import { useCharacterBuildLabelStore } from '@/stores/views/character/setup/setu
 
 import { CharacterBuildLabel } from '@/lib/Character/Character'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 import {
   equipmentLabelColors,
@@ -83,7 +83,7 @@ const closeEditingLabel = () => {
       <template #item="{ element: label }">
         <div class="border-t border-(--sim-line)">
           <div class="flex items-center py-1">
-            <SimulatorChoice
+            <PaperChoice
               class="w-11 shrink-0 justify-center"
               :selected="currentEquipmentLabelIds.has(label.id)"
               @click="emit('label-click', label)"

@@ -10,7 +10,7 @@ import Draggable from 'vuedraggable'
 import { type CommonItem } from '@/lib/common/Items'
 import { useI18n } from 'vue-i18n'
 
-import SimulatorSelect from './simulator-select.vue'
+import PaperSelect from '@/components/ui/form/paper-select.vue'
 
 interface Props {
   icon?: string
@@ -64,7 +64,7 @@ const buildName = computed<string>({
   <div class="min-w-0">
     <section class="sim-paper mb-3 p-3">
       <div class="flex items-center gap-2">
-        <SimulatorSelect
+        <PaperSelect
           v-model="selectedBuild"
           :icon="icon"
           :items="builds"
@@ -77,7 +77,7 @@ const buildName = computed<string>({
               {{ t('character-simulator.workbench.using') }}
             </span>
           </template>
-        </SimulatorSelect>
+        </PaperSelect>
         <span v-if="active" class="flex shrink-0 items-center gap-1 text-sm text-(--sim-positive)"
           ><cy-icon icon="lucide:check" />{{ t('character-simulator.workbench.using') }}</span
         >

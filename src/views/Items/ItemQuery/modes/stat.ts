@@ -5,7 +5,8 @@ import { ViewNames } from '@/shared/consts/view'
 
 import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import { createStatOptions } from '../../common/setup'
+import { createStatOptions } from '@/components/views/items/setup'
+
 import { type SearchModeHandler, type StatOption, findStat } from '../setup'
 
 export const useStatSearchMode = defineViewState(ViewNames.ItemQuery, () => {

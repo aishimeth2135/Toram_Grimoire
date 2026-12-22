@@ -11,7 +11,7 @@ import {
   getSkillBuildText,
 } from '@/lib/Character/SkillBuild'
 
-import SimulatorPanel from '../../common/simulator-panel.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
 interface Props {
   skillBuild: SkillBuild
@@ -84,7 +84,7 @@ const downloadImage = () => {
   <button class="sim-action" @click="visible = true">
     <cy-icon icon="lucide:share" />{{ t('global.export') }}
   </button>
-  <SimulatorPanel
+  <PaperPanel
     v-if="visible"
     wide
     :title="t('character-simulator.skill-build.export-buile-title')"
@@ -163,5 +163,5 @@ const downloadImage = () => {
         <cy-icon icon="lucide:download" />{{ t('global.download') }}
       </button>
     </template>
-  </SimulatorPanel>
+  </PaperPanel>
 </template>

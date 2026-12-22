@@ -100,7 +100,7 @@ import { EnchantBuild } from '@/lib/Enchant/Enchant'
 
 import { AppRouteNames } from '@/router/enums'
 
-import EnchantResult from '../EnchantSimulator/enchant-result.vue'
+import EnchantResult from '@/components/views/enchant/enchant-result.vue'
 import EnchantDollResultItem from './enchant-doll-result-item.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 

@@ -4,13 +4,13 @@ import { useI18n } from 'vue-i18n'
 
 import { getAllColors } from '@/lib/Items/Dye'
 
-import DyeColorButton from '@/components/common/dye-color-button.vue'
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
-import SimulatorSearch from '@/views/CharacterSimulator/common/simulator-search.vue'
+import DyeColorButton from '@/components/views/items/dye-color-button.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
-import QueryToolbar from '../common/query-toolbar.vue'
-import QueryTool from '../common/query-tool.vue'
+import QueryToolbar from '@/components/query/query-toolbar.vue'
+import QueryTool from '@/components/query/query-tool.vue'
 import ItemQueryFilterMenu from './item-query-filter-menu.vue'
 
 import { useItemFilters, isAllOptionsSelected, toggleAll } from './filters'
@@ -174,7 +174,7 @@ function resetFilters() {
       </button>
     </template>
     <template #search>
-      <SimulatorSearch
+      <PaperSearch
         v-if="panel === 'stat'"
         v-model="statMode.state.statSearchText"
         class="mx-2 mt-2"
@@ -185,19 +185,19 @@ function resetFilters() {
       <ItemQueryFilterMenu v-if="panel === 'filter'" />
       <template v-else-if="panel === 'sort'">
         <div class="grid grid-cols-2 sm:grid-cols-3">
-          <SimulatorRadio
+          <PaperRadio
             v-for="id in sortOptions"
             :key="id"
             :selected="sortState.currentSelected === id"
             @click="sortState.currentSelected = id"
-            >{{ t(`item-query.sort-options.options.${id}`) }}</SimulatorRadio
+            >{{ t(`item-query.sort-options.options.${id}`) }}</PaperRadio
           >
         </div>
         <h3 class="sim-title p-2">
           {{ t('item-query.sort-options.order.title') }}<span class="sim-rule" />
         </h3>
         <div class="grid grid-cols-2">
-          <SimulatorRadio
+          <PaperRadio
             v-for="id in sortOrders"
             :key="id"
             :selected="sortState.currentOrder === id"
@@ -206,13 +206,13 @@ function resetFilters() {
             <cy-icon :icon="id === 'down' ? 'lucide:arrow-down' : 'lucide:arrow-up'" small />{{
               t(`item-query.sort-options.order.${id}`)
             }}
-          </SimulatorRadio>
+          </PaperRadio>
         </div>
         <div
           v-if="state.currentMode === 'stat' || state.currentMode === 'item-level'"
           class="mt-2 border-t border-(--sim-line) pt-2"
         >
-          <SimulatorChoice
+          <PaperChoice
             class="w-full"
             :selected="state.displayMode === 'current-mode'"
             @click="
@@ -220,16 +220,16 @@ function resetFilters() {
             "
           >
             {{ t('item-query.show-basic') }}
-          </SimulatorChoice>
+          </PaperChoice>
         </div>
       </template>
       <div v-else-if="panel === 'stat'" class="grid sm:grid-cols-2">
-        <SimulatorChoice
+        <PaperChoice
           v-for="stat in statsSearchResult"
           :key="stat.id"
           :selected="statMode.state.currentStats.includes(stat)"
           @click="selectStat(stat)"
-          >{{ stat.text }}</SimulatorChoice
+          >{{ stat.text }}</PaperChoice
         >
         <p
           v-if="!statsSearchResult.length"
@@ -256,7 +256,7 @@ function resetFilters() {
         />
       </div>
     </template>
-    <SimulatorSearch
+    <PaperSearch
       v-if="state.currentMode === 'normal'"
       v-model="normalMode.state.searchText"
       class="flex-1 max-sm:gap-1! max-sm:px-2!"

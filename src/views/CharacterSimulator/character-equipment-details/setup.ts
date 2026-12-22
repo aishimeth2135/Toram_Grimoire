@@ -2,7 +2,7 @@ import { computed } from 'vue'
 
 import { useCharacterStore } from '@/stores/views/character'
 
-import { defineState, defineViewState } from '@/shared/composables/State'
+import { defineViewState } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 
 import {
@@ -12,19 +12,6 @@ import {
   MainWeaponTypeList,
 } from '@/lib/Character/CharacterEquipment'
 import type { StatRestriction } from '@/lib/Character/Stat'
-
-const useLocalState = defineState(() => {
-  const increasement = { value: -1 }
-  return {
-    increasement,
-  }
-})
-
-export function getPropInputAutoId() {
-  const { increasement } = useLocalState()
-  increasement.value += 1
-  return `__CY_PROP_INPUT_${increasement.value}__`
-}
 
 export interface EquipmentStatCombination {
   id: string

@@ -6,7 +6,7 @@ import Grimoire from '@/shared/Grimoire'
 import { EquipmentCrystal } from '@/lib/Character/CharacterEquipment'
 import type { BagCrystal } from '@/lib/Items/BagItem'
 
-import CategoryQuery from '../common/category-query.vue'
+import CategoryQuery from '@/components/views/items/category-query.vue'
 import CrystalQueryResultItem from './crystal-query-result-item.vue'
 
 defineOptions({ name: 'CrystalQuery' })

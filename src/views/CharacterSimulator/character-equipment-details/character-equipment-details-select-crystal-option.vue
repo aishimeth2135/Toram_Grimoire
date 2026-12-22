@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import type { BagCrystal } from '@/lib/Items/BagItem'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterEquipmentDetailsStat from './character-equipment-details-stat.vue'
 
 interface Props {
@@ -25,7 +25,7 @@ const optionDisabled = computed(() => {
 </script>
 
 <template>
-  <SimulatorChoice class="w-full" :selected="selected" :disabled="optionDisabled">
+  <PaperChoice class="w-full" :selected="selected" :disabled="optionDisabled">
     <span class="min-w-0">
       <span class="flex items-center gap-1.5"
         ><cy-icon :icon="crystal.crystalIconPath" />{{ crystal.name }}</span
@@ -38,5 +38,5 @@ const optionDisabled = computed(() => {
         />
       </span>
     </span>
-  </SimulatorChoice>
+  </PaperChoice>
 </template>

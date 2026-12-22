@@ -15,7 +15,7 @@ import { type SkillBranchItemBaseChilds, getDamageSource } from '@/lib/Skill/Ski
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
 import CharacterSkillItemStats from '../character-skill/character-skill-tab/character-skill-item-stats.vue'
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterDamageBuffs from './character-damage-buffs.vue'
 
 import {
@@ -168,7 +168,7 @@ const selectedBuffCount = computed(() => {
         <h6 class="px-2 py-1 text-sm text-(--sim-muted)">
           {{ t('character-simulator.character-damage.self-optional-buffs') }}
         </h6>
-        <SimulatorChoice
+        <PaperChoice
           v-for="extra in statExtraContainers"
           :key="extra.instanceId"
           class="my-1 w-full"
@@ -195,7 +195,7 @@ const selectedBuffCount = computed(() => {
               <span class="text-primary-80">{{ extra.get('dual_element') }}</span>
             </div>
           </div>
-        </SimulatorChoice>
+        </PaperChoice>
       </template>
       <CharacterDamageBuffs :result="result" />
     </section>

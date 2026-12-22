@@ -8,7 +8,7 @@ import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import type { StatRestriction } from '@/lib/Character/Stat'
 import type { BagItemObtain } from '@/lib/Items/BagItem'
 
-import type { StatOption } from '../common/setup'
+import { type StatOption, dyeConvert } from '@/components/views/items/setup'
 
 export type { StatOption }
 
@@ -36,20 +36,6 @@ export interface SearchModeOption {
 
 export function findStat(target: StatOption, stats: StatRestriction[]) {
   return stats.find(stat => stat.baseId === target.origin.baseId && stat.type === target.type)
-}
-
-export function dyeConvert(value: string): (number | null)[] {
-  value = value.toLowerCase()
-  const categoryMapping = ['a', 'b', 'c']
-  const result: (number | null)[] = [null, null, null]
-  ;[...value.matchAll(/(a|b|c)(\d+)/g)].forEach(item => {
-    const category = item[1]
-    const num = toInt(item[2])
-    if (num !== null) {
-      result[categoryMapping.indexOf(category)] = num
-    }
-  })
-  return result
 }
 
 export function findObtainByDye(text: string, eq: CharacterEquipment): BagItemObtain[] {

@@ -7,7 +7,7 @@
         <div class="min-w-0 space-y-3 pb-3">
           <section class="sim-paper p-3 sm:p-4">
             <div class="flex items-center gap-1">
-              <SimulatorSelect
+              <PaperSelect
                 class="flex-1"
                 icon="lucide:layers"
                 by="id"
@@ -60,16 +60,16 @@
               </div>
             </div>
             <div class="mt-3 flex flex-wrap items-center">
-              <SimulatorRadio
+              <PaperRadio
                 v-for="option in equipmentTypeOptions"
                 :key="option.value"
                 :selected="currentEquipmentType === option.value"
                 @click="currentEquipmentType = option.value"
               >
                 {{ option.text }}
-              </SimulatorRadio>
+              </PaperRadio>
             </div>
-            <SimulatorNumberField
+            <PaperNumberField
               v-model:value="currentEquipment.originalPotential"
               :title="t('enchant-simulator.equipment-original-potential')"
               unit="pt"
@@ -87,7 +87,7 @@
               />
             </button>
             <div v-if="extraOptionsVisible">
-              <SimulatorNumberField
+              <PaperNumberField
                 v-model:value="currentEquipment.basePotential"
                 :title="t('enchant-simulator.equipment-base-potential')"
                 unit="pt"
@@ -202,18 +202,18 @@ import { useConfirm } from '@/shared/composables/Confirm'
 import { useExportBuild } from '@/shared/composables/ExportBuild'
 import { useNotify } from '@/shared/composables/Notify'
 
-import SimulatorSelect from '@/views/CharacterSimulator/common/simulator-select.vue'
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
-import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
+import PaperSelect from '@/components/ui/form/paper-select.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
-import EnchantResult from './enchant-result.vue'
-import EnchantSelectItem from './enchant-select-item.vue'
+import EnchantResult from '@/components/views/enchant/enchant-result.vue'
+import EnchantSelectItem from '@/components/views/enchant/enchant-select-item.vue'
 import EnchantStepView from './enchant-step/index.vue'
 
 import { EnchantSimulatorInjectionKey } from './injection-keys'
-import { type EnchantStatOptionBase } from './setup'
-import EnchantCommonSetting from './enchant-common-setting.vue'
+import { type EnchantStatOptionBase } from '@/components/views/enchant/setup'
+import EnchantCommonSetting from '@/components/views/enchant/enchant-common-setting.vue'
 import { useToggle } from '@/shared/composables/State'
 
 const selectItemVisible = ref(false)

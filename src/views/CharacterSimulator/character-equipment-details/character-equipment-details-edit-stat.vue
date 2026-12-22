@@ -6,8 +6,8 @@ import Draggable from 'vuedraggable'
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { StatRestriction } from '@/lib/Character/Stat'
 
-import CommonEditModeButton from '../common/common-edit-mode-button.vue'
-import CommonPropNumberInput from '../common/common-prop-number-input.vue'
+import EquipmentEditModeButton from './equipment-edit-mode-button.vue'
+import PaperNumberInput from '@/components/ui/form/paper-number-input.vue'
 import CharacterEquipmentDetailsSelectStat from './character-equipment-details-select-stat.vue'
 import EquipmentPropInputContainer from './equipment-prop-input-container.vue'
 
@@ -51,7 +51,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
 <template>
   <div class="flex size-full flex-col py-2">
     <div class="mb-3 flex shrink-0 justify-end">
-      <CommonEditModeButton v-model:is-editing="isEditing" />
+      <EquipmentEditModeButton v-model:is-editing="isEditing" />
     </div>
     <div v-if="!isEditing">
       <Draggable
@@ -66,7 +66,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
       >
         <template #item="{ element: stat }">
           <EquipmentPropInputContainer>
-            <CommonPropNumberInput v-model:value="stat.value" :title="stat.title" />
+            <PaperNumberInput v-model:value="stat.value" :title="stat.title" />
             <template #append>
               <button class="sim-action ml-auto w-11 shrink-0" @click="equipment.removeStat(stat)">
                 <cy-icon icon="lucide:x" />

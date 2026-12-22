@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { VNodeChild } from 'vue'
 
-import PaperCorner from '@/components/common/paper-corner.vue'
+import PaperCorner from '@/components/ui/paper-corner.vue'
 
 interface Slots {
   default(): VNodeChild

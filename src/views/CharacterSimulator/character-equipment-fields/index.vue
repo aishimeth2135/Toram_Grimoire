@@ -15,8 +15,8 @@ import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vu
 import { getEquipmentFieldFilterOptions, useEquipmentActions } from '../browse-equipments/setup'
 import CharacterEquipmentDetails from '../character-equipment-details/character-equipment-details.vue'
 import CharacterEquipmentsManage from '../character-equipments-manage/character-equipments-manage.vue'
-import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
-import SimulatorPanel from '../common/simulator-panel.vue'
+import EquipmentIcon from '@/components/views/equipment/equipment-icon.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 import CharacterStatCompare from '../character-stats/character-stat-compare.vue'
 
 import { useCharacterSimulatorState } from '../setup'
@@ -183,7 +183,7 @@ const editCandidate = () => {
         "
         @click="slot = tab.index"
       >
-        <CommonEquipmentIcon v-if="tab.equipment" :equipment="tab.equipment" width="1.35rem" />
+        <EquipmentIcon v-if="tab.equipment" :equipment="tab.equipment" width="1.35rem" />
         <cy-icon v-else :icon="tab.icon" width="1.25rem" />
         {{ t('character-simulator.workbench.slots.' + i) }}
         <span v-if="slot === tab.index" class="bg-primary-70 absolute -bottom-1 size-2 rotate-45" />
@@ -250,7 +250,7 @@ const editCandidate = () => {
         <CharacterEquipmentsManage v-model:visible="equipmentsManageVisible" />
       </div>
     </div>
-    <SimulatorPanel v-if="candidate" wide :title="slotName" @close="candidate = null">
+    <PaperPanel v-if="candidate" wide :title="slotName" @close="candidate = null">
       <div class="grid items-start gap-5 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <CharacterEquipmentDetails :equipment="candidate" :is-sub="isSub" compact />
@@ -299,6 +299,6 @@ const editCandidate = () => {
           {{ t('character-simulator.workbench.remove') }}
         </button>
       </template>
-    </SimulatorPanel>
+    </PaperPanel>
   </div>
 </template>

@@ -1,38 +1,30 @@
 <template>
-  <div class="pb-2.5" :class="sub ? 'pt-2.5' : 'pt-4'">
-    <div class="px-4">
-      <div
-        class="text-primary-70 relative flex items-center pl-3"
-        :class="{ 'cursor-pointer': sub }"
-        @click="detailVisible = !detailVisible"
+  <div class="px-3 py-1 text-(--sim-ink)">
+    <header class="flex min-h-11 items-center gap-2">
+      <cy-icon v-if="!sub" icon="lucide:tag" class="text-(--sim-gold)" />
+      <component
+        :is="sub ? 'button' : 'h3'"
+        class="flex min-h-11 min-w-0 grow flex-wrap items-center gap-x-2 text-left"
+        :class="{ 'text-primary-80 hover:bg-primary-5 cursor-pointer rounded-lg px-2': sub }"
+        @click="sub && (detailVisible = !detailVisible)"
       >
         <span>{{ tag.name }}</span>
-        <span v-if="tag.categoryText" class="text-primary-30 ml-3 text-sm">
-          {{ tag.categoryText }}
-        </span>
+        <span v-if="tag.categoryText" class="text-sm text-(--sim-muted)">{{
+          tag.categoryText
+        }}</span>
         <cy-icon
           v-if="sub"
-          :icon="detailVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'"
-          class="ml-4"
+          :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
+          class="ml-auto"
         />
-        <cy-icon
-          v-if="!sub"
-          icon="lucide:tag"
-          class="text-primary-20 absolute -left-5 top-0"
-          width="1.45rem"
-        />
-      </div>
-      <GlossaryTagContentRows
-        v-if="!sub || detailVisible"
-        class="pb-3.5 pl-3 pr-4 pt-3"
-        :tag="tag"
-      />
-    </div>
+      </component>
+    </header>
+    <GlossaryTagContentRows v-if="!sub || detailVisible" class="pb-3 leading-relaxed" :tag="tag" />
     <div
-      v-if="includedTags.length > 0"
-      class="divide divide-primary-10 border-primary-20 divide-y-2 border-t"
+      v-if="includedTags.length"
+      class="-mx-3 divide-y divide-(--sim-line) border-t border-(--sim-line)"
     >
-      <GlossaryTagContent v-for="tag in includedTags" :key="tag.name" :tag="tag" sub />
+      <GlossaryTagContent v-for="item in includedTags" :key="item.name" :tag="item" sub />
     </div>
   </div>
 </template>

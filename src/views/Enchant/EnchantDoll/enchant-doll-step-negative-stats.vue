@@ -5,8 +5,8 @@ import { useI18n } from 'vue-i18n'
 import { EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
 import { AutoFindNegaitveStatsTypes, EnchantDollBaseTypes } from '@/lib/Enchant/EnchantDoll'
 
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 
 import EnchantDollStatList from './enchant-doll-stat-list.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
@@ -81,12 +81,12 @@ const reply = computed(() => {
     :send-label="t('enchant-doll.calculate')"
   >
     <div class="flex flex-wrap justify-center gap-2">
-      <SimulatorChoice
+      <PaperChoice
         :selected="negativeStatsState.auto"
         @click="negativeStatsState.auto = !negativeStatsState.auto"
       >
         {{ t('enchant-doll.select-negatives.auto-select') }}
-      </SimulatorChoice>
+      </PaperChoice>
       <button
         v-if="!negativeStatsState.auto || autoNegativeStats.length < doll.numNegativeStats"
         class="sim-action"
@@ -96,7 +96,7 @@ const reply = computed(() => {
       </button>
     </div>
     <div v-if="negativeStatsState.auto" class="mt-3 space-y-3 rounded-xl bg-(--sim-haze) p-3">
-      <SimulatorChoice
+      <PaperChoice
         v-if="isWeapon"
         :selected="doll.config.containsNaturalMpRegenConstant"
         @click="
@@ -104,18 +104,18 @@ const reply = computed(() => {
         "
       >
         {{ t('enchant-doll.select-negatives.contains-natural-mp-regen-constant') }}
-      </SimulatorChoice>
+      </PaperChoice>
       <div v-else>
         <p class="mb-1 text-sm text-(--sim-muted)">
           {{ t('enchant-doll.select-negatives.select-config.base-type.title') }}
         </p>
         <div class="flex flex-wrap">
-          <SimulatorRadio
+          <PaperRadio
             v-for="value in dollConfigOptions.baseType"
             :key="value"
             :selected="doll.config.baseType === value"
             @click="doll.config.baseType = value"
-            >{{ t(baseTypeKeys[value]) }}</SimulatorRadio
+            >{{ t(baseTypeKeys[value]) }}</PaperRadio
           >
         </div>
       </div>
@@ -124,12 +124,12 @@ const reply = computed(() => {
           {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.title') }}
         </p>
         <div class="flex flex-wrap">
-          <SimulatorRadio
+          <PaperRadio
             v-for="value in dollConfigOptions.autoFindNegaitveStatsType"
             :key="value"
             :selected="doll.config.autoFindNegaitveStatsType === value"
             @click="doll.config.autoFindNegaitveStatsType = value"
-            >{{ t(autoFindKeys[value]) }}</SimulatorRadio
+            >{{ t(autoFindKeys[value]) }}</PaperRadio
           >
         </div>
       </div>

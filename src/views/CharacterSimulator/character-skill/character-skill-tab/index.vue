@@ -8,7 +8,7 @@ import type { SkillResultsState } from '@/stores/views/character/setup'
 import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import { SkillTypes } from '@/lib/Skill/Skill'
 
-import SimulatorChoice from '../../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterSkillItem from './character-skill-item.vue'
 
 defineOptions({
@@ -118,9 +118,9 @@ const disableAllButtonTitle = computed(() => {
     <div
       class="sticky top-14 z-5 flex flex-wrap items-center justify-between gap-1 rounded-xl bg-(--sim-paper) py-1"
     >
-      <SimulatorChoice :selected="allSkillEnabled" @click="allSkillEnabled = !allSkillEnabled">{{
+      <PaperChoice :selected="allSkillEnabled" @click="allSkillEnabled = !allSkillEnabled">{{
         t('global.select-all')
-      }}</SimulatorChoice>
+      }}</PaperChoice>
       <cy-button-toggle v-model:selected="disableAll">{{ disableAllButtonTitle }}</cy-button-toggle>
     </div>
     <div :class="{ 'opacity-60': disableAll }">

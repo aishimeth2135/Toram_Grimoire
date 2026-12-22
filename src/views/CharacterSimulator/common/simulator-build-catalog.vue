@@ -2,8 +2,8 @@
 import { computed, reactive, ref, type VNodeChild } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import SimulatorChoice from './simulator-choice.vue'
-import SimulatorSearch from './simulator-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 interface Group {
   id: string
@@ -56,7 +56,7 @@ const toggleDetail = (id: string) => {
 </script>
 
 <template>
-  <SimulatorSearch v-model="query" :placeholder="placeholder" />
+  <PaperSearch v-model="query" :placeholder="placeholder" />
   <p class="my-2 text-sm text-(--sim-muted)">
     {{ t('character-simulator.workbench.catalog-tips') }}
   </p>
@@ -69,7 +69,7 @@ const toggleDetail = (id: string) => {
         class="border-b border-(--sim-line) last:border-0"
       >
         <div class="flex items-start">
-          <SimulatorChoice
+          <PaperChoice
             class="flex-1"
             align-first-line
             :selected="selectedIds.has(item.id)"
@@ -82,7 +82,7 @@ const toggleDetail = (id: string) => {
             >
               {{ t('character-simulator.workbench.added') }}
             </span>
-          </SimulatorChoice>
+          </PaperChoice>
           <button
             type="button"
             class="sim-action w-11 shrink-0"

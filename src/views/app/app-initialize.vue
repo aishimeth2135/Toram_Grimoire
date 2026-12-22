@@ -4,7 +4,7 @@
     class="fixed top-0 left-0 z-100 flex size-full items-center justify-center bg-white py-4"
     :class="{ 'bg-white/50': isDeferred }"
   >
-    <HomeBackgroud :class="{ 'opacity-50': isDeferred }" />
+    <AppInitializeBackground :class="{ 'opacity-50': isDeferred }" />
     <div
       class="wd:bg-transparent relative flex w-full flex-col items-center justify-center bg-white/75"
     >
@@ -43,23 +43,27 @@
                 <div class="text-orange-60 mb-2 text-sm">
                   {{ t('app.loading-message.load-failed') }}
                 </div>
-                <cy-button-plain
-                  icon="lucide:refresh-cw"
+                <button
+                  type="button"
+                  class="sim-action sim-primary"
                   :disabled="retrying"
                   @click="initializeStore.retryInit()"
                 >
+                  <cy-icon icon="lucide:refresh-cw" />
                   {{
                     retrying ? t('app.loading-message.retrying') : t('app.loading-message.retry')
                   }}
-                </cy-button-plain>
-                <cy-button-plain
+                </button>
+                <button
                   v-if="canCancel"
-                  icon="lucide:arrow-left"
+                  type="button"
+                  class="sim-action"
                   :disabled="retrying"
                   @click="leaveSkillPage"
                 >
+                  <cy-icon icon="lucide:arrow-left" />
                   {{ t('app.skill-dataset.home') }}
-                </cy-button-plain>
+                </button>
               </div>
             </template>
             <template v-else>
@@ -103,7 +107,7 @@ import { useInitializeStore } from '@/stores/app/initialize'
 import { InitItemStatus, InitializeStatus } from '@/stores/app/initialize/enums'
 
 import { AppRouteNames } from '@/router/enums'
-import HomeBackgroud from '@/views/Home/Home/home-backgroud.vue'
+import AppInitializeBackground from './app-initialize-background.vue'
 
 import AppInitializeLogo from './app-initialize-logo.vue'
 

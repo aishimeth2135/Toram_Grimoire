@@ -249,19 +249,6 @@
   content: '';
 }
 
-.skill-popover .sq-choice {
-  --button-color-text: var(--skill-ink);
-  --button-color-icon: var(--skill-muted);
-  --button-color-icon-hover: var(--app-primary-70);
-  margin-block: 0;
-  border-radius: 10px;
-  min-height: 44px;
-}
-
-.skill-popover .sq-choice:hover {
-  background: var(--app-primary-5);
-}
-
 @container result (width < 390px) {
   .sq-menu {
     padding-inline: 4px;

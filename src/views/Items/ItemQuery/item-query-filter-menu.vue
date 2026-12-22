@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { EquipmentFieldTypes, getEquipmentFieldTypeText } from '@/lib/Character/Character'
 import { obtainTypeKeys } from '@/lib/Items/BagItem'
 
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 import { isAllOptionsSelected, toggleAll, useItemFilters } from './filters'
 import { useNormalSearchMode } from './modes/normal'
@@ -33,14 +33,14 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
     <section v-if="state.currentMode === 'normal'" class="pb-2">
       <h3 class="sim-title p-2">{{ t('item-query.search-range') }}<span class="sim-rule" /></h3>
       <div class="grid grid-cols-2 sm:grid-cols-4">
-        <SimulatorChoice
+        <PaperChoice
           v-for="target in normalMode.state.targets"
           :key="target.value"
           :selected="target.selected"
           @click="target.selected = !target.selected"
         >
           {{ t(targetKeys[target.value]) }}
-        </SimulatorChoice>
+        </PaperChoice>
       </div>
     </section>
     <section class="py-2">
@@ -61,15 +61,15 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
           :key="field.id"
           class="rounded-xl border border-(--sim-line)"
         >
-          <SimulatorChoice
+          <PaperChoice
             class="w-full bg-(--sim-haze) text-(--sim-muted)!"
             :selected="isAllOptionsSelected(field.types)"
             @click="toggleAll(field.types, !isAllOptionsSelected(field.types))"
           >
             {{ getEquipmentFieldTypeText(field.id, t) }}
-          </SimulatorChoice>
+          </PaperChoice>
           <div class="grid grid-cols-2 sm:grid-cols-4">
-            <SimulatorChoice
+            <PaperChoice
               v-for="option in field.types"
               :key="option.value"
               :selected="option.selected"
@@ -77,11 +77,11 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
             >
               <cy-icon :icon="option.imagePath" />
               {{ option.text }}
-            </SimulatorChoice>
+            </PaperChoice>
           </div>
         </div>
         <div class="grid grid-cols-2 rounded-xl border border-(--sim-line) sm:grid-cols-3">
-          <SimulatorChoice
+          <PaperChoice
             v-for="field in otherFields"
             :key="field.id"
             :selected="field.types[0].selected"
@@ -89,26 +89,26 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
           >
             <cy-icon :icon="field.types[0].imagePath" />
             {{ getEquipmentFieldTypeText(field.id, t) }}
-          </SimulatorChoice>
+          </PaperChoice>
         </div>
       </div>
     </section>
     <section class="pt-2">
-      <SimulatorChoice
+      <PaperChoice
         :selected="isAllOptionsSelected(obtainOptions)"
         @click="toggleAll(obtainOptions, !isAllOptionsSelected(obtainOptions))"
       >
         {{ t('item-query.equipment-detail.content-titles.obtains') }}
-      </SimulatorChoice>
+      </PaperChoice>
       <div class="grid grid-cols-2 sm:grid-cols-4">
-        <SimulatorChoice
+        <PaperChoice
           v-for="option in obtainOptions"
           :key="option.value"
           :selected="option.selected"
           @click="option.selected = !option.selected"
         >
           {{ t(obtainTypeKeys[option.value]) }}
-        </SimulatorChoice>
+        </PaperChoice>
       </div>
     </section>
   </div>

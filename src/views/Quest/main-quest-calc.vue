@@ -9,8 +9,8 @@ import { CHARACTER_MAX_LEVEL } from '@/lib/Character/Character'
 import { type MainQuestSection, type MainQuestSectionIndex, QuestItemType } from '@/lib/Quest/Quest'
 
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
-import CommonPropNumberInput from '@/views/CharacterSimulator/common/common-prop-number-input.vue'
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import PaperNumberInput from '@/components/ui/form/paper-number-input.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 import MainQuestCalcOverview from './main-quest-calc-overview.vue'
 import MainQuestChapters from './main-quest-chapters.vue'
@@ -114,20 +114,20 @@ const submitSections = computed<SubmitSection[]>(() =>
             <div
               class="divide-y divide-(--sim-line) *:grid *:grid-cols-[minmax(0,1fr)_max(9.75rem,45%)] *:items-center *:gap-2 *:py-2 [&_label]:mb-0 [&_label]:whitespace-pre-line"
             >
-              <CommonPropNumberInput
+              <PaperNumberInput
                 v-model:value="characterStartLevel"
                 :title="t('main-quest-calc.character-start-level-title') + '\n1 – ' + maxStartLevel"
                 :range="[1, maxStartLevel]"
                 @focusout="syncInput($event, characterStartLevel)"
               />
-              <CommonPropNumberInput
+              <PaperNumberInput
                 v-model:value="characterStartPercentage"
                 :title="t('main-quest-calc.character-start-level-percentage-title') + '\n0 – 100%'"
                 :range="[0, 100]"
                 unit="%"
                 @focusout="syncInput($event, characterStartPercentage)"
               />
-              <CommonPropNumberInput
+              <PaperNumberInput
                 v-model:value="diaryRounds"
                 :title="t('main-quest-calc.diary-rounds') + '\n≥ 1'"
                 :range="[1, null]"
@@ -140,7 +140,7 @@ const submitSections = computed<SubmitSection[]>(() =>
               {{ t('main-quest-calc.select-skipped-sub-section-title') }}<span class="sim-rule" />
             </h2>
             <div v-if="skippableSections.length" class="mt-2 divide-y divide-(--sim-line)">
-              <SimulatorChoice
+              <PaperChoice
                 v-for="section in skippableSections"
                 :key="section.index"
                 class="w-full"
@@ -167,7 +167,7 @@ const submitSections = computed<SubmitSection[]>(() =>
                     >{{ section.chapterId }}.{{ section.sectionId }} {{ section.name }}</span
                   >
                 </span>
-              </SimulatorChoice>
+              </PaperChoice>
             </div>
             <p v-else class="mt-2 text-sm text-(--sim-muted)">
               {{ t('main-quest-calc.no-skippable-sub-setion') }}
@@ -216,8 +216,6 @@ const submitSections = computed<SubmitSection[]>(() =>
   </AppLayoutMain>
 </template>
 
-<style src="@/assets/css/component/paper.css"></style>
-
 <style>
 .quest-page {
   background:
@@ -227,10 +225,6 @@ const submitSections = computed<SubmitSection[]>(() =>
 
 .quest-page .app-layout-main--container {
   padding-bottom: 0;
-}
-
-.quest-page .sim-action > svg {
-  color: inherit;
 }
 
 @media (width >= 880px) {

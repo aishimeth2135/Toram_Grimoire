@@ -9,7 +9,7 @@ import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 
 import CharacterSkillItemOptionsFields from '../character-skill/character-skill-tab/character-skill-item-options-fields.vue'
 import SkillEquipmentRequirements from '../character-skill/skill-equipment-requirements.vue'
-import SimulatorChoice from '../common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterDamageSkillResultItem from './character-damage-skill-result-item.vue'
 
 interface Props {
@@ -70,7 +70,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
 <template>
   <div class="py-1">
     <div class="flex items-center gap-1">
-      <SimulatorChoice
+      <PaperChoice
         class="grow"
         :selected="enabled"
         :disabled="selectionDisabled"
@@ -83,7 +83,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
             >Lv. {{ skillResultsState.skillLevel }}</span
           >
         </span>
-      </SimulatorChoice>
+      </PaperChoice>
       <button
         v-if="skillResultsState.hasOptions && enabled"
         class="sim-action w-11 shrink-0"
@@ -100,7 +100,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
         <h4 class="sim-title">
           {{ t('character-simulator.character-damage.skill-settings') }}<span class="sim-rule" />
         </h4>
-        <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" simulator />
+        <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" />
         <div class="space-y-1 pt-2 text-sm text-(--sim-muted)">
           <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}</p>
           <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}</p>

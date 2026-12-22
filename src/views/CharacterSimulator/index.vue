@@ -16,7 +16,7 @@ import { CharacterSimulatorRouteNames as Pages } from '@/router/Character/enums'
 import CharacterDamage from './character-damage/index.vue'
 import CharacterEquipmentDetailsFloat from './character-equipment-details/character-equipment-details-float.vue'
 import CharacterStats from './character-stats/index.vue'
-import SimulatorPanel from './common/simulator-panel.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
 import { useCharacterSimulatorState } from './setup'
 
@@ -217,7 +217,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
           <CharacterStats />
         </aside>
       </div>
-      <SimulatorPanel
+      <PaperPanel
         v-if="panel === 'players'"
         :title="t('character-simulator.workbench.switch')"
         @close="panel = null"
@@ -243,8 +243,8 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             <cy-icon icon="lucide:settings-2" />{{ t('character-simulator.character-basic.title') }}
           </button></template
         >
-      </SimulatorPanel>
-      <SimulatorPanel
+      </PaperPanel>
+      <PaperPanel
         v-if="panel === 'more'"
         :title="t('character-simulator.workbench.more')"
         @close="panel = null"
@@ -260,20 +260,20 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             <cy-icon :icon="tab.icon" />{{ tab.text }}
           </button>
         </div>
-      </SimulatorPanel>
-      <SimulatorPanel
+      </PaperPanel>
+      <PaperPanel
         v-if="panel === 'stats'"
         :title="t('character-simulator.character-stats')"
         @close="panel = null"
         ><CharacterStats show-preview-toggle
-      /></SimulatorPanel>
-      <SimulatorPanel
+      /></PaperPanel>
+      <PaperPanel
         v-if="panel === 'damage'"
         wide
         :title="t('character-simulator.character-damage.title')"
         @close="panel = null"
         ><CharacterDamage @skills="navigate(Pages.Skill)"
-      /></SimulatorPanel>
+      /></PaperPanel>
       <CharacterEquipmentDetailsFloat
         v-model:equipment="editedCurrentEquipment"
         :init-mode="editedEquipmentEditMode"

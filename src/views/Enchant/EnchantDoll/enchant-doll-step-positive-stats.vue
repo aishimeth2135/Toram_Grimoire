@@ -2,7 +2,7 @@
 import { inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 import EnchantDollStatList from './enchant-doll-stat-list.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
@@ -47,12 +47,12 @@ const appendShortHandStats = () => {
         <cy-icon icon="lucide:circle-plus" />
         {{ t('enchant-doll.select-item') }}
       </button>
-      <SimulatorChoice
+      <PaperChoice
         :selected="positiveStatsState.autoFill"
         @click="positiveStatsState.autoFill = !positiveStatsState.autoFill"
       >
         {{ t('enchant-doll.select-positives.auto-fill') }}
-      </SimulatorChoice>
+      </PaperChoice>
     </div>
     <div class="mt-2 flex justify-center">
       <button

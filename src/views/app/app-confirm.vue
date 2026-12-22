@@ -1,11 +1,14 @@
 <template>
-  <div v-if="store.confirmItems.length !== 0" class="fixed top-0 left-0 z-100 size-full">
+  <div
+    v-if="store.confirmItems.length !== 0"
+    class="paper-theme fixed top-0 left-0 z-100 size-full"
+  >
     <div class="absolute -z-1 size-full bg-black opacity-30" />
     <div class="flex size-full items-center justify-center">
       <div
-        class="app-confirm-slide-up border-primary-30 m-4 max-h-full w-full max-w-sm overflow-y-auto border bg-white p-6"
+        class="app-confirm-slide-up sim-paper m-4 max-h-[94dvh] w-full max-w-sm overflow-y-auto p-4"
       >
-        <div class="mb-6 flex">
+        <div class="mb-4 flex items-center">
           <div>
             <cy-icon :icon="item.icon" width="2rem" class="mr-4 shrink-0" />
           </div>
@@ -13,13 +16,15 @@
             {{ item.message }}
           </div>
         </div>
-        <div class="flex items-center justify-end">
-          <cy-button-action icon="lucide:circle-check" @click="confirm">
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button type="button" class="sim-action sim-primary" @click="confirm">
+            <cy-icon icon="lucide:check" />
             {{ t('global.confirm') }}
-          </cy-button-action>
-          <cy-button-action icon="lucide:circle-x" color="secondary" @click="cancel">
+          </button>
+          <button type="button" class="sim-action" @click="cancel">
+            <cy-icon icon="lucide:x" />
             {{ t('global.cancel') }}
-          </cy-button-action>
+          </button>
         </div>
       </div>
     </div>

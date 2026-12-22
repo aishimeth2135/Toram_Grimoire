@@ -16,8 +16,8 @@ import {
   parseCalculationSaveData,
 } from '@/lib/Damage/DamageCalculation'
 
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
-import SimulatorSelect from '@/views/CharacterSimulator/common/simulator-select.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperSelect from '@/components/ui/form/paper-select.vue'
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
 import DamageCalculationCompare from './damage-calculation-compare.vue'
@@ -181,7 +181,7 @@ const { t } = useI18n()
         class="sim-paper grid grid-cols-1 gap-x-4 gap-y-2 p-3 @min-[840px]:grid-cols-[minmax(0,1fr)_auto]"
       >
         <div class="flex min-w-0 items-center gap-1">
-          <SimulatorSelect
+          <PaperSelect
             class="flex-1"
             icon="lucide:layers"
             by="index"
@@ -241,14 +241,14 @@ const { t } = useI18n()
             :key="container.base.id"
             class="flex flex-wrap"
           >
-            <SimulatorRadio
+            <PaperRadio
               v-for="item in containerItems"
               :key="item.base.id"
               :selected="container.currentItem === item"
               @click="container.selectItem(item.base.id)"
             >
               {{ t(damageItemTitleKeys[item.base.id]) }}
-            </SimulatorRadio>
+            </PaperRadio>
           </div>
           <div class="flex min-w-0 grow items-center gap-1 @min-[600px]:grow-0">
             <div class="sim-tabs grid grow grid-cols-2">
@@ -355,7 +355,7 @@ const { t } = useI18n()
               <h2 class="sim-title mb-2">
                 {{ t('damage-calculation.result.title') }}<span class="sim-rule" />
               </h2>
-              <SimulatorRadio
+              <PaperRadio
                 v-for="mode in resultModeList"
                 :key="mode.id"
                 class="w-full"
@@ -364,7 +364,7 @@ const { t } = useI18n()
                 @click="selectResultMode(mode.id)"
               >
                 <DamageCalculationResultItem :result-item="mode" />
-              </SimulatorRadio>
+              </PaperRadio>
               <p class="mt-2 px-2 text-sm text-(--sim-muted)">
                 {{ t(resultCaptionKeys[resultMode.id]) }}
               </p>
@@ -387,8 +387,6 @@ const { t } = useI18n()
   </AppLayoutMain>
 </template>
 
-<style src="@/assets/css/component/paper.css"></style>
-
 <style>
 .damage-page {
   background:
@@ -402,10 +400,6 @@ const { t } = useI18n()
 
 body:has(#__vue-devtools-container__) .damage-page {
   --damage-bottom-gap: 44px;
-}
-
-.damage-page .sim-action > svg {
-  color: inherit;
 }
 
 .damage-page [data-editor] :is(input, button) {

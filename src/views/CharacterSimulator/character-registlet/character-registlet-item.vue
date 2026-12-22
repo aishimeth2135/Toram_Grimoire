@@ -3,10 +3,10 @@ import { useI18n } from 'vue-i18n'
 
 import type { RegistletItem } from '@/lib/Character/RegistletBuild'
 
-import RegistletCaption from '@/components/common/registlet-caption.vue'
+import RegistletCaption from '@/components/views/registlet/registlet-caption.vue'
 
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorNumberField from '../common/simulator-number-field.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 
 interface Props {
   item: RegistletItem
@@ -22,7 +22,7 @@ const { t } = useI18n()
   <div class="@container border-b border-(--sim-line) py-1 last:border-0">
     <div class="flex flex-wrap gap-x-2" :class="detailVisible ? 'items-start' : 'items-center'">
       <div class="min-w-0 flex-1">
-        <SimulatorChoice
+        <PaperChoice
           class="w-full"
           align-first-line
           :selected="item.enabled"
@@ -32,12 +32,12 @@ const { t } = useI18n()
           "
         >
           <span class="min-w-0 text-balance">{{ item.base.name }}</span>
-        </SimulatorChoice>
+        </PaperChoice>
         <h4 v-if="detailVisible" class="hidden pl-9 text-sm text-(--sim-muted) @md:block">
           {{ t('character-simulator.registlet-build.detail') }}
         </h4>
       </div>
-      <SimulatorNumberField
+      <PaperNumberField
         v-if="item.enabled"
         v-model:value="
           // eslint-disable-next-line vue/no-mutating-props

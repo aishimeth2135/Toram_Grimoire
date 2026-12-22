@@ -6,7 +6,7 @@ import Grimoire from '@/shared/Grimoire'
 
 import type { MainQuestSection, MainQuestSectionIndex } from '@/lib/Quest/Quest'
 
-import SimulatorMenu from '@/views/CharacterSimulator/common/simulator-menu.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
 
 import MainQuestSectionItem from './main-quest-section-item.vue'
 
@@ -69,7 +69,7 @@ function selectSection(section: MainQuestSection) {
         <h2 class="sim-title">
           {{ t('main-quest-calc.selected-section-range-title') }}<span class="sim-rule" />
         </h2>
-        <SimulatorMenu :title="t('main-quest-calc.jump-to-chapter')">
+        <PaperMenu :title="t('main-quest-calc.jump-to-chapter')">
           <template #trigger="{ shown }">
             <button type="button" class="sim-action text-sm" :class="{ active: shown }">
               <cy-icon icon="lucide:list-tree" />
@@ -89,7 +89,7 @@ function selectSection(section: MainQuestSection) {
               {{ chapter.name }}
             </button>
           </template>
-        </SimulatorMenu>
+        </PaperMenu>
       </div>
       <div class="sim-tabs grid grid-cols-2 gap-1">
         <button

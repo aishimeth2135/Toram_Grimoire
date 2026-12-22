@@ -5,9 +5,9 @@ import { useI18n } from 'vue-i18n'
 import { type SkillBuild } from '@/lib/Character/SkillBuild'
 import { type Skill, type SkillTree } from '@/lib/Skill/Skill'
 
-import SkillTreeDiagram from '@/views/Character/SkillQuery/skill-tree-diagram.vue'
+import SkillTreeDiagram from '@/components/views/skill/skill-tree-diagram.vue'
 
-import SimulatorPanel from '../../common/simulator-panel.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 import CharacterSkillBottomMenu from '../character-skill-bottom-menu.vue'
 import CharacterSkillPreviewItem from './character-skill-preivew-item.vue'
 
@@ -106,7 +106,7 @@ const confirm = () => {
       @adjust="adjust(skill, $event)"
       @inspect="emit('inspect', skill)"
     />
-    <SimulatorPanel
+    <PaperPanel
       v-if="pending"
       :title="t('character-simulator.skill-build.effected-skills-title')"
       @close="pending = null"
@@ -135,6 +135,6 @@ const confirm = () => {
         <button class="sim-action" @click="pending = null">{{ t('global.cancel') }}</button>
         <button class="sim-action sim-primary" @click="confirm">{{ t('global.confirm') }}</button>
       </template>
-    </SimulatorPanel>
+    </PaperPanel>
   </div>
 </template>

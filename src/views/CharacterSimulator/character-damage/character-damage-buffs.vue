@@ -10,8 +10,8 @@ import type { RegistletItem } from '@/lib/Character/RegistletBuild'
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
 import CharacterSkillItemStats from '../character-skill/character-skill-tab/character-skill-item-stats.vue'
-import SimulatorChoice from '../common/simulator-choice.vue'
-import SimulatorSearch from '../common/simulator-search.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 interface Props {
   result: SkillResult
@@ -80,7 +80,7 @@ const toggleOption = (option: BuffOption) => {
 
 <template>
   <div v-if="allOptions.length" class="space-y-2">
-    <SimulatorSearch
+    <PaperSearch
       v-model="searchText"
       class="max-[365px]:[&_input]:placeholder:text-sm"
       :placeholder="t('character-simulator.character-damage.search-buffs')"
@@ -93,7 +93,7 @@ const toggleOption = (option: BuffOption) => {
         >
           {{ t(groupTitles[option.kind]) }}
         </h6>
-        <SimulatorChoice
+        <PaperChoice
           class="w-full"
           align-first-line
           :selected="selectedIds.includes(option.id)"
@@ -129,7 +129,7 @@ const toggleOption = (option: BuffOption) => {
               </div>
             </div>
           </div>
-        </SimulatorChoice>
+        </PaperChoice>
       </template>
       <p v-if="!options.length" class="py-3 text-center text-sm text-(--sim-muted)">
         {{ t('common.tips.search-no-result') }}

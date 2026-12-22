@@ -8,7 +8,7 @@ import { SkillBuild } from '@/lib/Character/SkillBuild'
 import { Skill, SkillTree } from '@/lib/Skill/Skill'
 import type { SkillEffectItem } from '@/lib/Skill/SkillComputing'
 
-import SimulatorSelect from '../../common/simulator-select.vue'
+import PaperSelect from '@/components/ui/form/paper-select.vue'
 import CharacterSkillInspect from '../character-skill-inspect.vue'
 import CharacterSkillBuildExport from './character-skill-build-export.vue'
 import CharacterSkillTreePreview from './character-skill-tree-preview.vue'
@@ -91,7 +91,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
       </div>
     </div>
     <template v-if="selectedTree">
-      <SimulatorSelect
+      <PaperSelect
         v-model="selectedTree"
         icon="lucide:network"
         :items="trees"
@@ -104,7 +104,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
           {{ t('character-simulator.workbench.star') }}
           {{ skillBuild.getSkillTreePointSum(tree).starGemLevel }}
         </template>
-      </SimulatorSelect>
+      </PaperSelect>
       <CharacterSkillTreePreview
         :key="selectedTree.skillTreeId"
         :skill-build="skillBuild"

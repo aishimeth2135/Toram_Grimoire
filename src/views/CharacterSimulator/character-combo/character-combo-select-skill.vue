@@ -1,12 +1,17 @@
 <template>
-  <cy-modal :visible="visible" footer @close="emit('close')">
+  <cy-modal
+    :visible="visible"
+    :title="t('character-simulator.combo.choose-skill')"
+    footer
+    @close="emit('close')"
+  >
     <cy-list-item
       v-for="skill in currentSkills"
       :key="skill.skillId"
       @click="emit('submit', skill)"
     >
-      <div class="gap-icon text-primary-90 inline-flex items-center">
-        <cy-icon :icon="getSkillIconPath(skill)" class="text-primary-30" />
+      <div class="flex items-center gap-2">
+        <cy-icon :icon="getSkillIconPath(skill)" />
         {{ skill.name }}
       </div>
     </cy-list-item>
@@ -16,6 +21,7 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 import { useCharacterSkillBuildStore } from '@/stores/views/character/skill-build'
@@ -37,6 +43,8 @@ interface Emits {
 
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
+
+const { t } = useI18n()
 
 const characterStore = useCharacterStore()
 

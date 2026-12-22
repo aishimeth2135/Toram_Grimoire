@@ -8,7 +8,7 @@ import { ViewNames } from '@/shared/consts/view'
 
 import { CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
 
-import QueryPage from '../common/query-page.vue'
+import QueryPage from '@/components/query/query-page.vue'
 
 import ItemQueryResultItem from './item-query-result-item.vue'
 import ItemQuerySearch from './item-query-search.vue'

@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="flex items-center gap-1 py-1">
-      <SimulatorRadio class="grow" :selected="selected" @click="emit('select')">
+      <PaperRadio class="grow" :selected="selected" @click="emit('select')">
         <span class="flex flex-wrap gap-x-3 text-sm tabular-nums">
           <span>{{ t('enchant-simulator.success-rate') }} {{ getSuccessRateDisplay(result) }}</span>
           <span class="text-(--sim-muted)"
@@ -9,7 +9,7 @@
             {{ result.operationStepsQuantity }}</span
           >
         </span>
-      </SimulatorRadio>
+      </PaperRadio>
       <button
         class="sim-action w-11 shrink-0"
         :title="unfold ? t('global.collapse') : t('global.expand')"
@@ -29,12 +29,12 @@ import { ref } from 'vue'
 
 import { EnchantEquipment } from '@/lib/Enchant/Enchant'
 
-import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 import { useI18n } from 'vue-i18n'
 
-import EnchantResult from '../EnchantSimulator/enchant-result.vue'
+import EnchantResult from '@/components/views/enchant/enchant-result.vue'
 
-import { getSuccessRateDisplay } from '../EnchantSimulator/utils'
+import { getSuccessRateDisplay } from '@/components/views/enchant/utils'
 
 interface Props {
   result: EnchantEquipment
