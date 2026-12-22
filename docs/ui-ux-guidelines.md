@@ -124,6 +124,7 @@
 
 **建議**先沿用頁面既有入口和資料流，移植閱讀順序與狀態表達。只有真的需要反覆切換多個工作區，才考慮角色模擬的常駐導覽。天空背景、裝備金框和八項側欄均屬頁面選擇。
 
+- **[全站選單](../src/views/app/app-side-menu-content.vue)與[設定](../src/views/app/app-settings/app-settings.vue)** 共用紙面主題。選單邊緣沿用首頁的[金色角飾](../src/components/common/paper-corner.vue)，櫻色底與菱形標示目前頁面。從「裝備查詢」收合「查詢」或整個側欄，標記應移到「查詢」。視窗寬度小於 880px 時，從抽屜底部切換夜間模式，抽屜應保持開啟。接著開啟設定，抽屜應關閉，設定應沿用夜間配色。主頁與關於頁可從頁尾切換夜間模式。備份與還原只在主頁提供操作，其他頁面保留限制說明。
 - **[裝備查詢](../src/views/Items/ItemQuery/index.vue)、[鍛晶查詢](../src/views/Items/CrystalQuery/index.vue)與[消耗品查詢](../src/views/Items/ConsumableQuery/index.vue)** 共用[查詢清單與分頁](../src/views/Items/common/query-page.vue)和[單列底部工具列](../src/views/Items/common/query-toolbar.vue)。模式選單向上展開，篩選即時更新件數。驗收時切換類型、輸入名稱再清除文字，確認篩選仍保留。捲到末列換頁後應回到清單開頭。
 - **[鍛晶與消耗品的類型篩選](../src/views/Items/common/category-query.vue)** 共用單項能力查詢、能力預覽及整頁展開。鍛晶另比對強化關係，裝備保留[多項能力與染色查詢](../src/views/Items/ItemQuery/item-query-search.vue)。以「魔像鑄工」確認能查到關聯鍛晶，以「回復劑」確認能對照回復量、製作方式及配方。
 - **[托環查詢](../src/views/Registlet/RegistletQuery/index.vue)與[特性查詢](../src/views/Items/TraitQuery/index.vue)** 和鍛晶、消耗品共用[可展開的清單列](../src/views/Items/common/query-row.vue)與[整頁展開按鈕](../src/views/Items/common/query-expand-tool.vue)。只有一種檢視時省略模式選單。托環選取關卡 10 後搜尋「修行者」，清除文字應保留關卡篩選。切換到「取得關卡」後，列首顯示關卡，展開可讀到類別。特性搜尋「戰鬥」後整頁展開，單獨收合一筆應保留其他項目的說明。

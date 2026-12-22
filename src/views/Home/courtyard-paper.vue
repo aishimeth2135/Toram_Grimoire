@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { VNodeChild } from 'vue'
 
+import PaperCorner from '@/components/common/paper-corner.vue'
+
 interface Slots {
   default(): VNodeChild
 }
@@ -10,26 +12,12 @@ defineSlots<Slots>()
 
 <template>
   <section class="home-note sim-paper @container relative min-w-0">
-    <svg
+    <PaperCorner
       v-for="side in ['left', 'right']"
       :key="side"
-      class="pointer-events-none absolute top-2 w-[35px] text-(--sim-gold) opacity-86 @min-[433px]:w-[47px]"
+      class="top-2 w-[35px] opacity-86 @min-[433px]:w-[47px]"
       :class="side === 'left' ? 'left-[9px]' : 'right-[9px] -scale-x-100'"
-      viewBox="0 0 50 32"
-      fill="currentColor"
-    >
-      <path
-        d="M3 30Q5 8 43 4M9 18Q12 6 28 4"
-        stroke="currentColor"
-        stroke-width=".85"
-        stroke-linecap="round"
-        fill="none"
-      />
-      <path d="M9 18Q6 8 17 5Q16 13 9 18M14 16Q21 8 31 12Q21 17 14 16" />
-      <path d="M6 0Q7 5 12 6Q7 7 6 12Q5 7 0 6Q5 5 6 0" />
-      <circle cx="35" cy="9" r="1.35" />
-      <circle cx="46" cy="4" r="1" />
-    </svg>
+    />
     <slot />
   </section>
 </template>

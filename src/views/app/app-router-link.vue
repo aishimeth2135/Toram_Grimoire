@@ -69,24 +69,55 @@ const handleClick = async (
 
 .app-router-link {
   display: flex;
+  position: relative;
   align-items: center;
-  gap: --spacing(4);
-  padding-inline: --spacing(4.5);
-  padding-block: --spacing(2.5);
+  gap: --spacing(2);
+  border-radius: 12px;
+  padding: --spacing(1.5) 12px;
   width: 100%;
-  color: var(--color-primary-90);
+  min-height: 44px;
+  color: var(--sim-ink);
 
   & > :first-child {
-    flex-shrink: 0;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--sim-muted);
   }
 
   &:hover {
-    background-color: --alpha(var(--color-primary-5) / 50%);
+    background: var(--app-primary-5);
+  }
+
+  &.current-group,
+  &.selected {
+    color: var(--app-primary-80);
+
+    &::after {
+      display: none;
+      position: absolute;
+      top: calc(50% - 3px);
+      right: 12px;
+      transform: rotate(45deg);
+      border-radius: 1px;
+      background: var(--app-primary-70);
+      width: 6px;
+      height: 6px;
+      content: '';
+    }
+
+    > :first-child {
+      color: inherit;
+    }
   }
 
   &.selected {
-    background-color: var(--color-primary-5);
-    color: var(--color-primary-80);
+    background: var(--app-primary-10);
+    padding-right: 28px;
+
+    &::after {
+      display: block;
+    }
   }
 }
 </style>

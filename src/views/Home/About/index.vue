@@ -6,6 +6,7 @@ import { useMainStore } from '@/stores/app/main'
 import { LocalStorageService } from '@/shared/services/Storage'
 
 import { AppRouteNames } from '@/router/enums'
+import AppNightModeToggle from '@/views/app/app-night-mode-toggle.vue'
 
 import CourtyardHeading from '../courtyard-heading.vue'
 import CourtyardLayout from '../courtyard-layout.vue'
@@ -221,10 +222,13 @@ const sponsors: SponsorGroup[] = [
               </a>
             </template>
           </i18n-t>
-          <router-link class="sim-action mt-3" :to="{ name: AppRouteNames.Home }">
-            <cy-icon icon="lucide:house" width="18px" />
-            {{ t('app.page-title.home') }}
-          </router-link>
+          <div class="mt-3 flex items-center justify-center gap-2">
+            <router-link class="sim-action" :to="{ name: AppRouteNames.Home }">
+              <cy-icon icon="lucide:house" width="18px" />
+              {{ t('app.page-title.home') }}
+            </router-link>
+            <AppNightModeToggle v-if="storageAvailable" compact />
+          </div>
         </footer>
       </div>
     </CourtyardPaper>

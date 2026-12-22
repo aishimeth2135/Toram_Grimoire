@@ -6,6 +6,7 @@ import { useMainStore } from '@/stores/app/main'
 import { LocalStorageService } from '@/shared/services/Storage'
 
 import { AppRouteNames } from '@/router/enums'
+import AppNightModeToggle from '@/views/app/app-night-mode-toggle.vue'
 
 import CourtyardLayout from '../courtyard-layout.vue'
 import HomeMainSection from './home-main-section.vue'
@@ -40,6 +41,8 @@ if (storageAvailable) {
           <cy-icon icon="lucide:settings" width="1.18em" class="text-(--home-icon)" />
           {{ t('app.settings.title') }}
         </button>
+        <span class="h-[1.1em] w-px bg-(--sim-rule)" />
+        <AppNightModeToggle compact />
       </template>
     </footer>
   </CourtyardLayout>
