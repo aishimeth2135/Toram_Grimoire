@@ -17,6 +17,12 @@ defineOptions({
   name: 'CharacterStats',
 })
 
+interface Props {
+  showPreviewToggle?: boolean
+}
+
+withDefaults(defineProps<Props>(), { showPreviewToggle: false })
+
 const { t } = useI18n()
 const query = ref('')
 
@@ -42,7 +48,7 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
 
 <template>
   <SimulatorSearch v-model="query" :placeholder="t('character-simulator.workbench.search-stats')" />
-  <div class="py-2">
+  <div v-if="showPreviewToggle" class="py-2">
     <cy-button-toggle
       v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
       >{{ t('character-simulator.character-stat-detail.show-detail-preview') }}</cy-button-toggle
@@ -51,7 +57,7 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
   <div v-if="!categoryResults.length" class="py-4 text-sm text-(--sim-muted)">
     {{ t('character-simulator.main-tips.no-result') }}
   </div>
-  <div v-for="data in categoryResults" :key="data.name" class="mb-4">
+  <div v-for="data in categoryResults" :key="data.name" class="my-4">
     <h2 class="sim-title mb-1">
       {{ data.name }}
       <span class="sim-rule" />

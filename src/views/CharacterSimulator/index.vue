@@ -26,7 +26,8 @@ const { t } = useI18n()
 const characterStore = useCharacterStore()
 const route = useRoute()
 const router = useRouter()
-const { editedCurrentEquipment, editedEquipmentEditMode, panel } = useCharacterSimulatorState()
+const { editedCurrentEquipment, editedEquipmentEditMode, panel, characterSimulatorOptions } =
+  useCharacterSimulatorState()
 const book = useTemplateRef('book')
 const wide = ref(false)
 
@@ -201,9 +202,18 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
           v-if="wide"
           class="sim-paper sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain p-4"
         >
-          <h2 class="sim-title mb-3">
-            {{ t('character-simulator.character-stats') }}<span class="sim-rule" />
-          </h2>
+          <div class="mb-1 flex flex-wrap items-center gap-x-1">
+            <h2 class="sim-title whitespace-nowrap">
+              {{ t('character-simulator.character-stats') }}<span class="sim-rule" />
+            </h2>
+            <cy-button-toggle
+              v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
+              class="min-h-11 text-sm"
+              :title="t('character-simulator.character-stat-detail.show-detail-preview')"
+            >
+              {{ t('character-simulator.character-stat-detail.short-preview') }}
+            </cy-button-toggle>
+          </div>
           <CharacterStats />
         </aside>
       </div>
@@ -255,7 +265,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
         v-if="panel === 'stats'"
         :title="t('character-simulator.character-stats')"
         @close="panel = null"
-        ><CharacterStats
+        ><CharacterStats show-preview-toggle
       /></SimulatorPanel>
       <SimulatorPanel
         v-if="panel === 'damage'"
