@@ -20,6 +20,12 @@ loading-message:
   load-failed: 載入失敗，請稍後重試。
   retry: 重新載入
   retrying: 重新載入中
+home:
+  groups:
+    main: 冒險助手
+    search: 資料查詢
+    other: 其他工具
+  about: 關於本站
 skill-dataset:
   home: 返回首頁
 side-menu:

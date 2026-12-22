@@ -20,6 +20,12 @@ loading-message:
   load-failed: 载入失败，请稍后重试。
   retry: 重新载入
   retrying: 重新载入中
+home:
+  groups:
+    main: 冒险助手
+    search: 资料查询
+    other: 其他工具
+  about: 关于本站
 page-title:
   chromatic-trans-simulator: 色彩炼成模拟
   trait-query: 特性查询

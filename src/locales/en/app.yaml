@@ -19,6 +19,12 @@ loading-message:
   load-failed: Loading failed. Please try again later.
   retry: Retry
   retrying: Retrying
+home:
+  groups:
+    main: Adventure
+    search: Database
+    other: Other tools
+  about: About
 page-title:
   base: "Cy's Grimoire"
   chromatic-trans-simulator: Chromatic Trans
