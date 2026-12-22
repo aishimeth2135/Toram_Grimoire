@@ -6,6 +6,7 @@ import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.
 import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
 import SimulatorSearch from '@/views/CharacterSimulator/common/simulator-search.vue'
 
+import QueryExpandTool from './query-expand-tool.vue'
 import QueryPage from './query-page.vue'
 import QueryTool from './query-tool.vue'
 import QueryToolbar from './query-toolbar.vue'
@@ -221,13 +222,7 @@ function togglePanel(id: Panel) {
           <span class="truncate">{{ stat?.text ?? t(`${namespace}.select-stat.title`) }}</span>
           <cy-icon icon="lucide:chevron-up" />
         </button>
-        <QueryTool
-          :label="t(expanded ? 'global.collapse' : 'global.expand')"
-          :title="t(expanded ? 'common.item-query.collapse-all' : 'common.item-query.expand-all')"
-          :icon="expanded ? 'lucide:chevrons-down-up' : 'lucide:chevrons-up-down'"
-          :active="expanded"
-          @click="expanded = !expanded"
-        />
+        <QueryExpandTool v-model="expanded" />
         <QueryTool
           :label="t('common.item-query.filter')"
           icon="lucide:funnel"

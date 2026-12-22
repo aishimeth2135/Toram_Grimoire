@@ -10,10 +10,10 @@ interface ModeOption {
 }
 
 interface Props {
-  modes: ModeOption[]
-  mode: Mode
-  panelTitle: string
-  countText: string
+  modes?: ModeOption[]
+  mode?: Mode
+  panelTitle?: string
+  countText?: string
 }
 interface Emits {
   (evt: 'select-mode', mode: Mode): void
@@ -23,7 +23,7 @@ interface Slots {
   default(): VNodeChild
   actions?(): VNodeChild
   search?(): VNodeChild
-  panel(): VNodeChild
+  panel?(): VNodeChild
 }
 
 const props = defineProps<Props>()
@@ -32,8 +32,8 @@ defineSlots<Slots>()
 
 const { t } = useI18n()
 
-const currentMode = computed<ModeOption>(
-  () => props.modes.find(option => option.id === props.mode) ?? props.modes[0]
+const currentMode = computed<ModeOption | undefined>(
+  () => props.modes?.find(option => option.id === props.mode) ?? props.modes?.[0]
 )
 
 function selectMode(id: Mode, hide: () => void) {
@@ -122,6 +122,7 @@ onBeforeRouteLeave(() => {
       </section>
       <div class="flex items-center gap-1">
         <cy-popover
+          v-if="currentMode"
           custom
           placement="top-start"
           class="shrink-0"

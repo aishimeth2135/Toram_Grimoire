@@ -1,3 +1,6 @@
+results: '{count} 種托環'
+search-placeholder: 名稱或效果
+no-results-tips: 找不到符合條件的托環
 display-mode:
   title: 顯示模式
   category: 類別
