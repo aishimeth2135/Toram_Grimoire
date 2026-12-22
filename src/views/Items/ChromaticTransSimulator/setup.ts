@@ -1,0 +1,25 @@
+import type { ChromaticTransGem } from '@/lib/ChromaticTrans'
+
+export const gemKeys = {
+  'ruby': 'chromatic-trans-simulator.gems.ruby',
+  'garnet': 'chromatic-trans-simulator.gems.garnet',
+  'red-agate': 'chromatic-trans-simulator.gems.red-agate',
+  'topaz': 'chromatic-trans-simulator.gems.topaz',
+  'citrine': 'chromatic-trans-simulator.gems.citrine',
+  'peridot': 'chromatic-trans-simulator.gems.peridot',
+  'emerald': 'chromatic-trans-simulator.gems.emerald',
+  'beryl': 'chromatic-trans-simulator.gems.beryl',
+  'sapphire': 'chromatic-trans-simulator.gems.sapphire',
+  'zircon': 'chromatic-trans-simulator.gems.zircon',
+  'rose-quartz': 'chromatic-trans-simulator.gems.rose-quartz',
+  'lapis-lazuli': 'chromatic-trans-simulator.gems.lapis-lazuli',
+  'onyx': 'chromatic-trans-simulator.gems.onyx',
+  'amethyst': 'chromatic-trans-simulator.gems.amethyst',
+  'red-quartz': 'chromatic-trans-simulator.gems.red-quartz',
+  'tourmaline': 'chromatic-trans-simulator.gems.tourmaline',
+  'cat-eye': 'chromatic-trans-simulator.gems.cat-eye',
+  'moonstone': 'chromatic-trans-simulator.gems.moonstone',
+  'pearl': 'chromatic-trans-simulator.gems.pearl',
+  'obsidian': 'chromatic-trans-simulator.gems.obsidian',
+  'diamond': 'chromatic-trans-simulator.gems.diamond',
+} as const satisfies { [K in ChromaticTransGem]: `chromatic-trans-simulator.gems.${K}` }
