@@ -127,6 +127,8 @@
 - **[裝備查詢](../src/views/Items/ItemQuery/index.vue)、[鍛晶查詢](../src/views/Items/CrystalQuery/index.vue)與[消耗品查詢](../src/views/Items/ConsumableQuery/index.vue)** 共用[查詢清單與分頁](../src/views/Items/common/query-page.vue)和[單列底部工具列](../src/views/Items/common/query-toolbar.vue)。模式選單向上展開，篩選即時更新件數。驗收時切換類型、輸入名稱再清除文字，確認篩選仍保留。捲到末列換頁後應回到清單開頭。
 - **[鍛晶與消耗品的類型篩選](../src/views/Items/common/category-query.vue)** 共用單項能力查詢、能力預覽及整頁展開。鍛晶另比對強化關係，裝備保留[多項能力與染色查詢](../src/views/Items/ItemQuery/item-query-search.vue)。以「魔像鑄工」確認能查到關聯鍛晶，以「回復劑」確認能對照回復量、製作方式及配方。
 - **[托環查詢](../src/views/Registlet/RegistletQuery/index.vue)與[特性查詢](../src/views/Items/TraitQuery/index.vue)** 和鍛晶、消耗品共用[可展開的清單列](../src/views/Items/common/query-row.vue)與[整頁展開按鈕](../src/views/Items/common/query-expand-tool.vue)。只有一種檢視時省略模式選單。托環選取關卡 10 後搜尋「修行者」，清除文字應保留關卡篩選。切換到「取得關卡」後，列首顯示關卡，展開可讀到類別。特性搜尋「戰鬥」後整頁展開，單獨收合一筆應保留其他項目的說明。
+- **[名詞清單](../src/views/GlossaryQuery/index.vue)** 搜尋名稱、分類和正文。整頁展開只開啟主條目，[相關名詞](../src/views/GlossaryQuery/glossary-tag-item.vue)可逐筆展開。搜尋「總傷害與最終傷害」，展開再收合「雷吉斯托環」後，主條目與搜尋字應保留。
+- **[主線任務計算](../src/views/Quest/main-quest-calc.vue)** 在窄版底部、寬版右欄顯示同一份結果。切換開始／結束章節決定下一次選取的端點，跳至章節只移動清單。以 Lv.200、50%、兩輪，起訖都選 9.9，勾選「深入中心」後確認總經驗量由 75,000,000 降為 50,000,000，章節分布仍為 100%。
 - **[獨立傷害計算](../src/views/DamageCalculation/index.vue)** 的主線是「改參數 → 看結果 → 比較」。窄版保留可展開的結果摘要，詳情與比較按需開啟。寬版若能完整顯示輸入與單位，再把結果移到側欄。以相同參數切換結果模式，核對數值與比較對象。
 
 ## 共用元件的邊界

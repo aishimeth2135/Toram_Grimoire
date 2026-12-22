@@ -19,6 +19,7 @@ export const LocaleViewNamespaces = {
   ChromaticTransSimulator: 'chromatic-trans-simulator',
   RegistletQuery: 'registlet-query',
   TraitQuery: 'trait-query',
+  GlossaryQuery: 'glossary-query',
   MainQuestCalc: 'main-quest-calc',
   EquipmentTrait: 'equipment-trait',
   BookTemplate: 'book-template',

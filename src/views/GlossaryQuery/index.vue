@@ -1,77 +1,62 @@
-<template>
-  <AppLayoutMain class="py-2">
-    <div ref="topElement"></div>
-    <CardRowsWrapper>
-      <CardRows>
-        <GlossaryTagItem v-for="tag in currentItems" :key="tag.name" :tag="tag" />
-      </CardRows>
-    </CardRowsWrapper>
-    <div class="mt-3">
-      <cy-pagination v-model:value="page" :max-page="maxPage" @changed="pageChanged" />
-    </div>
-    <AppLayoutBottom>
-      <template #default>
-        <div class="flex w-full items-center">
-          <cy-icon icon="lucide:search" />
-          <input
-            v-model="searchText"
-            type="text"
-            class="ml-2 inline-block w-full border-0 bg-transparent p-1"
-            :placeholder="t('global.search')"
-          />
-        </div>
-      </template>
-    </AppLayoutBottom>
-  </AppLayoutMain>
-</template>
-
-<script lang="ts">
-export default {
-  name: 'GlossaryQuery',
-}
-</script>
-
 <script lang="ts" setup>
-import { computed, nextTick, ref, useTemplateRef } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Grimoire from '@/shared/Grimoire'
 
-import { usePageControl } from '@/shared/composables/PageControl'
+import type { GlossaryTag } from '@/lib/Glossary/GlossaryTag'
 
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
-import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
-
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
+import SimulatorSearch from '@/views/CharacterSimulator/common/simulator-search.vue'
+import QueryExpandTool from '@/views/Items/common/query-expand-tool.vue'
+import QueryPage from '@/views/Items/common/query-page.vue'
+import QueryToolbar from '@/views/Items/common/query-toolbar.vue'
 
 import GlossaryTagItem from './glossary-tag-item.vue'
+
+defineOptions({ name: 'GlossaryQuery' })
 
 const { t } = useI18n()
 
 const allTags = Grimoire.Glossary.tags
 
 const searchText = ref('')
+const expanded = ref(false)
 
-const currentTags = computed(() => {
+const currentTags = computed<GlossaryTag[]>(() => {
   const text = searchText.value.toLowerCase()
-  return allTags.filter(tag => {
-    return (
+  if (!text) {
+    return allTags
+  }
+
+  return allTags.filter(
+    tag =>
       tag.name.toLowerCase().includes(text) ||
       tag.categoryText.toLowerCase().includes(text) ||
       tag.rows.some(row => row.value.some(item => item.toLowerCase().includes(text)))
-    )
-  })
+  )
 })
-
-const { currentItems, page, maxPage } = usePageControl({
-  items: currentTags,
-  step: 30,
-})
-
-const topElement = useTemplateRef('topElement')
-const pageChanged = async () => {
-  await nextTick()
-  topElement.value?.scrollIntoView({ behavior: 'smooth' })
-}
 </script>
+
+<template>
+  <QueryPage
+    :title="t('app.page-title.glossary-query')"
+    :items="currentTags"
+    :count-text="t('glossary-query.results', { count: currentTags.length })"
+    :empty-text="t('glossary-query.no-results-tips')"
+    @reset="searchText = ''"
+  >
+    <template #default="{ items }">
+      <GlossaryTagItem v-for="tag in items" :key="tag.name" :tag="tag" :expanded="expanded" />
+    </template>
+    <template #toolbar>
+      <QueryToolbar>
+        <SimulatorSearch
+          v-model="searchText"
+          class="flex-1 max-sm:gap-1! max-sm:px-2!"
+          :placeholder="t('glossary-query.search-placeholder')"
+        />
+        <QueryExpandTool v-model="expanded" />
+      </QueryToolbar>
+    </template>
+  </QueryPage>
+</template>

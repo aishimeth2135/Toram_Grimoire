@@ -1,218 +1,144 @@
 <script lang="ts" setup>
-import { type Ref, computed, ref, watch } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Grimoire from '@/shared/Grimoire'
 
-import { MainQuestChapter, MainQuestSection } from '@/lib/Quest/Quest'
+import type { MainQuestSection, MainQuestSectionIndex } from '@/lib/Quest/Quest'
 
-import CardRowsDelegation from '@/components/card/card-rows-delegation.vue'
+import SimulatorMenu from '@/views/CharacterSimulator/common/simulator-menu.vue'
 
 import MainQuestSectionItem from './main-quest-section-item.vue'
 
+interface Props {
+  sections: MainQuestSection[]
+  start: MainQuestSection
+  end: MainQuestSection
+  skippedSubSectionIds: Set<MainQuestSectionIndex>
+}
 interface Emits {
-  (evt: 'selected-sections-changed', sections: MainQuestSection[]): void
+  (evt: 'update:start', section: MainQuestSection): void
+  (evt: 'update:end', section: MainQuestSection): void
 }
 
+const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
 const { t } = useI18n()
 
-const { mainQuestChapters, mainQuestSections } = Grimoire.Quest
+const chapters = [...Grimoire.Quest.mainQuestChapters.values()].reverse().map(chapter => ({
+  id: chapter.chapterId,
+  name: chapter.name,
+  sections: props.sections.filter(section => section.chapterId === chapter.chapterId),
+}))
 
-interface ChapterItem {
-  chapter: MainQuestChapter
-  sections: MainQuestSection[]
-}
+const changingEnd = ref(false)
 
-const chapterItems: ChapterItem[] = []
-const allSections = [...mainQuestSections.values()]
-const startSection: Ref<MainQuestSection> = ref(allSections[0])
+const list = useTemplateRef('list')
+const groups = useTemplateRef('groups')
 
-for (const chapter of mainQuestChapters.values()) {
-  const sections = allSections.filter(section => section.chapterId === chapter.chapterId).reverse()
-  chapterItems.unshift({ chapter, sections })
-}
-
-const endSection: Ref<MainQuestSection> = ref(allSections[allSections.length - 1])
-const isChangingEndSection = ref(false)
-const selectSection = (section: MainQuestSection) => {
-  if (isChangingEndSection.value) {
-    if (!section.equalsTo(endSection.value) && section.index >= startSection.value.index) {
-      endSection.value = section
-    }
-  } else if (!section.equalsTo(startSection.value)) {
-    if (section.index <= endSection.value.index) {
-      startSection.value = section
-    }
+function jumpToChapter(id: number, hide: () => void) {
+  hide()
+  const group = groups.value?.find(el => el.dataset.chapter === String(id))
+  if (list.value && group) {
+    list.value.scrollTop = group.offsetTop
   }
 }
 
-interface ChapterItemDisplayed {
-  id: number
-  name: string
-  sections: MainQuestSection[]
+function unavailable(section: MainQuestSection) {
+  return changingEnd.value ? section.index < props.start.index : section.index > props.end.index
 }
 
-const displayedChapterItems = computed(() => {
-  const selecteds: ChapterItemDisplayed[] = []
-  const frontUnselecteds: ChapterItemDisplayed[] = []
-  const backUnselecteds: ChapterItemDisplayed[] = []
-  const allSelectedSections: MainQuestSection[] = []
+function selectSection(section: MainQuestSection) {
+  if (unavailable(section)) {
+    return
+  }
 
-  /**
-   *  | -- front -- | -- selected -- | -- end -- |
-   *  A             B                C           D
-   */
-  chapterItems.forEach(({ chapter, sections }) => {
-    // A >= chapter > B
-    if (chapter.chapterId > endSection.value.chapterId) {
-      frontUnselecteds.push({
-        id: chapter.chapterId,
-        name: chapter.name,
-        sections: sections.slice(),
-      })
-      return
-    }
-    // C > chapter >= D
-    if (chapter.chapterId < startSection.value.chapterId) {
-      backUnselecteds.push({
-        id: chapter.chapterId,
-        name: chapter.name,
-        sections: sections.slice(),
-      })
-      return
-    }
-    // B > chapter > C
-    if (
-      chapter.chapterId > startSection.value.chapterId &&
-      chapter.chapterId < endSection.value.chapterId
-    ) {
-      selecteds.push({
-        id: chapter.chapterId,
-        name: chapter.name,
-        sections: sections.slice(),
-      })
-      allSelectedSections.push(...sections)
-      return
-    }
-
-    // chapter == B || chapter == C || chapter == B == C
-    const frontUnselectedSections: MainQuestSection[] = []
-    const selectedSections: MainQuestSection[] = []
-    const backUnselectedSections: MainQuestSection[] = []
-
-    sections.forEach(section => {
-      if (
-        chapter.chapterId === endSection.value.chapterId &&
-        section.sectionId > endSection.value.sectionId
-      ) {
-        frontUnselectedSections.push(section)
-        return
-      }
-      if (
-        chapter.chapterId === startSection.value.chapterId &&
-        section.sectionId < startSection.value.sectionId
-      ) {
-        backUnselectedSections.push(section)
-        return
-      }
-
-      selectedSections.push(section)
-      allSelectedSections.push(section)
-    })
-
-    let name = chapter.name
-    if (frontUnselectedSections.length > 0) {
-      frontUnselecteds.push({
-        id: chapter.chapterId,
-        name: name,
-        sections: frontUnselectedSections,
-      })
-      name = ''
-    }
-    if (selectedSections.length > 0) {
-      selecteds.push({
-        id: chapter.chapterId,
-        name: name,
-        sections: selectedSections,
-      })
-      name = ''
-    }
-    if (backUnselectedSections.length > 0) {
-      backUnselecteds.push({
-        id: chapter.chapterId,
-        name: '',
-        sections: backUnselectedSections,
-      })
-    }
-  })
-
-  return { selecteds, frontUnselecteds, backUnselecteds, selectedSections: allSelectedSections }
-})
-
-watch(
-  () => displayedChapterItems.value.selectedSections,
-  value => {
-    emit('selected-sections-changed', value)
-  },
-  { immediate: true }
-)
+  if (changingEnd.value) {
+    emit('update:end', section)
+  } else {
+    emit('update:start', section)
+  }
+}
 </script>
 
 <template>
-  <div>
+  <section class="sim-paper min-w-0 overflow-hidden">
+    <div class="px-3 pb-3 sm:px-4">
+      <div class="flex items-center gap-2 py-1">
+        <h2 class="sim-title">
+          {{ t('main-quest-calc.selected-section-range-title') }}<span class="sim-rule" />
+        </h2>
+        <SimulatorMenu :title="t('main-quest-calc.jump-to-chapter')">
+          <template #trigger="{ shown }">
+            <button type="button" class="sim-action text-sm" :class="{ active: shown }">
+              <cy-icon icon="lucide:list-tree" />
+              {{ t('main-quest-calc.jump-to-chapter') }}
+              <cy-icon icon="lucide:chevron-down" small />
+            </button>
+          </template>
+          <template #default="{ hide }">
+            <button
+              v-for="chapter in chapters"
+              :key="chapter.id"
+              type="button"
+              class="sim-action w-full justify-start! text-left"
+              @click="jumpToChapter(chapter.id, hide)"
+            >
+              <span class="w-6 shrink-0 text-(--sim-muted)">{{ chapter.id }}</span>
+              {{ chapter.name }}
+            </button>
+          </template>
+        </SimulatorMenu>
+      </div>
+      <div class="sim-tabs grid grid-cols-2 gap-1">
+        <button
+          type="button"
+          class="sim-action flex-wrap gap-x-1!"
+          :class="{ active: !changingEnd }"
+          @click="changingEnd = false"
+        >
+          <cy-icon v-if="!changingEnd" icon="lucide:check" small />
+          {{ t('main-quest-calc.start-section') }}
+          <span class="whitespace-nowrap">{{ start.chapterId }}.{{ start.sectionId }}</span>
+        </button>
+        <button
+          type="button"
+          class="sim-action flex-wrap gap-x-1!"
+          :class="{ active: changingEnd }"
+          @click="changingEnd = true"
+        >
+          <cy-icon v-if="changingEnd" icon="lucide:check" small />
+          {{ t('main-quest-calc.end-section') }}
+          <span class="whitespace-nowrap">{{ end.chapterId }}.{{ end.sectionId }}</span>
+        </button>
+      </div>
+    </div>
     <div
-      class="max-h-128 wd:min-w-96 overflow-y-auto border"
-      :class="isChangingEndSection ? 'border-cyan-60' : 'border-primary-10'"
+      ref="list"
+      class="relative max-h-[min(22rem,45dvh)] overflow-y-auto border-t border-(--sim-line) @min-[848px]:max-h-[clamp(18rem,calc(100dvh-10rem),42rem)]"
     >
-      <div v-if="displayedChapterItems.frontUnselecteds.length > 0">
-        <div v-for="{ id, name, sections } in displayedChapterItems.frontUnselecteds" :key="id">
-          <div v-if="name" class="text-gray-40 px-3 pt-2 text-sm">
-            {{ `${id.toString().padStart(2, '0')}. ${name}` }}
-          </div>
-          <CardRowsDelegation @row-clicked="selectSection">
-            <MainQuestSectionItem
-              v-for="section in sections"
-              :key="section.sectionId"
-              :section="section"
-            />
-          </CardRowsDelegation>
-        </div>
-      </div>
-      <div class="border-primary-40 border">
-        <div v-for="{ id, name, sections } in displayedChapterItems.selecteds" :key="id">
-          <div v-if="name" class="text-gray-40 px-3 pt-2 text-sm">
-            {{ `${id.toString().padStart(2, '0')}. ${name}` }}
-          </div>
-          <CardRowsDelegation class="mt-1" @row-clicked="selectSection">
-            <MainQuestSectionItem
-              v-for="section in sections"
-              :key="section.sectionId"
-              :section="section"
-            />
-          </CardRowsDelegation>
-        </div>
-      </div>
-      <div v-if="displayedChapterItems.backUnselecteds.length > 0">
-        <div v-for="{ id, name, sections } in displayedChapterItems.backUnselecteds" :key="id">
-          <div v-if="name" class="text-gray-40 px-3 pt-2 text-sm">
-            {{ `${id.toString().padStart(2, '0')}. ${name}` }}
-          </div>
-          <CardRowsDelegation @row-clicked="selectSection">
-            <MainQuestSectionItem
-              v-for="section in sections"
-              :key="section.sectionId"
-              :section="section"
-            />
-          </CardRowsDelegation>
+      <div v-for="chapter in chapters" :key="chapter.id" ref="groups" :data-chapter="chapter.id">
+        <h3
+          class="sticky top-0 z-1 flex items-baseline gap-2 bg-(--sim-haze) px-3 py-2 text-sm text-(--sim-muted) sm:px-4"
+        >
+          <span class="text-(--sim-gold)">{{ String(chapter.id).padStart(2, '0') }}</span>
+          {{ chapter.name }}
+        </h3>
+        <div class="divide-y divide-(--sim-line)">
+          <MainQuestSectionItem
+            v-for="section in chapter.sections"
+            :key="section.index"
+            :section="section"
+            :in-range="section.index >= start.index && section.index <= end.index"
+            :is-start="section.index === start.index"
+            :is-end="section.index === end.index"
+            :skipped="skippedSubSectionIds.has(section.index)"
+            :disabled="unavailable(section)"
+            @click="selectSection(section)"
+          />
         </div>
       </div>
     </div>
-    <div class="mt-4">
-      <cy-button-toggle v-model:selected="isChangingEndSection" color="cyan">
-        {{ t('main-quest-calc.change-end-section-title') }}
-      </cy-button-toggle>
-    </div>
-  </div>
+  </section>
 </template>

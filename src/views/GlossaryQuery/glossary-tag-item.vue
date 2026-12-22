@@ -1,59 +1,51 @@
-<template>
-  <CardRow :selected="detailVisible">
-    <div
-      class="hover:bg-primary-5 flex cursor-pointer items-center px-3.5 py-2.5 duration-150"
-      @click="detailVisible = !detailVisible"
-    >
-      <div
-        class="gap-icon inline-flex items-center"
-        :class="!sub ? 'text-primary-80' : 'text-orange-60'"
-      >
-        <cy-icon icon="lucide:tag" class="text-primary-30" />
-        {{ tag.name }}
-      </div>
-      <div v-if="tag.categoryText" class="text-primary-30 ml-3 text-sm">
-        {{ tag.categoryText }}
-      </div>
-    </div>
-    <cy-transition>
-      <div v-if="detailVisible" class="bg-white pb-2.5 pl-3.5 pr-2">
-        <GlossaryTagContentRows class="py-2 pl-6 pr-4" :tag="tag" />
-        <div v-if="includedTags.length > 0">
-          <CardRows class="border-primary-30 border-l-4">
-            <GlossaryTagItem
-              v-for="otherTag in includedTags"
-              :key="otherTag.name"
-              :tag="otherTag"
-              sub
-            />
-          </CardRows>
-        </div>
-      </div>
-    </cy-transition>
-  </CardRow>
-</template>
-
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import Grimoire from '@/shared/Grimoire'
 
-import { GlossaryTag } from '@/lib/Glossary/GlossaryTag'
+import type { GlossaryTag } from '@/lib/Glossary/GlossaryTag'
 
-import CardRow from '@/components/card/card-row.vue'
-import CardRows from '@/components/card/card-rows.vue'
 import GlossaryTagContentRows from '@/components/views/glossary/glossary-tag-content-rows.vue'
+import QueryRow from '@/views/Items/common/query-row.vue'
 
 interface Props {
   tag: GlossaryTag
-  sub?: boolean
+  expanded: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  sub: false,
-})
+const props = defineProps<Props>()
 
-const detailVisible = ref(false)
+const { t } = useI18n()
 
-const includedTags = computed(() => (props.sub ? [] : Grimoire.Glossary.getIncludedTags(props.tag)))
+const includedTags = computed<GlossaryTag[]>(() => Grimoire.Glossary.getIncludedTags(props.tag))
 </script>
+
+<template>
+  <QueryRow
+    :name="tag.name"
+    icon="lucide:tag"
+    :expanded="expanded"
+    class="[&_.text-primary-50]:text-primary-80 [&_.text-primary-60]:text-primary-80 [&_.text-orange-60]:text-orange-80"
+  >
+    <template #summary>{{ tag.categoryText }}</template>
+    <GlossaryTagContentRows :tag="tag" class="leading-relaxed" />
+    <section v-if="includedTags.length">
+      <h3 class="sim-title mb-2">
+        {{ t('glossary-query.related-terms') }}<span class="sim-rule" />
+      </h3>
+      <div class="divide-y divide-(--sim-line) rounded-xl bg-(--sim-paper)">
+        <QueryRow
+          v-for="related in includedTags"
+          :key="related.name"
+          :name="related.name"
+          icon="lucide:link-2"
+          :expanded="false"
+        >
+          <template #summary>{{ related.categoryText }}</template>
+          <GlossaryTagContentRows :tag="related" class="leading-relaxed" />
+        </QueryRow>
+      </div>
+    </section>
+  </QueryRow>
+</template>
