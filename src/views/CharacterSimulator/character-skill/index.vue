@@ -77,24 +77,18 @@ const removeSkillBuild = () => {
       <div class="min-w-0 py-3">
         <CharacterSkillTab
           v-if="currentDisplayedTab !== 2"
-          :skill-build="selectedBuild"
+          :key="currentDisplayedTab"
           :type="currentDisplayedTab === 0 ? SkillTypes.Active : SkillTypes.Passive"
+          @overview="currentTab = 2"
         />
         <CharacterSkillPreviewTab v-else :key="selectedBuild.id" :skill-build="selectedBuild" />
       </div>
-      <div class="space-y-2">
-        <div class="gap-icon flex items-start text-sm text-(--sim-muted)">
-          <cy-icon icon="lucide:info" small class="icon-first-line text-red-40" />
-          {{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}
-        </div>
-        <div class="gap-icon flex items-start text-sm text-(--sim-muted)">
-          <cy-icon icon="lucide:info" small class="icon-first-line text-red-40" />
-          {{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}
-        </div>
-      </div>
     </template>
   </CommonBuildPage>
-  <cy-default-tips v-else>
-    {{ t('character-simulator.skill-build.no-any-build-tips') }}
-  </cy-default-tips>
+  <section v-else class="sim-paper flex flex-wrap items-center justify-between gap-2 p-4">
+    <p class="text-(--sim-muted)">{{ t('character-simulator.skill-build.no-any-build-tips') }}</p>
+    <button class="sim-action sim-primary" @click="addSkillBuild">
+      <cy-icon icon="lucide:plus" />{{ t('global.create') }}
+    </button>
+  </section>
 </template>

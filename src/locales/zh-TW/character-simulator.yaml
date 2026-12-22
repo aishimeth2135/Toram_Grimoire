@@ -161,6 +161,9 @@ skill-build:
   buff-skills-tips-1: 此處列出所有增益類技能，包含「下一招技能...」類的增益或其他類型的增益。
   buff-skills-tips-2: 啟用的增益技能不會直接影響角色能力，選項會出現在傷害計算面板中。
   skills-preview: 技能一覽
+  no-effects: 這份配置還沒有可調整的技能效果。
+  search-trees: 搜尋技能樹
+  remove-tree-warning: 移除「{name}」會清除這棵技能樹的技能等級與星石等級，無法復原。
   skill-trees-directory:
     title: 技能樹目錄
     caption: 透過點擊技能樹名稱可以快速移動到對應的技能樹。
@@ -183,19 +186,21 @@ skill-build:
     - 此次調整技能等級尚未儲存。
     - 更新技能的等級時，系統將自動更新同一技能樹上相關聯技能的技能等級。若確定要更改請按下上方的確認按鈕。
   effected-skills-title: 受影響的技能
-  no-any-build-tips: 還沒有建立任何配置喔～請先透過左上方的選單進入「技能模擬器」，建立新的技能配置。
+  no-any-build-tips: 尚未建立技能配置。
   no-any-skill-tips:
-    - 這個配置目前空空如也0.0
-    - 請點選右側的按鈕來新增技能樹。
+    - 這份配置還沒有技能樹。
+    - 新增技能樹後即可調整技能等級與星石。
   skill-tree-empty-tips: 這個技能樹還沒有任何技能。
   export-buile-title: 匯出配置
   export-text: 匯出文字
-  export-text-caption: 以下為系統自動產生的技能清單，按下按鈕可以快速複製。複製後可再依需求自行編輯。
+  export-text-caption: 複製技能清單後，可以貼到其他地方編輯或分享。
   export-image: 匯出圖片
+  generating-image: 正在產生技能樹圖片…
+  image-failed: 無法產生圖片，請重新開啟匯出面板再試一次。
   export-image-caption:
-    - 以下為系統自動產生的技能技能圖片，按下按鈕可以直接進行下載。
-    - 於IOS系統上使用此功能下載圖片時，一部分瀏覽器還不支援「設定檔名」的功能，因此下載圖片時可能會發生副檔名不為PNG的問題。若遇到此問題，請在下載圖片後自行將檔名改成「XXX.png」，該圖片就可以正常顯示。
-    - 如果無法透過按鈕下載圖片，可使用瀏覽器預設的下載圖片的方式進行下載。例如：於電腦上操作時，通常是在圖片上點滑鼠右鍵接著按下儲存。
+    - 圖片下載說明
+    - 部分 iOS 瀏覽器無法指定檔名。若下載的圖片無法開啟，請將副檔名改為 .png。
+    - 若無法下載，也可以長按圖片或按滑鼠右鍵儲存。
   skill-branch-state-save-tips-1: 齒輪內設定的數值會自動保存。若該技能的資料大幅更新，其儲存的數值可能會重置。
   skill-branch-state-save-tips-2: 在更換裝備類型導致技能效果出現變化時，齒輪內設定的數值會分開儲存。
 character-damage:

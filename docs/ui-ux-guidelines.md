@@ -51,7 +51,7 @@
 | 頁底、紙面                   | `--sim-haze`、`--sim-paper`                                | 外層可透出背景。輸入、樹圖、選單與面板內容用實底。                                           |
 | 內文、輔助資訊、分隔         | `--sim-ink`、`--sim-muted`、`--sim-line`                   | 名稱與值優先。分類、單位、說明降低強度，仍需可讀。                                           |
 | 一般操作、目前位置           | `--app-primary-80`、`--app-primary-10`、`--app-primary-70` | 深淺搭配，選取另加底線、側線、勾號或菱形。滑過後移開仍能辨認目前項目。                       |
-| 主要動作                     | `.sim-action.sim-primary`                                  | 白字配固定底色 `#cf286b`，滑過為 `#a91956`。夜間的全站 `primary-70` 會變淺，不能直接配白字。 |
+| 主要動作                     | `.sim-action.sim-primary`、`--sim-primary-solid`           | 白字配固定底色 `#cf286b`，滑過為 `#a91956`。夜間的全站 `primary-70` 會變淺，不能直接配白字。 |
 | 已生效、明確增益、損失或警告 | `--sim-positive`、`--sim-loss`                             | 搭配文字、勾號或正負號。數值方向不明時保留一般文字色。                                       |
 | 章節與特殊物件               | `--sim-gold`、`--sim-rule`                                 | 星芒與漸淡線用於章節。目前裝備可有金框，候選清單不逐列描金。                                 |
 | 檢視與步進模式               | `--sim-tabs`、`--sim-adjust`                               | 檢視切換用淡底與選中紙面。會影響接下來每次點擊的步進模式，選中時用深底白字。                 |
@@ -85,6 +85,15 @@
 2. **比較時固定欄位意義。** [能力比較](../src/views/CharacterSimulator/character-stats/character-stat-compare.vue)預設只列有變動的項目，可切到「全部」或搜尋。名稱靠左，原值與帶符號的差值靠右，用 `tabular-nums` 對齊。以物理貫穿從 45% 變成 40% 為例，「原值」為 45%，「差值」為 −5%（下降 5 個百分點）。布林效果用有無及新增／消失表達。只有已知高低好壞的項目才加增益或損失色。
 3. **空白狀態給出下一步。** 首次沒有資料時，說明缺什麼，直接提供「新增裝備」或「前往一覽」。有資料但查不到時，保留條件並提供清除入口。比較無變動時，提示可切到「全部」。尚在載入、載入失敗與功能不支援需分開說明，避免顯示成零或查無結果。
 4. **密集輸入保留上下文。** 標籤、值、單位與加減在同一列，支援直輸時交代範圍。到邊界停用對應方向。分別檢查清空、貼上小數、跨界步進、Enter、失焦與整組停用。哪些值合法、是否連動選取，由功能決定。
+
+### 勾選、單選與列內展開
+
+多筆選取時，讓玩家能沿著同一欄掃讀選取狀態。清單保留紙面底色與原本文字對比，滑過才加淡底。技能圖示、名稱與等級放在一起，長名稱可以換行，`Lv.` 和數字保持在同一行。列尾留給設定等獨立操作。
+
+- **多選**使用 [SimulatorChoice](../src/views/CharacterSimulator/common/simulator-choice.vue)。選取時用 `--sim-primary-solid` 實心方框，直接在勾號圖示上指定純白。`text-white` 會隨[全站色階](../src/tailwind.css)切換，驗收時要分別看日夜模式下的勾號與底色。
+- **單選**使用 [SimulatorRadio](../src/views/CharacterSimulator/common/simulator-radio.vue)。外圈固定，選取時顯示實心圓點。兩個元件都由呼叫端傳入 `selected` 並處理點擊。整列已有點擊事件時，只在一處更新狀態。能否取消單選由頁面決定，例如[裝備管理](../src/views/CharacterSimulator/character-equipments-manage/character-equipments-manage.vue)的排序方式必選一項，移動目標則可再點一次取消。
+- **選取後展開說明**時，替 `SimulatorChoice` 加上 `align-first-line`。勾選框與標題首行對齊，說明接在標題下方。以[傷害計算的增益選項](../src/views/CharacterSimulator/character-damage/character-damage-buffs.vue)驗收，勾選、取消後，框與標題在列內的位置應保持不變。
+- **可同時展開的區塊**各自保留標題、淡框與內距。以[傷害分段](../src/views/CharacterSimulator/character-damage/character-damage-skill-result-item.vue)驗收，依序展開「其他增益」、展開「計算明細」、收合「其他增益」。每一步只顯示已展開區塊的標題。重新展開增益後，搜尋字與選取仍應保留。
 
 ### 自訂選擇器的入口與長名稱
 

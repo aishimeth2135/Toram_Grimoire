@@ -7,16 +7,15 @@ import type { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import type { RegistletItemBaseSkill } from '@/lib/Registlet/RegistletItem'
 import type { Skill } from '@/lib/Skill/Skill'
 import type { SkillBranchItem, SkillEffectItem, SkillItem } from '@/lib/Skill/SkillComputing'
-import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 
-import SideFloat from '@/components/app-layout/side-float/side-float.vue'
 import { ComputingContainerInjectionKey } from '@/components/views/skill/injection-keys'
 import SkillEffect from '@/components/views/skill/skill-effect.vue'
+
+import SimulatorPanel from '../common/simulator-panel.vue'
 
 import { setStackValue } from './character-skill-tab/utils'
 
 interface Props {
-  visible: boolean
   effectItem: SkillEffectItem
 }
 interface Emits {
@@ -102,13 +101,7 @@ provide(ComputingContainerInjectionKey, {
 </script>
 
 <template>
-  <SideFloat :visible="visible" content-class="px-3 pb-6 pt-2" size="lg" @close="emit('close')">
-    <div
-      class="text-primary-60 border-primary-20 gap-icon mb-4 flex items-center border-b px-3 pb-2"
-    >
-      <cy-icon :icon="getSkillIconPath(effectItem.parent.skill)" />
-      {{ effectItem.parent.skill.name }}
-    </div>
+  <SimulatorPanel :title="effectItem.parent.skill.name" wide @close="emit('close')">
     <SkillEffect :effect-item="effectItem" />
-  </SideFloat>
+  </SimulatorPanel>
 </template>

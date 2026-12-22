@@ -5,6 +5,8 @@ import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
 import EquipmentTraitCaption from '@/components/common/equipment-trait-caption.vue'
 
+import SimulatorRadio from '../common/simulator-radio.vue'
+
 interface Props {
   traitItem: EquipmentTraitItem
   selected: boolean
@@ -23,13 +25,9 @@ const showDetail = ref(false)
 <template>
   <div class="border-b border-(--sim-line)">
     <div class="flex items-center">
-      <button
-        class="sim-action min-w-0 grow justify-start! text-left"
-        :class="{ active: selected }"
-        @click="emit('select')"
-      >
-        <cy-icon :icon="selected ? 'lucide:circle-dot' : 'lucide:circle'" />{{ traitItem.name }}
-      </button>
+      <SimulatorRadio class="grow" :selected="selected" @click="emit('select')">
+        {{ traitItem.name }}
+      </SimulatorRadio>
       <button class="sim-action w-11 shrink-0" @click="showDetail = !showDetail">
         <cy-icon :icon="showDetail ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
       </button>

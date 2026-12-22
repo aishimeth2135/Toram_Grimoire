@@ -1,92 +1,14 @@
-<template>
-  <CardRowsWrapper class="overflow-x-auto">
-    <div class="flex flex-wrap items-center px-2 pt-3 pb-4">
-      <cy-button-toggle v-model:selected="allSkillEnabled">
-        {{ t('global.all') }}
-      </cy-button-toggle>
-      <cy-button-toggle v-model:selected="disableAll">
-        {{ disableAllButtonTitle }}
-      </cy-button-toggle>
-    </div>
-    <CardRows :class="{ 'opacity-50': disableAll }" class="min-w-0">
-      <CharacterSkillItem
-        v-for="resultItem in validResultItem"
-        :key="resultItem.resultsState.skill.skillId"
-        :skill-results-state="resultItem.resultsState"
-        :branch-force-toggleable="resultItem.branchForceToggleable"
-      />
-    </CardRows>
-    <CardRows
-      v-if="postponedValidResultItem.length > 0"
-      class="border-primary-30 border-t pt-0.5"
-      :class="{ 'opacity-50': disableAll }"
-    >
-      <CharacterSkillItem
-        v-for="resultItem in postponedValidResultItem"
-        :key="resultItem.resultsState.skill.skillId"
-        :skill-results-state="resultItem.resultsState"
-        :branch-force-toggleable="resultItem.branchForceToggleable"
-      />
-    </CardRows>
-    <div
-      v-if="
-        type === SkillTypes.Active &&
-        (buffValidResultItem.length > 0 || postponedBuffValidResultItem.length > 0)
-      "
-      class="border-primary-30 border-t px-3 pt-3"
-    >
-      <div class="text-primary-70 mb-1">
-        {{ t('character-simulator.skill-build.buff-skills') }}
-      </div>
-      <div class="text-primary-50 gap-x-icon-tight mb-0.5 flex items-start text-sm">
-        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-        {{ t('character-simulator.skill-build.buff-skills-tips-1') }}
-      </div>
-      <div class="text-primary-50 gap-x-icon-tight mb-2 flex items-start text-sm">
-        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-        {{ t('character-simulator.skill-build.buff-skills-tips-2') }}
-      </div>
-    </div>
-    <CardRows
-      v-if="type === SkillTypes.Active && buffValidResultItem.length > 0"
-      :class="{ 'opacity-50': disableAll }"
-    >
-      <CharacterSkillItem
-        v-for="resultItem in buffValidResultItem"
-        :key="`${resultItem.resultsState.skill.skillId}-buff`"
-        :skill-results-state="resultItem.resultsState"
-        :branch-force-toggleable="resultItem.branchForceToggleable"
-      />
-    </CardRows>
-    <CardRows
-      v-if="type === SkillTypes.Active && postponedBuffValidResultItem.length > 0"
-      class="border-primary-30 border-t pt-0.5"
-      :class="{ 'opacity-50': disableAll }"
-    >
-      <CharacterSkillItem
-        v-for="resultItem in postponedBuffValidResultItem"
-        :key="`${resultItem.resultsState.skill.skillId}-postponed-buff`"
-        :skill-results-state="resultItem.resultsState"
-        :branch-force-toggleable="resultItem.branchForceToggleable"
-      />
-    </CardRows>
-  </CardRowsWrapper>
-</template>
-
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 import type { SkillResultsState } from '@/stores/views/character/setup'
-import { useCharacterSkillBuildStore } from '@/stores/views/character/skill-build'
 
+import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import { SkillTypes } from '@/lib/Skill/Skill'
 
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
-
+import SimulatorChoice from '../../common/simulator-choice.vue'
 import CharacterSkillItem from './character-skill-item.vue'
 
 defineOptions({
@@ -97,98 +19,73 @@ interface Props {
   type: SkillTypes
 }
 
+interface Emits {
+  (evt: 'overview'): void
+}
+
 const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
 
 const { t } = useI18n()
 const characterStore = useCharacterStore()
 
-const skillResultsStates = computed<SkillResultsState[]>(() => {
-  return props.type === SkillTypes.Active
-    ? characterStore.activeSkillResultStates
-    : characterStore.passiveSkillResultStates
-})
+interface SkillRow {
+  key: string
+  resultsState: SkillResultsState
+  branchForceToggleable: boolean
+}
 
-const postponedSkillResultsStates = computed<SkillResultsState[]>(() => {
-  return props.type === SkillTypes.Active
-    ? characterStore.postponedActiveSkillResultStates
-    : characterStore.postponedPassiveSkillResultStates
-})
-
-const buffSkillResultsStates = computed<SkillResultsState[]>(
-  () => characterStore.buffSkillResultStates
-)
-const postponedBuffSkillResultsStates = computed<SkillResultsState[]>(
-  () => characterStore.postponedBuffSkillResultStates
-)
-
-const skillIds = computed(() => {
-  return skillResultsStates.value.map(state => state.skill.skillId)
-})
-
-const postponedSkillIds = computed(() => {
-  return postponedSkillResultsStates.value.map(state => state.skill.skillId)
-})
-
-const { currentSkillBuild } = storeToRefs(useCharacterSkillBuildStore())
-const validResultItem = computed(() => {
-  return skillResultsStates.value
-    .filter(state => currentSkillBuild.value.getSkillLevel(state.skill) > 0)
-    .map(resultsState => {
-      return {
+const getRows = (regular: SkillResultsState[], postponed: SkillResultsState[]): SkillRow[] => {
+  const rows = (states: SkillResultsState[], other: SkillResultsState[], prefix: string) =>
+    states
+      .filter(state => state.skillLevel > 0)
+      .map(resultsState => ({
+        key: prefix + resultsState.skill.skillId,
         resultsState,
-        branchForceToggleable: postponedSkillIds.value.includes(resultsState.skill.skillId),
-        skillState: currentSkillBuild.value.getSkillState(resultsState.skill),
-      }
-    })
+        branchForceToggleable: other.some(
+          state => state.skill.skillId === resultsState.skill.skillId
+        ),
+      }))
+
+  return [...rows(regular, postponed, 'regular-'), ...rows(postponed, regular, 'postponed-')]
+}
+
+const groups = computed<{ buff: boolean; rows: SkillRow[] }[]>(() => {
+  const active = props.type === SkillTypes.Active
+  const skills = active
+    ? getRows(
+        characterStore.activeSkillResultStates,
+        characterStore.postponedActiveSkillResultStates
+      )
+    : getRows(
+        characterStore.passiveSkillResultStates,
+        characterStore.postponedPassiveSkillResultStates
+      )
+  const buffs = active
+    ? getRows(characterStore.buffSkillResultStates, characterStore.postponedBuffSkillResultStates)
+    : []
+
+  return [
+    { buff: false, rows: skills },
+    { buff: true, rows: buffs },
+  ].filter(group => group.rows.length)
 })
 
-const postponedValidResultItem = computed(() => {
-  return postponedSkillResultsStates.value
-    .filter(state => currentSkillBuild.value.getSkillLevel(state.skill) > 0)
-    .map(resultsState => {
-      return {
-        resultsState,
-        branchForceToggleable: skillIds.value.includes(resultsState.skill.skillId),
-      }
-    })
+const skillStates = computed<Set<ReturnType<SkillBuild['getSkillState']>>>(() => {
+  const build = characterStore.currentCharacterState.skillBuild
+  return new Set(
+    groups.value.flatMap(group =>
+      group.rows.map(row => build.getSkillState(row.resultsState.skill))
+    )
+  )
 })
-
-const buffValidResultItem = computed(() =>
-  buffSkillResultsStates.value
-    .filter(state => currentSkillBuild.value.getSkillLevel(state.skill) > 0)
-    .map(resultsState => ({
-      resultsState,
-      branchForceToggleable: postponedBuffSkillResultsStates.value.some(
-        state => state.skill.skillId === resultsState.skill.skillId
-      ),
-      skillState: currentSkillBuild.value.getSkillState(resultsState.skill),
-    }))
-)
-
-const postponedBuffValidResultItem = computed(() =>
-  postponedBuffSkillResultsStates.value
-    .filter(state => currentSkillBuild.value.getSkillLevel(state.skill) > 0)
-    .map(resultsState => ({
-      resultsState,
-      branchForceToggleable: buffSkillResultsStates.value.some(
-        state => state.skill.skillId === resultsState.skill.skillId
-      ),
-    }))
-)
 
 const allSkillEnabled = computed<boolean>({
   get() {
-    const items =
-      props.type === SkillTypes.Active
-        ? [...validResultItem.value, ...buffValidResultItem.value]
-        : validResultItem.value
-    return items.every(item => item.skillState.enabled)
+    return [...skillStates.value].every(state => state.enabled)
   },
   set(value) {
-    validResultItem.value.forEach(item => (item.skillState.enabled = value))
-    if (props.type === SkillTypes.Active) {
-      buffValidResultItem.value.forEach(item => (item.skillState.enabled = value))
-    }
+    skillStates.value.forEach(state => (state.enabled = value))
   },
 })
 
@@ -215,3 +112,41 @@ const disableAllButtonTitle = computed(() => {
   return t('character-simulator.skill-build.disable-skills', { type })
 })
 </script>
+
+<template>
+  <div v-if="groups.length">
+    <div
+      class="sticky top-14 z-5 flex flex-wrap items-center justify-between gap-1 rounded-xl bg-(--sim-paper) py-1"
+    >
+      <SimulatorChoice :selected="allSkillEnabled" @click="allSkillEnabled = !allSkillEnabled">{{
+        t('global.select-all')
+      }}</SimulatorChoice>
+      <cy-button-toggle v-model:selected="disableAll">{{ disableAllButtonTitle }}</cy-button-toggle>
+    </div>
+    <div :class="{ 'opacity-60': disableAll }">
+      <section v-for="group in groups" :key="group.buff ? 'buff' : 'skills'">
+        <template v-if="group.buff">
+          <h3 class="sim-title mb-2 pt-4">
+            {{ t('character-simulator.skill-build.buff-skills') }}<span class="sim-rule" />
+          </h3>
+          <div class="space-y-1 pb-2 text-sm text-(--sim-muted)">
+            <p>{{ t('character-simulator.skill-build.buff-skills-tips-1') }}</p>
+            <p>{{ t('character-simulator.skill-build.buff-skills-tips-2') }}</p>
+          </div>
+        </template>
+        <CharacterSkillItem
+          v-for="item in group.rows"
+          :key="item.key"
+          :skill-results-state="item.resultsState"
+          :branch-force-toggleable="item.branchForceToggleable"
+        />
+      </section>
+    </div>
+  </div>
+  <div v-else class="flex flex-wrap items-center justify-between gap-2 py-2">
+    <p class="text-(--sim-muted)">{{ t('character-simulator.skill-build.no-effects') }}</p>
+    <button class="sim-action" @click="emit('overview')">
+      <cy-icon icon="lucide:network" />{{ t('character-simulator.workbench.overview') }}
+    </button>
+  </div>
+</template>

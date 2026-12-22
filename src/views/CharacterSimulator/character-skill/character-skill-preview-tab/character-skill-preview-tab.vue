@@ -14,8 +14,6 @@ import CharacterSkillBuildExport from './character-skill-build-export.vue'
 import CharacterSkillTreePreview from './character-skill-tree-preview.vue'
 import CharacterSkillTreeSelect from './character-skill-tree-select.vue'
 
-import { useSimulatorBack } from '../../setup'
-
 interface Props {
   skillBuild: SkillBuild
 }
@@ -50,8 +48,6 @@ const closeSkillInspect = () => {
   inspectedSkill.value = null
 }
 
-useSimulatorBack(() => !!inspectedEffectItem.value, closeSkillInspect)
-
 watch(inspectedEffectItem, effectItem => {
   if (!effectItem) {
     closeSkillInspect()
@@ -80,7 +76,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
 <template>
   <div>
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span v-if="trees.length" class="text-sm text-(--sim-muted)"
+      <span v-if="trees.length" class="text-sm text-(--sim-muted) tabular-nums"
         >{{ t('character-simulator.workbench.level') }} {{ points.level }}　{{
           t('character-simulator.workbench.star')
         }}
@@ -89,7 +85,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
       <span v-else class="py-3 text-(--sim-muted)">{{
         t('character-simulator.skill-build.no-any-skill-tips.0')
       }}</span>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1">
         <CharacterSkillTreeSelect :skill-build="skillBuild" />
         <CharacterSkillBuildExport v-if="trees.length" :skill-build="skillBuild" />
       </div>
@@ -125,7 +121,6 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
     </template>
     <CharacterSkillInspect
       v-if="inspectedEffectItem"
-      :visible="true"
       :effect-item="inspectedEffectItem"
       @close="closeSkillInspect"
     />

@@ -1,17 +1,16 @@
 <template>
-  <div class="flex items-start py-0.5">
-    <div v-if="!hideName" class="flex shrink-0">
-      <cy-button-check
-        v-model:selected="branchItemState.enabled"
-        :disabled="
-          container.statContainers.length === 0 && !container.has('buffs/guaranteed_critical')
-        "
-      />
-    </div>
-    <div class="grow">
-      <div v-if="!hideName" class="text-primary-70 pt-0.5">
-        {{ container.get('name') || t('skill-query.branch.effect.base-name') }}
-      </div>
+  <div class="py-0.5">
+    <SimulatorChoice
+      v-if="!hideName"
+      :selected="branchItemState.enabled"
+      :disabled="
+        container.statContainers.length === 0 && !container.has('buffs/guaranteed_critical')
+      "
+      @click="branchItemState.enabled = !branchItemState.enabled"
+    >
+      {{ container.get('name') || t('skill-query.branch.effect.base-name') }}
+    </SimulatorChoice>
+    <div :class="{ 'ml-2 border-l border-(--sim-line) pl-3': !hideName }">
       <div class="py-0.5">
         <SkillBranchPropValue
           v-if="container.statContainers.length === 0"
@@ -29,13 +28,11 @@
           :result="container.result('buffs/mp_cost_half')"
         />
       </div>
-      <div class="pt-1">
-        <CharacterSkillResultSuffixItem
-          v-for="suffixContainer in result.suffixContainers"
-          :key="suffixContainer.instanceId"
-          :container="suffixContainer"
-        />
-      </div>
+      <CharacterSkillResultSuffixItem
+        v-for="suffixContainer in result.suffixContainers"
+        :key="suffixContainer.instanceId"
+        :container="suffixContainer"
+      />
     </div>
   </div>
 </template>
@@ -49,6 +46,7 @@ import type { SkillResult } from '@/stores/views/character/setup'
 
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
+import SimulatorChoice from '../../common/simulator-choice.vue'
 import CharacterSkillItemStats from './character-skill-item-stats.vue'
 import CharacterSkillResultSuffixItem from './character-skill-result-suffix-item.vue'
 

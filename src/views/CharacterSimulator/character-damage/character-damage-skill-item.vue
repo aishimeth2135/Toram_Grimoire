@@ -77,10 +77,12 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
         @click="toggleEnabled"
       >
         <cy-icon :icon="skillIconPath" width="1.5rem" class="shrink-0" />
-        <span class="min-w-0 grow">{{ skillResultsState.skill.name }}</span>
-        <span class="shrink-0 text-sm text-(--sim-muted) tabular-nums"
-          >Lv. {{ skillResultsState.skillLevel }}</span
-        >
+        <span class="min-w-0">
+          {{ skillResultsState.skill.name }}
+          <span class="ml-1 inline-block text-sm text-nowrap text-(--sim-muted) tabular-nums"
+            >Lv. {{ skillResultsState.skillLevel }}</span
+          >
+        </span>
       </SimulatorChoice>
       <button
         v-if="skillResultsState.hasOptions && enabled"

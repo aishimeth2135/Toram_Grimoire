@@ -11,6 +11,8 @@ import type { CharacterBuildLabel } from '@/lib/Character/Character'
 import { AllEquipmentTypeCategorys, CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { Items } from '@/lib/common/Items'
 
+import SimulatorChoice from '../common/simulator-choice.vue'
+import SimulatorRadio from '../common/simulator-radio.vue'
 import SimulatorWorkspace from '../common/simulator-workspace.vue'
 
 import CharacterEquipmentsLabelSetting from './character-equipments-label-setting.vue'
@@ -262,7 +264,7 @@ const marked = (equipment: CharacterEquipment) => {
             {{ t('character-simulator.character-equipments-manage.batch-sorting-title') }}
           </summary>
           <div class="my-2 grid gap-1">
-            <button
+            <SimulatorRadio
               v-for="option in [
                 {
                   value: BatchSortMode.EquipmentType,
@@ -282,16 +284,11 @@ const marked = (equipment: CharacterEquipment) => {
                 },
               ]"
               :key="option.value"
-              class="sim-action justify-start! text-left"
-              :class="{ active: currentBatchSortMode === option.value }"
+              :selected="currentBatchSortMode === option.value"
               @click="currentBatchSortMode = option.value"
             >
-              <cy-icon
-                :icon="
-                  currentBatchSortMode === option.value ? 'lucide:circle-dot' : 'lucide:circle'
-                "
-              />{{ option.text }}
-            </button>
+              {{ option.text }}
+            </SimulatorRadio>
           </div>
           <div class="flex justify-end gap-2">
             <button
@@ -375,24 +372,20 @@ const marked = (equipment: CharacterEquipment) => {
                   class="drag-handle grid size-11 shrink-0 cursor-move touch-none place-items-center text-(--sim-muted)"
                   ><cy-icon icon="lucide:grip-vertical"
                 /></span>
-                <span v-else class="grid size-11 shrink-0 place-items-center">
-                  <cy-icon
-                    v-if="
-                      currentEditedMode === ManageMode.BatchMove &&
-                      batchMoveState.currentStep === BatchMoveStep.Confirm &&
-                      !marked(equip)
-                    "
-                    class="text-primary-70"
-                    :icon="
-                      batchMoveState.moveTarget === equip ? 'lucide:circle-dot' : 'lucide:circle'
-                    "
-                  />
-                  <cy-icon
-                    v-else
-                    :class="marked(equip) ? 'text-primary-70' : 'text-(--sim-muted)'"
-                    :icon="marked(equip) ? 'lucide:square-check' : 'lucide:square'"
-                  />
-                </span>
+                <SimulatorRadio
+                  v-else-if="
+                    currentEditedMode === ManageMode.BatchMove &&
+                    batchMoveState.currentStep === BatchMoveStep.Confirm &&
+                    !marked(equip)
+                  "
+                  class="w-11 shrink-0 justify-center"
+                  :selected="batchMoveState.moveTarget === equip"
+                />
+                <SimulatorChoice
+                  v-else
+                  class="w-11 shrink-0 justify-center"
+                  :selected="marked(equip)"
+                />
               </template>
             </CharacterEquipmentItemPlain>
           </template>

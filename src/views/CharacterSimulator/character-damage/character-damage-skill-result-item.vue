@@ -157,12 +157,17 @@ const selectedBuffCount = computed(() => {
         <cy-icon :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
       </button>
     </div>
-    <div v-show="buffsVisible" class="py-2">
+    <section
+      v-show="buffsVisible"
+      class="my-2 rounded-xl border border-(--sim-line) bg-(--sim-haze) p-2 sm:p-3"
+    >
+      <h5 class="sim-title mb-2">
+        {{ t('character-simulator.character-damage.select-buffs') }}<span class="sim-rule" />
+      </h5>
       <template v-if="statExtraContainers.length">
-        <h5 class="sim-title">
-          {{ t('character-simulator.character-damage.self-optional-buffs')
-          }}<span class="sim-rule" />
-        </h5>
+        <h6 class="px-2 py-1 text-sm text-(--sim-muted)">
+          {{ t('character-simulator.character-damage.self-optional-buffs') }}
+        </h6>
         <SimulatorChoice
           v-for="extra in statExtraContainers"
           :key="extra.instanceId"
@@ -193,8 +198,14 @@ const selectedBuffCount = computed(() => {
         </SimulatorChoice>
       </template>
       <CharacterDamageBuffs :result="result" />
-    </div>
-    <div v-if="detailVisible" class="mt-1 rounded-xl bg-(--sim-haze) px-3 py-1 text-sm">
+    </section>
+    <section
+      v-if="detailVisible"
+      class="my-2 rounded-xl border border-(--sim-line) bg-(--sim-haze) px-2 py-1 text-sm sm:px-3"
+    >
+      <h5 class="sim-title py-1">
+        {{ t('character-simulator.character-damage.breakdown') }}<span class="sim-rule" />
+      </h5>
       <div
         v-for="item in calculationItems"
         :key="item.id"
@@ -209,6 +220,6 @@ const selectedBuffCount = computed(() => {
           item.value + item.unit
         }}</span>
       </div>
-    </div>
+    </section>
   </div>
 </template>

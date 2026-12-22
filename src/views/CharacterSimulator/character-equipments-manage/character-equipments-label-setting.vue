@@ -9,6 +9,8 @@ import { useCharacterBuildLabelStore } from '@/stores/views/character/setup/setu
 
 import { CharacterBuildLabel } from '@/lib/Character/Character'
 
+import SimulatorChoice from '../common/simulator-choice.vue'
+
 import {
   equipmentLabelColors,
   getEquipmentLabelColorClasses,
@@ -81,17 +83,11 @@ const closeEditingLabel = () => {
       <template #item="{ element: label }">
         <div class="border-t border-(--sim-line)">
           <div class="flex items-center py-1">
-            <button
-              class="sim-action w-11 shrink-0"
-              :class="{ active: currentEquipmentLabelIds.has(label.id) }"
+            <SimulatorChoice
+              class="w-11 shrink-0 justify-center"
+              :selected="currentEquipmentLabelIds.has(label.id)"
               @click="emit('label-click', label)"
-            >
-              <cy-icon
-                :icon="
-                  currentEquipmentLabelIds.has(label.id) ? 'lucide:square-check' : 'lucide:square'
-                "
-              />
-            </button>
+            />
             <button
               class="sim-action w-11 shrink-0"
               :class="{ active: currentEditedLabel === label }"

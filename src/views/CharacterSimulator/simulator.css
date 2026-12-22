@@ -1,5 +1,6 @@
 .sim-theme {
   --sim-paper: #fffefd;
+  --sim-primary-solid: #cf286b;
   --sim-ink: #352b40;
   --sim-muted: #74677b;
   --sim-line: #ebdfe0;
@@ -137,7 +138,7 @@
 }
 
 .sim-action.sim-primary {
-  background: #cf286b;
+  background: var(--sim-primary-solid);
   padding-inline: 18px;
   color: #fff;
 }

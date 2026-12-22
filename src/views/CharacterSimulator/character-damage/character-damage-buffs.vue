@@ -82,15 +82,20 @@ const toggleOption = (option: BuffOption) => {
   <div v-if="allOptions.length" class="space-y-2">
     <SimulatorSearch
       v-model="searchText"
+      class="max-[365px]:[&_input]:placeholder:text-sm"
       :placeholder="t('character-simulator.character-damage.search-buffs')"
     />
     <div class="max-h-[40dvh] space-y-1 overflow-y-auto overscroll-contain">
       <template v-for="(option, index) in options" :key="option.id">
-        <h5 v-if="option.kind !== options[index - 1]?.kind" class="sim-title py-1">
-          {{ t(groupTitles[option.kind]) }}<span class="sim-rule" />
-        </h5>
+        <h6
+          v-if="option.kind !== options[index - 1]?.kind"
+          class="px-2 py-1 text-sm text-(--sim-muted)"
+        >
+          {{ t(groupTitles[option.kind]) }}
+        </h6>
         <SimulatorChoice
           class="w-full"
+          align-first-line
           :selected="selectedIds.includes(option.id)"
           @click="toggleOption(option)"
         >

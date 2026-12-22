@@ -1,14 +1,14 @@
 <template>
-  <div v-if="container" class="flex items-center">
-    <div v-if="toggleable" class="mr-1 flex shrink-0">
-      <cy-button-check
-        v-model:selected="branchItemState.enabled"
-        :disabled="container.statContainers.length === 0"
-      >
-        <span v-html="container.get('condition')"></span>
-      </cy-button-check>
-    </div>
-    <div class="flex items-center">
+  <div class="flex flex-wrap items-center gap-x-2 py-0.5">
+    <SimulatorChoice
+      v-if="toggleable"
+      :selected="branchItemState.enabled"
+      :disabled="container.statContainers.length === 0"
+      @click="branchItemState.enabled = !branchItemState.enabled"
+    >
+      <span v-html="container.get('condition')"></span>
+    </SimulatorChoice>
+    <div class="min-w-0">
       <SkillBranchPropValue
         v-if="container.statContainers.length === 0"
         :result="container.result('caption')"
@@ -28,6 +28,7 @@ import { DisplayDataContainer } from '@/lib/Skill/SkillDisplay'
 
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
+import SimulatorChoice from '../../common/simulator-choice.vue'
 import CharacterSkillItemStats from './character-skill-item-stats.vue'
 
 interface Props {
