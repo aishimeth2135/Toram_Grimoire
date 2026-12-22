@@ -47,7 +47,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="sim-search focus-within:border-primary-50! my-2 min-w-0">
+  <div class="paper-field focus-within:border-primary-50! my-2 min-w-0">
     <cy-icon :icon="icon" />
     <div class="min-w-0 grow">
       <slot>
@@ -65,7 +65,7 @@ defineExpose({
     <button
       v-if="clearable && innerValue"
       type="button"
-      class="sim-action -mx-2 min-h-[42px]! w-10"
+      class="paper-action -mx-2 min-h-[42px]! w-10"
       @click="clear"
     >
       <cy-icon icon="lucide:x" />

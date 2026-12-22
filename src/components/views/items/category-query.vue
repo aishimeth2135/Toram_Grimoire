@@ -159,7 +159,7 @@ function togglePanel(id: Panel) {
         <template #actions>
           <button
             v-if="panel === 'filter'"
-            class="sim-action text-sm"
+            class="paper-action text-sm"
             @click="selected = allCategoryIds()"
           >
             {{ t('global.reset') }}
@@ -212,7 +212,7 @@ function togglePanel(id: Panel) {
         />
         <button
           v-else
-          class="sim-action border-line min-w-0 flex-1 justify-between! border"
+          class="paper-action border-line min-w-0 flex-1 justify-between! border"
           :class="{ active: panel === 'stat' }"
           @click="togglePanel('stat')"
         >

@@ -81,7 +81,7 @@ const downloadImage = () => {
 </script>
 
 <template>
-  <button class="sim-action" @click="visible = true">
+  <button class="paper-action" @click="visible = true">
     <cy-icon icon="lucide:share" />{{ t('global.export') }}
   </button>
   <PaperPanel
@@ -91,11 +91,11 @@ const downloadImage = () => {
     @close="visible = false"
   >
     <div class="bg-paper sticky -top-4 z-1 pb-3">
-      <div class="sim-tabs grid grid-cols-2">
+      <div class="paper-tabs grid grid-cols-2">
         <button
           v-for="mode in [ExportMode.Text, ExportMode.Image]"
           :key="mode"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: currentExportMode === mode }"
           @click="currentExportMode = mode"
         >
@@ -107,7 +107,7 @@ const downloadImage = () => {
         </button>
       </div>
     </div>
-    <h3 class="sim-title mb-2">{{ skillBuild.name }}<span class="sim-rule" /></h3>
+    <h3 class="paper-title mb-2">{{ skillBuild.name }}<span class="paper-rule" /></h3>
     <div v-if="currentExportMode === ExportMode.Text">
       <p class="text-muted mb-3 text-sm">
         {{ t('character-simulator.skill-build.export-text-caption') }}
@@ -149,14 +149,14 @@ const downloadImage = () => {
     <template #actions>
       <button
         v-if="currentExportMode === ExportMode.Text"
-        class="sim-action sim-primary"
+        class="paper-action paper-action-primary"
         @click="copyText"
       >
         <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
       </button>
       <button
         v-else
-        class="sim-action sim-primary"
+        class="paper-action paper-action-primary"
         :disabled="!exportedImage"
         @click="downloadImage"
       >

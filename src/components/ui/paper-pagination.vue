@@ -51,10 +51,10 @@ function selectInput(event: Event) {
     class="paper-theme flex items-center justify-center gap-0.5 tabular-nums sm:gap-2"
     @update:page="changePage"
   >
-    <PaginationFirst class="sim-action w-11">
+    <PaginationFirst class="paper-action w-11">
       <cy-icon icon="lucide:chevrons-left" />
     </PaginationFirst>
-    <PaginationPrev class="sim-action w-11">
+    <PaginationPrev class="paper-action w-11">
       <cy-icon icon="lucide:chevron-left" />
     </PaginationPrev>
     <div
@@ -76,10 +76,10 @@ function selectInput(event: Event) {
       <span>/</span>
       <span>{{ maxPage }}</span>
     </div>
-    <PaginationNext class="sim-action w-11">
+    <PaginationNext class="paper-action w-11">
       <cy-icon icon="lucide:chevron-right" />
     </PaginationNext>
-    <PaginationLast class="sim-action w-11">
+    <PaginationLast class="paper-action w-11">
       <cy-icon icon="lucide:chevrons-right" />
     </PaginationLast>
   </PaginationRoot>

@@ -41,7 +41,7 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
           t('equipment-trait.saved-trait-missing', { id: equipment.missingTrait.id })
         }}</span>
         <button
-          class="sim-action ml-auto w-11 shrink-0"
+          class="paper-action ml-auto w-11 shrink-0"
           :aria-label="t('equipment-trait.remove-saved-trait')"
           @click="equipment.removeTrait()"
         >
@@ -52,7 +52,7 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
         <div v-if="equipment.trait">
           <div class="border-line flex w-full items-center border-b py-1">
             <CharacterEquipmentTraitTitle :equipment-trait="equipment.trait" />
-            <button class="sim-action ml-auto w-11 shrink-0" @click="equipment.removeTrait()">
+            <button class="paper-action ml-auto w-11 shrink-0" @click="equipment.removeTrait()">
               <cy-icon icon="lucide:x" />
             </button>
           </div>

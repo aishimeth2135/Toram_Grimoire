@@ -28,14 +28,14 @@ if (storageAvailable) {
 <template>
   <CourtyardLayout>
     <HomeMainSection />
-    <footer class="sim-paper text-muted flex items-center justify-self-center px-1.5 text-sm">
-      <router-link class="sim-action" :to="{ name: AppRouteNames.About }">
+    <footer class="paper-surface text-muted flex items-center justify-self-center px-1.5 text-sm">
+      <router-link class="paper-action" :to="{ name: AppRouteNames.About }">
         <cy-icon icon="lucide:star" width="1.18em" class="text-(--home-icon)" />
         {{ t('app.home.about') }}
       </router-link>
       <template v-if="storageAvailable">
         <span class="bg-rule h-[1.1em] w-px" />
-        <button type="button" class="sim-action" @click="mainStore.toggleSetting(true)">
+        <button type="button" class="paper-action" @click="mainStore.toggleSetting(true)">
           <cy-icon icon="lucide:settings" width="1.18em" class="text-(--home-icon)" />
           {{ t('app.settings.title') }}
         </button>
@@ -47,16 +47,16 @@ if (storageAvailable) {
 </template>
 
 <style scoped>
-footer.sim-paper {
+footer.paper-surface {
   border-color: color-mix(in srgb, var(--app-paper) 60%, var(--app-line));
 }
 
-footer.sim-paper,
-.sim-action {
+footer.paper-surface,
+.paper-action {
   border-radius: 999px;
 }
 
-.sim-action {
+.paper-action {
   padding-inline: 14px;
   color: var(--app-muted);
 }

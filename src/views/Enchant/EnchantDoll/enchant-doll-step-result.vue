@@ -29,13 +29,13 @@
         }}
       </div>
     </div>
-    <div class="sim-paper rounded-tl-sm! p-3 sm:ml-15 sm:p-5">
+    <div class="paper-surface rounded-tl-sm! p-3 sm:ml-15 sm:p-5">
       <EnchantResult :equipment="resultEquipment" />
     </div>
     <template v-if="doll.lastResults.length > 1">
       <div class="flex justify-end">
         <button
-          class="sim-action"
+          class="paper-action"
           :class="{ active: selectOtherResults }"
           @click="selectOtherResults = !selectOtherResults"
         >
@@ -43,7 +43,7 @@
           <cy-icon :icon="selectOtherResults ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
         </button>
       </div>
-      <div v-if="selectOtherResults" class="sim-paper divide-line divide-y px-2 sm:ml-15">
+      <div v-if="selectOtherResults" class="paper-surface divide-line divide-y px-2 sm:ml-15">
         <EnchantDollResultItem
           v-for="(result, idx) in doll.lastResults"
           :key="idx"
@@ -53,7 +53,7 @@
         />
       </div>
     </template>
-    <div class="sim-paper ml-auto max-w-lg rounded-tr-sm! p-3 sm:p-4">
+    <div class="paper-surface ml-auto max-w-lg rounded-tr-sm! p-3 sm:p-4">
       <div class="gap-icon text-primary-70 flex items-center text-lg">
         <cy-icon icon="lucide:save" class="text-primary-50" />
         {{ t('enchant-doll.export-result.title') }}
@@ -61,7 +61,7 @@
       <p class="text-muted mt-1 text-sm">{{ t('enchant-doll.export-result.caption') }}</p>
       <div class="mt-3 flex flex-wrap items-center justify-end gap-2">
         <template v-if="!exportState.hasExport">
-          <label class="sim-search focus-within:border-primary-50! min-w-32 flex-1">
+          <label class="paper-field focus-within:border-primary-50! min-w-32 flex-1">
             <cy-icon icon="lucide:pencil" />
             <input
               v-model="exportState.name"
@@ -70,13 +70,13 @@
               :placeholder="t('enchant-simulator.build-name')"
             />
           </label>
-          <button class="sim-action sim-primary" @click="exportResult">
+          <button class="paper-action paper-action-primary" @click="exportResult">
             <cy-icon icon="lucide:save" />{{ t('global.export') }}
           </button>
         </template>
         <button
           v-else
-          class="sim-action sim-primary"
+          class="paper-action paper-action-primary"
           @click="router.replace({ name: AppRouteNames.EnchantSimulator })"
         >
           <cy-icon icon="lucide:external-link" />

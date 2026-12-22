@@ -43,7 +43,7 @@
               <slot name="footer" :close-modal="closeModal">
                 <slot name="footer-actions" />
                 <DialogClose as-child>
-                  <button type="button" class="sim-action">
+                  <button type="button" class="paper-action">
                     <cy-icon icon="lucide:x" />
                     {{ t('global.close') }}
                   </button>

@@ -6,7 +6,7 @@
     <div class="absolute -z-1 size-full bg-black opacity-30" />
     <div class="flex size-full items-center justify-center">
       <div
-        class="app-confirm-slide-up sim-paper m-4 max-h-[94dvh] w-full max-w-sm overflow-y-auto p-4"
+        class="app-confirm-slide-up paper-surface m-4 max-h-[94dvh] w-full max-w-sm overflow-y-auto p-4"
       >
         <div class="mb-4 flex items-center">
           <div>
@@ -17,11 +17,11 @@
           </div>
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2">
-          <button type="button" class="sim-action sim-primary" @click="confirm">
+          <button type="button" class="paper-action paper-action-primary" @click="confirm">
             <cy-icon icon="lucide:check" />
             {{ t('global.confirm') }}
           </button>
-          <button type="button" class="sim-action" @click="cancel">
+          <button type="button" class="paper-action" @click="cancel">
             <cy-icon icon="lucide:x" />
             {{ t('global.cancel') }}
           </button>

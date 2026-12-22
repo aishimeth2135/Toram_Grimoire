@@ -28,7 +28,7 @@ const showDetail = ref(false)
       <PaperRadio class="grow" :selected="selected" @click="emit('select')">
         {{ traitItem.name }}
       </PaperRadio>
-      <button class="sim-action w-11 shrink-0" @click="showDetail = !showDetail">
+      <button class="paper-action w-11 shrink-0" @click="showDetail = !showDetail">
         <cy-icon :icon="showDetail ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
       </button>
     </div>

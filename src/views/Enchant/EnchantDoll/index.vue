@@ -11,7 +11,7 @@
         <EnchantDollStepResult v-if="currentStep === StepIds.Result" />
       </div>
       <div v-if="currentStep !== StepIds.Equipment" class="mt-4 flex justify-end">
-        <button class="sim-action" @click="reset">
+        <button class="paper-action" @click="reset">
           <cy-icon icon="lucide:rotate-ccw" />
           {{ t('global.reset') }}
         </button>

@@ -21,7 +21,7 @@ const clear = () => {
 </script>
 
 <template>
-  <div class="sim-search focus-within:border-primary-50! min-w-0">
+  <div class="paper-field focus-within:border-primary-50! min-w-0">
     <cy-icon icon="lucide:search" />
     <input
       ref="input"
@@ -33,7 +33,7 @@ const clear = () => {
     <button
       v-if="query"
       type="button"
-      class="sim-action -mx-2 min-h-[42px]! w-10 shrink-0"
+      class="paper-action -mx-2 min-h-[42px]! w-10 shrink-0"
       :title="t('global.clear')"
       @click="clear"
     >

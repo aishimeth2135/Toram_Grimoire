@@ -58,7 +58,9 @@ const obtains = computed<BagItemObtain[]>(() =>
       :class="{ '@min-[34rem]:grid-cols-2': obtains.length && crystal.origin.recipe }"
     >
       <section v-if="obtains.length">
-        <h3 class="sim-title mb-1">{{ t('crystal-query.obtains') }}<span class="sim-rule" /></h3>
+        <h3 class="paper-title mb-1">
+          {{ t('crystal-query.obtains') }}<span class="paper-rule" />
+        </h3>
         <QueryObtains
           :obtains="obtains"
           :type-label="() => (crystal.origin.recipe ? '' : t('crystal-query.obtain-prefix'))"

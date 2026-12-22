@@ -107,9 +107,9 @@ const submitSections = computed<SubmitSection[]>(() =>
         <div
           class="contents @min-[848px]:flex @min-[848px]:min-w-0 @min-[848px]:flex-col @min-[848px]:gap-3"
         >
-          <section class="sim-paper order-first p-3 sm:p-4 @min-[848px]:order-0">
-            <h1 class="sim-title mb-2">
-              {{ t('app.page-title.main-quest-calc') }}<span class="sim-rule" />
+          <section class="paper-surface order-first p-3 sm:p-4 @min-[848px]:order-0">
+            <h1 class="paper-title mb-2">
+              {{ t('app.page-title.main-quest-calc') }}<span class="paper-rule" />
             </h1>
             <div
               class="divide-line divide-y *:grid *:grid-cols-[minmax(0,1fr)_max(9.75rem,45%)] *:items-center *:gap-2 *:py-2 [&_label]:mb-0 [&_label]:whitespace-pre-line"
@@ -135,9 +135,9 @@ const submitSections = computed<SubmitSection[]>(() =>
               />
             </div>
           </section>
-          <section class="sim-paper p-3 sm:p-4">
-            <h2 class="sim-title">
-              {{ t('main-quest-calc.select-skipped-sub-section-title') }}<span class="sim-rule" />
+          <section class="paper-surface p-3 sm:p-4">
+            <h2 class="paper-title">
+              {{ t('main-quest-calc.select-skipped-sub-section-title') }}<span class="paper-rule" />
             </h2>
             <div v-if="skippableSections.length" class="divide-line mt-2 divide-y">
               <PaperChoice
@@ -170,9 +170,9 @@ const submitSections = computed<SubmitSection[]>(() =>
             </p>
           </section>
           <MainQuestChaptersExpRate :chapter-exp="chapterExp" :exp-sum="expSum" />
-          <section class="sim-paper p-3 sm:p-4">
-            <h2 class="sim-title mb-2">
-              {{ t('main-quest-calc.submit-items-title') }}<span class="sim-rule" />
+          <section class="paper-surface p-3 sm:p-4">
+            <h2 class="paper-title mb-2">
+              {{ t('main-quest-calc.submit-items-title') }}<span class="paper-rule" />
             </h2>
             <div v-if="submitSections.length" class="divide-line divide-y">
               <div

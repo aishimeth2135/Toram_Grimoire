@@ -68,7 +68,10 @@ const getStatKey = (stat: StatRestriction) => stat.statId
           <EquipmentPropInputContainer>
             <PaperNumberInput v-model:value="stat.value" :title="stat.title" />
             <template #append>
-              <button class="sim-action ml-auto w-11 shrink-0" @click="equipment.removeStat(stat)">
+              <button
+                class="paper-action ml-auto w-11 shrink-0"
+                @click="equipment.removeStat(stat)"
+              >
                 <cy-icon icon="lucide:x" />
               </button>
             </template>

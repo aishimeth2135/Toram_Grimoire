@@ -58,7 +58,7 @@ watch(
       <button
         ref="trigger"
         type="button"
-        class="sim-action size-[44px] shrink-0"
+        class="paper-action size-[44px] shrink-0"
         :title="t('app.side-menu.title')"
         @click="visible = true"
       >
@@ -81,13 +81,13 @@ watch(
             <button
               ref="closeButton"
               type="button"
-              class="sim-action size-[44px] shrink-0"
+              class="paper-action size-[44px] shrink-0"
               :title="t('global.close')"
               @click="dismissMenu"
             >
               <cy-icon icon="lucide:x" class="text-current" width="1.25rem" />
             </button>
-            <h2 class="sim-title">{{ t('app.side-menu.title') }}<span class="sim-rule" /></h2>
+            <h2 class="paper-title">{{ t('app.side-menu.title') }}<span class="paper-rule" /></h2>
           </div>
           <AppSideMenuContent class="grow" @navigate="closeMenu" @open-settings="closeMenu" />
         </aside>

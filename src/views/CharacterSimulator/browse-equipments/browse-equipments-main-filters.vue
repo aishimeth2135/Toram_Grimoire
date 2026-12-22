@@ -43,7 +43,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
     <PaperMenu :title="t('character-simulator.equipment-basic-editor.equipment-label')">
       <template #trigger="{ shown }">
         <button
-          class="sim-action relative w-11"
+          class="paper-action relative w-11"
           :class="{ active: shown || labels.length }"
           :title="t('character-simulator.equipment-basic-editor.equipment-label')"
         >
@@ -74,7 +74,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
         </p>
       </template>
       <template #actions>
-        <button class="sim-action ml-auto" :disabled="!labels.length" @click="labels = []">
+        <button class="paper-action ml-auto" :disabled="!labels.length" @click="labels = []">
           {{ t('global.reset') }}
         </button>
       </template>

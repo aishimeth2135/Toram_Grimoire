@@ -49,7 +49,7 @@ const { t } = useI18n()
       />
       <button
         type="button"
-        class="sim-action text-muted! w-11 shrink-0"
+        class="paper-action text-muted! w-11 shrink-0"
         :title="t('global.remove')"
         @click="item.remove()"
       >

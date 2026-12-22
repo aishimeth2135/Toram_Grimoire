@@ -26,8 +26,8 @@ const includedTags = computed<GlossaryTag[]>(() => Grimoire.Glossary.getIncluded
     <template #summary>{{ tag.categoryText }}</template>
     <GlossaryTagContentRows :tag="tag" class="leading-relaxed" />
     <section v-if="includedTags.length">
-      <h3 class="sim-title mb-2">
-        {{ t('glossary-query.related-terms') }}<span class="sim-rule" />
+      <h3 class="paper-title mb-2">
+        {{ t('glossary-query.related-terms') }}<span class="paper-rule" />
       </h3>
       <div class="divide-line bg-paper divide-y rounded-xl">
         <QueryRow

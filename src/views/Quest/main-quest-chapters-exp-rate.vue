@@ -34,8 +34,8 @@ const rates = computed<ChapterRate[]>(() =>
 </script>
 
 <template>
-  <section class="sim-paper px-3 py-1 sm:px-4">
-    <button type="button" class="sim-action w-full px-0!" @click="expanded = !expanded">
+  <section class="paper-surface px-3 py-1 sm:px-4">
+    <button type="button" class="paper-action w-full px-0!" @click="expanded = !expanded">
       <cy-icon icon="lucide:chart-no-axes-column" />
       {{ t('main-quest-calc.exp-rate-overview-button-title') }}
       <cy-icon :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="ml-auto" />

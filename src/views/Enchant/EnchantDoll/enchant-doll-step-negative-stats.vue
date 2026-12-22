@@ -89,7 +89,7 @@ const reply = computed(() => {
       </PaperChoice>
       <button
         v-if="!negativeStatsState.auto || autoNegativeStats.length < doll.numNegativeStats"
-        class="sim-action"
+        class="paper-action"
         @click="openSelectItem(SelectItemModes.Negative)"
       >
         <cy-icon icon="lucide:circle-plus" />{{ t('enchant-doll.select-item') }}

@@ -12,7 +12,7 @@ withDefaults(defineProps<Props>(), { active: false, marked: false })
 <template>
   <button
     type="button"
-    class="sim-action relative min-w-11 flex-col gap-0! px-1! text-sm sm:flex-row sm:gap-2! sm:px-3!"
+    class="paper-action relative min-w-11 flex-col gap-0! px-1! text-sm sm:flex-row sm:gap-2! sm:px-3!"
     :class="{ active: active || marked }"
   >
     <cy-icon :icon="icon" />

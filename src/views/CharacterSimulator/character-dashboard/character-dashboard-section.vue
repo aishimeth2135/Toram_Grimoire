@@ -24,7 +24,7 @@ const expanded = ref(props.defaultExpanded)
 <template>
   <section
     class="min-w-0 overflow-clip"
-    :class="level === 'primary' ? 'sim-paper' : 'border-line bg-paper rounded-xl border'"
+    :class="level === 'primary' ? 'paper-surface' : 'border-line bg-paper rounded-xl border'"
   >
     <button
       type="button"
@@ -32,7 +32,9 @@ const expanded = ref(props.defaultExpanded)
       :class="{ 'border-line border-b': expanded }"
       @click="expanded = !expanded"
     >
-      <span v-if="level === 'primary'" class="sim-title">{{ title }}<span class="sim-rule" /></span>
+      <span v-if="level === 'primary'" class="paper-title"
+        >{{ title }}<span class="paper-rule"
+      /></span>
       <span v-else class="flex min-w-0 grow items-center gap-2"
         ><cy-icon icon="lucide:table" class="text-primary-70 shrink-0" />{{ title }}</span
       >

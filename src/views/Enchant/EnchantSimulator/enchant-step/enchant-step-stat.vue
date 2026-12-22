@@ -31,7 +31,7 @@
         :range="[stat.limit.min, stat.limit.max]"
         :disabled="!stat.valid"
       />
-      <button class="sim-action w-11" :title="t('global.remove')" @click="stat.remove()">
+      <button class="paper-action w-11" :title="t('global.remove')" @click="stat.remove()">
         <cy-icon icon="lucide:x" />
       </button>
     </div>

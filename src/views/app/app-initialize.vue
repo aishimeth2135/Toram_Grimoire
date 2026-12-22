@@ -45,7 +45,7 @@
                 </div>
                 <button
                   type="button"
-                  class="sim-action sim-primary"
+                  class="paper-action paper-action-primary"
                   :disabled="retrying"
                   @click="initializeStore.retryInit()"
                 >
@@ -57,7 +57,7 @@
                 <button
                   v-if="canCancel"
                   type="button"
-                  class="sim-action"
+                  class="paper-action"
                   :disabled="retrying"
                   @click="leaveSkillPage"
                 >

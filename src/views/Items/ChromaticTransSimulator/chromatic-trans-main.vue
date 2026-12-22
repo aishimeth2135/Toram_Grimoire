@@ -64,19 +64,19 @@ function undoReset() {
 
 <template>
   <div class="@container/page mx-auto flex w-full max-w-6xl grow flex-col px-2 py-3 sm:px-4">
-    <section class="sim-paper mb-3 px-2 pb-2 sm:px-4 sm:pb-3">
+    <section class="paper-surface mb-3 px-2 pb-2 sm:px-4 sm:pb-3">
       <div class="flex items-center gap-2">
-        <h2 class="sim-title">
-          {{ t('chromatic-trans-simulator.steps') }}<span class="sim-rule" />
+        <h2 class="paper-title">
+          {{ t('chromatic-trans-simulator.steps') }}<span class="paper-rule" />
         </h2>
-        <button v-if="previous" type="button" class="sim-action text-sm" @click="undoReset">
+        <button v-if="previous" type="button" class="paper-action text-sm" @click="undoReset">
           <cy-icon icon="lucide:undo-2" small />
           {{ t('global.recovery') }}
         </button>
         <button
           v-else
           type="button"
-          class="sim-action text-sm"
+          class="paper-action text-sm"
           :disabled="!step.baseGem"
           @click="resetSteps"
         >
@@ -117,7 +117,7 @@ function undoReset() {
     <div
       class="flex grow flex-col gap-3 @min-[820px]/page:grid @min-[820px]/page:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @min-[820px]/page:items-start @min-[820px]/page:gap-4"
     >
-      <section class="sim-paper min-w-0 px-2 pb-3 sm:px-4 sm:pb-4">
+      <section class="paper-surface min-w-0 px-2 pb-3 sm:px-4 sm:pb-4">
         <div
           class="border-line bg-paper sticky top-0 z-1 mb-3 flex min-h-14 flex-wrap items-center gap-1 rounded-t-xl border-b"
         >
@@ -128,7 +128,7 @@ function undoReset() {
           <button
             v-if="activeIndex && step.gem"
             type="button"
-            class="sim-action text-sm"
+            class="paper-action text-sm"
             @click="selectGem(null)"
           >
             <cy-icon icon="lucide:x" small />
@@ -137,7 +137,7 @@ function undoReset() {
           <button
             v-if="container.steps[activeIndex + 1]"
             type="button"
-            class="sim-action text-sm"
+            class="paper-action text-sm"
             @click="changeStep(activeIndex + 1)"
           >
             {{ t('global.next-step') }}
@@ -155,18 +155,18 @@ function undoReset() {
       <aside
         class="bg-haze sticky bottom-0 z-10 mt-auto flex max-h-[62dvh] min-w-0 flex-col gap-1 rounded-t-2xl pb-[max(8px,env(safe-area-inset-bottom))] @min-[820px]/page:top-3 @min-[820px]/page:bottom-auto @min-[820px]/page:mt-0 @min-[820px]/page:max-h-[calc(100dvh-1rem)] @min-[820px]/page:gap-3"
       >
-        <section class="sim-paper px-3 pb-3 @min-[820px]/page:p-4" aria-live="polite">
+        <section class="paper-surface px-3 pb-3 @min-[820px]/page:p-4" aria-live="polite">
           <div class="flex items-center gap-2">
-            <h2 class="sim-title">
+            <h2 class="paper-title">
               {{ t('chromatic-trans-simulator.result-title') }}
               <span v-if="container.pool.length" class="text-primary-80 tabular-nums">{{
                 t('chromatic-trans-simulator.count', { count: container.pool.length })
               }}</span>
-              <span class="sim-rule" />
+              <span class="paper-rule" />
             </h2>
             <button
               type="button"
-              class="sim-action text-sm @min-[820px]/page:hidden!"
+              class="paper-action text-sm @min-[820px]/page:hidden!"
               @click="showPreview = !showPreview"
             >
               {{ t('chromatic-trans-simulator.preview') }}
@@ -193,12 +193,12 @@ function undoReset() {
           </p>
         </section>
         <section
-          class="sim-paper overflow-y-auto p-3 @min-[820px]/page:order-first @min-[820px]/page:block @min-[820px]/page:p-4"
+          class="paper-surface overflow-y-auto p-3 @min-[820px]/page:order-first @min-[820px]/page:block @min-[820px]/page:p-4"
           :class="{ hidden: !showPreview }"
         >
-          <h2 class="sim-title mb-3 flex-wrap">
+          <h2 class="paper-title mb-3 flex-wrap">
             {{ t('chromatic-trans-simulator.preview-step', { step: activeIndex + 1 }) }}
-            <span class="sim-rule" />
+            <span class="paper-rule" />
             <span v-if="preview.gem" class="text-primary-80 flex items-center gap-2">
               <cy-icon v-if="preview.gem === step.gem" icon="lucide:check" small />
               {{ t(gemKeys[preview.gem]) }}

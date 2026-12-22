@@ -58,9 +58,9 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
     {{ t('character-simulator.main-tips.no-result') }}
   </div>
   <div v-for="data in categoryResults" :key="data.name" class="my-4">
-    <h2 class="sim-title mb-1">
+    <h2 class="paper-title mb-1">
       {{ data.name }}
-      <span class="sim-rule" />
+      <span class="paper-rule" />
     </h2>
     <CharacterStatItem
       v-for="stat in data.stats"

@@ -125,8 +125,8 @@ const addCharacter = () => {
   >
     <template #content>
       <div class="border-line flex items-center justify-between gap-2 border-b pb-3">
-        <h2 class="sim-title">
-          {{ t('character-simulator.character-basic.character-level') }}<span class="sim-rule" />
+        <h2 class="paper-title">
+          {{ t('character-simulator.character-basic.character-level') }}<span class="paper-rule" />
         </h2>
         <PaperCounter
           v-model:value="selectedCharacter.level"
@@ -135,9 +135,9 @@ const addCharacter = () => {
           :title="t('character-simulator.character-basic.character-level')"
         />
       </div>
-      <h3 class="sim-title my-3">
+      <h3 class="paper-title my-3">
         {{ t('character-simulator.character-basic.character-stat-points') }}
-        <span class="sim-rule" />
+        <span class="paper-rule" />
       </h3>
       <div
         v-for="stat in selectedCharacter.normalBaseStats"
@@ -147,9 +147,9 @@ const addCharacter = () => {
         <span class="pl-2 text-lg">{{ stat.name }}</span>
         <PaperCounter v-model:value="stat.value" :min="1" :max="900" />
       </div>
-      <h3 class="sim-title my-3">
+      <h3 class="paper-title my-3">
         {{ t('character-simulator.character-basic.character-optional-base-stat') }}
-        <span class="sim-rule" />
+        <span class="paper-rule" />
       </h3>
       <cy-button-radio-group
         :value="selectedCharacter.optionalBaseStat?.name ?? null"

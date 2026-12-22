@@ -43,7 +43,7 @@ const appendShortHandStats = () => {
       {{ t('enchant-doll.select-positives.reserve-slot') }}
     </p>
     <div class="flex flex-wrap items-center justify-center gap-2">
-      <button class="sim-action" @click="openSelectItem(SelectItemModes.Positive)">
+      <button class="paper-action" @click="openSelectItem(SelectItemModes.Positive)">
         <cy-icon icon="lucide:circle-plus" />
         {{ t('enchant-doll.select-item') }}
       </button>
@@ -56,7 +56,7 @@ const appendShortHandStats = () => {
     </div>
     <div class="mt-2 flex justify-center">
       <button
-        class="sim-action"
+        class="paper-action"
         :class="{ active: useShorthand }"
         @click="useShorthand = !useShorthand"
       >
@@ -66,7 +66,7 @@ const appendShortHandStats = () => {
     </div>
     <div v-if="useShorthand">
       <div class="flex items-center justify-center">
-        <label class="sim-search focus-within:border-primary-50! min-w-0 flex-1">
+        <label class="paper-field focus-within:border-primary-50! min-w-0 flex-1">
           <cy-icon icon="lucide:case-sensitive" />
           <input
             v-model="statsShorthand"
@@ -77,7 +77,7 @@ const appendShortHandStats = () => {
           />
         </label>
         <button
-          class="sim-action"
+          class="paper-action"
           :disabled="!shortHandStatItems.length"
           @click="appendShortHandStats"
         >

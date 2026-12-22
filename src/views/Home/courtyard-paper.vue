@@ -11,7 +11,7 @@ defineSlots<Slots>()
 </script>
 
 <template>
-  <section class="home-note sim-paper @container relative min-w-0">
+  <section class="home-note paper-surface @container relative min-w-0">
     <PaperCorner
       v-for="side in ['left', 'right']"
       :key="side"

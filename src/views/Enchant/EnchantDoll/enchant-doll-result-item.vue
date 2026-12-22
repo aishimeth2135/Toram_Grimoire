@@ -11,7 +11,7 @@
         </span>
       </PaperRadio>
       <button
-        class="sim-action w-11 shrink-0"
+        class="paper-action w-11 shrink-0"
         :title="unfold ? t('global.collapse') : t('global.expand')"
         @click="unfold = !unfold"
       >

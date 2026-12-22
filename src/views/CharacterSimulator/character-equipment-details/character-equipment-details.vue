@@ -71,7 +71,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
 <template>
   <article
     v-if="equipment && compact"
-    class="sim-paper sim-equipment px-4 py-3.5"
+    class="paper-surface sim-equipment px-4 py-3.5"
     :class="{ '[--app-paper-alpha:100%]': !equipped }"
   >
     <div class="border-rule/60 flex items-start gap-3 border-b pb-2">
@@ -104,7 +104,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       </div>
       <button
         v-if="equipped"
-        class="sim-action -mt-2 -mr-2"
+        class="paper-action -mt-2 -mr-2"
         :title="t('character-simulator.workbench.edit')"
         @click="goEdit(CharacterEquipmentEditModes.Basic)"
       >
@@ -159,7 +159,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       v-model="innerEditMode"
       direction="vertical"
       plain
-      class="sim-paper relative z-5 w-full overflow-clip p-2"
+      class="paper-surface relative z-5 w-full overflow-clip p-2"
     >
       <cy-icon
         v-if="equipped"

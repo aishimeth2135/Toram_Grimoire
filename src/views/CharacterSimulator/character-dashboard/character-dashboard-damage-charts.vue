@@ -322,12 +322,12 @@ onBeforeUnmount(() => {
   >
     <div v-if="damageChartSeries.length" class="space-y-3 p-3 @min-[30rem]:p-4">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <div class="sim-tabs grid grow grid-cols-3">
+        <div class="paper-tabs grid grow grid-cols-3">
           <button
             v-for="tab in tabs"
             :key="tab.value"
             type="button"
-            class="sim-action"
+            class="paper-action"
             :class="{ active: currentTab === tab.value }"
             @click="currentTab = tab.value"
           >
@@ -382,7 +382,7 @@ onBeforeUnmount(() => {
       <p class="text-muted text-sm">
         {{ t('character-simulator.character-dashboard.damage-chart.no-skill-tips') }}
       </p>
-      <button type="button" class="sim-action sim-primary" @click="panel = 'damage'">
+      <button type="button" class="paper-action paper-action-primary" @click="panel = 'damage'">
         <cy-icon icon="lucide:calculator" />{{ t('character-simulator.character-damage.title') }}
       </button>
     </div>

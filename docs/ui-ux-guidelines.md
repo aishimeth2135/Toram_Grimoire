@@ -46,16 +46,16 @@
 
 [全站色表](../src/assets/css/colors.css)是共用色值的唯一來源。[main.css](../src/assets/css/main.css)載入色表，[夜間設定](../src/stores/app/setting.ts)在根元素切換 `theme--night-mode`。紙面、技能詳情、浮層與圖表都能直接讀取 `--app-*`，不需要頁面另建一份配色。
 
-| 用途                         | 共用變數                                                               | Tailwind 用法與界線                                                                                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 頁底、紙面                   | `--app-haze`、`--app-paper`                                            | 外層用 `bg-haze`。輸入、樹圖、選單與面板內容用實底 `bg-paper`。                                                                                                                   |
-| 內文、輔助資訊、標題         | `--app-ink`、`--app-muted`、`--app-title`                              | 名稱與值用 `text-ink`，分類、單位與說明用 `text-muted`。`text-title` 預設同輔助色，[設定](../src/views/app/app-settings/app-settings.vue)會局部覆寫。                             |
-| 分隔、遮罩                   | `--app-line`、`--app-scrim`                                            | 淡線用 `border-line` 或 `divide-line`。面板遮罩用 `bg-scrim`，已含透明度。                                                                                                        |
-| 一般操作、目前位置           | `--app-primary-80`、`--app-primary-10`、`--app-primary-70`             | `text-primary-80` 配 `bg-primary-10`。選取另加底線、側線、勾號或菱形，移開滑鼠仍能辨認。                                                                                          |
-| 主要動作                     | `--app-primary-solid`、`--app-primary-solid-hover`、`--app-on-primary` | 優先用 [`.sim-action.sim-primary`](../src/assets/css/component/paper.css)。自訂時用 `bg-primary-solid text-on-primary enabled:hover:bg-primary-solid-hover`，日夜都保持深底白字。 |
-| 已生效、明確增益、損失或警告 | `--app-positive`、`--app-loss`                                         | `text-positive`、`text-loss` 搭配文字、勾號或正負號。數值方向不明時保留一般文字色。                                                                                               |
-| 章節與特殊物件               | `--app-gold`、`--app-rule`                                             | `text-gold` 用於章節星芒，`border-rule` 用於淡金框。候選清單不逐列描金。                                                                                                          |
-| 檢視與步進模式               | `--app-tabs`、`--app-adjust`                                           | `bg-tabs` 搭配選中紙面。步進模式用 `bg-adjust`，選中時用固定深底白字。                                                                                                            |
+| 用途                         | 共用變數                                                               | Tailwind 用法與界線                                                                                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 頁底、紙面                   | `--app-haze`、`--app-paper`                                            | 外層用 `bg-haze`。輸入、樹圖、選單與面板內容用實底 `bg-paper`。                                                                                                                              |
+| 內文、輔助資訊、標題         | `--app-ink`、`--app-muted`、`--app-title`                              | 名稱與值用 `text-ink`，分類、單位與說明用 `text-muted`。`text-title` 預設同輔助色，[設定](../src/views/app/app-settings/app-settings.vue)會局部覆寫。                                        |
+| 分隔、遮罩                   | `--app-line`、`--app-scrim`                                            | 淡線用 `border-line` 或 `divide-line`。面板遮罩用 `bg-scrim`，已含透明度。                                                                                                                   |
+| 一般操作、目前位置           | `--app-primary-80`、`--app-primary-10`、`--app-primary-70`             | `text-primary-80` 配 `bg-primary-10`。選取另加底線、側線、勾號或菱形，移開滑鼠仍能辨認。                                                                                                     |
+| 主要動作                     | `--app-primary-solid`、`--app-primary-solid-hover`、`--app-on-primary` | 優先用 [`.paper-action.paper-action-primary`](../src/assets/css/component/paper.css)。自訂時用 `bg-primary-solid text-on-primary enabled:hover:bg-primary-solid-hover`，日夜都保持深底白字。 |
+| 已生效、明確增益、損失或警告 | `--app-positive`、`--app-loss`                                         | `text-positive`、`text-loss` 搭配文字、勾號或正負號。數值方向不明時保留一般文字色。                                                                                                          |
+| 章節與特殊物件               | `--app-gold`、`--app-rule`                                             | `text-gold` 用於章節星芒，`border-rule` 用於淡金框。候選清單不逐列描金。                                                                                                                     |
+| 檢視與步進模式               | `--app-tabs`、`--app-adjust`                                           | `bg-tabs` 搭配選中紙面。步進模式用 `bg-adjust`，選中時用固定深底白字。                                                                                                                       |
 
 ### 維護共用色
 
@@ -68,9 +68,9 @@
 
 ### 字級、間距與形狀
 
-- **閱讀**沿用[站內字型](../src/assets/css/font/font.css)和[字級設定](../src/tailwind.css)。內文以 `1rem` 為基準，輔助字約 14–15px，物件名稱可用 `text-lg`。現行 `.sim-title` 用 `1rem`、正常字重、星芒與細線分節，無須把每節放大成提案中的大標題。避免合成粗體與斜體。
+- **閱讀**沿用[站內字型](../src/assets/css/font/font.css)和[字級設定](../src/tailwind.css)。內文以 `1rem` 為基準，輔助字約 14–15px，物件名稱可用 `text-lg`。現行 `.paper-title` 用 `1rem`、正常字重、星芒與細線分節，無須把每節放大成提案中的大標題。避免合成粗體與斜體。
 - **間距**以 4px 為基準。圖文間隔約 4–8px，卡片內距與區塊間距約 12–16px。先縮裝飾和留白，再調整文字。一般紙面用 1px 淡框、14px 圓角與淺陰影。一般操作和搜尋框用 12px 圓角。
-- **點按**主要控制項以至少 44px 高為目標，圖示也要有可點內距。一般 `.sim-action` 高度下限 44px，搜尋輸入 42px 加上下框。寬版技能步進列可縮至 36px，這是密集操作的局部例外。
+- **點按**主要控制項以至少 44px 高為目標，圖示也要有可點內距。一般 `.paper-action` 高度下限 44px，搜尋輸入 42px 加上下框。寬版技能步進列可縮至 36px，這是密集操作的局部例外。
 - **圖示**操作沿用 `cy-icon` 與 `lucide:`。裝備、技能、鍛晶保留[遊戲圖示](../src/assets/images/)。欄位和重要動作保留文字，窄版先隱藏重複表意的圖示。所有介面文字沿用[語系檔](../src/locales/zh-TW/)，避免「點右上角」等位置描述。
 
 ## 操作與狀態
@@ -172,7 +172,8 @@
 - [ui](../src/components/ui/) 放通用控制項。表單與選擇器放在 [form](../src/components/ui/form/)，選單、面板與全高工作區放在 [overlay](../src/components/ui/overlay/)。使用 `Paper*` 元件時直接匯入。新增全域元件時，同步更新[註冊](../src/app/registGlobalComponents.ts)與[型別宣告](../src/components.d.ts)。
 - [app-layout](../src/components/app-layout/) 放全站版面與共用導覽控制項。[query](../src/components/query/) 放可跨資料類型使用的查詢頁、工具列與清單列。搜尋條件與要顯示的資料由呼叫端決定。
 - [components/views](../src/components/views/) 依遊戲領域分組，例如[技能樹](../src/components/views/skill/skill-tree-diagram.vue)、[道具查詢](../src/components/views/items/category-query.vue)和[附魔結果](../src/components/views/enchant/enchant-result.vue)。只供單一頁面使用的流程留在該頁，例如[角色模擬配置管理](../src/views/CharacterSimulator/common/common-build-page.vue)。共用元件不從頁面匯入元件或狀態。
-- [全站入口](../src/main.ts)統一載入 [全站樣式](../src/assets/css/main.css)和[共用紙面元件樣式](../src/assets/css/component/paper.css)。頁面及浮層可套用 `.paper-theme`，角色模擬保留 `.sim-theme` 的局部透明度。共用樣式不要依賴其他頁面的 CSS。
+- [全站入口](../src/main.ts)統一載入 [全站樣式](../src/assets/css/main.css)和[共用紙面元件樣式](../src/assets/css/component/paper.css)。共用紙面樣式以 `paper-` 開頭，頁面與浮層用 `.paper-theme` 套用文字基準。`sim-` 只用於[角色模擬專用樣式](../src/views/CharacterSimulator/simulator.css)，例如 `.sim-theme` 搭配 `.paper-theme` 調整局部透明度。
+- 容器用 `.paper-surface`，章節標題用 `.paper-title` 搭配 `.paper-rule`。一般按鈕用 `.paper-action`，主要動作再加 `.paper-action-primary`。分頁用 `.paper-tabs` 包住按鈕，選中時在按鈕加 `.active`。搜尋、改名與數值輸入的共用外框用 `.paper-field`。
 
 **跨頁驗收** 在裝備查詢和裝備新增工作區各輸入一次超過末頁的頁碼，確認都回到末頁。再清空頁碼並失焦，應保留原頁。從裝備編輯開啟面板，依序按 Esc，確認先關面板再離開工作區。切換日夜模式後，在設定與附魔兩處確認選取、輸入和停用狀態仍能辨認。
 

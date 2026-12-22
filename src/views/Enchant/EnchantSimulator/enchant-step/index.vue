@@ -1,8 +1,8 @@
 <!-- this component is splitted to handle EnchantStep -->
 <template>
-  <section class="sim-paper px-3 py-2 sm:px-4" :class="{ 'border-rule!': step.isLastStep }">
+  <section class="paper-surface px-3 py-2 sm:px-4" :class="{ 'border-rule!': step.isLastStep }">
     <header class="flex flex-wrap items-center gap-1">
-      <h3 class="sim-title" :class="{ 'text-loss!': !step.hidden && step.afterLastStep }">
+      <h3 class="paper-title" :class="{ 'text-loss!': !step.hidden && step.afterLastStep }">
         {{ t('enchant-simulator.enchant-step') }} {{ step.index + 1 }}
         <span v-if="step.hidden" class="text-sm">{{ t('enchant-simulator.step.disabled') }}</span>
         <span v-else-if="step.isLastStep" class="text-primary-80 text-sm">{{
@@ -11,10 +11,10 @@
         <span v-else-if="step.afterLastStep" class="text-sm">{{
           t('enchant-simulator.invalid-step')
         }}</span>
-        <span class="sim-rule" />
+        <span class="paper-rule" />
       </h3>
       <button
-        class="sim-action w-11"
+        class="paper-action w-11"
         :title="
           step.hidden ? t('enchant-simulator.step.enable') : t('enchant-simulator.step.disable')
         "
@@ -24,7 +24,7 @@
       </button>
       <cy-popover class="flex">
         <template #default="{ shown }">
-          <button class="sim-action w-11" :class="{ active: shown }" :title="t('global.menu')">
+          <button class="paper-action w-11" :class="{ active: shown }" :title="t('global.menu')">
             <cy-icon icon="lucide:ellipsis" />
           </button>
         </template>
@@ -33,22 +33,22 @@
             class="paper-theme bg-paper flex flex-col p-1 [&>button]:justify-start"
             @click="hide"
           >
-            <button class="sim-action" @click="insertStepBefore">
+            <button class="paper-action" @click="insertStepBefore">
               <cy-icon icon="lucide:rows-2-plus-top" />{{
                 t('enchant-simulator.step.insert-step-before')
               }}
             </button>
-            <button v-if="step.index > 0" class="sim-action" @click="swapStep(-1)">
+            <button v-if="step.index > 0" class="paper-action" @click="swapStep(-1)">
               <cy-icon icon="lucide:arrow-up" />{{ t('enchant-simulator.step.step-move-up') }}
             </button>
             <button
               v-if="!step.isLastStep && step.index < step.belongEquipment.allSteps.length - 1"
-              class="sim-action"
+              class="paper-action"
               @click="swapStep(1)"
             >
               <cy-icon icon="lucide:arrow-down" />{{ t('enchant-simulator.step.step-move-down') }}
             </button>
-            <button class="sim-action text-loss!" @click="step.remove()">
+            <button class="paper-action text-loss!" @click="step.remove()">
               <cy-icon icon="lucide:trash-2" />{{ t('enchant-simulator.step.delete') }}
             </button>
           </div>
@@ -63,14 +63,14 @@
     </div>
     <div class="border-line flex flex-wrap items-center gap-1 border-t pt-1">
       <button
-        class="sim-action"
+        class="paper-action"
         :title="t('enchant-simulator.step.select-one-stat-item')"
         @click="openSelectItem('step', step, true)"
       >
         <cy-icon icon="lucide:circle-plus" />{{ t('enchant-simulator.step.select-one') }}
       </button>
       <button
-        class="sim-action"
+        class="paper-action"
         :title="t('enchant-simulator.step.select-multiple-stat-items')"
         @click="openSelectItem('step', step)"
       >
@@ -78,7 +78,7 @@
       </button>
       <button
         v-if="step.belongEquipment.stats(step.index - 1).length >= 6"
-        class="sim-action"
+        class="paper-action"
         :title="t('enchant-simulator.step.auto-fill-positive-stat')"
         @click="step.autoFill()"
       >

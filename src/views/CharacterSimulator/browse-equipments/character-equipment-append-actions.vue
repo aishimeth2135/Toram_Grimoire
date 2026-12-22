@@ -39,14 +39,14 @@ const { displayedItems } = useEquipmentsDisplayedItems()
 
 <template>
   <div class="flex items-center text-sm">
-    <button class="sim-action" @click="equipmentAppendVisible = true">
+    <button class="paper-action" @click="equipmentAppendVisible = true">
       <cy-icon icon="lucide:plus" />{{
         t('character-simulator.browse-equipments.append-equipments')
       }}
     </button>
     <PaperMenu :title="t('character-simulator.custom-equipment.button-title')">
       <template #trigger="{ shown }">
-        <button class="sim-action" :class="{ active: shown }">
+        <button class="paper-action" :class="{ active: shown }">
           <cy-icon icon="lucide:pencil" />{{ t('character-simulator.browse-equipments.custom') }}
         </button>
       </template>
@@ -62,7 +62,7 @@ const { displayedItems } = useEquipmentsDisplayedItems()
           <button
             v-for="item in types"
             :key="item"
-            class="sim-action justify-start! text-left"
+            class="paper-action justify-start! text-left"
             @click="(hide(), createCustomEquipment(item))"
           >
             <cy-icon :icon="getEquipmentTypeImage(item)" width="1.4rem" />

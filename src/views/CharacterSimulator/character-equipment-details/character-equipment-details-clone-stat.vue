@@ -65,8 +65,8 @@ const submit = () => {
 </script>
 
 <template>
-  <div class="sim-theme wd-lg:grid-cols-[20rem_minmax(0,1fr)] grid w-full gap-3">
-    <div class="sim-paper p-3">
+  <div class="paper-theme sim-theme wd-lg:grid-cols-[20rem_minmax(0,1fr)] grid w-full gap-3">
+    <div class="paper-surface p-3">
       <template v-if="current">
         <PaperChoice
           v-for="stat in currentPartStats.validStats"
@@ -89,14 +89,18 @@ const submit = () => {
         <p>{{ t('character-simulator.equipment-basic-editor.clone-stats.caption-2') }}</p>
       </div>
       <div class="mt-3 text-right">
-        <button class="sim-action sim-primary" :disabled="!currentStats.length" @click="submit">
+        <button
+          class="paper-action paper-action-primary"
+          :disabled="!currentStats.length"
+          @click="submit"
+        >
           <cy-icon icon="lucide:check" />{{ t('global.confirm') }}
         </button>
       </div>
     </div>
     <BrowseEquipmentsMain
       v-model:selected-equipment="current"
-      class="sim-paper h-[65dvh] overflow-hidden"
+      class="paper-surface h-[65dvh] overflow-hidden"
     />
   </div>
 </template>

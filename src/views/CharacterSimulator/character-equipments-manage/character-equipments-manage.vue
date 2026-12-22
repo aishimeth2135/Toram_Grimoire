@@ -237,12 +237,12 @@ const marked = (equipment: CharacterEquipment) => {
       class="wd:h-full wd:grid-cols-[minmax(18rem,38%)_minmax(0,1fr)] wd:grid-rows-1 mx-auto grid max-w-5xl gap-3"
     >
       <div class="wd:overflow-y-auto space-y-3">
-        <section class="sim-paper p-3">
-          <div class="sim-tabs grid grid-cols-3">
+        <section class="paper-surface p-3">
+          <div class="paper-tabs grid grid-cols-3">
             <button
               v-for="{ value, key } in manageModeOptions"
               :key="key"
-              class="sim-action"
+              class="paper-action"
               :class="{ active: currentEditedMode === value }"
               @click="currentEditedMode = value"
             >
@@ -259,7 +259,7 @@ const marked = (equipment: CharacterEquipment) => {
             @label-click="toggleSelectedLabel"
           />
         </section>
-        <details class="sim-paper p-3">
+        <details class="paper-surface p-3">
           <summary class="text-primary-80 cursor-pointer">
             {{ t('character-simulator.character-equipments-manage.batch-sorting-title') }}
           </summary>
@@ -292,14 +292,14 @@ const marked = (equipment: CharacterEquipment) => {
           </div>
           <div class="flex justify-end gap-2">
             <button
-              class="sim-action"
+              class="paper-action"
               :disabled="!batchSortEquipmentsBackup"
               @click="rollbackBatchSort"
             >
               {{ t('global.recovery') }}
             </button>
             <button
-              class="sim-action sim-primary"
+              class="paper-action paper-action-primary"
               :disabled="!equipments.length"
               @click="sortAllEquipments"
             >
@@ -308,7 +308,7 @@ const marked = (equipment: CharacterEquipment) => {
           </div>
         </details>
       </div>
-      <section class="sim-paper flex min-h-0 flex-col overflow-clip">
+      <section class="paper-surface flex min-h-0 flex-col overflow-clip">
         <div
           v-if="currentEditedMode === ManageMode.BatchMove"
           class="border-line bg-paper sticky top-0 z-1 shrink-0 border-b p-3"
@@ -319,18 +319,18 @@ const marked = (equipment: CharacterEquipment) => {
                 num: batchMoveState.selectedEquipments.length,
               })
             }}</span>
-            <button class="sim-action ml-auto" @click="resetBatchMoveState">
+            <button class="paper-action ml-auto" @click="resetBatchMoveState">
               {{ t('global.reset') }}
             </button>
             <button
               v-if="batchMoveState.currentStep === BatchMoveStep.Select"
-              class="sim-action sim-primary"
+              class="paper-action paper-action-primary"
               :disabled="!batchMoveState.selectedEquipments.length"
               @click="goSelectTargetStep"
             >
               {{ t('global.next-step') }}
             </button>
-            <button v-else class="sim-action sim-primary" @click="handleBatchMove">
+            <button v-else class="paper-action paper-action-primary" @click="handleBatchMove">
               {{ t('global.confirm') }}
             </button>
           </div>

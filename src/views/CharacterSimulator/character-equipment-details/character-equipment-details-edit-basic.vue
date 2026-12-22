@@ -38,7 +38,7 @@ const { t } = useI18n()
         <button
           v-for="item in equipment.customTypeList"
           :key="item"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: equipment.type === item }"
           @click="equipment.type = item"
         >

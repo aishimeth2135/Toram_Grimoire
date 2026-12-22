@@ -59,7 +59,7 @@ const removeSkillBuild = () => {
     @remove-build="removeSkillBuild"
   >
     <template #content>
-      <div v-if="buildMatched" class="sim-tabs grid grid-cols-3">
+      <div v-if="buildMatched" class="paper-tabs grid grid-cols-3">
         <button
           v-for="tab in [
             { id: 2, label: t('character-simulator.skill-build.skills-preview') },
@@ -67,7 +67,7 @@ const removeSkillBuild = () => {
             { id: 1, label: t('character-simulator.skill-build.passive-skills') },
           ]"
           :key="tab.id"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: currentTab === tab.id }"
           @click="currentTab = tab.id"
         >
@@ -85,9 +85,9 @@ const removeSkillBuild = () => {
       </div>
     </template>
   </CommonBuildPage>
-  <section v-else class="sim-paper flex flex-wrap items-center justify-between gap-2 p-4">
+  <section v-else class="paper-surface flex flex-wrap items-center justify-between gap-2 p-4">
     <p class="text-muted">{{ t('character-simulator.skill-build.no-any-build-tips') }}</p>
-    <button class="sim-action sim-primary" @click="addSkillBuild">
+    <button class="paper-action paper-action-primary" @click="addSkillBuild">
       <cy-icon icon="lucide:plus" />{{ t('global.create') }}
     </button>
   </section>

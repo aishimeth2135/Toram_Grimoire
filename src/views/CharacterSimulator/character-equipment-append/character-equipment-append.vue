@@ -85,7 +85,7 @@ const submitSelectedEquipments = () => {
   >
     <template #actions>
       <button
-        class="sim-action sim-primary"
+        class="paper-action paper-action-primary"
         :disabled="!appendedEquipments.length"
         @click="submitSelectedEquipments"
       >
@@ -95,18 +95,18 @@ const submitSelectedEquipments = () => {
     <div
       class="wd:grid wd:grid-cols-[minmax(0,1fr)_minmax(16rem,34%)] wd:grid-rows-1 mx-auto flex h-full max-w-5xl flex-col gap-3"
     >
-      <section class="sim-paper flex min-h-0 min-w-0 grow flex-col overflow-hidden">
+      <section class="paper-surface flex min-h-0 min-w-0 grow flex-col overflow-hidden">
         <div class="border-line shrink-0 space-y-2 border-b p-2">
-          <div class="sim-tabs grid grid-cols-2">
+          <div class="paper-tabs grid grid-cols-2">
             <button
-              class="sim-action"
+              class="paper-action"
               :class="{ active: currentMode === EquipmentSearchMode.Normal }"
               @click="currentMode = EquipmentSearchMode.Normal"
             >
               {{ t('character-simulator.browse-equipments.by-name') }}
             </button>
             <button
-              class="sim-action"
+              class="paper-action"
               :class="{ active: currentMode === EquipmentSearchMode.Stat }"
               @click="currentMode = EquipmentSearchMode.Stat"
             >
@@ -127,7 +127,7 @@ const submitSelectedEquipments = () => {
             >
               <template #trigger>
                 <button
-                  class="sim-action border-line bg-paper w-full justify-between! border text-left"
+                  class="paper-action border-line bg-paper w-full justify-between! border text-left"
                 >
                   <cy-icon icon="lucide:list-filter" class="shrink-0" />
                   <span class="grow">
@@ -148,7 +148,7 @@ const submitSelectedEquipments = () => {
                 <button
                   v-for="item in statOptionsSearchResults"
                   :key="item.id"
-                  class="sim-action w-full justify-start! text-left"
+                  class="paper-action w-full justify-start! text-left"
                   :class="{ active: selectedStatOption === item }"
                   @click="((selectedStatOption = item), hide())"
                 >
@@ -161,7 +161,7 @@ const submitSelectedEquipments = () => {
             </PaperMenu>
             <BrowseEquipmentTypeFilter v-model="selectedEquipmentTypes" :defaults="allTypes" />
             <button
-              class="sim-action w-11 shrink-0"
+              class="paper-action w-11 shrink-0"
               :title="t('character-simulator.browse-equipments.sort-value')"
               :class="{ active: sortByValue }"
               @click="sortByValue = !sortByValue"
@@ -193,13 +193,15 @@ const submitSelectedEquipments = () => {
           :max-page="maxPage"
         />
       </section>
-      <section class="sim-paper wd:max-h-full flex max-h-[28%] shrink-0 flex-col overflow-hidden">
-        <h2 class="sim-title m-3 flex-none!">
+      <section
+        class="paper-surface wd:max-h-full flex max-h-[28%] shrink-0 flex-col overflow-hidden"
+      >
+        <h2 class="paper-title m-3 flex-none!">
           {{
             t('character-simulator.browse-equipments.selected-count', {
               num: appendedEquipments.length,
             })
-          }}<span class="sim-rule" />
+          }}<span class="paper-rule" />
         </h2>
         <div class="min-h-0 overflow-y-auto overscroll-contain px-2 pb-2">
           <button

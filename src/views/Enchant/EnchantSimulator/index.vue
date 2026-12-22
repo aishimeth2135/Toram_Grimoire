@@ -5,7 +5,7 @@
         class="flex min-h-full flex-col gap-3 @min-[860px]:grid @min-[860px]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] @min-[860px]:items-start @min-[860px]:gap-4"
       >
         <div class="min-w-0 space-y-3 pb-3">
-          <section class="sim-paper p-3 sm:p-4">
+          <section class="paper-surface p-3 sm:p-4">
             <div class="flex items-center gap-1">
               <PaperSelect
                 class="flex-1"
@@ -17,7 +17,7 @@
                 @update:model-value="$event && store.setCurrentBuild($event.id)"
               />
               <button
-                class="sim-action"
+                class="paper-action"
                 :title="t('enchant-simulator.append-build')"
                 @click="createBuild"
               >
@@ -26,7 +26,7 @@
                 }}</span>
               </button>
               <button
-                class="sim-action"
+                class="paper-action"
                 :class="{ active: manageVisible }"
                 :title="t('enchant-simulator.manage-build')"
                 @click="manageVisible = !manageVisible"
@@ -35,7 +35,7 @@
               </button>
             </div>
             <div v-if="manageVisible" class="border-line mt-3 space-y-2 border-y py-3">
-              <label class="sim-search focus-within:border-primary-50!">
+              <label class="paper-field focus-within:border-primary-50!">
                 <cy-icon icon="lucide:pencil" />
                 <input
                   v-model="currentBuild.name"
@@ -45,16 +45,16 @@
                 />
               </label>
               <div class="flex flex-wrap items-center">
-                <button class="sim-action" @click="copyBuild">
+                <button class="paper-action" @click="copyBuild">
                   <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
                 </button>
-                <button class="sim-action" @click="exportBuild">
+                <button class="paper-action" @click="exportBuild">
                   <cy-icon icon="lucide:upload" />{{ t('global.export') }}
                 </button>
-                <button class="sim-action" @click="importBuild">
+                <button class="paper-action" @click="importBuild">
                   <cy-icon icon="lucide:download" />{{ t('global.import') }}
                 </button>
-                <button class="sim-action text-loss! ml-auto" @click="removeBuild">
+                <button class="paper-action text-loss! ml-auto" @click="removeBuild">
                   <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
                 </button>
               </div>
@@ -75,7 +75,7 @@
               unit="pt"
             />
             <button
-              class="sim-action w-full justify-start!"
+              class="paper-action w-full justify-start!"
               @click="extraOptionsVisible = !extraOptionsVisible"
             >
               <cy-icon icon="lucide:sliders-horizontal" />{{
@@ -96,17 +96,17 @@
             </div>
           </section>
           <div class="flex flex-wrap items-center gap-2 px-1">
-            <h2 class="sim-title">
-              {{ t('enchant-simulator.enchant-step') }}<span class="sim-rule" />
+            <h2 class="paper-title">
+              {{ t('enchant-simulator.enchant-step') }}<span class="paper-rule" />
             </h2>
-            <div class="sim-tabs flex" :title="t('enchant-simulator.stat-display-mode.title')">
+            <div class="paper-tabs flex" :title="t('enchant-simulator.stat-display-mode.title')">
               <button
                 v-for="(label, index) in [
                   t('enchant-simulator.stat-display-mode.potential-cost'),
                   t('enchant-simulator.stat-display-mode.material-point'),
                 ]"
                 :key="index"
-                class="sim-action px-3!"
+                class="paper-action px-3!"
                 :class="{ active: state.statDisplayMode === index }"
                 @click="state.statDisplayMode = index"
               >
@@ -120,13 +120,13 @@
             :step="step"
           />
           <div
-            class="sim-paper flex flex-col items-center gap-3 p-3"
+            class="paper-surface flex flex-col items-center gap-3 p-3"
             :class="{ 'py-8': !currentEquipment.allSteps.length }"
           >
             <p v-if="!currentEquipment.allSteps.length" class="text-muted text-center">
               {{ t('enchant-simulator.empty-steps') }}
             </p>
-            <button class="sim-action sim-primary" @click="appendStep">
+            <button class="paper-action paper-action-primary" @click="appendStep">
               <cy-icon icon="lucide:plus" />{{ t('enchant-simulator.append-enchant-step') }}
             </button>
           </div>
@@ -134,9 +134,9 @@
         <aside
           class="sticky bottom-0 z-10 mt-auto min-w-0 pb-[calc(8px+env(safe-area-inset-bottom))] @min-[860px]:top-3 @min-[860px]:bottom-auto @min-[860px]:mt-0"
         >
-          <div class="sim-paper overflow-hidden">
+          <div class="paper-surface overflow-hidden">
             <button
-              class="sim-action w-full flex-wrap justify-between! @min-[860px]:hidden!"
+              class="paper-action w-full flex-wrap justify-between! @min-[860px]:hidden!"
               @click="resultVisible = !resultVisible"
             >
               <span class="flex items-center gap-2"
@@ -170,7 +170,7 @@
     </div>
     <div v-else class="p-4 text-center">
       <p class="mb-3">{{ t('common.tips.view-unknown-error-tips') }}</p>
-      <button class="sim-action sim-primary" @click="createBuild">
+      <button class="paper-action paper-action-primary" @click="createBuild">
         {{ t('enchant-simulator.append-build') }}
       </button>
     </div>

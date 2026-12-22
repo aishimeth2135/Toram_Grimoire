@@ -192,7 +192,7 @@ const appFontOptions = [
           <cy-icon icon="lucide:sparkles" class="text-gold" />
           {{ t('app.settings.update.new-version-detected') }}
         </span>
-        <button type="button" class="sim-action sim-primary" @click="swUpdate">
+        <button type="button" class="paper-action paper-action-primary" @click="swUpdate">
           <cy-icon icon="lucide:refresh-cw" class="text-current" />
           {{ t('app.settings.update.force-update') }}
         </button>
@@ -238,7 +238,7 @@ const appFontOptions = [
           :text="t('app.settings.storage-backup.restriction-homepage')"
         />
         <template v-else>
-          <button type="button" class="sim-action border-line border" @click="saveLocalStorage">
+          <button type="button" class="paper-action border-line border" @click="saveLocalStorage">
             <cy-icon icon="lucide:download" class="text-current" />
             {{ t('app.settings.storage-backup.save') }}
           </button>
@@ -249,7 +249,7 @@ const appFontOptions = [
                 {{ t('app.settings.storage-backup.tips-2') }}
               </p>
             </div>
-            <button type="button" class="sim-action border-line border" @click="loadLocalStorage">
+            <button type="button" class="paper-action border-line border" @click="loadLocalStorage">
               <cy-icon icon="lucide:upload" class="text-current" />
               {{ t('app.settings.storage-backup.load') }}
             </button>
@@ -269,7 +269,7 @@ const appFontOptions = [
     --app-title: var(--app-primary-40);
   }
 
-  .sim-title {
+  .paper-title {
     font-size: 1.125rem;
   }
 

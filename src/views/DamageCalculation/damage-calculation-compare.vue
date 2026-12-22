@@ -48,7 +48,7 @@ const toggle = (calc: Calculation) => {
 <template>
   <section class="border-line mt-3 border-t pt-2">
     <button
-      class="sim-action w-full justify-start!"
+      class="paper-action w-full justify-start!"
       :class="{ active: expanded }"
       @click="expanded = !expanded"
     >
@@ -92,7 +92,7 @@ const toggle = (calc: Calculation) => {
         <p class="text-muted mb-2 text-sm">
           {{ t('damage-calculation.compare.at-least-two-builds-tips') }}
         </p>
-        <button class="sim-action" @click="emit('copy')">
+        <button class="paper-action" @click="emit('copy')">
           <cy-icon icon="lucide:copy" />{{ t('damage-calculation.copy-build') }}
         </button>
       </div>

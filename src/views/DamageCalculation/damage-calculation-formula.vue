@@ -23,10 +23,10 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="sim-paper px-2 pb-3 sm:px-4">
+  <div class="paper-surface px-2 pb-3 sm:px-4">
     <div class="border-line mb-2 flex flex-wrap items-center justify-between gap-x-3 border-b py-1">
-      <h2 class="sim-title min-h-11 shrink-0 whitespace-nowrap">
-        {{ title }}<span class="sim-rule" />
+      <h2 class="paper-title min-h-11 shrink-0 whitespace-nowrap">
+        {{ title }}<span class="paper-rule" />
       </h2>
       <div class="text-muted flex flex-wrap items-center gap-x-1 text-sm">
         {{ t('damage-calculation.outside-formula') }}
@@ -34,7 +34,7 @@ const { t } = useI18n()
           v-for="term in outside"
           :key="term.id"
           :data-term="term.id"
-          class="sim-action flex-wrap border px-2! text-sm"
+          class="paper-action flex-wrap border px-2! text-sm"
           :class="selected === term.id ? 'active border-primary-60' : 'border-transparent'"
           @click="emit('select', term.id)"
         >

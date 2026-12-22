@@ -130,7 +130,7 @@ const checkEquipmentValid = (equipment: CharacterEquipment) => {
       />
       <template v-if="allEquipments.length">
         {{ t('character-simulator.browse-equipments.serach-no-equipment-tips') }}
-        <button class="sim-action mt-2" @click="reset">
+        <button class="paper-action mt-2" @click="reset">
           <cy-icon icon="lucide:rotate-ccw" />{{
             t('character-simulator.browse-equipments.reset-filters')
           }}

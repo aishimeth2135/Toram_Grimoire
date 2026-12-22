@@ -179,16 +179,16 @@ const currentEquipmentRelatedCrystals = computed(() => {
 
 <template>
   <div class="wd-lg:max-h-none flex max-h-[70dvh] min-h-0 grow flex-col gap-2">
-    <div class="sim-tabs grid shrink-0 grid-cols-2">
+    <div class="paper-tabs grid shrink-0 grid-cols-2">
       <button
-        class="sim-action"
+        class="paper-action"
         :class="{ active: !onlyshowLastCrystal }"
         @click="onlyshowLastCrystal = false"
       >
         {{ t('character-simulator.select-crystals.filter-all-crystal') }}
       </button>
       <button
-        class="sim-action"
+        class="paper-action"
         :class="{ active: onlyshowLastCrystal }"
         @click="onlyshowLastCrystal = true"
       >
@@ -208,7 +208,7 @@ const currentEquipmentRelatedCrystals = computed(() => {
     >
     <div class="min-h-0 grow space-y-3 overflow-y-auto">
       <div v-for="category in currentCrystalCategorys" :key="category.id">
-        <h3 class="sim-title my-2">{{ category.title }}<span class="sim-rule" /></h3>
+        <h3 class="paper-title my-2">{{ category.title }}<span class="paper-rule" /></h3>
         <CharacterEquipmentDetailsSelectCrystalOption
           v-for="option in category.crystals"
           :key="option.id"

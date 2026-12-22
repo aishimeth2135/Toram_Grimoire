@@ -20,7 +20,7 @@ const change = (input: HTMLInputElement) => {
 <template>
   <div class="border-line bg-paper flex shrink-0 items-center rounded-xl border">
     <button
-      class="sim-action"
+      class="paper-action"
       :class="compact ? 'w-9 px-1! sm:w-11' : 'w-11'"
       :disabled="value <= min"
       @click="value -= step"
@@ -40,7 +40,7 @@ const change = (input: HTMLInputElement) => {
       @keydown.enter="($event.target as HTMLInputElement).blur()"
     />
     <button
-      class="sim-action"
+      class="paper-action"
       :class="compact ? 'w-9 px-1! sm:w-11' : 'w-11'"
       :disabled="value >= max"
       @click="value += step"

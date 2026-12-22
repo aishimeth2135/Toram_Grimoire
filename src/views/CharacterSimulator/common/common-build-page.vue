@@ -62,7 +62,7 @@ const buildName = computed<string>({
 
 <template>
   <div class="min-w-0">
-    <section class="sim-paper mb-3 p-3">
+    <section class="paper-surface mb-3 p-3">
       <div class="flex items-center gap-2">
         <PaperSelect
           v-model="selectedBuild"
@@ -83,13 +83,13 @@ const buildName = computed<string>({
         >
         <button
           v-else
-          class="sim-action sim-primary shrink-0"
+          class="paper-action paper-action-primary shrink-0"
           @click="emit('select-build', selectedBuild)"
         >
           {{ t('global.apply') }}
         </button>
         <button
-          class="sim-action shrink-0"
+          class="paper-action shrink-0"
           :class="{ active: managing }"
           :title="t('character-simulator.workbench.manage')"
           @click="managing = !managing"
@@ -104,14 +104,14 @@ const buildName = computed<string>({
       <div v-if="managing" class="border-line mt-3 border-t pt-3">
         <cy-title-input v-model:value="buildName" icon="lucide:file-pen-line" />
         <div class="flex flex-wrap items-center gap-2">
-          <button v-if="!buildsReadonly" class="sim-action" @click="emit('add-build')">
+          <button v-if="!buildsReadonly" class="paper-action" @click="emit('add-build')">
             <cy-icon icon="lucide:plus" />{{ t('global.create') }}
           </button>
-          <button class="sim-action" @click="emit('copy-build')">
+          <button class="paper-action" @click="emit('copy-build')">
             <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
           </button>
           <button
-            class="sim-action ml-auto"
+            class="paper-action ml-auto"
             :disabled="builds.length < 2"
             @click="emit('remove-build')"
           >
@@ -139,7 +139,7 @@ const buildName = computed<string>({
         </template>
       </div>
     </section>
-    <section class="sim-paper p-3 sm:p-4">
+    <section class="paper-surface p-3 sm:p-4">
       <slot name="header" />
       <slot name="content" />
     </section>

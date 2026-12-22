@@ -111,16 +111,16 @@ const otherObtains = computed<BagItemObtain[]>(() =>
       :class="{ '@min-[34rem]:grid-cols-2': production.length }"
     >
       <section v-if="production.length">
-        <h3 class="sim-title mb-1">
-          {{ t('consumable-query.content-titles.production') }}<span class="sim-rule" />
+        <h3 class="paper-title mb-1">
+          {{ t('consumable-query.content-titles.production') }}<span class="paper-rule" />
         </h3>
         <QueryObtains :obtains="production" :type-label="obtainTypeLabel" show-context />
       </section>
       <QueryRecipe namespace="consumable-query" :recipe="consumable.recipe" />
     </div>
     <section v-if="otherObtains.length || (!consumable.recipe && !production.length)">
-      <h3 class="sim-title mb-1">
-        {{ t('consumable-query.content-titles.obtains') }}<span class="sim-rule" />
+      <h3 class="paper-title mb-1">
+        {{ t('consumable-query.content-titles.obtains') }}<span class="paper-rule" />
       </h3>
       <QueryObtains
         v-if="otherObtains.length"

@@ -76,11 +76,11 @@ const confirm = () => {
 
 <template>
   <div>
-    <div class="sim-tabs mb-2 grid grid-cols-3">
+    <div class="paper-tabs mb-2 grid grid-cols-3">
       <button
         v-for="mode in modes"
         :key="mode"
-        class="sim-action"
+        class="paper-action"
         :class="{ active: view === mode }"
         @click="view = mode"
       >
@@ -132,8 +132,10 @@ const confirm = () => {
         >
       </div>
       <template #actions>
-        <button class="sim-action" @click="pending = null">{{ t('global.cancel') }}</button>
-        <button class="sim-action sim-primary" @click="confirm">{{ t('global.confirm') }}</button>
+        <button class="paper-action" @click="pending = null">{{ t('global.cancel') }}</button>
+        <button class="paper-action paper-action-primary" @click="confirm">
+          {{ t('global.confirm') }}
+        </button>
       </template>
     </PaperPanel>
   </div>

@@ -79,7 +79,7 @@ const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
         />
         <div
           v-if="equipment"
-          class="sim-paper wd:my-0 wd:h-full wd:w-88 my-3 w-full overflow-y-auto p-3"
+          class="paper-surface wd:my-0 wd:h-full wd:w-88 my-3 w-full overflow-y-auto p-3"
         >
           <CharacterEquipmentDetailsEditBasic
             v-if="currentMode === CharacterEquipmentEditModes.Basic"
@@ -100,22 +100,22 @@ const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
         </div>
       </div>
       <section
-        class="sim-paper wd-lg:h-full wd-lg:min-h-0 flex h-[min(80dvh,42rem)] min-h-80 min-w-0 grow flex-col overflow-hidden"
+        class="paper-surface wd-lg:h-full wd-lg:min-h-0 flex h-[min(80dvh,42rem)] min-h-80 min-w-0 grow flex-col overflow-hidden"
       >
-        <h2 class="sim-title m-3 flex-none!">
+        <h2 class="paper-title m-3 flex-none!">
           {{ t('character-simulator.equipment-basic-editor.select-equipment-to-edit-tips')
-          }}<span class="sim-rule" />
+          }}<span class="paper-rule" />
         </h2>
-        <div class="sim-tabs mx-2 grid grid-cols-2">
+        <div class="paper-tabs mx-2 grid grid-cols-2">
           <button
-            class="sim-action"
+            class="paper-action"
             :class="{ active: browseMode === BrowseMode.Equipped }"
             @click="browseMode = BrowseMode.Equipped"
           >
             <cy-icon icon="lucide:check" />{{ t('character-simulator.browse-equipments.equipped') }}
           </button>
           <button
-            class="sim-action"
+            class="paper-action"
             :class="{ active: browseMode === BrowseMode.All }"
             @click="browseMode = BrowseMode.All"
           >

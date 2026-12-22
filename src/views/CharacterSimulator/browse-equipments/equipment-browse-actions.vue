@@ -13,10 +13,10 @@ const { t } = useI18n()
 
 <template>
   <div class="border-line flex items-center justify-end gap-3 border-t px-3 text-sm">
-    <button class="sim-action" @click="emit('copy')">
+    <button class="paper-action" @click="emit('copy')">
       <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
     </button>
-    <button class="sim-action text-loss!" @click="emit('remove')">
+    <button class="paper-action text-loss!" @click="emit('remove')">
       <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
     </button>
   </div>

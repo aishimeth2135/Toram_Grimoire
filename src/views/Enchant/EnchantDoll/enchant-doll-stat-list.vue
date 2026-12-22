@@ -51,7 +51,7 @@ const { autoNegativeStats } = inject(EnchantDollInjectionKey)!
           min-button
           :range="negative ? [stat.limit.min, -1] : [1, stat.limit.max]"
         />
-        <button class="sim-action w-11" :title="t('global.remove')" @click="emit('remove', stat)">
+        <button class="paper-action w-11" :title="t('global.remove')" @click="emit('remove', stat)">
           <cy-icon icon="lucide:x" />
         </button>
       </div>

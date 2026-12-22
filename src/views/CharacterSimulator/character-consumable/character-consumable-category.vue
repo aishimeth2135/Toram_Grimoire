@@ -13,7 +13,7 @@ defineProps<Props>()
 
 <template>
   <section class="mt-3">
-    <h3 class="sim-title py-1">{{ category.base.name }}<span class="sim-rule" /></h3>
+    <h3 class="paper-title py-1">{{ category.base.name }}<span class="paper-rule" /></h3>
     <CharacterConsumableItem
       v-for="item in category.items"
       :key="item.base.id"

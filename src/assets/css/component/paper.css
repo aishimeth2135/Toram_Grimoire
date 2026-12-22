@@ -1,11 +1,11 @@
-:is(.sim-theme, .paper-theme) {
+.paper-theme {
   color: var(--app-ink);
   font-weight: 400;
   font-synthesis: none;
   overflow-wrap: anywhere;
 }
 
-.sim-paper {
+.paper-surface {
   box-shadow: var(--app-paper-shadow);
   border: 1px solid var(--app-line);
   border-radius: 14px;
@@ -13,7 +13,7 @@
   background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
 }
 
-.sim-title {
+.paper-title {
   display: flex;
   flex: 1;
   align-items: center;
@@ -23,7 +23,7 @@
   font-size: 1rem;
 }
 
-.sim-title::before {
+.paper-title::before {
   flex: none;
   clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
   background: linear-gradient(115deg, var(--app-gold-highlight), var(--app-gold));
@@ -32,7 +32,7 @@
   content: '';
 }
 
-.sim-rule {
+.paper-rule {
   position: relative;
   flex: 1;
   background: linear-gradient(90deg, var(--app-rule), transparent);
@@ -40,7 +40,7 @@
   height: 1px;
 }
 
-.sim-rule::before {
+.paper-rule::before {
   position: absolute;
   top: -2px;
   left: 0;
@@ -51,7 +51,7 @@
   content: '';
 }
 
-.sim-action {
+.paper-action {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -63,35 +63,35 @@
   color: var(--app-primary-80);
 }
 
-.sim-action:hover:where(:not(:disabled)),
-.sim-action.active {
+.paper-action:hover:where(:not(:disabled)),
+.paper-action.active {
   background: var(--app-primary-10);
   color: var(--app-primary-80);
 }
 
-.sim-action.sim-primary {
+.paper-action.paper-action-primary {
   background: var(--app-primary-solid);
   padding-inline: 18px;
   color: var(--app-on-primary);
 }
 
-.sim-action.sim-primary:enabled:hover {
+.paper-action.paper-action-primary:enabled:hover {
   background: var(--app-primary-solid-hover);
   color: var(--app-on-primary);
 }
 
-.sim-action:disabled {
+.paper-action:disabled {
   opacity: 0.5;
   cursor: default;
 }
 
-.sim-tabs {
+.paper-tabs {
   border-radius: 11px;
   background: var(--app-tabs);
   padding: 3px;
 }
 
-.sim-tabs > .sim-action {
+.paper-tabs > .paper-action {
   border-radius: 8px;
   padding-inline: 4px;
   min-width: 0;
@@ -99,17 +99,23 @@
   font-size: 15px;
 }
 
-.sim-tabs > .sim-action:hover {
+.paper-tabs > .paper-action:hover {
   color: var(--app-primary-80);
 }
 
-.sim-tabs > .sim-action.active {
+.paper-tabs > .paper-action.active {
   box-shadow: var(--app-tab-shadow);
   background: var(--app-paper);
   color: var(--app-primary-80);
 }
 
-.sim-search {
+@media (width < 365px) {
+  .paper-tabs > .paper-action {
+    font-size: 14px;
+  }
+}
+
+.paper-field {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -120,19 +126,19 @@
   color: var(--app-muted);
 }
 
-.sim-search input {
+.paper-field input {
   width: 100%;
   min-width: 0;
   min-height: 42px;
   color: var(--app-ink);
 }
 
-.sim-action > svg,
-.sim-search > svg {
+.paper-action > svg,
+.paper-field > svg {
   color: inherit;
 }
 
-:is(.sim-theme, .paper-theme, .sim-search) input::placeholder {
+:is(.paper-theme, .paper-field) input::placeholder {
   color: var(--app-muted);
 }
 

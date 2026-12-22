@@ -178,7 +178,7 @@ const { t } = useI18n()
       }"
     >
       <section
-        class="sim-paper grid grid-cols-1 gap-x-4 gap-y-2 p-3 @min-[840px]:grid-cols-[minmax(0,1fr)_auto]"
+        class="paper-surface grid grid-cols-1 gap-x-4 gap-y-2 p-3 @min-[840px]:grid-cols-[minmax(0,1fr)_auto]"
       >
         <div class="flex min-w-0 items-center gap-1">
           <PaperSelect
@@ -191,7 +191,7 @@ const { t } = useI18n()
             @update:model-value="$event && store.selectCalculation($event.index)"
           />
           <button
-            class="sim-action min-w-11"
+            class="paper-action min-w-11"
             :title="t('damage-calculation.new-build')"
             @click="store.createCalculation()"
           >
@@ -199,7 +199,7 @@ const { t } = useI18n()
             <span class="hidden @min-[500px]:inline">{{ t('damage-calculation.new-build') }}</span>
           </button>
           <button
-            class="sim-action min-w-11"
+            class="paper-action min-w-11"
             :class="{ active: manageVisible }"
             :title="t('damage-calculation.manage-build')"
             @click="manageVisible = !manageVisible"
@@ -211,7 +211,7 @@ const { t } = useI18n()
           v-if="manageVisible"
           class="border-line col-span-full space-y-2 border-y py-3 @min-[840px]:row-start-2"
         >
-          <label class="sim-search focus-within:border-primary-50!">
+          <label class="paper-field focus-within:border-primary-50!">
             <cy-icon icon="lucide:pencil" />
             <input
               v-model="currentCalculation.name"
@@ -221,16 +221,16 @@ const { t } = useI18n()
             />
           </label>
           <div class="flex flex-wrap items-center">
-            <button class="sim-action" @click="copyCurrentCalculation">
+            <button class="paper-action" @click="copyCurrentCalculation">
               <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
             </button>
-            <button class="sim-action" @click="exportBuild">
+            <button class="paper-action" @click="exportBuild">
               <cy-icon icon="lucide:upload" />{{ t('global.export') }}
             </button>
-            <button class="sim-action" @click="importBuild">
+            <button class="paper-action" @click="importBuild">
               <cy-icon icon="lucide:download" />{{ t('global.import') }}
             </button>
-            <button class="sim-action text-loss! ml-auto" @click="removeCurrentCalculation">
+            <button class="paper-action text-loss! ml-auto" @click="removeCurrentCalculation">
               <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
             </button>
           </div>
@@ -251,11 +251,11 @@ const { t } = useI18n()
             </PaperRadio>
           </div>
           <div class="flex min-w-0 grow items-center gap-1 @min-[600px]:grow-0">
-            <div class="sim-tabs grid grow grid-cols-2">
+            <div class="paper-tabs grid grow grid-cols-2">
               <button
                 v-for="mode in calcModeList"
                 :key="mode.id"
-                class="sim-action"
+                class="paper-action"
                 :class="{ active: mode === calcMode }"
                 @click="selectCalcMode(mode.id)"
               >
@@ -263,7 +263,7 @@ const { t } = useI18n()
               </button>
             </div>
             <button
-              class="sim-action min-w-11"
+              class="paper-action min-w-11"
               :class="{ active: formulaHelpVisible }"
               :title="t('damage-calculation.calc-mode.title')"
               @click="formulaHelpVisible = !formulaHelpVisible"
@@ -291,7 +291,7 @@ const { t } = useI18n()
       >
         <section
           ref="editorList"
-          class="sim-paper min-w-0 px-2 pb-3 sm:px-3 @max-[900px]:mb-3 @max-[900px]:[--editor-bottom:var(--result-height)]"
+          class="paper-surface min-w-0 px-2 pb-3 sm:px-3 @max-[900px]:mb-3 @max-[900px]:[--editor-bottom:var(--result-height)]"
           :class="
             pinFormula
               ? '[--editor-offset:calc(var(--formula-offset)+8px)]'
@@ -302,20 +302,24 @@ const { t } = useI18n()
             class="damage-editor-header border-line bg-paper mb-1 flex min-h-14 items-center gap-2 rounded-t-xl border-b px-1"
             :class="{ 'sticky top-0 z-1': !pinFormula }"
           >
-            <h2 v-if="pinFormula || !selectedTerm" class="sim-title">
-              {{ t('damage-calculation.parameters') }}<span class="sim-rule" />
+            <h2 v-if="pinFormula || !selectedTerm" class="paper-title">
+              {{ t('damage-calculation.parameters') }}<span class="paper-rule" />
             </h2>
             <div v-else class="text-primary-80 flex min-w-0 grow flex-wrap items-center gap-x-2">
               <span>{{ selectedTerm.title }}</span>
               <span class="tabular-nums">{{ selectedTerm.value }}</span>
             </div>
-            <button v-if="!pinFormula" class="sim-action shrink-0 text-sm" @click="returnToFormula">
+            <button
+              v-if="!pinFormula"
+              class="paper-action shrink-0 text-sm"
+              @click="returnToFormula"
+            >
               <cy-icon icon="lucide:arrow-up" />{{ t('damage-calculation.back-to-formula') }}
             </button>
           </div>
           <template v-for="(term, index) in editors" :key="term.id">
-            <h2 v-if="index === terms.length" class="sim-title my-3 px-1">
-              {{ t('damage-calculation.outside-formula') }}<span class="sim-rule" />
+            <h2 v-if="index === terms.length" class="paper-title my-3 px-1">
+              {{ t('damage-calculation.outside-formula') }}<span class="paper-rule" />
             </h2>
             <div v-else-if="index" class="bg-line mx-2 my-1 h-px" />
             <DamageCalculationItem
@@ -332,10 +336,10 @@ const { t } = useI18n()
           class="sticky bottom-0 z-10 mt-auto min-w-0 @min-[900px]:top-[calc(var(--formula-offset)+4px)] @min-[900px]:bottom-auto @min-[900px]:mt-0"
         >
           <div
-            class="sim-paper overflow-hidden @max-[900px]:rounded-b-none! @max-[900px]:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))]"
+            class="paper-surface overflow-hidden @max-[900px]:rounded-b-none! @max-[900px]:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))]"
           >
             <button
-              class="sim-action w-full px-3! py-1 @min-[900px]:hidden!"
+              class="paper-action w-full px-3! py-1 @min-[900px]:hidden!"
               @click="resultVisible = !resultVisible"
             >
               <cy-icon :icon="resultMode.icon" class="hidden! shrink-0 @min-[400px]:inline-flex!" />
@@ -349,8 +353,8 @@ const { t } = useI18n()
               class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[900px]:block @min-[900px]:max-h-[calc(100dvh-var(--formula-offset)-1.5rem)] @min-[900px]:p-4"
               :class="{ hidden: !resultVisible }"
             >
-              <h2 class="sim-title mb-2">
-                {{ t('damage-calculation.result.title') }}<span class="sim-rule" />
+              <h2 class="paper-title mb-2">
+                {{ t('damage-calculation.result.title') }}<span class="paper-rule" />
               </h2>
               <PaperRadio
                 v-for="mode in resultModeList"
@@ -377,7 +381,7 @@ const { t } = useI18n()
     </div>
     <div v-else class="p-4 text-center">
       <p class="mb-3">{{ t('common.auto-save.load-unknown-error-tips') }}</p>
-      <button class="sim-action sim-primary" @click="store.selectCalculation(0)">
+      <button class="paper-action paper-action-primary" @click="store.selectCalculation(0)">
         {{ t('global.recovery') }}
       </button>
     </div>

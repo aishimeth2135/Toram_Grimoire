@@ -187,11 +187,11 @@ const editCandidate = () => {
         <span v-if="slot === tab.index" class="bg-primary-70 absolute -bottom-1 size-2 rotate-45" />
       </button>
     </div>
-    <div v-if="slot >= 5" class="sim-tabs mb-3 grid grid-cols-3">
+    <div v-if="slot >= 5" class="paper-tabs mb-3 grid grid-cols-3">
       <button
         v-for="n in 3"
         :key="n"
-        class="sim-action"
+        class="paper-action"
         :class="{ active: slot === 4 + n }"
         @click="slot = 4 + n"
       >
@@ -207,7 +207,7 @@ const editCandidate = () => {
           compact
           equipped
         />
-        <div v-else class="sim-paper text-muted flex items-center justify-center gap-2 p-5">
+        <div v-else class="paper-surface text-muted flex items-center justify-center gap-2 p-5">
           <cy-icon :icon="tabs[Math.min(slot, 5)].icon" />{{
             t('character-simulator.main-tips.no-equipment-selected')
           }}
@@ -215,12 +215,12 @@ const editCandidate = () => {
       </div>
       <div class="min-w-0">
         <div class="mb-2 flex items-center gap-2">
-          <h2 class="sim-title">
-            {{ t('character-simulator.workbench.shelf') }}<span class="sim-rule" />
+          <h2 class="paper-title">
+            {{ t('character-simulator.workbench.shelf') }}<span class="paper-rule" />
           </h2>
           <button
             v-if="currentField.equipment"
-            class="sim-action text-sm"
+            class="paper-action text-sm"
             @click="applyEquipment(null)"
           >
             <cy-icon icon="lucide:circle-minus" />{{ t('character-simulator.workbench.remove') }}
@@ -229,13 +229,13 @@ const editCandidate = () => {
         <BrowseEquipmentsMain
           :selected-equipment="null"
           :current-field="currentField"
-          class="sim-paper overflow-clip"
+          class="paper-surface overflow-clip"
           :class="{ 'h-[clamp(24rem,65dvh,50rem)]': equipments.length }"
           @update:selected-equipment="candidate = $event"
         >
           <template #additional-actions
             ><button
-              class="sim-action"
+              class="paper-action"
               :title="t('character-simulator.character-equipments-manage.title')"
               @click="equipmentsManageVisible = true"
             >
@@ -268,8 +268,8 @@ const editCandidate = () => {
           </p>
         </div>
         <div v-if="compatible" class="min-w-0 min-[760px]:max-h-[65dvh] min-[760px]:overflow-auto">
-          <h2 class="sim-title mb-2">
-            {{ t('character-simulator.workbench.compare') }}<span class="sim-rule" />
+          <h2 class="paper-title mb-2">
+            {{ t('character-simulator.workbench.compare') }}<span class="paper-rule" />
           </h2>
           <CharacterStatCompare
             :before="store.characterStatCategoryResults"
@@ -281,19 +281,19 @@ const editCandidate = () => {
         </p>
       </div>
       <template #actions>
-        <button class="sim-action mr-auto shrink-0 px-1!" @click="editCandidate">
+        <button class="paper-action mr-auto shrink-0 px-1!" @click="editCandidate">
           <cy-icon icon="lucide:pencil" />{{ t('character-simulator.workbench.edit') }}
         </button>
-        <button class="sim-action" @click="candidate = null">{{ t('global.cancel') }}</button>
+        <button class="paper-action" @click="candidate = null">{{ t('global.cancel') }}</button>
         <button
           v-if="candidate !== currentField.equipment"
-          class="sim-action sim-primary px-3!"
+          class="paper-action paper-action-primary px-3!"
           :disabled="!compatible"
           @click="applyEquipment(candidate)"
         >
           {{ t('character-simulator.workbench.replace', { slot: slotName }) }}
         </button>
-        <button v-else class="sim-action sim-primary" @click="applyEquipment(null)">
+        <button v-else class="paper-action paper-action-primary" @click="applyEquipment(null)">
           {{ t('character-simulator.workbench.remove') }}
         </button>
       </template>

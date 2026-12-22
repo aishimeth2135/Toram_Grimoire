@@ -146,8 +146,8 @@ const showBasic = computed(
           <cy-icon icon="lucide:info" small />{{ originEquipment.extra.caption }}
         </p>
         <section class="py-3">
-          <h3 class="sim-title mb-2">
-            {{ t('item-query.equipment-detail.content-titles.stats') }}<span class="sim-rule" />
+          <h3 class="paper-title mb-2">
+            {{ t('item-query.equipment-detail.content-titles.stats') }}<span class="paper-rule" />
           </h3>
           <div class="text-muted flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <span>{{ originEquipment.unknownCategory || equipment.typeText }}</span>
@@ -183,9 +183,9 @@ const showBasic = computed(
           :class="{ '@min-[34rem]:grid-cols-2': smithObtains.length }"
         >
           <section v-if="smithObtains.length">
-            <h3 class="sim-title mb-2">
+            <h3 class="paper-title mb-2">
               {{ t('item-query.equipment-detail.content-titles.production')
-              }}<span class="sim-rule" />
+              }}<span class="paper-rule" />
             </h3>
             <QueryObtains
               :smith-label="t('item-query.equipment-detail.production-equipment')"
@@ -193,8 +193,9 @@ const showBasic = computed(
             />
           </section>
           <section>
-            <h3 class="sim-title mb-2">
-              {{ t('item-query.equipment-detail.content-titles.recipe') }}<span class="sim-rule" />
+            <h3 class="paper-title mb-2">
+              {{ t('item-query.equipment-detail.content-titles.recipe')
+              }}<span class="paper-rule" />
             </h3>
             <template v-if="recipe">
               <div
@@ -238,8 +239,8 @@ const showBasic = computed(
         </div>
       </template>
       <section v-if="visibleObtains.length || !originEquipment.obtains.length">
-        <h3 v-if="detailVisible" class="sim-title mb-1">
-          {{ t('item-query.equipment-detail.content-titles.obtains') }}<span class="sim-rule" />
+        <h3 v-if="detailVisible" class="paper-title mb-1">
+          {{ t('item-query.equipment-detail.content-titles.obtains') }}<span class="paper-rule" />
         </h3>
         <QueryObtains
           v-if="visibleObtains.length"

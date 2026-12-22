@@ -75,7 +75,7 @@ const copyTable = () => {
       >
         {{ table.name || t('character-simulator.character-comparison.new-table') }}
       </PaperChoice>
-      <button type="button" class="sim-action shrink-0 text-sm" @click="isEditing = true">
+      <button type="button" class="paper-action shrink-0 text-sm" @click="isEditing = true">
         <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
       </button>
     </div>
@@ -93,7 +93,7 @@ const copyTable = () => {
       <p class="text-muted mb-3 text-sm">
         {{ t('character-simulator.character-comparison.shared-tables-tips') }}
       </p>
-      <label class="sim-search focus-within:border-primary-50!">
+      <label class="paper-field focus-within:border-primary-50!">
         <span class="shrink-0 text-sm">{{
           t('character-simulator.character-comparison.table-name')
         }}</span>
@@ -110,7 +110,7 @@ const copyTable = () => {
             v-for="stat in selectedStats"
             :key="stat.id"
             type="button"
-            class="sim-action text-sm"
+            class="paper-action text-sm"
             @click="table.toggleCharacterStatIds(stat.id)"
           >
             {{ stat.name }}<cy-icon icon="lucide:x" small />
@@ -121,8 +121,9 @@ const copyTable = () => {
         </p>
       </div>
       <div class="bg-paper sticky -top-4 z-10 pb-2">
-        <h3 class="sim-title mb-2">
-          {{ t('character-simulator.character-comparison.select-stats') }}<span class="sim-rule" />
+        <h3 class="paper-title mb-2">
+          {{ t('character-simulator.character-comparison.select-stats')
+          }}<span class="paper-rule" />
         </h3>
         <PaperSearch
           v-model="searchText"
@@ -149,12 +150,12 @@ const copyTable = () => {
             {{ t('character-simulator.character-comparison.delete-table', { name: table.name }) }}
           </p>
           <div class="flex justify-end gap-2">
-            <button type="button" class="sim-action" @click="confirmingDelete = false">
+            <button type="button" class="paper-action" @click="confirmingDelete = false">
               {{ t('global.cancel') }}
             </button>
             <button
               type="button"
-              class="sim-action text-loss!"
+              class="paper-action text-loss!"
               @click="characterStore.removeComparisonTable(table)"
             >
               <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
@@ -164,20 +165,20 @@ const copyTable = () => {
         <template v-else>
           <button
             type="button"
-            class="sim-action text-loss! mr-auto"
+            class="paper-action text-loss! mr-auto"
             @click="confirmingDelete = true"
           >
             <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
           </button>
           <button
             type="button"
-            class="sim-action"
+            class="paper-action"
             :disabled="characterStore.comparisonTables.length >= CHARACTER_COMPARISON_TABLE_LIMIT"
             @click="copyTable"
           >
             <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
           </button>
-          <button type="button" class="sim-action" @click="close">{{ t('global.close') }}</button>
+          <button type="button" class="paper-action" @click="close">{{ t('global.close') }}</button>
         </template>
       </template>
     </PaperPanel>

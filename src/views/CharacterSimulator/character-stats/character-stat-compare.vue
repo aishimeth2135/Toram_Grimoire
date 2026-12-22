@@ -82,11 +82,11 @@ const higherIsBetter = new Set([
 
 <template>
   <div>
-    <div class="sim-tabs mb-2 grid grid-cols-2">
-      <button class="sim-action" :class="{ active: changedOnly }" @click="changedOnly = true">
+    <div class="paper-tabs mb-2 grid grid-cols-2">
+      <button class="paper-action" :class="{ active: changedOnly }" @click="changedOnly = true">
         {{ t('character-simulator.workbench.changed') }} {{ changes.length }}
       </button>
-      <button class="sim-action" :class="{ active: !changedOnly }" @click="changedOnly = false">
+      <button class="paper-action" :class="{ active: !changedOnly }" @click="changedOnly = false">
         {{ t('global.all') }} {{ rows.length }}
       </button>
     </div>

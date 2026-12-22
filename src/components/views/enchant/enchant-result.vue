@@ -1,8 +1,10 @@
 <template>
   <div v-if="enchantResult.length" class="space-y-3 tabular-nums">
     <div class="flex items-center gap-2">
-      <h2 class="sim-title">{{ t('enchant-simulator.result.stats') }}<span class="sim-rule" /></h2>
-      <button class="sim-action" @click="copyEnchantResultText">
+      <h2 class="paper-title">
+        {{ t('enchant-simulator.result.stats') }}<span class="paper-rule" />
+      </h2>
+      <button class="paper-action" @click="copyEnchantResultText">
         <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
       </button>
     </div>
@@ -20,7 +22,7 @@
         </div>
       </dl>
       <button
-        class="sim-action w-11 shrink-0"
+        class="paper-action w-11 shrink-0"
         :class="{ active: showRates }"
         :title="t('enchant-simulator.result.success-rate-detail.title')"
         @click="showRates = !showRates"
@@ -31,7 +33,7 @@
     <div v-if="showRates" class="text-muted space-y-2 text-sm leading-relaxed">
       <p v-for="text in successRateDetailCaptions" :key="text" v-html="text" />
     </div>
-    <button class="sim-action w-full justify-between!" @click="toggleResultStatsVisible">
+    <button class="paper-action w-full justify-between!" @click="toggleResultStatsVisible">
       {{ t('enchant-simulator.result.details') }}
       <cy-icon :icon="resultStatsVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
     </button>
@@ -57,9 +59,9 @@
         </div>
       </dl>
     </div>
-    <h3 class="sim-title">
+    <h3 class="paper-title">
       {{ t('enchant-simulator.result.operation-steps-quantity') }}
-      {{ equipment.operationStepsQuantity }}<span class="sim-rule" />
+      {{ equipment.operationStepsQuantity }}<span class="paper-rule" />
     </h3>
     <ol class="divide-line divide-y">
       <li v-for="(item, idx) in enchantResult" :key="item.iid" class="flex items-start gap-2 py-2">
@@ -80,7 +82,9 @@
     </ol>
   </div>
   <div v-else class="text-muted space-y-3 py-3">
-    <h2 class="sim-title">{{ t('enchant-simulator.result.stats') }}<span class="sim-rule" /></h2>
+    <h2 class="paper-title">
+      {{ t('enchant-simulator.result.stats') }}<span class="paper-rule" />
+    </h2>
     <p class="text-sm">{{ t('enchant-simulator.result.empty') }}</p>
   </div>
 </template>

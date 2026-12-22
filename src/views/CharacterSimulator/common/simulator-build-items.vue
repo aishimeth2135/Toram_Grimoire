@@ -47,16 +47,21 @@ const enabledCount = computed(() =>
   <p v-if="disabled" class="text-loss mb-3 text-sm">
     {{ t('character-simulator.workbench.effects-disabled') }}
   </p>
-  <div class="sim-tabs grid grid-cols-2">
+  <div class="paper-tabs grid grid-cols-2">
     <button
       type="button"
-      class="sim-action"
+      class="paper-action"
       :class="{ active: !showList }"
       @click="showList = false"
     >
       {{ t('character-simulator.workbench.settings') }}
     </button>
-    <button type="button" class="sim-action" :class="{ active: showList }" @click="showList = true">
+    <button
+      type="button"
+      class="paper-action"
+      :class="{ active: showList }"
+      @click="showList = true"
+    >
       {{ listLabel }}
     </button>
   </div>
@@ -73,7 +78,7 @@ const enabledCount = computed(() =>
     </template>
     <div v-else class="space-y-3 py-6 text-center">
       <p class="text-muted">{{ emptyText }}</p>
-      <button type="button" class="sim-action sim-primary" @click="showList = true">
+      <button type="button" class="paper-action paper-action-primary" @click="showList = true">
         <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.overview') }}
       </button>
     </div>

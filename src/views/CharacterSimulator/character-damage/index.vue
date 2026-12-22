@@ -63,11 +63,11 @@ const limitReached = computed(
   <div
     class="flex h-[min(76dvh,calc(94dvh-6rem-env(safe-area-inset-bottom)))] min-w-0 flex-col min-[800px]:grid min-[800px]:grid-cols-[minmax(0,1fr)_340px] min-[800px]:grid-rows-1 min-[800px]:gap-4"
   >
-    <div class="sim-tabs mb-3 grid shrink-0 grid-cols-2 min-[800px]:hidden">
-      <button class="sim-action" :class="{ active: tabIndex === 0 }" @click="tabIndex = 0">
+    <div class="paper-tabs mb-3 grid shrink-0 grid-cols-2 min-[800px]:hidden">
+      <button class="paper-action" :class="{ active: tabIndex === 0 }" @click="tabIndex = 0">
         {{ t('damage-calculation.result.title') }}
       </button>
-      <button class="sim-action" :class="{ active: tabIndex === 1 }" @click="tabIndex = 1">
+      <button class="paper-action" :class="{ active: tabIndex === 1 }" @click="tabIndex = 1">
         {{ t('character-simulator.workbench.target') }}
       </button>
     </div>
@@ -93,7 +93,7 @@ const limitReached = computed(
       <div v-else class="text-muted flex flex-col items-center gap-3 px-3 py-6 text-center">
         <cy-icon icon="lucide:swords" width="2rem" class="text-gold" />
         <p>{{ t('character-simulator.character-damage.no-any-skill-tips') }}</p>
-        <button class="sim-action sim-primary" @click="emit('skills')">
+        <button class="paper-action paper-action-primary" @click="emit('skills')">
           {{ t('character-simulator.character-damage.go-to-skills') }}
         </button>
       </div>

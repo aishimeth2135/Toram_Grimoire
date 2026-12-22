@@ -51,10 +51,10 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
 
 <template>
   <div>
-    <section class="sim-paper border-rule! px-3 py-2 shadow-lg! sm:px-4 @min-[848px]:py-4">
+    <section class="paper-surface border-rule! px-3 py-2 shadow-lg! sm:px-4 @min-[848px]:py-4">
       <div class="text-muted flex flex-wrap items-center gap-x-3 text-sm">
-        <h2 class="sim-title">
-          {{ t('main-quest-calc.calc-result-title') }}<span class="sim-rule" />
+        <h2 class="paper-title">
+          {{ t('main-quest-calc.calc-result-title') }}<span class="paper-rule" />
         </h2>
         <span class="flex items-center gap-1 whitespace-nowrap">
           <cy-icon icon="lucide:book-open" small class="text-gold" />

@@ -25,7 +25,7 @@ const canHover = window.matchMedia('(hover: hover)')
       <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-[6px]">
         <button
           type="button"
-          class="app-left-menu-toggle sim-action size-[44px] shrink-0"
+          class="app-left-menu-toggle paper-action size-[44px] shrink-0"
           :class="{ active: pinned }"
           :title="pinned ? t('app.side-menu.unpin') : t('app.side-menu.pin')"
           @click="pinned = !pinned"
@@ -36,7 +36,7 @@ const canHover = window.matchMedia('(hover: hover)')
             width="1.25rem"
           />
         </button>
-        <h2 class="sim-title">{{ t('app.side-menu.title') }}<span class="sim-rule" /></h2>
+        <h2 class="paper-title">{{ t('app.side-menu.title') }}<span class="paper-rule" /></h2>
       </div>
       <AppSideMenuContent
         class="grow"
@@ -95,7 +95,7 @@ const canHover = window.matchMedia('(hover: hover)')
       display: none;
     }
 
-    .sim-title {
+    .paper-title {
       margin-left: --spacing(3);
     }
   }
@@ -103,7 +103,7 @@ const canHover = window.matchMedia('(hover: hover)')
 
 @container side-menu (width <= 56px) {
   .content-container {
-    .sim-title,
+    .paper-title,
     .menu-corner,
     .app-side-menu-group-links,
     .app-router-link > :not(:first-child) {

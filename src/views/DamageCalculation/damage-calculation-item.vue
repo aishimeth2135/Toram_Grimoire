@@ -109,7 +109,7 @@ const getContainerItems = (container: CalcItemContainer) => {
               class="min-h-14 border-0 @max-[18rem]/fields:flex-col @max-[18rem]/fields:items-stretch @max-[18rem]/fields:gap-1 @max-[18rem]/fields:[&>div:last-child]:self-end"
             >
               <template #title>
-                <label v-if="item.isCustom()" class="sim-search focus-within:border-primary-50!">
+                <label v-if="item.isCustom()" class="paper-field focus-within:border-primary-50!">
                   <cy-icon icon="lucide:pencil" />
                   <input
                     v-model="item.name"
@@ -129,14 +129,14 @@ const getContainerItems = (container: CalcItemContainer) => {
               </template>
             </PaperNumberField>
             <div v-if="item.isCustom()" class="flex justify-end">
-              <button class="sim-action text-loss!" @click="removeCustomItem(container, item)">
+              <button class="paper-action text-loss!" @click="removeCustomItem(container, item)">
                 <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
               </button>
             </div>
           </div>
           <button
             v-if="container.customItemAddable"
-            class="sim-action"
+            class="paper-action"
             @click="createCustomItem(container)"
           >
             <cy-icon icon="lucide:plus" />{{ t('damage-calculation.create-custom-item') }}

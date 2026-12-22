@@ -91,7 +91,7 @@ const sponsors: SponsorGroup[] = [
       <div class="px-[clamp(20px,6cqw,60px)] pt-6 pb-4">
         <header class="grid grid-cols-[1fr_auto_1fr] items-center text-sm">
           <router-link
-            class="sim-action min-w-11 justify-self-start"
+            class="paper-action min-w-11 justify-self-start"
             :to="{ name: AppRouteNames.Home }"
             :title="t('app.page-title.home')"
           >
@@ -106,7 +106,7 @@ const sponsors: SponsorGroup[] = [
           <button
             v-if="storageAvailable"
             type="button"
-            class="sim-action min-w-11 justify-self-end"
+            class="paper-action min-w-11 justify-self-end"
             :title="t('app.settings.title')"
             @click="mainStore.toggleSetting(true)"
           >
@@ -218,7 +218,7 @@ const sponsors: SponsorGroup[] = [
             </template>
           </i18n-t>
           <div class="mt-3 flex items-center justify-center gap-2">
-            <router-link class="sim-action" :to="{ name: AppRouteNames.Home }">
+            <router-link class="paper-action" :to="{ name: AppRouteNames.Home }">
               <cy-icon icon="lucide:house" width="18px" />
               {{ t('app.page-title.home') }}
             </router-link>

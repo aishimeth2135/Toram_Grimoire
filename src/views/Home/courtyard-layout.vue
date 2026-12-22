@@ -98,7 +98,7 @@ defineSlots<Slots>()
 }
 
 .home-directory {
-  & .sim-paper {
+  & .paper-surface {
     box-shadow:
       0 5px 15px #70485b16,
       0 1px 3px #6b384116;
@@ -114,7 +114,7 @@ defineSlots<Slots>()
 
 @supports (backdrop-filter: blur(6px)) {
   @media not (prefers-reduced-transparency: reduce) {
-    .home-directory .sim-paper {
+    .home-directory .paper-surface {
       --app-paper-alpha: 88%;
       backdrop-filter: blur(6px);
     }

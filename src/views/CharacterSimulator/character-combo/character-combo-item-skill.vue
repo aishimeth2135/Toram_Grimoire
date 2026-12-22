@@ -30,7 +30,7 @@
         :options="ComboSkillTagOptions"
       >
         <template #title="{ shown }">
-          <button type="button" class="sim-action w-full" :class="{ active: shown }">
+          <button type="button" class="paper-action w-full" :class="{ active: shown }">
             <cy-icon :icon="getTagIcon(comboSkillState.comboSkill.tag)" />
             {{ t(comboTagKeys[comboSkillState.comboSkill.tag ?? 'none']) }}
             <cy-icon icon="lucide:chevron-down" class="ml-auto" />

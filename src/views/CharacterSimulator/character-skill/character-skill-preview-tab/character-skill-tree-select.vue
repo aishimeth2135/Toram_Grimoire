@@ -57,7 +57,7 @@ const confirmRemoval = () => {
 <template>
   <PaperMenu :title="t('character-simulator.skill-build.skill-trees-directory.title')">
     <template #trigger="{ shown }">
-      <button class="sim-action" :class="{ active: shown }" @click="pendingRemoval = null">
+      <button class="paper-action" :class="{ active: shown }" @click="pendingRemoval = null">
         <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.add-tree') }}
       </button>
     </template>
@@ -69,7 +69,7 @@ const confirmRemoval = () => {
       />
     </div>
     <section v-for="{ category, skillTrees } in groups" :key="category.id" class="pb-2">
-      <h4 class="sim-title px-2 py-1">{{ category.name }}<span class="sim-rule" /></h4>
+      <h4 class="paper-title px-2 py-1">{{ category.name }}<span class="paper-rule" /></h4>
       <div v-for="tree in skillTrees" :key="tree.skillTreeId">
         <PaperChoice
           class="w-full"
@@ -83,10 +83,10 @@ const confirmRemoval = () => {
             {{ t('character-simulator.skill-build.remove-tree-warning', { name: tree.name }) }}
           </p>
           <div class="flex justify-end gap-2">
-            <button class="sim-action" @click="pendingRemoval = null">
+            <button class="paper-action" @click="pendingRemoval = null">
               {{ t('global.cancel') }}
             </button>
-            <button class="sim-action" @click="confirmRemoval">
+            <button class="paper-action" @click="confirmRemoval">
               <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
             </button>
           </div>

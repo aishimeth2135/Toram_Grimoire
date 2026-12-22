@@ -62,7 +62,7 @@ const toggleDetail = (id: string) => {
   </p>
   <div v-if="results.length" class="max-h-[min(60dvh,36rem)] space-y-4 overflow-y-auto">
     <section v-for="group in results" :key="group.id">
-      <h3 class="sim-title py-1">{{ group.name }}<span class="sim-rule" /></h3>
+      <h3 class="paper-title py-1">{{ group.name }}<span class="paper-rule" /></h3>
       <div v-for="item in group.items" :key="item.id" class="border-line border-b last:border-0">
         <div class="flex items-start">
           <PaperChoice
@@ -78,7 +78,7 @@ const toggleDetail = (id: string) => {
           </PaperChoice>
           <button
             type="button"
-            class="sim-action w-11 shrink-0"
+            class="paper-action w-11 shrink-0"
             :class="{ active: expanded.has(item.id) }"
             :title="
               expanded.has(item.id)
@@ -98,7 +98,7 @@ const toggleDetail = (id: string) => {
   </div>
   <div v-else class="text-muted py-6 text-center">
     <p>{{ t('common.tips.search-no-result') }}</p>
-    <button v-if="query" type="button" class="sim-action mt-1" @click="query = ''">
+    <button v-if="query" type="button" class="paper-action mt-1" @click="query = ''">
       <cy-icon icon="lucide:x" />{{ t('global.clear') }}
     </button>
   </div>

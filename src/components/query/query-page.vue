@@ -48,15 +48,15 @@ const pageChanged = async () => {
       <section
         v-if="items.length"
         ref="topElement"
-        class="sim-paper mb-1 scroll-mt-13 min-[880px]:scroll-mt-3"
+        class="paper-surface mb-1 scroll-mt-13 min-[880px]:scroll-mt-3"
       >
         <header
           class="border-line flex min-h-13 flex-wrap items-center gap-2 border-b px-3 sm:px-4"
         >
-          <h1 class="sim-title whitespace-nowrap max-[360px]:gap-1!">
+          <h1 class="paper-title whitespace-nowrap max-[360px]:gap-1!">
             <span class="text-ink">{{ title }}</span>
             <span class="text-sm">{{ countText }}</span>
-            <span class="sim-rule hidden min-[360px]:block" />
+            <span class="paper-rule hidden min-[360px]:block" />
           </h1>
           <slot name="header" />
         </header>
@@ -78,7 +78,7 @@ const pageChanged = async () => {
           class="text-gold"
         />
         {{ emptyText }}
-        <button v-if="!needsStat" class="sim-action bg-paper" @click="emit('reset')">
+        <button v-if="!needsStat" class="paper-action bg-paper" @click="emit('reset')">
           <cy-icon icon="lucide:rotate-ccw" />{{ t('common.item-query.reset-conditions') }}
         </button>
       </div>

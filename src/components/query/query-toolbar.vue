@@ -92,10 +92,10 @@ onBeforeRouteLeave(() => {
     }"
   >
     <div v-if="panelTitle" class="fixed inset-0 bg-black/15" @click="emit('close')" />
-    <div class="sim-paper relative p-1.5 shadow-lg!">
+    <div class="paper-surface relative p-1.5 shadow-lg!">
       <section
         v-if="panelTitle"
-        class="sim-paper absolute inset-x-0 z-10 flex flex-col overflow-hidden shadow-lg!"
+        class="paper-surface absolute inset-x-0 z-10 flex flex-col overflow-hidden shadow-lg!"
         :class="
           availableHeight < 360
             ? 'bottom-0 max-h-[calc(var(--visible-height)-4.5rem-env(safe-area-inset-bottom))]'
@@ -103,13 +103,13 @@ onBeforeRouteLeave(() => {
         "
       >
         <header class="border-line flex shrink-0 items-center gap-1 border-b py-1 pr-1 pl-3">
-          <h2 class="sim-title">
+          <h2 class="paper-title">
             {{ panelTitle }}
             <span class="text-sm">{{ countText }}</span>
-            <span class="sim-rule" />
+            <span class="paper-rule" />
           </h2>
           <slot name="actions" />
-          <button class="sim-action w-11" :title="t('global.close')" @click="emit('close')">
+          <button class="paper-action w-11" :title="t('global.close')" @click="emit('close')">
             <cy-icon icon="lucide:x" />
           </button>
         </header>
@@ -129,7 +129,7 @@ onBeforeRouteLeave(() => {
           <template #default="{ shown }">
             <button
               type="button"
-              class="sim-action bg-tabs gap-0.5! px-1! text-sm sm:gap-1.5! sm:px-2! sm:text-base"
+              class="paper-action bg-tabs gap-0.5! px-1! text-sm sm:gap-1.5! sm:px-2! sm:text-base"
               :class="{ active: shown }"
               @click="emit('close')"
             >
@@ -145,7 +145,7 @@ onBeforeRouteLeave(() => {
               v-for="mode in modes"
               :key="mode.id"
               type="button"
-              class="sim-action w-full justify-start!"
+              class="paper-action w-full justify-start!"
               :class="{ active: currentMode.id === mode.id }"
               @click="selectMode(mode.id, hide)"
             >

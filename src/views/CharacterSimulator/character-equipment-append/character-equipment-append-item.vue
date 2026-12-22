@@ -59,7 +59,7 @@ const { t } = useI18n()
         </span>
       </button>
       <button
-        class="sim-action w-11 shrink-0"
+        class="paper-action w-11 shrink-0"
         :class="{ active: showDetail }"
         :title="t(showDetail ? 'global.collapse' : 'global.expand')"
         @click="showDetail = !showDetail"

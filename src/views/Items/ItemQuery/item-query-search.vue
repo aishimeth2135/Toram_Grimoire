@@ -162,12 +162,12 @@ function resetFilters() {
     @close="panel = null"
   >
     <template #actions>
-      <button v-if="panel === 'filter'" class="sim-action text-sm" @click="resetFilters">
+      <button v-if="panel === 'filter'" class="paper-action text-sm" @click="resetFilters">
         {{ t('global.reset') }}
       </button>
       <button
         v-if="panel === 'stat' && statMode.state.currentStats.length"
-        class="sim-action text-sm"
+        class="paper-action text-sm"
         @click="statMode.state.currentStats = []"
       >
         {{ t('global.clear') }}
@@ -193,8 +193,8 @@ function resetFilters() {
             >{{ t(`item-query.sort-options.options.${id}`) }}</PaperRadio
           >
         </div>
-        <h3 class="sim-title p-2">
-          {{ t('item-query.sort-options.order.title') }}<span class="sim-rule" />
+        <h3 class="paper-title p-2">
+          {{ t('item-query.sort-options.order.title') }}<span class="paper-rule" />
         </h3>
         <div class="grid grid-cols-2">
           <PaperRadio
@@ -237,7 +237,7 @@ function resetFilters() {
       </div>
       <div v-else class="mx-auto grid max-w-sm grid-cols-5 gap-2 p-1">
         <button
-          class="sim-action col-span-full"
+          class="paper-action col-span-full"
           :class="{ active: dyeMode.state.color === 0 }"
           @click="selectColor(0)"
         >
@@ -261,7 +261,7 @@ function resetFilters() {
     />
     <button
       v-else-if="state.currentMode === 'stat'"
-      class="sim-action border-line min-w-0 flex-1 justify-between! border"
+      class="paper-action border-line min-w-0 flex-1 justify-between! border"
       :class="{ active: panel === 'stat' }"
       @click="togglePanel('stat')"
     >
@@ -298,7 +298,7 @@ function resetFilters() {
     <div v-else class="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
       <button
         v-if="dyeMode.state.color === 0"
-        class="sim-action border-line min-w-0 flex-1 border px-0!"
+        class="paper-action border-line min-w-0 flex-1 border px-0!"
         :title="t('item-query.all-colors')"
         @click="togglePanel('dye')"
       >
@@ -314,7 +314,7 @@ function resetFilters() {
       <button
         v-for="part in dyeParts"
         :key="part"
-        class="sim-action relative max-w-11 min-w-0 flex-1 border px-0! sm:w-11 sm:flex-none"
+        class="paper-action relative max-w-11 min-w-0 flex-1 border px-0! sm:w-11 sm:flex-none"
         :class="dyeMode.state.parts.includes(part) ? 'active border-primary-50' : 'border-line'"
         @click="dyeMode.togglePart(part)"
       >

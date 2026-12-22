@@ -8,7 +8,7 @@
     />
     <button
       type="button"
-      class="sim-action border-line bg-paper w-full border"
+      class="paper-action border-line bg-paper w-full border"
       @click="currentCharacter.comboBuild.appendCombo()"
     >
       <cy-icon icon="lucide:plus" />

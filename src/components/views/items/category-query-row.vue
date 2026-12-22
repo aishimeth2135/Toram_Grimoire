@@ -47,7 +47,7 @@ const previewStats = computed<StatRestriction[]>(() =>
       <slot v-else name="summary" />
     </template>
     <section>
-      <h3 class="sim-title mb-2">{{ statTitle }}<span class="sim-rule" /></h3>
+      <h3 class="paper-title mb-2">{{ statTitle }}<span class="paper-rule" /></h3>
       <div v-if="item.stats.length" class="flex flex-wrap gap-y-1">
         <ShowStat
           v-for="(stat, index) in item.stats"

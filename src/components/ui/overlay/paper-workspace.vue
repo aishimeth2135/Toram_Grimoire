@@ -34,10 +34,10 @@ useOverlayDismiss(workspace, () => emit('close'))
     >
       <header class="border-line bg-paper shrink-0 border-b">
         <div class="mx-auto flex max-w-(--app-screen-max-width) items-center gap-2 px-3 py-1">
-          <h2 class="sim-title min-w-0">{{ title }}<span class="sim-rule" /></h2>
+          <h2 class="paper-title min-w-0">{{ title }}<span class="paper-rule" /></h2>
           <slot name="actions" />
           <button
-            class="sim-action w-11 shrink-0"
+            class="paper-action w-11 shrink-0"
             :title="t('global.close')"
             @click="emit('close')"
           >

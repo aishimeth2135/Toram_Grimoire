@@ -42,8 +42,9 @@ const elements = [
 <template>
   <div class="space-y-4">
     <section>
-      <h3 class="sim-title mb-1">
-        {{ t('character-simulator.character-damage.options-base-title') }}<span class="sim-rule" />
+      <h3 class="paper-title mb-1">
+        {{ t('character-simulator.character-damage.options-base-title')
+        }}<span class="paper-rule" />
       </h3>
       <PaperNumberField
         v-model:value="store.calculationOptions.proration"
@@ -59,9 +60,9 @@ const elements = [
       />
     </section>
     <section>
-      <h3 class="sim-title mb-1">
+      <h3 class="paper-title mb-1">
         {{ t('character-simulator.character-damage.target-options-title')
-        }}<span class="sim-rule" />
+        }}<span class="paper-rule" />
       </h3>
       <PaperNumberField
         v-for="[key, label, unit] in targetFields"
@@ -72,14 +73,15 @@ const elements = [
       />
     </section>
     <section>
-      <h3 class="sim-title mb-2">
-        {{ t('character-simulator.character-damage.range-damage-title') }}<span class="sim-rule" />
+      <h3 class="paper-title mb-2">
+        {{ t('character-simulator.character-damage.range-damage-title')
+        }}<span class="paper-rule" />
       </h3>
-      <div class="sim-tabs grid grid-cols-2">
+      <div class="paper-tabs grid grid-cols-2">
         <button
           v-for="[value, label] in rangeOptions"
           :key="value"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: store.targetProperties.rangeDamage === value }"
           @click="store.targetProperties.rangeDamage = value"
         >
@@ -89,14 +91,14 @@ const elements = [
       </div>
     </section>
     <section>
-      <h3 class="sim-title mb-2">
-        {{ t('character-simulator.enemy-elements.title') }}<span class="sim-rule" />
+      <h3 class="paper-title mb-2">
+        {{ t('character-simulator.enemy-elements.title') }}<span class="paper-rule" />
       </h3>
-      <div class="sim-tabs grid grid-cols-2 gap-1">
+      <div class="paper-tabs grid grid-cols-2 gap-1">
         <button
           v-for="element in elements"
           :key="element ?? 'none'"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: store.targetProperties.element === element }"
           @click="store.targetProperties.element = element"
         >

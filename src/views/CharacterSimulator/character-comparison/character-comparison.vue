@@ -43,10 +43,10 @@ const choosingCharacters = ref(false)
 <template>
   <CharacterDashboardSection :title="t('character-simulator.character-comparison.title')">
     <div class="space-y-3 p-3 @min-[30rem]:p-4">
-      <div class="sim-tabs grid grid-cols-2">
+      <div class="paper-tabs grid grid-cols-2">
         <button
           type="button"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: currentTab === 'overview' }"
           @click="currentTab = 'overview'"
         >
@@ -54,7 +54,7 @@ const choosingCharacters = ref(false)
         </button>
         <button
           type="button"
-          class="sim-action"
+          class="paper-action"
           :class="{ active: currentTab === 'select' }"
           @click="currentTab = 'select'"
         >
@@ -68,7 +68,7 @@ const choosingCharacters = ref(false)
               characterStore.currentCharacter.name
             }}
           </span>
-          <button type="button" class="sim-action text-sm" @click="choosingCharacters = true">
+          <button type="button" class="paper-action text-sm" @click="choosingCharacters = true">
             <cy-icon icon="lucide:users" />{{
               t('character-simulator.character-comparison.choose-characters')
             }}
@@ -82,7 +82,7 @@ const choosingCharacters = ref(false)
             v-for="character in comparedCharacters"
             :key="character.id"
             type="button"
-            class="sim-action text-sm"
+            class="paper-action text-sm"
             @click="build.toggleCharacter(character)"
           >
             {{ character.name }}<cy-icon icon="lucide:x" small />
@@ -100,7 +100,11 @@ const choosingCharacters = ref(false)
           <p class="text-muted text-sm">
             {{ t('character-simulator.character-comparison.no-tables') }}
           </p>
-          <button type="button" class="sim-action sim-primary" @click="currentTab = 'select'">
+          <button
+            type="button"
+            class="paper-action paper-action-primary"
+            @click="currentTab = 'select'"
+          >
             <cy-icon icon="lucide:table" />{{
               t('character-simulator.character-comparison.select-tables')
             }}
@@ -146,7 +150,7 @@ const choosingCharacters = ref(false)
               >{{ t('character-simulator.workbench.selection') }} {{ comparedCharacters.length }} /
               {{ CHARACTER_COMPARISON_CHARACTER_LIMIT }}</span
             >
-            <button type="button" class="sim-action" @click="choosingCharacters = false">
+            <button type="button" class="paper-action" @click="choosingCharacters = false">
               {{ t('global.close') }}
             </button>
           </template>
@@ -166,7 +170,7 @@ const choosingCharacters = ref(false)
           </p>
           <button
             type="button"
-            class="sim-action"
+            class="paper-action"
             :disabled="characterStore.comparisonTables.length >= CHARACTER_COMPARISON_TABLE_LIMIT"
             @click="characterStore.appendComparisonTable()"
           >

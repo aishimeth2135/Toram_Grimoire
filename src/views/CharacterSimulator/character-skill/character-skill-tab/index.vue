@@ -126,8 +126,8 @@ const disableAllButtonTitle = computed(() => {
     <div :class="{ 'opacity-60': disableAll }">
       <section v-for="group in groups" :key="group.buff ? 'buff' : 'skills'">
         <template v-if="group.buff">
-          <h3 class="sim-title mb-2 pt-4">
-            {{ t('character-simulator.skill-build.buff-skills') }}<span class="sim-rule" />
+          <h3 class="paper-title mb-2 pt-4">
+            {{ t('character-simulator.skill-build.buff-skills') }}<span class="paper-rule" />
           </h3>
           <div class="text-muted space-y-1 pb-2 text-sm">
             <p>{{ t('character-simulator.skill-build.buff-skills-tips-1') }}</p>
@@ -145,7 +145,7 @@ const disableAllButtonTitle = computed(() => {
   </div>
   <div v-else class="flex flex-wrap items-center justify-between gap-2 py-2">
     <p class="text-muted">{{ t('character-simulator.skill-build.no-effects') }}</p>
-    <button class="sim-action" @click="emit('overview')">
+    <button class="paper-action" @click="emit('overview')">
       <cy-icon icon="lucide:network" />{{ t('character-simulator.workbench.overview') }}
     </button>
   </div>

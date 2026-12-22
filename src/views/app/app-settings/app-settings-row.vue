@@ -14,7 +14,7 @@ defineSlots<Slots>()
 
 <template>
   <section class="space-y-2">
-    <h3 class="sim-title">{{ title }}<span class="sim-rule" /></h3>
+    <h3 class="paper-title">{{ title }}<span class="paper-rule" /></h3>
     <slot />
   </section>
 </template>

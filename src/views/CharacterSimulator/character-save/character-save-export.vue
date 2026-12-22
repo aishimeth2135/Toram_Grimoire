@@ -234,7 +234,7 @@ watch(
             >{{ group.items.size }} / {{ group.originalItems.length }}</span
           >
         </PaperChoice>
-        <button type="button" class="sim-action w-11 shrink-0" @click="toggleItemCollapse(group)">
+        <button type="button" class="paper-action w-11 shrink-0" @click="toggleItemCollapse(group)">
           <cy-icon :icon="group.collapse ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
         </button>
       </div>
@@ -266,11 +266,11 @@ watch(
             @click="allSelected = !allSelected"
             >{{ t('global.select-all') }}</PaperChoice
           >
-          <button class="sim-action" type="button" @click="emit('close')">
+          <button class="paper-action" type="button" @click="emit('close')">
             {{ t('global.cancel') }}
           </button>
           <button
-            class="sim-action sim-primary"
+            class="paper-action paper-action-primary"
             type="button"
             :disabled="submitDisabled"
             @click="submit"

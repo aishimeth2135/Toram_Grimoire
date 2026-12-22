@@ -37,7 +37,7 @@ const { t } = useI18n()
           {{ t('app.page-title.enchant-doll') }}
           <cy-icon small icon="lucide:sparkles" class="text-gold" />
         </div>
-        <div class="sim-paper w-fit rounded-tl-sm! px-4 py-3 leading-relaxed">
+        <div class="paper-surface w-fit rounded-tl-sm! px-4 py-3 leading-relaxed">
           <p
             v-if="stepId === StepIds.Equipment && currentStep === stepId"
             class="text-muted mb-1.5 text-balance"
@@ -69,13 +69,13 @@ const { t } = useI18n()
     </div>
     <div
       v-else-if="sendLabel"
-      class="sim-paper border-rule! ml-auto w-full max-w-lg rounded-tr-sm! p-3 sm:p-4"
+      class="paper-surface border-rule! ml-auto w-full max-w-lg rounded-tr-sm! p-3 sm:p-4"
     >
       <slot />
       <div class="border-line mt-3 flex justify-end border-t pt-3">
         <button
           type="button"
-          class="sim-action sim-primary"
+          class="paper-action paper-action-primary"
           :disabled="nextStepDisabled"
           @click="nextStep"
         >

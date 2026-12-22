@@ -31,7 +31,7 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
 <template>
   <div class="divide-line divide-y">
     <section v-if="state.currentMode === 'normal'" class="pb-2">
-      <h3 class="sim-title p-2">{{ t('item-query.search-range') }}<span class="sim-rule" /></h3>
+      <h3 class="paper-title p-2">{{ t('item-query.search-range') }}<span class="paper-rule" /></h3>
       <div class="grid grid-cols-2 sm:grid-cols-4">
         <PaperChoice
           v-for="target in normalMode.state.targets"
@@ -45,13 +45,13 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
     </section>
     <section class="py-2">
       <div class="flex items-center gap-1">
-        <h3 class="sim-title pl-2">
-          {{ t('item-query.equipment-detail.equipment-type') }}<span class="sim-rule" />
+        <h3 class="paper-title pl-2">
+          {{ t('item-query.equipment-detail.equipment-type') }}<span class="paper-rule" />
         </h3>
-        <button class="sim-action text-sm" @click="toggleAllEquipmentFilters(true)">
+        <button class="paper-action text-sm" @click="toggleAllEquipmentFilters(true)">
           {{ t('global.select-all') }}
         </button>
-        <button class="sim-action text-sm" @click="toggleAllEquipmentFilters(false)">
+        <button class="paper-action text-sm" @click="toggleAllEquipmentFilters(false)">
           {{ t('global.clear') }}
         </button>
       </div>

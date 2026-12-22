@@ -138,10 +138,10 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
 </script>
 
 <template>
-  <AppLayoutMain class="sim-theme sim-background">
+  <AppLayoutMain class="paper-theme sim-theme sim-background">
     <div ref="book" class="sim-book grow" :class="{ 'sim-wide': wide }">
       <header class="sim-header">
-        <button class="sim-action min-w-0" @click="panel = 'players'">
+        <button class="paper-action min-w-0" @click="panel = 'players'">
           <span class="sim-avatar"><cy-icon icon="lucide:user-round" width="1.25rem" /></span>
           <span class="text-ink truncate text-lg">
             {{ characterStore.currentCharacter.name }}
@@ -156,17 +156,17 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
               { page: Pages.Food, build: bindings.foodBuild, icon: 'lucide:apple' },
             ]"
             :key="link.page"
-            class="sim-action max-w-52 min-w-0 text-sm"
+            class="paper-action max-w-52 min-w-0 text-sm"
             @click="openBinding(link.page)"
           >
             <cy-icon :icon="link.icon" /><span class="truncate">{{ link.build.name }}</span>
           </button>
         </template>
         <div class="sim-tools ml-auto flex shrink-0 gap-1">
-          <button v-if="!wide" class="sim-action" @click="panel = 'stats'">
+          <button v-if="!wide" class="paper-action" @click="panel = 'stats'">
             <cy-icon icon="lucide:contact-round" />{{ t('character-simulator.workbench.stats') }}
           </button>
-          <button class="sim-action" @click="panel = 'damage'">
+          <button class="paper-action" @click="panel = 'damage'">
             <cy-icon icon="lucide:calculator" />{{
               wide
                 ? t('character-simulator.character-damage.title')
@@ -176,7 +176,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
         </div>
       </header>
       <div class="sim-workspace">
-        <nav class="sim-nav sim-paper">
+        <nav class="sim-nav paper-surface">
           <button
             v-for="tab in tabDatas.slice(0, wide ? 8 : 4)"
             :key="tab.path"
@@ -200,11 +200,11 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
         </section>
         <aside
           v-if="wide"
-          class="sim-paper sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain p-4"
+          class="paper-surface sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain p-4"
         >
           <div class="mb-1 flex flex-wrap items-center gap-x-1">
-            <h2 class="sim-title whitespace-nowrap">
-              {{ t('character-simulator.character-stats') }}<span class="sim-rule" />
+            <h2 class="paper-title whitespace-nowrap">
+              {{ t('character-simulator.character-stats') }}<span class="paper-rule" />
             </h2>
             <cy-button-toggle
               v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
@@ -239,7 +239,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
           >
         </button>
         <template #actions
-          ><button class="sim-action" @click="navigate(Pages.Basic)">
+          ><button class="paper-action" @click="navigate(Pages.Basic)">
             <cy-icon icon="lucide:settings-2" />{{ t('character-simulator.character-basic.title') }}
           </button></template
         >
@@ -253,7 +253,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
           <button
             v-for="tab in tabDatas.slice(4)"
             :key="tab.path"
-            class="sim-action"
+            class="paper-action"
             :class="{ active: route.name === tab.path }"
             @click="navigate(tab.path)"
           >

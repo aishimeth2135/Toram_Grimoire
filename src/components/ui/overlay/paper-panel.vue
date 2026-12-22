@@ -44,8 +44,8 @@ useOverlayDismiss(panel, () => emit('close'))
         :class="wide ? 'max-w-[980px]' : 'max-w-lg'"
       >
         <div class="border-line flex shrink-0 items-center justify-between border-b px-4 py-1">
-          <h2 class="sim-title">{{ title }}<span class="sim-rule" /></h2>
-          <button type="button" class="sim-action w-11 shrink-0" @click="emit('close')">
+          <h2 class="paper-title">{{ title }}<span class="paper-rule" /></h2>
+          <button type="button" class="paper-action w-11 shrink-0" @click="emit('close')">
             <cy-icon icon="lucide:x" width="1.25rem" />
           </button>
         </div>

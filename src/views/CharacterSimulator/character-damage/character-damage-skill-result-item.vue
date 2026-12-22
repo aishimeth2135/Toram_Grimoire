@@ -141,7 +141,7 @@ const selectedBuffCount = computed(() => {
     </div>
     <div class="flex flex-wrap items-center justify-end gap-1 text-sm">
       <button
-        class="sim-action"
+        class="paper-action"
         :class="{ active: buffsVisible }"
         @click="buffsVisible = !buffsVisible"
       >
@@ -149,7 +149,7 @@ const selectedBuffCount = computed(() => {
         <cy-icon :icon="buffsVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
       </button>
       <button
-        class="sim-action"
+        class="paper-action"
         :class="{ active: detailVisible }"
         @click="detailVisible = !detailVisible"
       >
@@ -158,8 +158,8 @@ const selectedBuffCount = computed(() => {
       </button>
     </div>
     <section v-show="buffsVisible" class="border-line bg-haze my-2 rounded-xl border p-2 sm:p-3">
-      <h5 class="sim-title mb-2">
-        {{ t('character-simulator.character-damage.select-buffs') }}<span class="sim-rule" />
+      <h5 class="paper-title mb-2">
+        {{ t('character-simulator.character-damage.select-buffs') }}<span class="paper-rule" />
       </h5>
       <template v-if="statExtraContainers.length">
         <h6 class="text-muted px-2 py-1 text-sm">
@@ -200,8 +200,8 @@ const selectedBuffCount = computed(() => {
       v-if="detailVisible"
       class="border-line bg-haze my-2 rounded-xl border px-2 py-1 text-sm sm:px-3"
     >
-      <h5 class="sim-title py-1">
-        {{ t('character-simulator.character-damage.breakdown') }}<span class="sim-rule" />
+      <h5 class="paper-title py-1">
+        {{ t('character-simulator.character-damage.breakdown') }}<span class="paper-rule" />
       </h5>
       <div
         v-for="item in calculationItems"

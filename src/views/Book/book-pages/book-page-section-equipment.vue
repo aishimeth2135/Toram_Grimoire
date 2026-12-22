@@ -1,6 +1,6 @@
 <template>
   <cy-loading-content :loading="loading" class="px-1 py-3">
-    <div class="paper-theme sim-paper">
+    <div class="paper-theme paper-surface">
       <EquipmentItem v-for="equip in equipments" :key="equip.id" :equipment="equip" />
     </div>
   </cy-loading-content>

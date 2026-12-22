@@ -83,14 +83,14 @@ const toMax = () => {
     />
     <span v-if="unit" class="text-muted text-sm">{{ unit }}</span>
     <button
-      class="sim-action w-11 shrink-0"
+      class="paper-action w-11 shrink-0"
       :disabled="parsedRange.min !== null && innerValue <= parsedRange.min"
       @click="incValue(-1)"
     >
       <cy-icon icon="lucide:minus" />
     </button>
     <button
-      class="sim-action w-11 shrink-0"
+      class="paper-action w-11 shrink-0"
       :disabled="parsedRange.max !== null && innerValue >= parsedRange.max"
       @click="incValue(1)"
     >
@@ -98,7 +98,7 @@ const toMax = () => {
     </button>
     <button
       v-if="maxButton"
-      class="sim-action w-11 shrink-0"
+      class="paper-action w-11 shrink-0"
       :disabled="innerValue === parsedRange.max"
       @click="toMax"
     >

@@ -88,7 +88,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
         v-for="item in equipmentTypeOptions"
         :key="item.label"
         type="button"
-        class="sim-paper hover:border-primary-40! hover:bg-primary-5! flex min-h-11 cursor-pointer items-center gap-3 rounded-tr-sm! p-3 text-left transition sm:flex-col sm:justify-center sm:py-5 sm:text-center sm:hover:-translate-y-1"
+        class="paper-surface hover:border-primary-40! hover:bg-primary-5! flex min-h-11 cursor-pointer items-center gap-3 rounded-tr-sm! p-3 text-left transition sm:flex-col sm:justify-center sm:py-5 sm:text-center sm:hover:-translate-y-1"
         @click="chooseEquipment(item)"
       >
         <span
@@ -102,7 +102,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
       </button>
     </div>
     <div class="ml-auto flex max-w-xl flex-col items-end gap-2">
-      <button class="sim-action" :class="{ active: setConfig }" @click="setConfig = !setConfig">
+      <button class="paper-action" :class="{ active: setConfig }" @click="setConfig = !setConfig">
         <cy-icon icon="lucide:sliders-horizontal" />
         {{ t('enchant-doll.equipment.set-config.title') }}
         <cy-icon :icon="setConfig ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
@@ -110,7 +110,10 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
       <p v-if="config.characterLevel < CHARACTER_MAX_LEVEL" class="text-loss text-sm">
         {{ t('enchant-doll.equipment.set-config.character-level-tips') }}
       </p>
-      <EnchantCommonSetting v-if="setConfig" class="sim-paper w-full rounded-tr-sm! p-3 sm:p-5" />
+      <EnchantCommonSetting
+        v-if="setConfig"
+        class="paper-surface w-full rounded-tr-sm! p-3 sm:p-5"
+      />
     </div>
   </EnchantDollStepWrapper>
   <EnchantDollStepWrapper

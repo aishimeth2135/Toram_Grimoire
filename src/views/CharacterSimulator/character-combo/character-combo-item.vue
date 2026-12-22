@@ -1,8 +1,8 @@
 <template>
-  <section class="sim-paper min-w-0 p-3">
+  <section class="paper-surface min-w-0 p-3">
     <header class="mb-2 flex flex-wrap items-center gap-2">
-      <h3 class="sim-title">
-        {{ t('character-simulator.combo.title') }} #{{ index + 1 }}<span class="sim-rule" />
+      <h3 class="paper-title">
+        {{ t('character-simulator.combo.title') }} #{{ index + 1 }}<span class="paper-rule" />
       </h3>
       <cy-button-toggle v-model:selected="damageCalcEnabled">
         {{ t('character-simulator.character-damage.title') }}
@@ -21,7 +21,7 @@
       />
       <button
         type="button"
-        class="sim-action border-line shrink-0 border"
+        class="paper-action border-line shrink-0 border"
         @click="selectComboSkill(combo.appendSkill())"
       >
         <cy-icon icon="lucide:plus" />

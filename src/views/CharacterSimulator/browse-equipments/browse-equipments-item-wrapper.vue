@@ -34,7 +34,7 @@ const { device } = useDevice()
       <slot />
     </div>
     <template #popper>
-      <div class="sim-theme pointer-events-none w-88 max-w-full">
+      <div class="paper-theme sim-theme pointer-events-none w-88 max-w-full">
         <CharacterEquipmentDetails
           :equipment="equipment"
           :equipped="equipped"

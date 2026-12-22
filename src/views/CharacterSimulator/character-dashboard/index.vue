@@ -48,18 +48,18 @@ const equipped = computed<EquippedSlot[]>(() =>
 
 <template>
   <div class="@container flex min-w-0 flex-col gap-3">
-    <section class="sim-paper py-2 pr-2 pl-4">
+    <section class="paper-surface py-2 pr-2 pl-4">
       <div class="flex items-center gap-2">
-        <h2 class="sim-title min-w-0">
+        <h2 class="paper-title min-w-0">
           <span class="text-ink text-lg">{{ character.name }}</span>
           <span class="text-primary-80 shrink-0 text-sm tabular-nums"
             >Lv. {{ character.level }}</span
           >
-          <span class="sim-rule" />
+          <span class="paper-rule" />
         </h2>
         <button
           type="button"
-          class="sim-action shrink-0 text-sm"
+          class="paper-action shrink-0 text-sm"
           @click="setCurrentTab(CharacterSimulatorRouteNames.Basic)"
         >
           <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}

@@ -37,7 +37,7 @@ const expanded = ref(selectedCount.value > 0)
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >
-      <span class="sim-title">{{ skillTree.name }}<span class="sim-rule" /></span>
+      <span class="paper-title">{{ skillTree.name }}<span class="paper-rule" /></span>
       <span
         class="flex shrink-0 items-center gap-1 text-sm tabular-nums"
         :class="selectedCount ? 'text-positive' : 'text-muted'"

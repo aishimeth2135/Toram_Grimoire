@@ -97,11 +97,11 @@ const replaceStats = (combination: EquipmentStatCombination, sectionId: SectionI
 
 <template>
   <div v-if="currentSection" class="flex h-full flex-col gap-2 overflow-y-auto pr-1">
-    <div class="sim-tabs grid shrink-0 grid-cols-2">
+    <div class="paper-tabs grid shrink-0 grid-cols-2">
       <button
         v-for="section in replacementSections"
         :key="section.id"
-        class="sim-action"
+        class="paper-action"
         :class="{ active: section.id === currentSectionId }"
         @click="currentSectionId = section.id"
       >

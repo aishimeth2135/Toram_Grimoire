@@ -116,7 +116,7 @@ registViewStatesCleaning(ViewNames.RegistletQuery)
       <button
         v-if="searchObtainLevel !== null"
         type="button"
-        class="sim-action text-sm"
+        class="paper-action text-sm"
         :title="t('global.clear')"
         @click="searchObtainLevel = null"
       >

@@ -21,7 +21,7 @@ const emit = defineEmits<Emits>()
         <cy-icon :icon="crystal.crystalIconPath" />
         <span class="text-ink ml-1.5 text-sm">{{ crystal.name }}</span>
       </div>
-      <button class="sim-action ml-auto" @click="emit('remove', crystal)">
+      <button class="paper-action ml-auto" @click="emit('remove', crystal)">
         <cy-icon icon="lucide:x" />
       </button>
     </div>

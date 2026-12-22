@@ -86,7 +86,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
       </PaperChoice>
       <button
         v-if="skillResultsState.hasOptions && enabled"
-        class="sim-action w-11 shrink-0"
+        class="paper-action w-11 shrink-0"
         :class="{ active: showOptions }"
         :title="t('character-simulator.character-damage.skill-settings')"
         @click="showOptions = !showOptions"
@@ -97,8 +97,8 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
     <SkillEquipmentRequirements v-if="invalid" class="px-2 py-1" :skill="skillResultsState.skill" />
     <template v-if="enabled">
       <div v-if="skillResultsState.hasOptions && showOptions" class="py-2">
-        <h4 class="sim-title">
-          {{ t('character-simulator.character-damage.skill-settings') }}<span class="sim-rule" />
+        <h4 class="paper-title">
+          {{ t('character-simulator.character-damage.skill-settings') }}<span class="paper-rule" />
         </h4>
         <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" />
         <div class="text-muted space-y-1 pt-2 text-sm">

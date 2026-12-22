@@ -73,7 +73,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
           <button
             v-if="addable"
             type="button"
-            class="sim-action border-line bg-paper sticky bottom-0 w-full border-t"
+            class="paper-action border-line bg-paper sticky bottom-0 w-full border-t"
             @click="(emit('add-item'), hide())"
           >
             <div class="flex py-0.5">

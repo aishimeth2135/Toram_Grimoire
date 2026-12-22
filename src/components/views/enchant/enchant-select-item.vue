@@ -12,7 +12,9 @@
       <PaperSearch v-model="query" :placeholder="t('enchant-simulator.select-item.search')" />
     </div>
     <section v-for="category in filteredCategories" :key="category.origin.id" class="mb-3">
-      <h3 class="sim-title">{{ t(categoryKeys[category.origin.id]) }}<span class="sim-rule" /></h3>
+      <h3 class="paper-title">
+        {{ t(categoryKeys[category.origin.id]) }}<span class="paper-rule" />
+      </h3>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-x-2">
         <PaperChoice
           v-for="item in category.items"
@@ -30,7 +32,7 @@
     </section>
     <div v-if="!filteredCategories.length" class="text-muted py-4 text-center">
       <p>{{ t('enchant-simulator.select-item.no-match') }}</p>
-      <button class="sim-action" @click="query = ''">{{ t('global.clear') }}</button>
+      <button class="paper-action" @click="query = ''">{{ t('global.clear') }}</button>
     </div>
     <template #actions>
       <PaperChoice
@@ -41,7 +43,7 @@
       >
         {{ t('enchant-simulator.select-item.show-negative-suggested-list') }}
       </PaperChoice>
-      <button class="sim-action sim-primary shrink-0" @click="emit('close')">
+      <button class="paper-action paper-action-primary shrink-0" @click="emit('close')">
         {{ t('global.close') }}
       </button>
     </template>

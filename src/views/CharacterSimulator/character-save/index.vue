@@ -61,10 +61,14 @@ const importSaveData = () => {
     <CharacterSaveRow :title="t('character-simulator.save-load-control.transfer')">
       <p>{{ t('character-simulator.save-load-control.export-save-data-caption') }}</p>
       <div class="flex flex-wrap gap-2">
-        <button type="button" class="sim-action sim-primary" @click="exportSaveDataVisible = true">
+        <button
+          type="button"
+          class="paper-action paper-action-primary"
+          @click="exportSaveDataVisible = true"
+        >
           <cy-icon icon="lucide:upload" />{{ t('global.export') }}
         </button>
-        <button type="button" class="sim-action" @click="importSaveData">
+        <button type="button" class="paper-action" @click="importSaveData">
           <cy-icon icon="lucide:download" />{{ t('global.import') }}
         </button>
       </div>
@@ -80,12 +84,12 @@ const importSaveData = () => {
       </p>
       <p v-else>{{ t('character-simulator.save-load-control.auto-save-caption') }}</p>
       <div class="flex flex-wrap gap-2">
-        <button type="button" class="sim-action" @click="store.saveCharacterSimulator()">
+        <button type="button" class="paper-action" @click="store.saveCharacterSimulator()">
           <cy-icon icon="lucide:save" />{{
             t('character-simulator.save-load-control.manual-save-button-title')
           }}
         </button>
-        <button type="button" class="sim-action" @click="store.loadCharacterSimulator()">
+        <button type="button" class="paper-action" @click="store.loadCharacterSimulator()">
           <cy-icon icon="lucide:folder-open" />{{
             t('character-simulator.save-load-control.manual-load-button-title')
           }}
@@ -95,7 +99,7 @@ const importSaveData = () => {
         {{ t('character-simulator.save-load-control.manual-save-load-caption') }}
       </p>
     </CharacterSaveRow>
-    <details class="sim-paper group" @toggle="deleteCounter = 0">
+    <details class="paper-surface group" @toggle="deleteCounter = 0">
       <summary class="text-loss flex min-h-11 cursor-pointer list-none items-center gap-2 p-4">
         <cy-icon icon="lucide:trash-2" class="shrink-0" />
         {{ t('character-simulator.save-load-control.deleta-all-data-title') }}
@@ -123,7 +127,7 @@ const importSaveData = () => {
     </details>
     <CharacterSaveExport :visible="exportSaveDataVisible" @close="exportSaveDataVisible = false" />
   </div>
-  <div v-else class="sim-paper text-loss flex items-start gap-2 p-4">
+  <div v-else class="paper-surface text-loss flex items-start gap-2 p-4">
     <cy-icon icon="lucide:triangle-alert" class="icon-first-line shrink-0" />
     {{ t('app.features.localStorage-inavailable-tips') }}
   </div>

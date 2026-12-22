@@ -16,7 +16,9 @@ const fields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
 
 <template>
   <section>
-    <h3 class="sim-title mb-2">{{ t(`${namespace}.recipe.title`) }}<span class="sim-rule" /></h3>
+    <h3 class="paper-title mb-2">
+      {{ t(`${namespace}.recipe.title`) }}<span class="paper-rule" />
+    </h3>
     <p v-if="!recipe" class="text-muted text-sm">
       {{ t('common.item-query.recipe.no-data') }}
     </p>

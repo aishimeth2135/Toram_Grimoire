@@ -62,7 +62,7 @@ const edit = () => {
           class="text-primary-80 shrink-0"
         />
       </button>
-      <button type="button" class="sim-action shrink-0 text-sm" @click="edit">
+      <button type="button" class="paper-action shrink-0 text-sm" @click="edit">
         <cy-icon icon="lucide:square-pen" class="hidden! @sm:inline-block!" />{{
           t('character-simulator.workbench.edit')
         }}

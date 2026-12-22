@@ -63,13 +63,13 @@ const closeEditingLabel = () => {
 </script>
 
 <template>
-  <section class="sim-theme">
+  <section class="paper-theme sim-theme">
     <div class="flex items-center gap-2">
-      <h3 class="sim-title">
+      <h3 class="paper-title">
         {{ t('character-simulator.equipment-basic-editor.equipment-label')
-        }}<span class="sim-rule" />
+        }}<span class="paper-rule" />
       </h3>
-      <button class="sim-action text-sm" @click="createBuildLabel">
+      <button class="paper-action text-sm" @click="createBuildLabel">
         <cy-icon icon="lucide:plus" />{{ t('global.create') }}
       </button>
     </div>
@@ -89,7 +89,7 @@ const closeEditingLabel = () => {
               @click="emit('label-click', label)"
             />
             <button
-              class="sim-action w-11 shrink-0"
+              class="paper-action w-11 shrink-0"
               :class="{ active: currentEditedLabel === label }"
               :title="t('character-simulator.browse-equipments.change-color')"
               @click="toggleCurrentEditedLabel(label)"
@@ -113,7 +113,7 @@ const closeEditingLabel = () => {
               <button
                 v-for="color in equipmentLabelColors"
                 :key="color"
-                class="sim-action w-11"
+                class="paper-action w-11"
                 :class="{ active: label.color === color }"
                 @click="((label.color = color), closeEditingLabel())"
               >
@@ -123,7 +123,7 @@ const closeEditingLabel = () => {
                 />
               </button>
             </div>
-            <button class="sim-action text-loss! text-sm" @click="removeLabel(label)">
+            <button class="paper-action text-loss! text-sm" @click="removeLabel(label)">
               <cy-icon icon="lucide:trash" />{{
                 t('character-simulator.equipment-basic-editor.label-delete')
               }}

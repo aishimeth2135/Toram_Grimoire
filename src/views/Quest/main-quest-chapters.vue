@@ -63,15 +63,15 @@ function selectSection(section: MainQuestSection) {
 </script>
 
 <template>
-  <section class="sim-paper min-w-0 overflow-hidden">
+  <section class="paper-surface min-w-0 overflow-hidden">
     <div class="px-3 pb-3 sm:px-4">
       <div class="flex items-center gap-2 py-1">
-        <h2 class="sim-title">
-          {{ t('main-quest-calc.selected-section-range-title') }}<span class="sim-rule" />
+        <h2 class="paper-title">
+          {{ t('main-quest-calc.selected-section-range-title') }}<span class="paper-rule" />
         </h2>
         <PaperMenu :title="t('main-quest-calc.jump-to-chapter')">
           <template #trigger="{ shown }">
-            <button type="button" class="sim-action text-sm" :class="{ active: shown }">
+            <button type="button" class="paper-action text-sm" :class="{ active: shown }">
               <cy-icon icon="lucide:list-tree" />
               {{ t('main-quest-calc.jump-to-chapter') }}
               <cy-icon icon="lucide:chevron-down" small />
@@ -82,7 +82,7 @@ function selectSection(section: MainQuestSection) {
               v-for="chapter in chapters"
               :key="chapter.id"
               type="button"
-              class="sim-action w-full justify-start! text-left"
+              class="paper-action w-full justify-start! text-left"
               @click="jumpToChapter(chapter.id, hide)"
             >
               <span class="text-muted w-6 shrink-0">{{ chapter.id }}</span>
@@ -91,10 +91,10 @@ function selectSection(section: MainQuestSection) {
           </template>
         </PaperMenu>
       </div>
-      <div class="sim-tabs grid grid-cols-2 gap-1">
+      <div class="paper-tabs grid grid-cols-2 gap-1">
         <button
           type="button"
-          class="sim-action flex-wrap gap-x-1!"
+          class="paper-action flex-wrap gap-x-1!"
           :class="{ active: !changingEnd }"
           @click="changingEnd = false"
         >
@@ -104,7 +104,7 @@ function selectSection(section: MainQuestSection) {
         </button>
         <button
           type="button"
-          class="sim-action flex-wrap gap-x-1!"
+          class="paper-action flex-wrap gap-x-1!"
           :class="{ active: changingEnd }"
           @click="changingEnd = true"
         >

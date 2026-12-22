@@ -34,7 +34,7 @@ const changed = computed(
   <PaperMenu :title="t('character-simulator.equipment-basic-editor.equipment-type')">
     <template #trigger="{ shown }">
       <button
-        class="sim-action relative w-11"
+        class="paper-action relative w-11"
         :class="{ active: shown || changed }"
         :title="t('character-simulator.equipment-basic-editor.equipment-type')"
       >
@@ -67,7 +67,9 @@ const changed = computed(
       <PaperChoice :selected="allSelected" @click="types = allSelected ? [] : allTypes.slice()">{{
         t('global.select-all')
       }}</PaperChoice>
-      <button class="sim-action" @click="types = defaults.slice()">{{ t('global.reset') }}</button>
+      <button class="paper-action" @click="types = defaults.slice()">
+        {{ t('global.reset') }}
+      </button>
     </template>
   </PaperMenu>
 </template>

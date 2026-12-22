@@ -18,8 +18,8 @@ const materialTypes = [0, 1, 2, 3, 4, 5]
 
 <template>
   <div>
-    <div class="sim-title">
-      {{ t('enchant-simulator.common-options') }}<span class="sim-rule" />
+    <div class="paper-title">
+      {{ t('enchant-simulator.common-options') }}<span class="paper-rule" />
     </div>
     <div class="py-1">
       <PaperNumberField
@@ -33,8 +33,8 @@ const materialTypes = [0, 1, 2, 3, 4, 5]
         :title="t('enchant-simulator.smith-level')"
       />
     </div>
-    <div class="sim-title mt-3">
-      {{ t('enchant-simulator.skill-level-options') }}<span class="sim-rule" />
+    <div class="paper-title mt-3">
+      {{ t('enchant-simulator.skill-level-options') }}<span class="paper-rule" />
     </div>
     <div class="py-1">
       <div class="flex flex-wrap items-center">
@@ -60,8 +60,8 @@ const materialTypes = [0, 1, 2, 3, 4, 5]
         </div>
       </div>
     </div>
-    <div class="sim-title mt-3">
-      {{ t('enchant-simulator.material-skill-level-options') }}<span class="sim-rule" />
+    <div class="paper-title mt-3">
+      {{ t('enchant-simulator.material-skill-level-options') }}<span class="paper-rule" />
     </div>
     <div class="py-1">
       <PaperNumberField

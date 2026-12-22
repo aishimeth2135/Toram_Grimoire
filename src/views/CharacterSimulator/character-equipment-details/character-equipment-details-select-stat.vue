@@ -106,7 +106,7 @@ const toggleStat = (option: StatOption) => {
       <button
         v-for="tab in ['select', 'replace'] as const"
         :key="tab"
-        class="sim-action rounded-none! border-b-2"
+        class="paper-action rounded-none! border-b-2"
         :class="tab === currentTab ? 'border-primary-70' : 'border-line text-muted!'"
         @click="currentTab = tab"
       >
