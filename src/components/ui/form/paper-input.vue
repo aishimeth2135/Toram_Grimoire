@@ -13,12 +13,7 @@ const innerValue = defineModel<string>('value', { required: true })
 <template>
   <PaperInputBase v-slot="{ inputId }" :title="title">
     <div class="w-full" @click.stop>
-      <input
-        :id="inputId"
-        v-model="innerValue"
-        type="text"
-        class="text-ink min-h-[42px] w-full bg-transparent! pr-3"
-      />
+      <input :id="inputId" v-model="innerValue" type="text" class="pr-3" />
     </div>
   </PaperInputBase>
 </template>

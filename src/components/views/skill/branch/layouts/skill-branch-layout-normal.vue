@@ -1,6 +1,6 @@
 <template>
   <div class="skill-branch-layout-normal">
-    <div class="border-line bg-paper rounded-[14px] border pb-2">
+    <div class="paper-frame pb-2">
       <div
         class="border-line bg-haze flex min-h-11 items-center gap-2 rounded-t-[13px] border-b px-3 py-1.5 pr-12"
       >
@@ -65,7 +65,7 @@
       </div>
       <div v-if="hasArea" class="px-2 pt-1 sm:px-3">
         <button
-          class="skill-action"
+          class="paper-action"
           :class="{ active: areaDetailVisible }"
           @click.stop="toggleAreaDetailVisible"
         >
@@ -82,7 +82,7 @@
     </div>
     <template v-if="extraColumns.length > 0 || hasExtraSlot">
       <div class="border-rule ml-6 h-3 border-l sm:ml-7" />
-      <div class="divide-line border-line bg-paper divide-y rounded-[14px] border px-2 sm:px-3">
+      <div class="divide-line paper-frame divide-y px-2 sm:px-3">
         <slot name="extra-columns-start" />
         <SkillBranchExtraColumn
           v-for="suffixData in extraColumns"

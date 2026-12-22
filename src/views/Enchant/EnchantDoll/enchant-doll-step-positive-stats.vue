@@ -66,12 +66,11 @@ const appendShortHandStats = () => {
     </div>
     <div v-if="useShorthand">
       <div class="flex items-center justify-center">
-        <label class="paper-field focus-within:border-primary-50! min-w-0 flex-1">
+        <label class="paper-field min-w-0 flex-1">
           <cy-icon icon="lucide:case-sensitive" />
           <input
             v-model="statsShorthand"
             maxlength="64"
-            class="text-ink bg-transparent!"
             placeholder="AD3CD%CDC"
             @keyup.enter="appendShortHandStats"
           />

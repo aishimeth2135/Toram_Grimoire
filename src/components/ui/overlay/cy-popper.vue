@@ -48,7 +48,11 @@ const selectInput = () => {
       @close-auto-focus.prevent
       @interact-outside="emit('interact-outside', $event)"
     >
-      <div ref="content" class="popper-content" :class="contentClass ?? 'p-0.5'">
+      <div
+        ref="content"
+        class="popper-content"
+        :class="[contentClass ?? 'p-0.5', { 'paper-frame overflow-clip': !custom }]"
+      >
         <slot />
       </div>
     </PopoverContent>
@@ -70,13 +74,6 @@ const selectInput = () => {
   &.theme-common {
     box-shadow: var(--shadow-md);
     border-radius: 14px;
-
-    & > .popper-content {
-      border: 1px solid var(--app-line);
-      border-radius: 14px;
-      background-color: var(--app-paper);
-      overflow: clip;
-    }
   }
 
   &[data-state='open'] {

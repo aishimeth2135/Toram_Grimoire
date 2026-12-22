@@ -22,7 +22,7 @@ const { t } = useI18n()
   <cy-popover
     custom
     placement="bottom-end"
-    popper-content-class="paper-theme rounded-[14px] border border-line bg-paper shadow-lg"
+    popper-content-class="paper-theme paper-frame shadow-lg"
   >
     <template #default="{ shown }"><slot name="trigger" :shown="shown" /></template>
     <template #popper="{ hide }">

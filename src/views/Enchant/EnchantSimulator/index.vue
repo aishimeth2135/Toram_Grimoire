@@ -35,13 +35,12 @@
               </button>
             </div>
             <div v-if="manageVisible" class="border-line mt-3 space-y-2 border-y py-3">
-              <label class="paper-field focus-within:border-primary-50!">
+              <label class="paper-field">
                 <cy-icon icon="lucide:pencil" />
                 <input
                   v-model="currentBuild.name"
                   maxlength="64"
                   :placeholder="t('enchant-simulator.build-name')"
-                  class="text-ink bg-transparent!"
                 />
               </label>
               <div class="flex flex-wrap items-center">

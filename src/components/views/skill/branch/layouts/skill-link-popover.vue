@@ -5,7 +5,7 @@
     class="inline-block max-w-full px-0.5"
     triggers="click hover"
     custom
-    popper-content-class="skill-popover shadow-md"
+    popper-content-class="skill-popover paper-theme paper-frame tabular-nums shadow-md"
   >
     <span class="text-primary-80 cursor-pointer underline underline-offset-4">
       {{ currentSkill.name }}
@@ -13,7 +13,7 @@
     <template #popper>
       <div class="flex flex-wrap items-center gap-x-3 px-3 py-2">
         <SkillTitle :skill="currentSkill" />
-        <button v-if="selectSkill" class="skill-action" @click="selectSkill(currentSkill)">
+        <button v-if="selectSkill" class="paper-action" @click="selectSkill(currentSkill)">
           <cy-icon icon="lucide:locate-fixed" />
           {{ t('skill-query.go-to-skill') }}
         </button>

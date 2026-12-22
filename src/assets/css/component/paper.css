@@ -5,11 +5,15 @@
   overflow-wrap: anywhere;
 }
 
+.paper-frame,
 .paper-surface {
-  box-shadow: var(--app-paper-shadow);
   border: 1px solid var(--app-line);
   border-radius: 14px;
   background: var(--app-paper);
+}
+
+.paper-surface {
+  box-shadow: var(--app-paper-shadow);
   background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
 }
 
@@ -92,25 +96,29 @@
 }
 
 .paper-tabs > .paper-action {
-  border-radius: 8px;
   padding-inline: 4px;
+}
+
+.paper-tabs > :is(.paper-action, .cy-tab) {
+  border-radius: 8px;
   min-width: 0;
   color: var(--app-muted);
   font-size: 15px;
 }
 
-.paper-tabs > .paper-action:hover {
+.paper-tabs > :is(.paper-action, .cy-tab):hover:where(:not(:disabled)) {
   color: var(--app-primary-80);
 }
 
-.paper-tabs > .paper-action.active {
+.paper-tabs > .paper-action.active,
+.paper-tabs > .cy-tab[data-state='active'] {
   box-shadow: var(--app-tab-shadow);
   background: var(--app-paper);
   color: var(--app-primary-80);
 }
 
 @media (width < 365px) {
-  .paper-tabs > .paper-action {
+  .paper-tabs > :is(.paper-action, .cy-tab) {
     font-size: 14px;
   }
 }
@@ -126,7 +134,12 @@
   color: var(--app-muted);
 }
 
+.paper-field:focus-within {
+  border-color: var(--app-primary-50);
+}
+
 .paper-field input {
+  background-color: transparent;
   width: 100%;
   min-width: 0;
   min-height: 42px;
@@ -142,6 +155,6 @@
   color: var(--app-muted);
 }
 
-body:has(#app-float-pages .paper-overlay) #app-root {
+body:has(:is(#app-float-pages, #app-modals) .paper-overlay) #app-root {
   overflow-y: hidden;
 }

@@ -1,7 +1,7 @@
 <template>
   <div class="sq-menu">
     <button
-      class="skill-action whitespace-nowrap tabular-nums"
+      class="paper-action whitespace-nowrap tabular-nums"
       :title="t('skill-query.skill-level')"
       @click="toggleSkillLevel"
     >
@@ -11,7 +11,7 @@
     <button
       v-for="{ key } in equipmentOptions"
       :key="key"
-      class="skill-action text-sm"
+      class="paper-action text-sm"
       :title="t(equipmentTitleKeys[key])"
       @click="toggleCurrentEquipment(key)"
     >
@@ -28,19 +28,21 @@
       <cy-popover
         v-if="skillItem"
         tag="button"
-        class="skill-action w-11"
+        class="paper-action w-11"
         :title="t('skill-query.switch-equipment')"
         placement="bottom-end"
         custom
-        popper-content-class="skill-popover w-80 max-w-full p-3 shadow-md"
+        popper-content-class="skill-popover paper-theme paper-frame tabular-nums w-80 max-w-full p-3 shadow-md"
       >
         <template #default="{ shown }">
           <cy-icon :icon="shown ? 'lucide:x' : 'lucide:layers'" width="1.125rem" />
         </template>
         <template #popper="{ hide }">
           <div class="flex items-center gap-2">
-            <h2 class="sq-title">{{ t('skill-query.switch-equipment') }}</h2>
-            <button class="skill-action w-11" @click="hide"><cy-icon icon="lucide:x" /></button>
+            <h2 class="paper-title">
+              {{ t('skill-query.switch-equipment') }}<span class="paper-rule" />
+            </h2>
+            <button class="paper-action w-11" @click="hide"><cy-icon icon="lucide:x" /></button>
           </div>
           <p class="text-muted mb-3 text-sm">
             {{ t('skill-query.quick-switch-equipment-type-caption') }}
@@ -54,19 +56,19 @@
       </cy-popover>
       <cy-popover
         tag="button"
-        class="skill-action w-11"
+        class="paper-action w-11"
         :title="t('skill-query.settings')"
         placement="bottom-end"
         custom
-        popper-content-class="skill-popover w-[28rem] max-w-full px-3 pb-3 shadow-md"
+        popper-content-class="skill-popover paper-theme paper-frame tabular-nums w-[28rem] max-w-full px-3 pb-3 shadow-md"
       >
         <template #default="{ shown }">
           <cy-icon :icon="shown ? 'lucide:x' : 'lucide:sliders-horizontal'" width="1.125rem" />
         </template>
         <template #popper="{ hide }">
           <div class="bg-paper sticky top-0 z-1 flex items-center gap-2 py-1">
-            <h2 class="sq-title">{{ t('skill-query.settings') }}</h2>
-            <button class="skill-action w-11" @click="hide"><cy-icon icon="lucide:x" /></button>
+            <h2 class="paper-title">{{ t('skill-query.settings') }}<span class="paper-rule" /></h2>
+            <button class="paper-action w-11" @click="hide"><cy-icon icon="lucide:x" /></button>
           </div>
           <div
             v-for="{ key, value } in equipmentOptions"

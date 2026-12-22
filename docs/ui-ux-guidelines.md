@@ -173,9 +173,11 @@
 - [app-layout](../src/components/app-layout/) 放全站版面與共用導覽控制項。[query](../src/components/query/) 放可跨資料類型使用的查詢頁、工具列與清單列。搜尋條件與要顯示的資料由呼叫端決定。
 - [components/views](../src/components/views/) 依遊戲領域分組，例如[技能樹](../src/components/views/skill/skill-tree-diagram.vue)、[道具查詢](../src/components/views/items/category-query.vue)和[附魔結果](../src/components/views/enchant/enchant-result.vue)。只供單一頁面使用的流程留在該頁，例如[角色模擬配置管理](../src/views/CharacterSimulator/common/common-build-page.vue)。共用元件不從頁面匯入元件或狀態。
 - [全站入口](../src/main.ts)統一載入 [全站樣式](../src/assets/css/main.css)和[共用紙面元件樣式](../src/assets/css/component/paper.css)。共用紙面樣式以 `paper-` 開頭，頁面與浮層用 `.paper-theme` 套用文字基準。`sim-` 只用於[角色模擬專用樣式](../src/views/CharacterSimulator/simulator.css)，例如 `.sim-theme` 搭配 `.paper-theme` 調整局部透明度。
-- 容器用 `.paper-surface`，章節標題用 `.paper-title` 搭配 `.paper-rule`。一般按鈕用 `.paper-action`，主要動作再加 `.paper-action-primary`。分頁用 `.paper-tabs` 包住按鈕，選中時在按鈕加 `.active`。搜尋、改名與數值輸入的共用外框用 `.paper-field`。
+- 一般紙面用 `.paper-surface`，沿用主題透明度與陰影。[浮層選單](../src/components/ui/overlay/paper-menu.vue)與[技能卡片](../src/components/views/skill/branch/layouts/skill-branch-layout-normal.vue)需要實底時用 `.paper-frame`，保留同樣的細框與圓角，陰影由呼叫端決定。章節標題用 `.paper-title` 搭配 `.paper-rule`。
+- 一般按鈕用 `.paper-action`，主要動作再加 `.paper-action-primary`。分頁用 `.paper-tabs` 包住按鈕，選中時在按鈕加 `.active`。[CyTabs](../src/components/ui/tabs/cy-tabs.vue) 預設套用相同外觀，由 `data-state` 表示選取。使用 `plain` 時保留自訂版面。
+- 搜尋、改名與數值輸入的外框用 `.paper-field`，共用焦點框色、輸入文字色與透明輸入底色。[數值欄位](../src/components/ui/form/paper-number-input.vue)保留單位與加減按鈕的空間。
 
-**跨頁驗收** 在裝備查詢和裝備新增工作區各輸入一次超過末頁的頁碼，確認都回到末頁。再清空頁碼並失焦，應保留原頁。從裝備編輯開啟面板，依序按 Esc，確認先關面板再離開工作區。切換日夜模式後，在設定與附魔兩處確認選取、輸入和停用狀態仍能辨認。
+**跨頁驗收** 在技能查詢切換技能樹類別、開啟搜尋並用方向鍵選取技能。用 Enter 確認後切換技能詳情分頁，再從角色模擬開啟技能詳情，檢查浮層維持實底。另在裝備查詢和裝備新增工作區各輸入一次超過末頁的頁碼，確認都回到末頁。再清空頁碼並失焦，應保留原頁。從裝備編輯開啟面板，依序按 Esc，確認先關面板再離開工作區。切換日夜模式後，在設定與附魔兩處確認選取、輸入和停用狀態仍能辨認。
 
 ## 驗收與維護
 

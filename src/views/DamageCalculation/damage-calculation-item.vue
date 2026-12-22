@@ -109,13 +109,9 @@ const getContainerItems = (container: CalcItemContainer) => {
               class="min-h-14 border-0 @max-[18rem]/fields:flex-col @max-[18rem]/fields:items-stretch @max-[18rem]/fields:gap-1 @max-[18rem]/fields:[&>div:last-child]:self-end"
             >
               <template #title>
-                <label v-if="item.isCustom()" class="paper-field focus-within:border-primary-50!">
+                <label v-if="item.isCustom()" class="paper-field">
                   <cy-icon icon="lucide:pencil" />
-                  <input
-                    v-model="item.name"
-                    class="text-ink bg-transparent!"
-                    :placeholder="t(damageItemTitleKeys[item.base.id])"
-                  />
+                  <input v-model="item.name" :placeholder="t(damageItemTitleKeys[item.base.id])" />
                 </label>
                 <PaperRadio
                   v-else-if="container.selectable"

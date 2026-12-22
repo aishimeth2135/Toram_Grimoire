@@ -2,23 +2,21 @@
   <Teleport to="#app-modals">
     <div
       v-if="visible"
-      class="skill-theme fixed inset-0 z-100 flex items-start justify-center bg-black/40 px-2 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-[9dvh]"
+      class="paper-theme paper-overlay fixed inset-0 z-100 flex items-start justify-center bg-black/40 px-2 pt-[max(1rem,env(safe-area-inset-top))] tabular-nums sm:pt-[9dvh]"
       @click.self="emit('close')"
       @keydown.esc.stop="emit('close')"
     >
       <section
-        class="sq-paper flex max-h-[82dvh] w-full max-w-2xl flex-col overflow-hidden shadow-xl"
+        class="paper-frame flex max-h-[82dvh] w-full max-w-2xl min-w-0 flex-col overflow-hidden shadow-xl"
       >
         <div class="flex items-center gap-2 p-2">
-          <div
-            class="focus-within:border-primary-50 border-line bg-paper flex min-w-0 flex-1 items-center gap-2 rounded-xl border pl-3"
-          >
-            <cy-icon icon="lucide:search" class="text-muted" />
+          <div class="paper-field min-w-0 flex-1 pr-0!">
+            <cy-icon icon="lucide:search" />
             <input
               ref="searchInput"
               v-model="searchText"
               type="search"
-              class="placeholder:text-muted h-11 min-w-0 flex-1 bg-transparent! outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              class="h-11 flex-1 outline-none [&::-webkit-search-cancel-button]:appearance-none"
               :placeholder="t('skill-query.search-tips')"
               @keydown.enter="selectSkillFromInput"
               @keydown.up.prevent="moveSelection(-1)"
@@ -26,14 +24,14 @@
             />
             <button
               v-if="searchText"
-              class="skill-action w-11"
+              class="paper-action w-11"
               :title="t('global.clear')"
               @click="clear"
             >
               <cy-icon icon="lucide:x" />
             </button>
           </div>
-          <button class="skill-action" @click="emit('close')">{{ t('global.close') }}</button>
+          <button class="paper-action" @click="emit('close')">{{ t('global.close') }}</button>
         </div>
         <div
           v-if="searchResult.length"

@@ -18,7 +18,7 @@
         <component :is="currentComponent" :branch-item="skillBranchItem" :computing="computing" />
         <button
           v-if="subButtonAvailable"
-          class="skill-action absolute top-0 right-0 w-11"
+          class="paper-action absolute top-0 right-0 w-11"
           :class="{ active: subContentVisible }"
           :title="t('skill-query.branch.compared-effect-equipments-prefix')"
           @click="toggleSubContent"

@@ -1,5 +1,5 @@
 <template>
-  <div class="border-line bg-paper rounded-[14px] border px-3">
+  <div class="paper-frame px-3">
     <div class="flex items-start gap-2 py-3 sm:gap-3">
       <IconCircle icon="game-icons:beveled-star" :color="enabled ? 'emerald' : 'primary'" />
       <div class="min-w-0 flex-1">

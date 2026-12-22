@@ -25,7 +25,6 @@ import GlossaryTagPopover from '@/components/views/glossary/glossary-tag-popover
 
 import SkillLinkPopover from './skill-link-popover.vue'
 
-import '../../skill-effect.css'
 import './skill-branch-formula.css'
 
 export interface NormalLayoutSubContent {
@@ -131,7 +130,8 @@ function _renderContainerResult(
       tag: 'span',
       triggers: 'hover click',
       custom: true,
-      popperContentClass: 'skill-popover skill-branch-formula-popper-content px-3 py-2 shadow-md',
+      popperContentClass:
+        'skill-popover paper-theme paper-frame tabular-nums skill-branch-formula-popper-content px-3 py-2 shadow-md',
       class: 'skill-branch-formula-popover-wrapper cursor-pointer rounded-sm',
       onMouseenter: (event: MouseEvent) => {
         setFormulaHovered(event.currentTarget as HTMLElement, true)

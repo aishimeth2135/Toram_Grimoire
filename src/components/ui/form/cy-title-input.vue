@@ -47,7 +47,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="paper-field focus-within:border-primary-50! my-2 min-w-0">
+  <div class="paper-field my-2 min-w-0">
     <cy-icon :icon="icon" />
     <div class="min-w-0 grow">
       <slot>
@@ -57,7 +57,6 @@ defineExpose({
           type="text"
           maxlength="64"
           :placeholder="placeholder"
-          class="bg-transparent!"
           @keyup="emit('keyup', $event)"
         />
       </slot>

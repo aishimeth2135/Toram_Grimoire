@@ -33,7 +33,7 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
       <div
         ref="tabsEl"
         class="cy-tabs"
-        :class="[direction === 'horizontal' ? 'cy-tabs-h' : 'cy-tabs-v', { 'not-plain': !plain }]"
+        :class="[direction === 'horizontal' ? 'cy-tabs-h' : 'cy-tabs-v', { 'paper-tabs': !plain }]"
       >
         <slot />
         <div
@@ -61,22 +61,13 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
     align-items: stretch;
   }
 
-  &.not-plain {
+  &.paper-tabs {
     gap: 3px;
-    border-radius: 11px;
-    background: var(--app-tabs);
-    padding: 3px;
 
     & > .cy-tab {
       flex: 1;
-      border-radius: 8px;
       padding: 4px 12px;
       text-align: center;
-    }
-
-    & > .cy-tab[data-state='active'] {
-      box-shadow: var(--app-paper-shadow);
-      background: var(--app-paper);
     }
 
     &.cy-tabs-v > .cy-tab {

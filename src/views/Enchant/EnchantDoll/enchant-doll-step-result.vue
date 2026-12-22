@@ -61,12 +61,11 @@
       <p class="text-muted mt-1 text-sm">{{ t('enchant-doll.export-result.caption') }}</p>
       <div class="mt-3 flex flex-wrap items-center justify-end gap-2">
         <template v-if="!exportState.hasExport">
-          <label class="paper-field focus-within:border-primary-50! min-w-32 flex-1">
+          <label class="paper-field min-w-32 flex-1">
             <cy-icon icon="lucide:pencil" />
             <input
               v-model="exportState.name"
               maxlength="64"
-              class="text-ink bg-transparent!"
               :placeholder="t('enchant-simulator.build-name')"
             />
           </label>

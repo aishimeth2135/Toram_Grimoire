@@ -47,14 +47,14 @@ const choose = (tree: SkillTree) => {
 </script>
 
 <template>
-  <nav class="sq-paper p-2" @keydown.esc="expanded = false">
-    <cy-tabs
-      plain
-      class="sq-categories"
-      :model-value="category.id"
-      @update:model-value="selectCategory"
-    >
-      <cy-tab v-for="item in categories" :key="item.id" :value="item.id">
+  <nav class="paper-surface min-w-0 p-2" @keydown.esc="expanded = false">
+    <cy-tabs class="sq-categories" :model-value="category.id" @update:model-value="selectCategory">
+      <cy-tab
+        v-for="item in categories"
+        :key="item.id"
+        :value="item.id"
+        class="flex items-center justify-center gap-1.5 p-[3px]!"
+      >
         <cy-icon :icon="icons[item.id] ?? 'lucide:layers'" class="text-inherit" />
         {{ item.name }}
       </cy-tab>
@@ -71,6 +71,7 @@ const choose = (tree: SkillTree) => {
       <button
         v-for="item in category.skillTrees"
         :key="item.skillTreeId"
+        class="paper-action"
         :class="{ active: tree === item }"
         @click="choose(item)"
       >

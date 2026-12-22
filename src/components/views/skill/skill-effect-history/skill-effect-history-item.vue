@@ -1,7 +1,7 @@
 <template>
-  <div class="skill-effect-history-item-wrapper border-line bg-paper rounded-[14px] border">
+  <div class="skill-effect-history-item-wrapper paper-frame">
     <button
-      class="skill-action w-full gap-2 px-3"
+      class="paper-action w-full"
       :class="{ active: detailVisible }"
       @click="detailVisible = !detailVisible"
     >

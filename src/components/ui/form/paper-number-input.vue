@@ -77,11 +77,11 @@ const toMax = () => {
       type="number"
       :min="parsedRange.min ?? undefined"
       :max="parsedRange.max ?? undefined"
-      class="min-h-[42px] min-w-0 grow [appearance:textfield] bg-transparent! text-lg tabular-nums [&::-webkit-inner-spin-button]:appearance-none"
+      class="flex-1 [appearance:textfield] text-lg tabular-nums [&::-webkit-inner-spin-button]:appearance-none"
       @focus="($event.target as HTMLInputElement).select()"
       @keydown.enter="($event.target as HTMLInputElement).blur()"
     />
-    <span v-if="unit" class="text-muted text-sm">{{ unit }}</span>
+    <span v-if="unit" class="text-sm">{{ unit }}</span>
     <button
       class="paper-action w-11 shrink-0"
       :disabled="parsedRange.min !== null && innerValue <= parsedRange.min"

@@ -1,16 +1,11 @@
 <template>
-  <div class="skill-effect-wrapper">
-    <cy-tabs
-      v-if="tabVisible"
-      v-model="currentTab"
-      plain
-      class="bg-tabs mb-4 w-full max-w-sm rounded-xl p-[3px]"
-    >
+  <div class="skill-effect-wrapper paper-theme tabular-nums">
+    <cy-tabs v-if="tabVisible" v-model="currentTab" class="mb-4 w-full max-w-sm">
       <cy-tab
         v-for="tab in tabs"
         :key="tab.value"
         :value="tab.value"
-        class="hover:text-primary-80! data-[state=active]:text-primary-80! text-muted! data-[state=active]:bg-paper grid min-h-11 flex-1 place-items-center rounded-lg text-[15px] data-[state=active]:shadow-sm"
+        class="grid place-items-center p-0!"
       >
         {{ t(tab.label) }}
       </cy-tab>
@@ -112,7 +107,7 @@ watch(
   { immediate: true }
 )
 
-provide(GlossaryPopoverClassKey, 'skill-popover p-1 shadow-md')
+provide(GlossaryPopoverClassKey, 'skill-popover paper-theme paper-frame tabular-nums p-1 shadow-md')
 provide(SkillEffectInjectionKey, {
   currentEffectItem: effectItem,
 })

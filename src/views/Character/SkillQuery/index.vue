@@ -1,5 +1,5 @@
 <template>
-  <AppLayoutMain class="skill-theme sq-background">
+  <AppLayoutMain class="paper-theme sq-background tabular-nums">
     <div class="skill-query grow">
       <div class="sq-page">
         <header class="sq-header">
@@ -23,7 +23,7 @@
           </button>
           <button
             v-if="currentSkillTree"
-            class="skill-action shrink-0"
+            class="paper-action shrink-0"
             :title="t('skill-query.back-to-tree')"
             @click="goToSkillTop"
           >
@@ -40,15 +40,16 @@
           @tree="selectCurrentSkillTree"
         />
         <div v-if="currentSkillTree" class="sq-workspace">
-          <section ref="treeElement" class="sq-paper sq-tree">
+          <section ref="treeElement" class="paper-surface sq-tree min-w-0">
             <div class="flex min-h-13 items-center gap-2 px-3 pt-2 sm:px-4">
-              <h2 class="sq-title">
+              <h2 class="paper-title">
                 <span class="sq-tree-name">{{ currentSkillTree.name }}</span>
                 <span class="sq-tree-caption">{{ t('skill-query.skill-tree') }}</span>
+                <span class="paper-rule" />
               </h2>
               <button
                 v-if="!currentSkillItem"
-                class="skill-action sq-list-jump text-sm"
+                class="paper-action sq-list-jump text-sm"
                 @click="showList"
               >
                 <cy-icon icon="lucide:list" small />
@@ -56,7 +57,7 @@
               </button>
               <button
                 v-if="canZoom"
-                class="skill-action shrink-0 text-sm"
+                class="paper-action shrink-0 text-sm"
                 :class="{ active: zoom }"
                 @click="zoom = !zoom"
               >
@@ -75,7 +76,7 @@
               />
             </div>
           </section>
-          <section ref="skillEffectElement" class="sq-paper sq-result">
+          <section ref="skillEffectElement" class="paper-surface sq-result min-w-0">
             <SkillQueryMenu
               v-model:selected-equipment="currentEquipment"
               :skill-computing-container="computingContainer"
@@ -84,8 +85,10 @@
             />
             <div v-if="currentSkillItem" class="p-3 sm:p-4">
               <div class="mb-2 flex items-center gap-2">
-                <h2 class="sq-title">{{ currentSkillItem.skill.name }}</h2>
-                <button class="skill-action text-sm" @click="showList">
+                <h2 class="paper-title">
+                  {{ currentSkillItem.skill.name }}<span class="paper-rule" />
+                </h2>
+                <button class="paper-action text-sm" @click="showList">
                   <cy-icon icon="lucide:list" />
                   {{ t('skill-query.skill-list') }}
                 </button>
@@ -106,7 +109,7 @@
               </div>
               <button
                 v-if="mainStore.devMode"
-                class="skill-action mt-3"
+                class="paper-action mt-3"
                 :class="{ active: skillDevVisible }"
                 @click="toggleSkillDevVisible"
               >
@@ -115,9 +118,10 @@
               <SkillDevDetail v-if="skillDevVisible" :skill="currentSkillItem.skill" class="mt-2" />
             </div>
             <div v-else class="p-3 sm:p-4">
-              <h2 class="sq-title mb-2">
+              <h2 class="paper-title mb-2">
                 {{ t('skill-query.skill-list') }}
                 <span class="text-muted text-sm">{{ currentSkillTree.skills.length }}</span>
+                <span class="paper-rule" />
               </h2>
               <div class="sq-list">
                 <button

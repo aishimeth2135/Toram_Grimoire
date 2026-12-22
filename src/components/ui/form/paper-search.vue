@@ -21,14 +21,14 @@ const clear = () => {
 </script>
 
 <template>
-  <div class="paper-field focus-within:border-primary-50! min-w-0">
+  <div class="paper-field min-w-0">
     <cy-icon icon="lucide:search" />
     <input
       ref="input"
       v-model="query"
       type="search"
       :placeholder="placeholder"
-      class="bg-transparent! [&::-webkit-search-cancel-button]:appearance-none"
+      class="[&::-webkit-search-cancel-button]:appearance-none"
     />
     <button
       v-if="query"

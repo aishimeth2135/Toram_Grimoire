@@ -17,9 +17,7 @@ const inputId = useId()
 <template>
   <div class="w-full min-w-0">
     <label :for="inputId" class="text-muted mb-1 block text-sm">{{ title }}</label>
-    <div
-      class="focus-within:border-primary-50 border-line bg-paper flex min-h-11 items-center rounded-xl border pl-3"
-    >
+    <div class="paper-field min-h-11 gap-0! pr-0!">
       <slot :input-id="inputId" />
     </div>
   </div>

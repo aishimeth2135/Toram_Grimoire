@@ -124,7 +124,7 @@ onBeforeRouteLeave(() => {
           custom
           placement="top-start"
           class="shrink-0"
-          popper-content-class="paper-theme rounded-[14px] border border-line bg-paper p-1 shadow-lg"
+          popper-content-class="paper-theme paper-frame p-1 shadow-lg"
         >
           <template #default="{ shown }">
             <button

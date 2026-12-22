@@ -211,11 +211,10 @@ const { t } = useI18n()
           v-if="manageVisible"
           class="border-line col-span-full space-y-2 border-y py-3 @min-[840px]:row-start-2"
         >
-          <label class="paper-field focus-within:border-primary-50!">
+          <label class="paper-field">
             <cy-icon icon="lucide:pencil" />
             <input
               v-model="currentCalculation.name"
-              class="text-ink bg-transparent!"
               :placeholder="t('damage-calculation.build-name')"
               @keydown.enter="manageVisible = false"
             />

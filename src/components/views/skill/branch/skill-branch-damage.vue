@@ -24,7 +24,7 @@
         </i18n-t>
         <button
           v-if="hitCount > 0"
-          class="skill-action mt-1 text-sm"
+          class="paper-action mt-1 text-sm"
           :class="{ active: hitDamageVisible }"
           @click="hitDamageVisible = !hitDamageVisible"
         >

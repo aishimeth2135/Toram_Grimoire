@@ -20,11 +20,6 @@
   background-blend-mode: normal, multiply;
 }
 
-.sim-header {
-  background: var(--app-paper);
-  background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
-}
-
 .sim-nav button.active {
   background: var(--app-primary-10);
   color: var(--app-primary-80);
@@ -77,8 +72,6 @@
   align-items: center;
   gap: 8px;
   z-index: 19;
-  border: 1px solid var(--app-line);
-  border-radius: 3px;
   padding: 6px 12px;
 }
 

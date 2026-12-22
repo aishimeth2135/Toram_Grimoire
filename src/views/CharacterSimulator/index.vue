@@ -140,7 +140,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
 <template>
   <AppLayoutMain class="paper-theme sim-theme sim-background">
     <div ref="book" class="sim-book grow" :class="{ 'sim-wide': wide }">
-      <header class="sim-header">
+      <header class="sim-header paper-surface rounded-[3px]! shadow-none!">
         <button class="paper-action min-w-0" @click="panel = 'players'">
           <span class="sim-avatar"><cy-icon icon="lucide:user-round" width="1.25rem" /></span>
           <span class="text-ink truncate text-lg">

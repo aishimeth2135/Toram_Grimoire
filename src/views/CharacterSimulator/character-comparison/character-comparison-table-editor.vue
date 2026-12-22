@@ -93,7 +93,7 @@ const copyTable = () => {
       <p class="text-muted mb-3 text-sm">
         {{ t('character-simulator.character-comparison.shared-tables-tips') }}
       </p>
-      <label class="paper-field focus-within:border-primary-50!">
+      <label class="paper-field">
         <span class="shrink-0 text-sm">{{
           t('character-simulator.character-comparison.table-name')
         }}</span>
