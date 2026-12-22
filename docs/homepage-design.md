@@ -25,7 +25,7 @@
 | 其他工具 `other`  | 2 × 2   | 色彩煉成模擬、附魔模擬、名詞清單、傷害計算                   |
 
 - `other` 使用兩欄，其他分類預設三欄。分隔線由 `:nth-child` 依欄數繪製。增減項目或更動欄數後，檢查首欄、第二列與未滿列的邊界。
-- 滑過入口時使用 `--sim-adjust` 底色與 `--home-heading` 文字色，鍵盤焦點也有底色。入口圖示為 `max(23px, 1.22em)`，箭頭為 `0.95em`。整格都能點擊。
+- 滑過入口時使用 `--app-adjust` 底色與 `--home-heading` 文字色，鍵盤焦點也有底色。入口圖示為 `max(23px, 1.22em)`，箭頭為 `0.95em`。整格都能點擊。
 - 頁尾保留獨立的膠囊形紙面。「關於本站」前往 `/about`。「設定」呼叫 `mainStore.toggleSetting(true)`，只在 `LocalStorageService.isAvailable()` 成立時顯示。
 - 一般驗收用 `/`。[usePreviewDetect](../src/views/Home/Home/usePreviewDetect.ts) 在儲存可用、網址帶有 `pre` 且沒有既有角色資料時，會寫入預覽資料。
 
@@ -54,7 +54,7 @@
 
 - 紙箋沿用 `.sim-paper` 的 14px 圓角、1px 外框，另用 `.home-note::before` 向內 5px 畫 1px 漸淡金框。兩角共用一幅 SVG，右側水平翻轉。內框與角花都不接收點按。
 - 支援背景模糊且未偏好降低透明度時，紙面底色為 88% 不透明、背景模糊 6px。其餘情況保留實色。`--home-note-tint` 在日間為 `#fff4ec`，夜間為 `#3b2c48`，僅在紙面對角暈染。
-- 分類標題置中、正常字重、字距 `0.09em`，顏色混合 38% `--home-heading` 與 62% `--sim-muted`。兩旁細線各寬 17%，線端的星芒與角花共用 `--sim-gold`。入口文字、圖示和分隔線分別用 `--sim-ink`、`--home-icon` 和 `--sim-line`。
+- 分類標題置中、正常字重、字距 `0.09em`，顏色混合 38% `--home-heading` 與 62% `--app-muted`。兩旁細線各寬 17%，線端的星芒與角花共用 `--app-gold`。入口文字、圖示和分隔線分別用 `--app-ink`、`--home-icon` 和 `--app-line`。
 - 入口圓角 10px。寬版目錄字級為 `clamp(1rem, 2.32cqh, 1.55rem)`。下表以預設根字級 16px 換算標題，入口的 `1em` 取自父層。
 
 | 紙箋內容寬度       | 標題字級／最小高度 | 角花寬 | 圖文配置                 | 入口字級                        |

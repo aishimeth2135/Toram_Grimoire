@@ -4,13 +4,13 @@
     <div class="flex grow flex-wrap items-center justify-between gap-2">
       <span
         class="inline-flex items-center gap-1"
-        :class="{ 'text-(--sim-loss)': !stat.valid || stat.value < 0 }"
+        :class="{ 'text-loss': !stat.valid || stat.value < 0 }"
       >
         <cy-icon v-if="!stat.valid" icon="lucide:circle-x" />
         {{ stat.showBase() }}
       </span>
       <span
-        class="inline-flex items-center gap-1 text-sm whitespace-nowrap text-(--sim-muted) tabular-nums"
+        class="text-muted inline-flex items-center gap-1 text-sm whitespace-nowrap tabular-nums"
       >
         <template v-if="rootState.statDisplayMode === 0"
           ><cy-icon icon="lucide:sparkles" small />{{ potentialEffect }} pt</template

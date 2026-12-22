@@ -79,7 +79,7 @@ const copyTable = () => {
         <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
       </button>
     </div>
-    <p class="pr-2 pb-1 pl-9 text-sm leading-relaxed text-(--sim-muted)">
+    <p class="text-muted pr-2 pb-1 pl-9 text-sm leading-relaxed">
       {{
         selectedStats.map(stat => stat.name).join(t('global.split-string')) ||
         t('character-simulator.character-comparison.no-selection')
@@ -90,7 +90,7 @@ const copyTable = () => {
       :title="t('character-simulator.character-comparison.edit-table')"
       @close="close"
     >
-      <p class="mb-3 text-sm text-(--sim-muted)">
+      <p class="text-muted mb-3 text-sm">
         {{ t('character-simulator.character-comparison.shared-tables-tips') }}
       </p>
       <label class="sim-search focus-within:border-primary-50!">
@@ -116,11 +116,11 @@ const copyTable = () => {
             {{ stat.name }}<cy-icon icon="lucide:x" small />
           </button>
         </div>
-        <p v-else class="text-sm text-(--sim-muted)">
+        <p v-else class="text-muted text-sm">
           {{ t('character-simulator.character-comparison.no-selection') }}
         </p>
       </div>
-      <div class="sticky -top-4 z-10 bg-(--sim-paper) pb-2">
+      <div class="bg-paper sticky -top-4 z-10 pb-2">
         <h3 class="sim-title mb-2">
           {{ t('character-simulator.character-comparison.select-stats') }}<span class="sim-rule" />
         </h3>
@@ -129,7 +129,7 @@ const copyTable = () => {
           :placeholder="t('character-simulator.workbench.search-stats')"
         />
       </div>
-      <div v-if="statOptions.length" class="divide-y divide-(--sim-line)">
+      <div v-if="statOptions.length" class="divide-line divide-y">
         <PaperChoice
           v-for="stat in statOptions"
           :key="stat.id"
@@ -140,12 +140,12 @@ const copyTable = () => {
           {{ stat.name }}
         </PaperChoice>
       </div>
-      <p v-else class="py-3 text-sm text-(--sim-muted)">
+      <p v-else class="text-muted py-3 text-sm">
         {{ t('character-simulator.character-comparison.no-match') }}
       </p>
       <template #actions>
         <div v-if="confirmingDelete" class="min-w-0 grow">
-          <p class="mb-2 text-sm text-(--sim-loss)">
+          <p class="text-loss mb-2 text-sm">
             {{ t('character-simulator.character-comparison.delete-table', { name: table.name }) }}
           </p>
           <div class="flex justify-end gap-2">
@@ -154,7 +154,7 @@ const copyTable = () => {
             </button>
             <button
               type="button"
-              class="sim-action text-(--sim-loss)!"
+              class="sim-action text-loss!"
               @click="characterStore.removeComparisonTable(table)"
             >
               <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
@@ -164,7 +164,7 @@ const copyTable = () => {
         <template v-else>
           <button
             type="button"
-            class="sim-action mr-auto text-(--sim-loss)!"
+            class="sim-action text-loss! mr-auto"
             @click="confirmingDelete = true"
           >
             <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}

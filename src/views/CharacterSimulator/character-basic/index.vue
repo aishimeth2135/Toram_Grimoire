@@ -124,7 +124,7 @@ const addCharacter = () => {
     @remove-build="removeSelectedCharacter"
   >
     <template #content>
-      <div class="flex items-center justify-between gap-2 border-b border-(--sim-line) pb-3">
+      <div class="border-line flex items-center justify-between gap-2 border-b pb-3">
         <h2 class="sim-title">
           {{ t('character-simulator.character-basic.character-level') }}<span class="sim-rule" />
         </h2>
@@ -142,7 +142,7 @@ const addCharacter = () => {
       <div
         v-for="stat in selectedCharacter.normalBaseStats"
         :key="stat.name"
-        class="flex items-center justify-between border-b border-(--sim-line) py-2"
+        class="border-line flex items-center justify-between border-b py-2"
       >
         <span class="pl-2 text-lg">{{ stat.name }}</span>
         <PaperCounter v-model:value="stat.value" :min="1" :max="900" />
@@ -168,7 +168,7 @@ const addCharacter = () => {
           :max="255"
         />
       </div>
-      <p class="mt-4 text-sm text-(--sim-muted)">
+      <p class="text-muted mt-4 text-sm">
         {{ t('character-simulator.character-basic.character-builds-tip') }}
       </p>
     </template>

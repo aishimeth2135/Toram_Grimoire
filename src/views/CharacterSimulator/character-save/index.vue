@@ -68,13 +68,13 @@ const importSaveData = () => {
           <cy-icon icon="lucide:download" />{{ t('global.import') }}
         </button>
       </div>
-      <p class="flex items-start gap-2 text-sm text-(--sim-muted)">
+      <p class="text-muted flex items-start gap-2 text-sm">
         <cy-icon icon="lucide:info" class="icon-first-line shrink-0" />
         {{ t('character-simulator.save-load-control.export-save-data-tips[0]') }}
       </p>
     </CharacterSaveRow>
     <CharacterSaveRow :title="t('character-simulator.save-load-control.local')">
-      <p v-if="store.autoSaveDisabled" class="flex items-start gap-2 text-(--sim-loss)">
+      <p v-if="store.autoSaveDisabled" class="text-loss flex items-start gap-2">
         <cy-icon icon="lucide:triangle-alert" class="icon-first-line shrink-0" />
         {{ t('character-simulator.save-load-control.deleta-all-data-caption.2') }}
       </p>
@@ -91,21 +91,19 @@ const importSaveData = () => {
           }}
         </button>
       </div>
-      <p class="text-sm text-(--sim-muted)">
+      <p class="text-muted text-sm">
         {{ t('character-simulator.save-load-control.manual-save-load-caption') }}
       </p>
     </CharacterSaveRow>
     <details class="sim-paper group" @toggle="deleteCounter = 0">
-      <summary
-        class="flex min-h-11 cursor-pointer list-none items-center gap-2 p-4 text-(--sim-loss)"
-      >
+      <summary class="text-loss flex min-h-11 cursor-pointer list-none items-center gap-2 p-4">
         <cy-icon icon="lucide:trash-2" class="shrink-0" />
         {{ t('character-simulator.save-load-control.deleta-all-data-title') }}
         <cy-icon icon="lucide:chevron-down" class="ml-auto shrink-0 group-open:rotate-180" />
       </summary>
-      <div class="mx-4 space-y-3 border-t border-(--sim-line) py-4">
+      <div class="border-line mx-4 space-y-3 border-t py-4">
         <p>{{ t('character-simulator.save-load-control.deleta-all-data-caption.0') }}</p>
-        <p class="text-sm text-(--sim-muted)">
+        <p class="text-muted text-sm">
           {{ t('character-simulator.save-load-control.deleta-all-data-caption.1') }}
         </p>
         <PaperNumberField
@@ -115,7 +113,7 @@ const importSaveData = () => {
         <button
           v-if="deleteCounter === 10"
           type="button"
-          class="flex min-h-11 items-center gap-2 rounded-xl border border-current px-3 text-(--sim-loss) hover:bg-(--sim-loss)/10"
+          class="text-loss hover:bg-loss/10 flex min-h-11 items-center gap-2 rounded-xl border border-current px-3"
           @click="deleteSavedData"
         >
           <cy-icon icon="lucide:trash-2" />
@@ -125,7 +123,7 @@ const importSaveData = () => {
     </details>
     <CharacterSaveExport :visible="exportSaveDataVisible" @close="exportSaveDataVisible = false" />
   </div>
-  <div v-else class="sim-paper flex items-start gap-2 p-4 text-(--sim-loss)">
+  <div v-else class="sim-paper text-loss flex items-start gap-2 p-4">
     <cy-icon icon="lucide:triangle-alert" class="icon-first-line shrink-0" />
     {{ t('app.features.localStorage-inavailable-tips') }}
   </div>

@@ -107,9 +107,7 @@ const toggleStat = (option: StatOption) => {
         v-for="tab in ['select', 'replace'] as const"
         :key="tab"
         class="sim-action rounded-none! border-b-2"
-        :class="
-          tab === currentTab ? 'border-primary-70' : 'border-(--sim-line) text-(--sim-muted)!'
-        "
+        :class="tab === currentTab ? 'border-primary-70' : 'border-line text-muted!'"
         @click="currentTab = tab"
       >
         {{
@@ -137,7 +135,7 @@ const toggleStat = (option: StatOption) => {
         >
           {{ option.text }}
         </PaperChoice>
-        <p v-if="!statsSearchResult.length" class="p-3 text-sm text-(--sim-muted)">
+        <p v-if="!statsSearchResult.length" class="text-muted p-3 text-sm">
           {{ t('common.tips.search-no-result') }}
         </p>
       </div>

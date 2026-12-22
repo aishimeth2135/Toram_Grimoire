@@ -91,12 +91,12 @@
                 </button>
               </div>
               <SkillEffect v-if="effectItem" :effect-item="effectItem" />
-              <div v-else class="space-y-3 rounded-xl bg-(--skill-tint) p-3">
+              <div v-else class="bg-haze space-y-3 rounded-xl p-3">
                 <div class="flex items-center gap-2">
-                  <cy-icon icon="lucide:info" class="text-(--skill-gold)" />
+                  <cy-icon icon="lucide:info" class="text-gold" />
                   {{ t('skill-query.no-any-skill-effect-match-message.0') }}
                 </div>
-                <p class="text-sm text-(--skill-muted)">
+                <p class="text-muted text-sm">
                   {{ t('skill-query.no-any-skill-effect-match-message.1') }}
                 </p>
                 <SkillSwitchEffectButtons
@@ -117,20 +117,18 @@
             <div v-else class="p-3 sm:p-4">
               <h2 class="sq-title mb-2">
                 {{ t('skill-query.skill-list') }}
-                <span class="text-sm text-(--skill-muted)">{{
-                  currentSkillTree.skills.length
-                }}</span>
+                <span class="text-muted text-sm">{{ currentSkillTree.skills.length }}</span>
               </h2>
               <div class="sq-list">
                 <button
                   v-for="skill in currentSkillTree.skills"
                   :key="skill.skillId"
-                  class="hover:bg-primary-5 hover:text-primary-80 flex min-h-12 cursor-pointer items-center gap-2 border-b border-(--skill-line) px-1 py-1.5 text-left"
+                  class="hover:bg-primary-5 hover:text-primary-80 border-line flex min-h-12 cursor-pointer items-center gap-2 border-b px-1 py-1.5 text-left"
                   @click="selectCurrentSkill(skill)"
                 >
                   <cy-icon :icon="getSkillIconPath(skill)" width="1.75rem" />
                   {{ skill.name }}
-                  <cy-icon icon="lucide:chevron-right" small class="ml-auto text-(--skill-muted)" />
+                  <cy-icon icon="lucide:chevron-right" small class="text-muted ml-auto" />
                 </button>
               </div>
             </div>

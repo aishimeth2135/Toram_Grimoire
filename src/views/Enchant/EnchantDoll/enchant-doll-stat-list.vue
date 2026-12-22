@@ -24,7 +24,7 @@ const { autoNegativeStats } = inject(EnchantDollInjectionKey)!
 </script>
 
 <template>
-  <div v-if="stats.length" class="divide-y divide-(--sim-line)">
+  <div v-if="stats.length" class="divide-line divide-y">
     <div
       v-for="stat in stats"
       :key="stat.statId"
@@ -32,13 +32,13 @@ const { autoNegativeStats } = inject(EnchantDollInjectionKey)!
     >
       <span
         class="inline-flex items-center gap-2"
-        :class="negative ? 'text-(--sim-loss)' : 'text-(--sim-positive)'"
+        :class="negative ? 'text-loss' : 'text-positive'"
       >
         <cy-icon
           v-if="autoNegativeStats.includes(stat)"
           icon="lucide:sparkles"
           small
-          class="text-(--sim-gold)"
+          class="text-gold"
         />
         {{ stat.showAmount() }}
       </span>

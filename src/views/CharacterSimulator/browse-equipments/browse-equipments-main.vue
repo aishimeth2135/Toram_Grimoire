@@ -121,7 +121,7 @@ const checkEquipmentValid = (equipment: CharacterEquipment) => {
     />
     <div
       v-else
-      class="flex min-h-0 grow flex-col items-center overflow-auto px-4 py-6 text-center text-sm text-(--sim-muted)"
+      class="text-muted flex min-h-0 grow flex-col items-center overflow-auto px-4 py-6 text-center text-sm"
     >
       <cy-icon
         :icon="allEquipments.length ? 'lucide:search-x' : 'lucide:backpack'"

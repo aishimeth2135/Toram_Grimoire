@@ -81,7 +81,7 @@ const closeEditingLabel = () => {
       class="max-h-72 overflow-y-auto"
     >
       <template #item="{ element: label }">
-        <div class="border-t border-(--sim-line)">
+        <div class="border-line border-t">
           <div class="flex items-center py-1">
             <PaperChoice
               class="w-11 shrink-0 justify-center"
@@ -101,10 +101,10 @@ const closeEditingLabel = () => {
             </button>
             <input
               v-model="label.text"
-              class="focus:border-primary-50 h-11 min-w-0 grow rounded-xl border border-(--sim-line) bg-(--sim-paper)! px-2"
+              class="focus:border-primary-50 border-line bg-paper! h-11 min-w-0 grow rounded-xl border px-2"
             />
             <span
-              class="drag-handle grid size-11 shrink-0 cursor-move touch-none place-items-center text-(--sim-muted)"
+              class="drag-handle text-muted grid size-11 shrink-0 cursor-move touch-none place-items-center"
               ><cy-icon icon="lucide:grip-vertical"
             /></span>
           </div>
@@ -123,7 +123,7 @@ const closeEditingLabel = () => {
                 />
               </button>
             </div>
-            <button class="sim-action text-sm text-(--sim-loss)!" @click="removeLabel(label)">
+            <button class="sim-action text-loss! text-sm" @click="removeLabel(label)">
               <cy-icon icon="lucide:trash" />{{
                 t('character-simulator.equipment-basic-editor.label-delete')
               }}
@@ -132,7 +132,7 @@ const closeEditingLabel = () => {
         </div>
       </template>
     </Draggable>
-    <p v-else class="py-2 text-sm text-(--sim-muted)">
+    <p v-else class="text-muted py-2 text-sm">
       {{ t('character-simulator.browse-equipments.no-labels') }}
     </p>
   </section>

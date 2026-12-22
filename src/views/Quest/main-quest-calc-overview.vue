@@ -51,13 +51,13 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
 
 <template>
   <div>
-    <section class="sim-paper border-(--sim-rule)! px-3 py-2 shadow-lg! sm:px-4 @min-[848px]:py-4">
-      <div class="flex flex-wrap items-center gap-x-3 text-sm text-(--sim-muted)">
+    <section class="sim-paper border-rule! px-3 py-2 shadow-lg! sm:px-4 @min-[848px]:py-4">
+      <div class="text-muted flex flex-wrap items-center gap-x-3 text-sm">
         <h2 class="sim-title">
           {{ t('main-quest-calc.calc-result-title') }}<span class="sim-rule" />
         </h2>
         <span class="flex items-center gap-1 whitespace-nowrap">
-          <cy-icon icon="lucide:book-open" small class="text-(--sim-gold)" />
+          <cy-icon icon="lucide:book-open" small class="text-gold" />
           {{ start.chapterId }}.{{ start.sectionId }}
           <cy-icon icon="lucide:arrow-right" small />
           {{ end.chapterId }}.{{ end.sectionId }}
@@ -66,22 +66,22 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
       <div class="flex flex-wrap items-center justify-between gap-x-2 py-1 @min-[848px]:py-3">
         <span class="whitespace-nowrap"
           >Lv.{{ characterStartLevel }}
-          <span class="text-sm text-(--sim-muted)">{{ characterStartPercentage }}%</span></span
+          <span class="text-muted text-sm">{{ characterStartPercentage }}%</span></span
         >
-        <cy-icon icon="lucide:arrow-right" class="text-(--sim-gold)" />
+        <cy-icon icon="lucide:arrow-right" class="text-gold" />
         <span class="text-primary-80 text-xl whitespace-nowrap @min-[848px]:text-2xl"
           >Lv.{{ levelDiff.level }} <span class="text-base">{{ levelDiff.percentage }}%</span></span
         >
       </div>
       <div
-        class="flex flex-wrap items-baseline justify-between gap-x-2 border-t border-(--sim-line) pt-1 text-sm text-(--sim-muted)"
+        class="border-line text-muted flex flex-wrap items-baseline justify-between gap-x-2 border-t pt-1 text-sm"
       >
         {{ t('main-quest-calc.exp-sum-title') }}
         <span class="ml-auto"
           ><span class="text-primary-80 text-base">{{ numberWithCommas(totalExp) }}</span> EXP</span
         >
       </div>
-      <div v-if="diaryRounds > 1" class="text-right text-sm text-(--sim-muted)">
+      <div v-if="diaryRounds > 1" class="text-muted text-right text-sm">
         {{ numberWithCommas(expSum) }} EXP × {{ diaryRounds }}
       </div>
     </section>

@@ -35,7 +35,7 @@ const icons: Record<string, string> = {
 </script>
 
 <template>
-  <div class="divide-y divide-(--sim-line)">
+  <div class="divide-line divide-y">
     <div
       v-for="(data, index) in obtains"
       :key="index"
@@ -52,16 +52,12 @@ const icons: Record<string, string> = {
       <span v-if="data.type === 'smith' && smithLabel">{{ smithLabel }}</span>
       <span v-else-if="data.name || data.nameSuffix"
         >{{ data.name }}
-        <span v-if="data.nameSuffix" class="text-sm text-(--sim-muted)">{{
-          data.nameSuffix
-        }}</span></span
+        <span v-if="data.nameSuffix" class="text-muted text-sm">{{ data.nameSuffix }}</span></span
       >
       <span v-if="showContext && data.npc">{{ data.npc }}</span>
-      <span v-if="showContext && data.event" class="text-sm text-(--sim-muted)">{{
-        data.event
-      }}</span>
+      <span v-if="showContext && data.event" class="text-muted text-sm">{{ data.event }}</span>
       <ItemQueryDyeDisplay v-if="data.dye" :dye="data.dye" />
-      <span v-if="data.map" class="inline-flex items-center gap-1 text-sm text-(--sim-muted)">
+      <span v-if="data.map" class="text-muted inline-flex items-center gap-1 text-sm">
         <cy-icon icon="lucide:map" small />{{ data.map }}
       </span>
     </div>

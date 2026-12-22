@@ -4,13 +4,13 @@
       v-if="tabVisible"
       v-model="currentTab"
       plain
-      class="mb-4 w-full max-w-sm rounded-xl bg-(--skill-tabs) p-[3px]"
+      class="bg-tabs mb-4 w-full max-w-sm rounded-xl p-[3px]"
     >
       <cy-tab
         v-for="tab in tabs"
         :key="tab.value"
         :value="tab.value"
-        class="hover:text-primary-80! data-[state=active]:text-primary-80! grid min-h-11 flex-1 place-items-center rounded-lg text-[15px] text-(--skill-muted)! data-[state=active]:bg-(--skill-paper) data-[state=active]:shadow-sm"
+        class="hover:text-primary-80! data-[state=active]:text-primary-80! text-muted! data-[state=active]:bg-paper grid min-h-11 flex-1 place-items-center rounded-lg text-[15px] data-[state=active]:shadow-sm"
       >
         {{ t(tab.label) }}
       </cy-tab>
@@ -29,8 +29,8 @@
             :key="registletItemState.item.id"
             :registlet-item-state="registletItemState"
           />
-          <div class="flex items-start gap-2 px-2 text-sm text-(--skill-muted)">
-            <cy-icon icon="lucide:lightbulb" class="icon-first-line text-(--skill-gold)" />
+          <div class="text-muted flex items-start gap-2 px-2 text-sm">
+            <cy-icon icon="lucide:lightbulb" class="icon-first-line text-gold" />
             <i18n-t tag="span" keypath="skill-query.registlet-info-tip" scope="global">
               <template #link>
                 <GlossaryTagPopover :name="t('common.Registlet.title')" />

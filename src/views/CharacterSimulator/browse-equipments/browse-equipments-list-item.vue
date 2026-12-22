@@ -46,7 +46,7 @@ const { t } = useI18n()
       <EquipmentBrowseTitle :equipment="equipment" :equipped="equipped" />
       <span
         v-if="invalid"
-        class="shrink-0 text-sm text-(--sim-loss)"
+        class="text-loss shrink-0 text-sm"
         :title="t('character-simulator.workbench.incompatible')"
         >{{ t('character-simulator.browse-equipments.incompatible') }}</span
       >

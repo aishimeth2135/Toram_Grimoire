@@ -46,7 +46,7 @@ const statDisplay = computed(() => {
         <div v-if="row.type === 'caption'">
           <RegistletCaptionValue :text="row.value" :handle-value="handleValue" />
         </div>
-        <div v-else-if="row.type === 'remark'" class="text-sm text-(--sim-muted)">
+        <div v-else-if="row.type === 'remark'" class="text-muted text-sm">
           {{ row.value }}
         </div>
       </template>

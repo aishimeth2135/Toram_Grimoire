@@ -12,11 +12,7 @@
         </cy-button-toggle>
       </div>
       <div v-if="container.branchItem.buffs" class="space-x-3">
-        <div
-          v-for="buff in container.branchItem.buffs.items"
-          :key="buff"
-          class="text-(--sim-muted)"
-        >
+        <div v-for="buff in container.branchItem.buffs.items" :key="buff" class="text-muted">
           {{ t(buffTitleKeys[buff]) }}
         </div>
       </div>

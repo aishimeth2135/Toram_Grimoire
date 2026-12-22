@@ -1,7 +1,7 @@
 <template>
-  <div class="px-3 py-1 text-(--sim-ink)">
+  <div class="text-ink px-3 py-1">
     <header class="flex min-h-11 items-center gap-2">
-      <cy-icon v-if="!sub" icon="lucide:tag" class="text-(--sim-gold)" />
+      <cy-icon v-if="!sub" icon="lucide:tag" class="text-gold" />
       <component
         :is="sub ? 'button' : 'h3'"
         class="flex min-h-11 min-w-0 grow flex-wrap items-center gap-x-2 text-left"
@@ -9,9 +9,7 @@
         @click="sub && (detailVisible = !detailVisible)"
       >
         <span>{{ tag.name }}</span>
-        <span v-if="tag.categoryText" class="text-sm text-(--sim-muted)">{{
-          tag.categoryText
-        }}</span>
+        <span v-if="tag.categoryText" class="text-muted text-sm">{{ tag.categoryText }}</span>
         <cy-icon
           v-if="sub"
           :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
@@ -20,10 +18,7 @@
       </component>
     </header>
     <GlossaryTagContentRows v-if="!sub || detailVisible" class="pb-3 leading-relaxed" :tag="tag" />
-    <div
-      v-if="includedTags.length"
-      class="-mx-3 divide-y divide-(--sim-line) border-t border-(--sim-line)"
-    >
+    <div v-if="includedTags.length" class="divide-line border-line -mx-3 divide-y border-t">
       <GlossaryTagContent v-for="item in includedTags" :key="item.name" :tag="item" sub />
     </div>
   </div>

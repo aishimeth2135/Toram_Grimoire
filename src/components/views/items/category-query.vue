@@ -175,9 +175,9 @@ function togglePanel(id: Panel) {
         </template>
         <template #panel>
           <template v-if="panel === 'filter'">
-            <PaperChoice class="w-full bg-(--sim-haze)" :selected="allSelected" @click="toggleAll"
+            <PaperChoice class="bg-haze w-full" :selected="allSelected" @click="toggleAll"
               >{{ categoryTitle
-              }}<span class="ml-auto text-sm text-(--sim-muted)"
+              }}<span class="text-muted ml-auto text-sm"
                 >{{ selected.size }} / {{ categories.length }}</span
               ></PaperChoice
             >
@@ -199,7 +199,7 @@ function togglePanel(id: Panel) {
               @click="selectStat(option)"
               >{{ option.text }}</PaperRadio
             >
-            <p v-if="!statOptions.length" class="col-span-full p-3 text-center text-(--sim-muted)">
+            <p v-if="!statOptions.length" class="text-muted col-span-full p-3 text-center">
               {{ t('common.tips.search-no-result') }}
             </p>
           </div>
@@ -212,7 +212,7 @@ function togglePanel(id: Panel) {
         />
         <button
           v-else
-          class="sim-action min-w-0 flex-1 justify-between! border border-(--sim-line)"
+          class="sim-action border-line min-w-0 flex-1 justify-between! border"
           :class="{ active: panel === 'stat' }"
           @click="togglePanel('stat')"
         >

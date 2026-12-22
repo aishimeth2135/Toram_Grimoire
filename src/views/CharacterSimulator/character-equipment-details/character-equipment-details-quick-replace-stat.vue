@@ -109,23 +109,20 @@ const replaceStats = (combination: EquipmentStatCombination, sectionId: SectionI
       </button>
     </div>
     <div class="flex min-h-0 grow flex-col">
-      <div class="max-h-full divide-y divide-(--sim-line) overflow-y-auto">
+      <div class="divide-line max-h-full divide-y overflow-y-auto">
         <button
           v-for="combination in currentSection.combinations"
           :key="combination.id"
           type="button"
           class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-3 px-4 py-2"
-          :class="currentSectionId === 'positive' ? 'text-primary-80' : 'text-(--sim-loss)'"
+          :class="currentSectionId === 'positive' ? 'text-primary-80' : 'text-loss'"
           @click="replaceStats(combination, currentSection.id)"
         >
           <span v-for="(stat, idx) in combination.stats" :key="idx">
             {{ stat.title }}
           </span>
         </button>
-        <div
-          v-if="currentSection.combinations.length === 0"
-          class="px-4 py-2 text-sm text-(--sim-muted)"
-        >
+        <div v-if="currentSection.combinations.length === 0" class="text-muted px-4 py-2 text-sm">
           {{ t('common.tips.search-no-result') }}
         </div>
       </div>

@@ -39,7 +39,7 @@ const appendShortHandStats = () => {
     :send-label="t('enchant-doll.send')"
   >
     <EnchantDollStatList :stats="doll.positiveStats" @remove="doll.removePositiveStat($event)" />
-    <p v-if="doll.numNegativeStats === 0" class="py-2 text-sm text-(--sim-loss)">
+    <p v-if="doll.numNegativeStats === 0" class="text-loss py-2 text-sm">
       {{ t('enchant-doll.select-positives.reserve-slot') }}
     </p>
     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -71,7 +71,7 @@ const appendShortHandStats = () => {
           <input
             v-model="statsShorthand"
             maxlength="64"
-            class="bg-transparent! text-(--sim-ink)"
+            class="text-ink bg-transparent!"
             placeholder="AD3CD%CDC"
             @keyup.enter="appendShortHandStats"
           />

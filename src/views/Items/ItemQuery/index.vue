@@ -127,7 +127,7 @@ registViewStatesCleaning(ViewNames.ItemQuery)
     @reset="resetConditions"
   >
     <template #header>
-      <span class="flex items-center gap-1 text-sm text-(--sim-muted)">
+      <span class="text-muted flex items-center gap-1 text-sm">
         {{ t(`item-query.sort-options.options.${sortState.currentSelected}`) }}
         <cy-icon
           :icon="sortState.currentOrder === 'down' ? 'lucide:arrow-down' : 'lucide:arrow-up'"

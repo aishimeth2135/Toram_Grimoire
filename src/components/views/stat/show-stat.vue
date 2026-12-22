@@ -6,17 +6,11 @@
       { 'opacity-60': invalid },
     ]"
   >
-    <span v-for="text in restrictionTexts" :key="text" class="mr-1 text-sm text-(--sim-muted)">{{
+    <span v-for="text in restrictionTexts" :key="text" class="text-muted mr-1 text-sm">{{
       text
     }}</span>
     <span
-      :class="
-        negativeValue
-          ? 'text-(--sim-loss)'
-          : type === 'preview'
-            ? 'text-primary-80'
-            : 'text-(--sim-ink)'
-      "
+      :class="negativeValue ? 'text-loss' : type === 'preview' ? 'text-primary-80' : 'text-ink'"
     >
       {{ stat.show() }}
     </span>

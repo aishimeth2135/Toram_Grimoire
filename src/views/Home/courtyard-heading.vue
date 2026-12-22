@@ -31,7 +31,7 @@ defineProps<Props>()
     right: 0;
     transform: translate(50%, -50%);
     clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
-    background: var(--sim-gold);
+    background: var(--app-gold);
     width: 7px;
     height: 10px;
     content: '';

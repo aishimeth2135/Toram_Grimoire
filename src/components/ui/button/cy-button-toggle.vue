@@ -30,10 +30,10 @@ const emit = defineEmits<Emits>()
       @click="emit('click', $event)"
     >
       <span
-        class="relative h-5 w-9 shrink-0 rounded-full border-2 border-(--sim-muted) bg-(--sim-paper) group-data-[state=checked]/toggle:border-transparent group-data-[state=checked]/toggle:bg-(--sim-primary-solid)"
+        class="border-muted bg-paper group-data-[state=checked]/toggle:bg-primary-solid relative h-5 w-9 shrink-0 rounded-full border-2 group-data-[state=checked]/toggle:border-transparent"
       >
         <SwitchThumb
-          class="absolute top-0.5 left-0.5 size-3 rounded-full bg-(--sim-muted) data-[state=checked]:translate-x-4 data-[state=checked]:bg-[#fff] motion-safe:transition-transform"
+          class="bg-muted data-[state=checked]:bg-on-primary absolute top-0.5 left-0.5 size-3 rounded-full data-[state=checked]:translate-x-4 motion-safe:transition-transform"
         />
       </span>
       <div v-if="$slots.default" class="flex min-w-0 items-center">

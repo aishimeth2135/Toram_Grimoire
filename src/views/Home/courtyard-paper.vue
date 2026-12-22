@@ -24,8 +24,8 @@ defineSlots<Slots>()
 
 <style scoped>
 .home-note {
-  --home-rule: color-mix(in srgb, var(--sim-rule) 72%, transparent);
-  border-color: color-mix(in srgb, var(--sim-paper) 32%, var(--sim-rule));
+  --home-rule: color-mix(in srgb, var(--app-rule) 72%, transparent);
+  border-color: color-mix(in srgb, var(--app-paper) 32%, var(--app-rule));
   background-image: linear-gradient(
     128deg,
     color-mix(in srgb, var(--home-note-tint) 60%, transparent),

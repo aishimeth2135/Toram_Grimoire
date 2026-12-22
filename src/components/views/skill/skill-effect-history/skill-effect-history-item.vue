@@ -1,7 +1,5 @@
 <template>
-  <div
-    class="skill-effect-history-item-wrapper rounded-[14px] border border-(--skill-line) bg-(--skill-paper)"
-  >
+  <div class="skill-effect-history-item-wrapper border-line bg-paper rounded-[14px] border">
     <button
       class="skill-action w-full gap-2 px-3"
       :class="{ active: detailVisible }"
@@ -16,7 +14,7 @@
     </button>
     <div
       v-if="introductionBranchItemDatas.length > 0 && !detailVisible"
-      class="px-3 pb-2 text-(--skill-muted)"
+      class="text-muted px-3 pb-2"
     >
       <SkillBranch
         :skill-branch-item="introductionBranchItemDatas[0].branchItem"
@@ -29,7 +27,7 @@
         <div
           v-for="{ branchItem, iid } in introductionBranchItemDatas"
           :key="iid"
-          class="text-(--skill-muted)"
+          class="text-muted"
         >
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
@@ -48,12 +46,12 @@
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
         <div class="flex justify-center py-1">
-          <cy-icon icon="lucide:chevrons-down" class="text-(--skill-gold)" />
+          <cy-icon icon="lucide:chevrons-down" class="text-gold" />
         </div>
         <div v-if="next && !next.isEmpty">
           <SkillBranch :skill-branch-item="next" :computing="computing" sub />
         </div>
-        <div v-else class="flex items-center justify-center gap-2 py-2 text-(--skill-loss)">
+        <div v-else class="text-loss flex items-center justify-center gap-2 py-2">
           <cy-icon icon="lucide:book-minus" class="text-inherit" />
           {{ t('skill-query.branch-removed') }}
         </div>
@@ -63,12 +61,12 @@
         :key="iid"
         class="history-item-compare"
       >
-        <div class="flex items-center justify-center gap-2 py-2 text-(--skill-positive)">
+        <div class="text-positive flex items-center justify-center gap-2 py-2">
           <cy-icon icon="lucide:book-plus" class="text-inherit" />
           {{ t('skill-query.branch-added') }}
         </div>
         <div class="flex justify-center py-1">
-          <cy-icon icon="lucide:chevrons-down" class="text-(--skill-gold)" />
+          <cy-icon icon="lucide:chevrons-down" class="text-gold" />
         </div>
         <div>
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
@@ -83,9 +81,9 @@
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
         <div class="flex justify-center py-1">
-          <cy-icon icon="lucide:chevrons-down" class="text-(--skill-gold)" />
+          <cy-icon icon="lucide:chevrons-down" class="text-gold" />
         </div>
-        <div class="flex items-center justify-center gap-2 py-2 text-(--skill-loss)">
+        <div class="text-loss flex items-center justify-center gap-2 py-2">
           <cy-icon icon="lucide:book-minus" class="text-inherit" />
           {{ t('skill-query.branch-removed') }}
         </div>
@@ -170,7 +168,7 @@ const detailVisible = ref(introductionBranchItemDatas.value.length === 0)
 <style scoped>
 .history-item-compare + .history-item-compare {
   margin-top: 12px;
-  border-top: 1px solid var(--skill-line);
+  border-top: 1px solid var(--app-line);
   padding-top: 12px;
 }
 </style>

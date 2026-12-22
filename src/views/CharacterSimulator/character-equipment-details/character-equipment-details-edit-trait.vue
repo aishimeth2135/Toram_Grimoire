@@ -50,7 +50,7 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
       </div>
       <template v-if="!isEditing">
         <div v-if="equipment.trait">
-          <div class="flex w-full items-center border-b border-(--sim-line) py-1">
+          <div class="border-line flex w-full items-center border-b py-1">
             <CharacterEquipmentTraitTitle :equipment-trait="equipment.trait" />
             <button class="sim-action ml-auto w-11 shrink-0" @click="equipment.removeTrait()">
               <cy-icon icon="lucide:x" />
@@ -75,13 +75,13 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
             />
           </div>
         </div>
-        <div v-else-if="!equipment.missingTrait" class="py-2 text-sm text-(--sim-muted)">
+        <div v-else-if="!equipment.missingTrait" class="text-muted py-2 text-sm">
           {{ t('character-simulator.select-trait.trait-empty-tips') }}
         </div>
       </template>
       <CharacterEquipmentDetailsSelectTrait v-else :equipment="equipment" />
     </template>
-    <div v-else class="text-sm text-(--sim-muted)">
+    <div v-else class="text-muted text-sm">
       {{ t('character-simulator.select-trait.equipment-type-not-support-trait-tips') }}
     </div>
   </div>

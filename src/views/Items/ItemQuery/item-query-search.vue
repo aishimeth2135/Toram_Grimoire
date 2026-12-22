@@ -210,7 +210,7 @@ function resetFilters() {
         </div>
         <div
           v-if="state.currentMode === 'stat' || state.currentMode === 'item-level'"
-          class="mt-2 border-t border-(--sim-line) pt-2"
+          class="border-line mt-2 border-t pt-2"
         >
           <PaperChoice
             class="w-full"
@@ -231,10 +231,7 @@ function resetFilters() {
           @click="selectStat(stat)"
           >{{ stat.text }}</PaperChoice
         >
-        <p
-          v-if="!statsSearchResult.length"
-          class="col-span-full p-3 text-center text-(--sim-muted)"
-        >
+        <p v-if="!statsSearchResult.length" class="text-muted col-span-full p-3 text-center">
           {{ t('common.tips.search-no-result') }}
         </p>
       </div>
@@ -264,7 +261,7 @@ function resetFilters() {
     />
     <button
       v-else-if="state.currentMode === 'stat'"
-      class="sim-action min-w-0 flex-1 justify-between! border border-(--sim-line)"
+      class="sim-action border-line min-w-0 flex-1 justify-between! border"
       :class="{ active: panel === 'stat' }"
       @click="togglePanel('stat')"
     >
@@ -285,9 +282,9 @@ function resetFilters() {
         max="500"
         inputmode="numeric"
         placeholder="0"
-        class="focus:border-primary-50 h-11 min-w-0 flex-1 rounded-xl border border-(--sim-line) text-center"
+        class="focus:border-primary-50 border-line h-11 min-w-0 flex-1 rounded-xl border text-center"
       />
-      <cy-icon icon="lucide:minus" small class="text-(--sim-muted)" />
+      <cy-icon icon="lucide:minus" small class="text-muted" />
       <input
         v-model.number="itemLevelMaximum"
         type="number"
@@ -295,13 +292,13 @@ function resetFilters() {
         max="500"
         inputmode="numeric"
         placeholder="500"
-        class="focus:border-primary-50 h-11 min-w-0 flex-1 rounded-xl border border-(--sim-line) text-center"
+        class="focus:border-primary-50 border-line h-11 min-w-0 flex-1 rounded-xl border text-center"
       />
     </div>
     <div v-else class="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
       <button
         v-if="dyeMode.state.color === 0"
-        class="sim-action min-w-0 flex-1 border border-(--sim-line) px-0!"
+        class="sim-action border-line min-w-0 flex-1 border px-0!"
         :title="t('item-query.all-colors')"
         @click="togglePanel('dye')"
       >
@@ -318,9 +315,7 @@ function resetFilters() {
         v-for="part in dyeParts"
         :key="part"
         class="sim-action relative max-w-11 min-w-0 flex-1 border px-0! sm:w-11 sm:flex-none"
-        :class="
-          dyeMode.state.parts.includes(part) ? 'active border-primary-50' : 'border-(--sim-line)'
-        "
+        :class="dyeMode.state.parts.includes(part) ? 'active border-primary-50' : 'border-line'"
         @click="dyeMode.togglePart(part)"
       >
         {{ part }}

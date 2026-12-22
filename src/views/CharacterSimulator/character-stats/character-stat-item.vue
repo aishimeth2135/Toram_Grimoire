@@ -1,7 +1,7 @@
 <template>
   <div
-    class="border-(--sim-line)"
-    :class="detailVisible ? 'mb-1 overflow-hidden rounded-xl border bg-(--sim-paper)' : 'border-b'"
+    class="border-line"
+    :class="detailVisible ? 'bg-paper mb-1 overflow-hidden rounded-xl border' : 'border-b'"
   >
     <button
       type="button"
@@ -13,24 +13,21 @@
       <cy-icon
         v-if="statResult.origin.isBoolStat"
         icon="lucide:check"
-        class="shrink-0 text-(--sim-positive)"
+        class="text-positive shrink-0"
       />
       <span
         v-else
         class="shrink-0 whitespace-nowrap"
-        :class="limited ? 'text-(--sim-loss) underline underline-offset-4' : 'text-primary-80'"
+        :class="limited ? 'text-loss underline underline-offset-4' : 'text-primary-80'"
       >
         {{ statResult.displayValue }}
       </span>
       <cy-icon
         :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        class="shrink-0 text-(--sim-muted)"
+        class="text-muted shrink-0"
         small
       />
-      <span
-        v-if="showPreviewValues"
-        class="flex w-full flex-wrap gap-x-2 text-sm text-(--sim-muted)"
-      >
+      <span v-if="showPreviewValues" class="text-muted flex w-full flex-wrap gap-x-2 text-sm">
         <span v-for="data in showStatDetailDatas.datas" :key="data.id" class="whitespace-nowrap">
           {{ data.title.value }}
         </span>
@@ -39,7 +36,7 @@
     <div v-if="detailVisible" class="px-3 text-sm tabular-nums">
       <div class="space-y-2 py-3">
         <div v-if="!statResult.origin.isBoolStat" class="flex items-baseline justify-between gap-2">
-          <span class="text-(--sim-muted)">{{
+          <span class="text-muted">{{
             t('character-simulator.character-stat-detail.original-value')
           }}</span>
           <span class="whitespace-nowrap">{{
@@ -48,12 +45,12 @@
         </div>
         <div
           v-if="min !== null || max !== null"
-          class="flex flex-wrap justify-between gap-x-3 gap-y-1 text-(--sim-muted)"
+          class="text-muted flex flex-wrap justify-between gap-x-3 gap-y-1"
         >
           <span
             v-if="min !== null"
             class="flex gap-1"
-            :class="{ 'text-(--sim-loss)': statResult.originalValue < min }"
+            :class="{ 'text-loss': statResult.originalValue < min }"
           >
             {{ t('character-simulator.character-stat-detail.minimum') }}
             <span class="whitespace-nowrap">{{
@@ -63,7 +60,7 @@
           <span
             v-if="max !== null"
             class="ml-auto flex gap-1"
-            :class="{ 'text-(--sim-loss)': statResult.originalValue > max }"
+            :class="{ 'text-loss': statResult.originalValue > max }"
           >
             {{ t('character-simulator.character-stat-detail.maximum') }}
             <span class="whitespace-nowrap">{{
@@ -73,11 +70,11 @@
         </div>
         <div
           v-if="statDetailCaption"
-          class="leading-relaxed text-(--sim-muted)"
+          class="text-muted leading-relaxed"
           v-html="statDetailCaption"
         />
         <div v-if="showStatDetailDatas.conditionalBase" class="flex items-start gap-2">
-          <cy-icon icon="lucide:sword" class="icon-first-line shrink-0 text-(--sim-muted)" />
+          <cy-icon icon="lucide:sword" class="icon-first-line text-muted shrink-0" />
           <div class="min-w-0">
             <CharacterStatDetailEquipments
               v-if="showStatDetailDatas.conditionalBase.title.equipments.length"
@@ -90,7 +87,7 @@
       <div
         v-for="data in showStatDetailDatas.datas"
         :key="data.id"
-        class="space-y-2 border-t border-(--sim-line) py-2.5"
+        class="border-line space-y-2 border-t py-2.5"
       >
         <div class="text-primary-80 flex items-baseline justify-between gap-2">
           <span class="min-w-0">{{ data.title.text }}</span>
@@ -104,9 +101,7 @@
             :key="line.iid"
             class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2"
           >
-            <span v-if="typeof line.title === 'string'" class="text-(--sim-muted)">{{
-              line.title
-            }}</span>
+            <span v-if="typeof line.title === 'string'" class="text-muted">{{ line.title }}</span>
             <template v-else>
               <CharacterStatDetailEquipments
                 v-if="line.title.equipments.length"

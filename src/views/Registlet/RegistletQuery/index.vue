@@ -138,7 +138,7 @@ registViewStatesCleaning(ViewNames.RegistletQuery)
       >
         <template #panel>
           <PaperRadio
-            class="w-full bg-(--sim-haze)"
+            class="bg-haze w-full"
             :selected="searchObtainLevel === null"
             @click="searchObtainLevel = null"
           >

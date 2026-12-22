@@ -8,7 +8,7 @@
         <div v-if="valid" class="text-primary-80">
           {{ expectedResult }}
         </div>
-        <div v-else class="text-(--sim-muted)">
+        <div v-else class="text-muted">
           {{ t('character-simulator.character-damage.no-result') }}
         </div>
         <cy-icon v-if="frequencyVisible && result.container.get('frequency')" icon="lucide:x" />
@@ -43,7 +43,7 @@
     </div>
     <div
       v-if="detailVisible"
-      class="mt-2 rounded-xl border border-(--sim-line) bg-(--sim-paper) px-3 py-2 text-sm tabular-nums"
+      class="border-line bg-paper mt-2 rounded-xl border px-3 py-2 text-sm tabular-nums"
     >
       <div
         v-for="item in calculationItems"
@@ -52,7 +52,7 @@
         :class="{ 'opacity-50': item.hidden }"
       >
         <div
-          :class="{ 'text-(--sim-loss)': !item.valueValid }"
+          :class="{ 'text-loss': !item.valueValid }"
           v-html="markText(t(damageItemTitleKeys[item.id]))"
         ></div>
         <div v-if="item.valueValid" class="text-primary-80">

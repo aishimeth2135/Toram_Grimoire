@@ -249,7 +249,7 @@ const marked = (equipment: CharacterEquipment) => {
               {{ t(manageModeKeys[key]) }}
             </button>
           </div>
-          <p class="mt-2 text-sm text-(--sim-muted)">
+          <p class="text-muted mt-2 text-sm">
             {{ t(manageModeCaptionKeys[manageModeOptions[currentEditedMode].key]) }}
           </p>
           <CharacterEquipmentsLabelSetting
@@ -311,7 +311,7 @@ const marked = (equipment: CharacterEquipment) => {
       <section class="sim-paper flex min-h-0 flex-col overflow-clip">
         <div
           v-if="currentEditedMode === ManageMode.BatchMove"
-          class="sticky top-0 z-1 shrink-0 border-b border-(--sim-line) bg-(--sim-paper) p-3"
+          class="border-line bg-paper sticky top-0 z-1 shrink-0 border-b p-3"
         >
           <div class="flex items-center justify-between gap-1">
             <span class="text-sm">{{
@@ -334,7 +334,7 @@ const marked = (equipment: CharacterEquipment) => {
               {{ t('global.confirm') }}
             </button>
           </div>
-          <p class="mt-2 text-sm text-(--sim-muted)">
+          <p class="text-muted mt-2 text-sm">
             <template v-if="batchMoveState.currentStep === BatchMoveStep.Select">{{
               t(
                 'character-simulator.character-equipments-manage.mode-batch-move-steps.step-select-caption'
@@ -369,7 +369,7 @@ const marked = (equipment: CharacterEquipment) => {
               <template #current-action>
                 <span
                   v-if="currentEditedMode === ManageMode.Common"
-                  class="drag-handle grid size-11 shrink-0 cursor-move touch-none place-items-center text-(--sim-muted)"
+                  class="drag-handle text-muted grid size-11 shrink-0 cursor-move touch-none place-items-center"
                   ><cy-icon icon="lucide:grip-vertical"
                 /></span>
                 <PaperRadio
@@ -390,7 +390,7 @@ const marked = (equipment: CharacterEquipment) => {
             </CharacterEquipmentItemPlain>
           </template>
         </Draggable>
-        <p v-else class="p-4 text-sm text-(--sim-muted)">
+        <p v-else class="text-muted p-4 text-sm">
           {{ t('character-simulator.browse-equipments.no-any-equipment-tips') }}
         </p>
       </section>

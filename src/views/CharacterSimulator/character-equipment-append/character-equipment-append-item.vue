@@ -31,7 +31,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="border-b border-(--sim-line) last:border-0">
+  <div class="border-line border-b last:border-0">
     <div class="flex items-center gap-1 px-2 py-1">
       <button
         class="hover:bg-primary-5 flex min-h-12 min-w-0 grow cursor-pointer items-center gap-2 rounded-lg px-2 text-left"
@@ -46,12 +46,12 @@ const { t } = useI18n()
         <span
           v-if="previewStat"
           class="shrink-0 tabular-nums"
-          :class="{ 'text-(--sim-loss)': previewStat.value < 0 }"
+          :class="{ 'text-loss': previewStat.value < 0 }"
           >{{ previewStat.showValue() }}</span
         >
         <span
           v-else-if="!equipment.unknownCategory"
-          class="flex shrink-0 items-center gap-1 text-sm text-(--sim-muted) tabular-nums"
+          class="text-muted flex shrink-0 items-center gap-1 text-sm tabular-nums"
         >
           <cy-icon :icon="equipment.isWeapon() ? 'lucide:sword' : 'lucide:shield'" small />{{
             equipment.baseValue
@@ -73,7 +73,7 @@ const { t } = useI18n()
         :key="stat.statId"
         :stat="stat"
       />
-      <p v-if="!equipment.stats.length" class="text-(--sim-muted)">
+      <p v-if="!equipment.stats.length" class="text-muted">
         {{ t('character-simulator.equipment-info.stat-empty') }}
       </p>
     </div>

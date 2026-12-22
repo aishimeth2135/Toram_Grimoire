@@ -16,7 +16,7 @@ defineOptions({ name: 'ChromaticTransSimulator' })
 .chromatic-trans-page {
   background:
     linear-gradient(165deg, var(--app-blue-10), transparent 22rem),
-    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--sim-haze);
+    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
 }
 
 .chromatic-trans-page .app-layout-main--container {

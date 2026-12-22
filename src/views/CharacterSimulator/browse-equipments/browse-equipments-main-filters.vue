@@ -32,7 +32,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
 </script>
 
 <template>
-  <div class="flex shrink-0 items-center gap-1 border-b border-(--sim-line) p-2">
+  <div class="border-line flex shrink-0 items-center gap-1 border-b p-2">
     <PaperSearch
       v-model="query"
       class="grow"
@@ -50,7 +50,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
           <cy-icon icon="lucide:tag" width="1.25rem" />
           <span
             v-if="labels.length"
-            class="absolute top-0 right-0 rounded-full bg-[#cf286b] px-1 text-xs text-white"
+            class="bg-primary-solid text-on-primary absolute top-0 right-0 rounded-full px-1 text-xs"
             >{{ labels.length }}</span
           >
         </button>
@@ -69,7 +69,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
           />
           {{ label.text }}
         </PaperChoice>
-        <p v-if="!labelOptions.length" class="p-3 text-sm text-(--sim-muted)">
+        <p v-if="!labelOptions.length" class="text-muted p-3 text-sm">
           {{ t('character-simulator.browse-equipments.no-labels') }}
         </p>
       </template>

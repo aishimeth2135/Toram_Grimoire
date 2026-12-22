@@ -63,7 +63,7 @@ const choosingCharacters = ref(false)
       </div>
       <template v-if="currentTab === 'overview'">
         <div class="flex flex-wrap items-center justify-between gap-x-3">
-          <span class="flex min-w-0 items-center gap-2 text-(--sim-positive)">
+          <span class="text-positive flex min-w-0 items-center gap-2">
             <cy-icon icon="lucide:circle-check" class="shrink-0" />{{
               characterStore.currentCharacter.name
             }}
@@ -97,7 +97,7 @@ const choosingCharacters = ref(false)
           />
         </template>
         <div v-else class="space-y-3 py-3 text-center">
-          <p class="text-sm text-(--sim-muted)">
+          <p class="text-muted text-sm">
             {{ t('character-simulator.character-comparison.no-tables') }}
           </p>
           <button type="button" class="sim-action sim-primary" @click="currentTab = 'select'">
@@ -111,19 +111,19 @@ const choosingCharacters = ref(false)
           :title="t('character-simulator.character-comparison.choose-characters')"
           @close="choosingCharacters = false"
         >
-          <p class="mb-2 text-sm text-(--sim-muted)">
+          <p class="text-muted mb-2 text-sm">
             {{
               t('character-simulator.character-comparison.compare-characters', {
                 num: CHARACTER_COMPARISON_CHARACTER_LIMIT,
               })
             }}
           </p>
-          <div class="flex min-h-11 items-center gap-2 px-2 text-(--sim-positive)">
+          <div class="text-positive flex min-h-11 items-center gap-2 px-2">
             <cy-icon icon="lucide:circle-check" class="shrink-0" />{{
               characterStore.currentCharacter.name
             }}
           </div>
-          <div class="divide-y divide-(--sim-line)">
+          <div class="divide-line divide-y">
             <PaperChoice
               v-for="character in otherCharacters"
               :key="character.id"
@@ -136,13 +136,13 @@ const choosingCharacters = ref(false)
               @click="build.toggleCharacter(character)"
             >
               {{ character.name
-              }}<span class="ml-auto shrink-0 text-sm text-(--sim-muted) tabular-nums"
+              }}<span class="text-muted ml-auto shrink-0 text-sm tabular-nums"
                 >Lv. {{ character.level }}</span
               >
             </PaperChoice>
           </div>
           <template #actions>
-            <span class="mr-auto self-center text-sm text-(--sim-muted) tabular-nums"
+            <span class="text-muted mr-auto self-center text-sm tabular-nums"
               >{{ t('character-simulator.workbench.selection') }} {{ comparedCharacters.length }} /
               {{ CHARACTER_COMPARISON_CHARACTER_LIMIT }}</span
             >
@@ -154,7 +154,7 @@ const choosingCharacters = ref(false)
       </template>
       <template v-else>
         <div class="flex flex-wrap items-center justify-between gap-x-2">
-          <p class="text-sm text-(--sim-muted) tabular-nums">
+          <p class="text-muted text-sm tabular-nums">
             {{
               t('character-simulator.character-comparison.table-limits', {
                 selected: build.tables.length,
@@ -173,10 +173,10 @@ const choosingCharacters = ref(false)
             <cy-icon icon="lucide:plus" />{{ t('global.create') }}
           </button>
         </div>
-        <p class="text-sm text-(--sim-muted)">
+        <p class="text-muted text-sm">
           {{ t('character-simulator.character-comparison.shared-tables-tips') }}
         </p>
-        <div class="divide-y divide-(--sim-line) border-t border-(--sim-line)">
+        <div class="divide-line border-line divide-y border-t">
           <CharacterComparisonTableEditor
             v-for="table in characterStore.comparisonTables"
             :key="table.id"

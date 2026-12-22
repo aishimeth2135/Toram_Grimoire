@@ -209,13 +209,13 @@ const { t } = useI18n()
         </div>
         <div
           v-if="manageVisible"
-          class="col-span-full space-y-2 border-y border-(--sim-line) py-3 @min-[840px]:row-start-2"
+          class="border-line col-span-full space-y-2 border-y py-3 @min-[840px]:row-start-2"
         >
           <label class="sim-search focus-within:border-primary-50!">
             <cy-icon icon="lucide:pencil" />
             <input
               v-model="currentCalculation.name"
-              class="bg-transparent! text-(--sim-ink)"
+              class="text-ink bg-transparent!"
               :placeholder="t('damage-calculation.build-name')"
               @keydown.enter="manageVisible = false"
             />
@@ -230,7 +230,7 @@ const { t } = useI18n()
             <button class="sim-action" @click="importBuild">
               <cy-icon icon="lucide:download" />{{ t('global.import') }}
             </button>
-            <button class="sim-action ml-auto text-(--sim-loss)!" @click="removeCurrentCalculation">
+            <button class="sim-action text-loss! ml-auto" @click="removeCurrentCalculation">
               <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
             </button>
           </div>
@@ -272,10 +272,7 @@ const { t } = useI18n()
             </button>
           </div>
         </div>
-        <div
-          v-if="formulaHelpVisible"
-          class="col-span-full space-y-1 px-2 text-sm text-(--sim-muted)"
-        >
+        <div v-if="formulaHelpVisible" class="text-muted col-span-full space-y-1 px-2 text-sm">
           <p>{{ t('damage-calculation.calc-mode.caption') }}</p>
           <p>{{ t(calcCaptionKeys[calcMode.id]) }}</p>
         </div>
@@ -302,7 +299,7 @@ const { t } = useI18n()
           "
         >
           <div
-            class="damage-editor-header mb-1 flex min-h-14 items-center gap-2 rounded-t-xl border-b border-(--sim-line) bg-(--sim-paper) px-1"
+            class="damage-editor-header border-line bg-paper mb-1 flex min-h-14 items-center gap-2 rounded-t-xl border-b px-1"
             :class="{ 'sticky top-0 z-1': !pinFormula }"
           >
             <h2 v-if="pinFormula || !selectedTerm" class="sim-title">
@@ -320,7 +317,7 @@ const { t } = useI18n()
             <h2 v-if="index === terms.length" class="sim-title my-3 px-1">
               {{ t('damage-calculation.outside-formula') }}<span class="sim-rule" />
             </h2>
-            <div v-else-if="index" class="mx-2 my-1 h-px bg-(--sim-line)" />
+            <div v-else-if="index" class="bg-line mx-2 my-1 h-px" />
             <DamageCalculationItem
               :term="term"
               :selected="term.id === selectedId"
@@ -365,7 +362,7 @@ const { t } = useI18n()
               >
                 <DamageCalculationResultItem :result-item="mode" />
               </PaperRadio>
-              <p class="mt-2 px-2 text-sm text-(--sim-muted)">
+              <p class="text-muted mt-2 px-2 text-sm">
                 {{ t(resultCaptionKeys[resultMode.id]) }}
               </p>
               <DamageCalculationCompare
@@ -391,7 +388,7 @@ const { t } = useI18n()
 .damage-page {
   background:
     linear-gradient(165deg, var(--app-blue-10), transparent 22rem),
-    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--sim-haze);
+    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
 }
 
 .damage-page .app-layout-main--container {

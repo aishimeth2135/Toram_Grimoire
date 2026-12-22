@@ -24,13 +24,11 @@ const { t } = useI18n()
 
 <template>
   <div class="sim-paper px-2 pb-3 sm:px-4">
-    <div
-      class="mb-2 flex flex-wrap items-center justify-between gap-x-3 border-b border-(--sim-line) py-1"
-    >
+    <div class="border-line mb-2 flex flex-wrap items-center justify-between gap-x-3 border-b py-1">
       <h2 class="sim-title min-h-11 shrink-0 whitespace-nowrap">
         {{ title }}<span class="sim-rule" />
       </h2>
-      <div class="flex flex-wrap items-center gap-x-1 text-sm text-(--sim-muted)">
+      <div class="text-muted flex flex-wrap items-center gap-x-1 text-sm">
         {{ t('damage-calculation.outside-formula') }}
         <button
           v-for="term in outside"
@@ -51,32 +49,27 @@ const { t } = useI18n()
         <span v-if="term.operator" class="text-primary-80 shrink-0 text-lg">{{
           term.operator
         }}</span>
-        <span v-if="term.open" class="shrink-0 text-2xl text-(--sim-gold)">{{ term.open }}</span>
+        <span v-if="term.open" class="text-gold shrink-0 text-2xl">{{ term.open }}</span>
         <button
           :data-term="term.id"
           class="hover:border-primary-40 flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center rounded-lg border px-2 py-1"
           :class="[
             selected === term.id
               ? 'border-primary-70 bg-primary-10 text-primary-80 ring-primary-70 ring-1'
-              : 'border-(--sim-line) bg-(--sim-haze)',
-            { 'border-dashed text-(--sim-muted)': term.inactive },
+              : 'border-line bg-haze',
+            { 'text-muted border-dashed': term.inactive },
           ]"
           @click="emit('select', term.id)"
         >
           <span class="flex items-center gap-1 text-sm">
-            <cy-icon
-              v-if="term.inactive"
-              icon="lucide:circle-off"
-              small
-              class="text-(--sim-muted)!"
-            />
+            <cy-icon v-if="term.inactive" icon="lucide:circle-off" small class="text-muted!" />
             {{ term.title }}
           </span>
           <span class="tabular-nums" :class="{ 'text-primary-80': !term.inactive }">{{
             term.value
           }}</span>
         </button>
-        <span v-if="term.close" class="shrink-0 text-2xl text-(--sim-gold)">{{ term.close }}</span>
+        <span v-if="term.close" class="text-gold shrink-0 text-2xl">{{ term.close }}</span>
       </div>
     </div>
   </div>

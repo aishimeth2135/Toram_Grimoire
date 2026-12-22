@@ -11,14 +11,14 @@
       >
         <div class="flex items-center gap-2 p-2">
           <div
-            class="focus-within:border-primary-50 flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-(--skill-line) bg-(--skill-paper) pl-3"
+            class="focus-within:border-primary-50 border-line bg-paper flex min-w-0 flex-1 items-center gap-2 rounded-xl border pl-3"
           >
-            <cy-icon icon="lucide:search" class="text-(--skill-muted)" />
+            <cy-icon icon="lucide:search" class="text-muted" />
             <input
               ref="searchInput"
               v-model="searchText"
               type="search"
-              class="h-11 min-w-0 flex-1 bg-transparent! outline-none placeholder:text-(--skill-muted) [&::-webkit-search-cancel-button]:appearance-none"
+              class="placeholder:text-muted h-11 min-w-0 flex-1 bg-transparent! outline-none [&::-webkit-search-cancel-button]:appearance-none"
               :placeholder="t('skill-query.search-tips')"
               @keydown.enter="selectSkillFromInput"
               @keydown.up.prevent="moveSelection(-1)"
@@ -38,12 +38,12 @@
         <div
           v-if="searchResult.length"
           ref="results"
-          class="overflow-auto overscroll-contain border-t border-(--skill-line) p-2"
+          class="border-line overflow-auto overscroll-contain border-t p-2"
         >
           <button
             v-for="(skill, idx) in searchResult"
             :key="skill.skillId"
-            class="hover:bg-primary-5 flex w-full cursor-pointer items-center justify-between gap-2 border-b border-(--skill-line) p-3 text-left last:border-0"
+            class="hover:bg-primary-5 border-line flex w-full cursor-pointer items-center justify-between gap-2 border-b p-3 text-left last:border-0"
             :class="{ 'bg-primary-10 text-primary-80': selectedSearchResultIdx === idx }"
             @click="selectResult(idx)"
           >
@@ -55,7 +55,7 @@
             />
           </button>
         </div>
-        <div v-else-if="searchText" class="p-4 text-sm text-(--skill-muted)">
+        <div v-else-if="searchText" class="text-muted p-4 text-sm">
           {{ t('skill-query.search-empty') }}
         </div>
       </section>

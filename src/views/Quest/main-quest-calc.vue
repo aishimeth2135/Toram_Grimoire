@@ -112,7 +112,7 @@ const submitSections = computed<SubmitSection[]>(() =>
               {{ t('app.page-title.main-quest-calc') }}<span class="sim-rule" />
             </h1>
             <div
-              class="divide-y divide-(--sim-line) *:grid *:grid-cols-[minmax(0,1fr)_max(9.75rem,45%)] *:items-center *:gap-2 *:py-2 [&_label]:mb-0 [&_label]:whitespace-pre-line"
+              class="divide-line divide-y *:grid *:grid-cols-[minmax(0,1fr)_max(9.75rem,45%)] *:items-center *:gap-2 *:py-2 [&_label]:mb-0 [&_label]:whitespace-pre-line"
             >
               <PaperNumberInput
                 v-model:value="characterStartLevel"
@@ -139,7 +139,7 @@ const submitSections = computed<SubmitSection[]>(() =>
             <h2 class="sim-title">
               {{ t('main-quest-calc.select-skipped-sub-section-title') }}<span class="sim-rule" />
             </h2>
-            <div v-if="skippableSections.length" class="mt-2 divide-y divide-(--sim-line)">
+            <div v-if="skippableSections.length" class="divide-line mt-2 divide-y">
               <PaperChoice
                 v-for="section in skippableSections"
                 :key="section.index"
@@ -153,23 +153,19 @@ const submitSections = computed<SubmitSection[]>(() =>
                     <span>{{ section.skippableSubSection }}</span>
                     <span
                       class="text-sm whitespace-nowrap"
-                      :class="
-                        skippedSubSectionIds.has(section.index)
-                          ? 'text-(--sim-loss)'
-                          : 'text-(--sim-muted)'
-                      "
+                      :class="skippedSubSectionIds.has(section.index) ? 'text-loss' : 'text-muted'"
                     >
                       {{ skippedSubSectionIds.has(section.index) ? '−' : '+'
                       }}{{ numberWithCommas(section.skippableExp) }} EXP
                     </span>
                   </span>
-                  <span class="block text-sm text-(--sim-muted)"
+                  <span class="text-muted block text-sm"
                     >{{ section.chapterId }}.{{ section.sectionId }} {{ section.name }}</span
                   >
                 </span>
               </PaperChoice>
             </div>
-            <p v-else class="mt-2 text-sm text-(--sim-muted)">
+            <p v-else class="text-muted mt-2 text-sm">
               {{ t('main-quest-calc.no-skippable-sub-setion') }}
             </p>
           </section>
@@ -178,17 +174,17 @@ const submitSections = computed<SubmitSection[]>(() =>
             <h2 class="sim-title mb-2">
               {{ t('main-quest-calc.submit-items-title') }}<span class="sim-rule" />
             </h2>
-            <div v-if="submitSections.length" class="divide-y divide-(--sim-line)">
+            <div v-if="submitSections.length" class="divide-line divide-y">
               <div
                 v-for="{ section, items } in submitSections"
                 :key="section.index"
                 class="space-y-1 py-2"
               >
-                <h3 class="text-sm text-(--sim-muted)">
+                <h3 class="text-muted text-sm">
                   {{ section.chapterId }}.{{ section.sectionId }} {{ section.name }}
                 </h3>
                 <div v-for="item in items" :key="item.name" class="flex items-center gap-2">
-                  <cy-icon icon="lucide:box" small class="text-(--sim-gold)" />
+                  <cy-icon icon="lucide:box" small class="text-gold" />
                   <span>{{ item.name }}</span>
                   <span class="text-primary-80 ml-auto whitespace-nowrap"
                     >×{{ item.quantity }}</span
@@ -196,7 +192,7 @@ const submitSections = computed<SubmitSection[]>(() =>
                 </div>
               </div>
             </div>
-            <p v-else class="text-sm text-(--sim-muted)">
+            <p v-else class="text-muted text-sm">
               {{ t('main-quest-calc.no-submit-items') }}
             </p>
           </section>
@@ -211,7 +207,7 @@ const submitSections = computed<SubmitSection[]>(() =>
           />
         </div>
       </div>
-      <p v-else class="p-4 text-center text-(--sim-muted)">{{ t('main-quest-calc.no-quests') }}</p>
+      <p v-else class="text-muted p-4 text-center">{{ t('main-quest-calc.no-quests') }}</p>
     </div>
   </AppLayoutMain>
 </template>
@@ -220,7 +216,7 @@ const submitSections = computed<SubmitSection[]>(() =>
 .quest-page {
   background:
     linear-gradient(165deg, var(--app-blue-10), transparent 22rem),
-    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--sim-haze);
+    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
 }
 
 .quest-page .app-layout-main--container {

@@ -40,7 +40,7 @@ const expanded = ref(selectedCount.value > 0)
       <span class="sim-title">{{ skillTree.name }}<span class="sim-rule" /></span>
       <span
         class="flex shrink-0 items-center gap-1 text-sm tabular-nums"
-        :class="selectedCount ? 'text-(--sim-positive)' : 'text-(--sim-muted)'"
+        :class="selectedCount ? 'text-positive' : 'text-muted'"
       >
         <cy-icon v-if="selectedCount" icon="lucide:check" small />
         {{ selectedCount }} / {{ skillResultsStates.length }}
@@ -50,7 +50,7 @@ const expanded = ref(selectedCount.value > 0)
         :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
       />
     </button>
-    <div v-if="expanded" class="divide-y divide-(--sim-line)">
+    <div v-if="expanded" class="divide-line divide-y">
       <CharacterDamageSkillItem
         v-for="state in skillResultsStates"
         :key="state.skill.skillId"

@@ -45,7 +45,7 @@ onMounted(async () => {
     :href="`https://discord.com/invite/${invite}`"
     target="_blank"
     rel="noopener noreferrer"
-    class="group mt-4 block overflow-hidden rounded-xl bg-(--sim-haze) hover:bg-(--sim-adjust) @min-[540px]:flex"
+    class="group bg-haze hover:bg-adjust mt-4 block overflow-hidden rounded-xl @min-[540px]:flex"
   >
     <img
       v-if="group?.splashUrl"
@@ -67,7 +67,7 @@ onMounted(async () => {
       <cy-icon v-else icon="mdi:discord" width="36px" class="shrink-0 text-(--home-icon)" />
       <div>
         <div>{{ group?.name ?? "Toram's Pelulu" }}</div>
-        <div class="flex flex-wrap items-center gap-1.5 text-sm text-(--sim-muted)">
+        <div class="text-muted flex flex-wrap items-center gap-1.5 text-sm">
           Discord
           <template v-if="group?.members">
             <cy-icon icon="lucide:users-round" width="15px" />

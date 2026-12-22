@@ -46,7 +46,7 @@ const toggle = (calc: Calculation) => {
 </script>
 
 <template>
-  <section class="mt-3 border-t border-(--sim-line) pt-2">
+  <section class="border-line mt-3 border-t pt-2">
     <button
       class="sim-action w-full justify-start!"
       :class="{ active: expanded }"
@@ -59,24 +59,22 @@ const toggle = (calc: Calculation) => {
     <div v-if="expanded" class="pt-2">
       <template v-if="candidates.length">
         <div class="flex flex-wrap items-center justify-between gap-x-2 px-2">
-          <span class="text-sm text-(--sim-muted)">{{
-            t('damage-calculation.compare.baseline')
-          }}</span>
+          <span class="text-muted text-sm">{{ t('damage-calculation.compare.baseline') }}</span>
           <span>{{ currentName }}</span>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-x-2 px-2">
-          <span class="text-sm text-(--sim-muted)">{{
+          <span class="text-muted text-sm">{{
             t('damage-calculation.result.modes.expected')
           }}</span>
           <span class="text-primary-80 tabular-nums">{{ expectedResult }}</span>
         </div>
-        <p class="mt-3 px-2 text-sm text-(--sim-muted)">
+        <p class="text-muted mt-3 px-2 text-sm">
           {{ t('damage-calculation.compare.select-build') }}
         </p>
         <div
           v-for="calc in candidates"
           :key="calculations.indexOf(calc)"
-          class="border-b border-(--sim-line) last:border-0"
+          class="border-line border-b last:border-0"
         >
           <PaperChoice class="w-full" :selected="compared.includes(calc)" @click="toggle(calc)">
             {{
@@ -91,7 +89,7 @@ const toggle = (calc: Calculation) => {
         </div>
       </template>
       <div v-else class="text-center">
-        <p class="mb-2 text-sm text-(--sim-muted)">
+        <p class="text-muted mb-2 text-sm">
           {{ t('damage-calculation.compare.at-least-two-builds-tips') }}
         </p>
         <button class="sim-action" @click="emit('copy')">

@@ -171,15 +171,13 @@ const editCandidate = () => {
 
 <template>
   <div>
-    <div class="mb-3 grid grid-cols-6 border-b border-(--sim-line)">
+    <div class="border-line mb-3 grid grid-cols-6 border-b">
       <button
         v-for="(tab, i) in tabs"
         :key="tab.icon"
         class="relative flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 border-b-2 text-sm @min-[600px]:flex-row @min-[600px]:gap-2 @min-[600px]:text-base"
         :class="
-          slot === tab.index
-            ? 'border-primary-70 text-primary-80'
-            : 'border-transparent text-(--sim-muted)'
+          slot === tab.index ? 'border-primary-70 text-primary-80' : 'text-muted border-transparent'
         "
         @click="slot = tab.index"
       >
@@ -209,7 +207,7 @@ const editCandidate = () => {
           compact
           equipped
         />
-        <div v-else class="sim-paper flex items-center justify-center gap-2 p-5 text-(--sim-muted)">
+        <div v-else class="sim-paper text-muted flex items-center justify-center gap-2 p-5">
           <cy-icon :icon="tabs[Math.min(slot, 5)].icon" />{{
             t('character-simulator.main-tips.no-equipment-selected')
           }}
@@ -259,13 +257,13 @@ const editCandidate = () => {
             @copy="copyEquipment"
             @remove="removeCandidate"
           />
-          <div v-if="currentField.equipment" class="mt-3 text-sm text-(--sim-muted)">
+          <div v-if="currentField.equipment" class="text-muted mt-3 text-sm">
             {{ t('character-simulator.workbench.original') }}　{{ currentField.equipment.name }}
             <span v-if="currentField.equipment.refining"
               >+{{ currentField.equipment.refiningText }}</span
             >
           </div>
-          <p v-if="losesSub" class="mt-2 text-(--sim-loss)">
+          <p v-if="losesSub" class="text-loss mt-2">
             {{ t('character-simulator.workbench.removed-sub') }}
           </p>
         </div>
@@ -278,7 +276,7 @@ const editCandidate = () => {
             :after="comparedStats"
           />
         </div>
-        <p v-else class="text-(--sim-loss)">
+        <p v-else class="text-loss">
           {{ t('character-simulator.workbench.incompatible') }}
         </p>
       </div>

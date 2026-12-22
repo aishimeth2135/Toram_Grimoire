@@ -95,9 +95,7 @@ const comparedItems = computed<Difference[]>(() => {
   <div class="px-2 pb-3">
     <div class="flex flex-wrap items-center justify-between gap-x-2 tabular-nums">
       <span class="text-primary-80 text-lg">{{ expectedResult }}</span>
-      <span
-        :class="{ 'text-(--sim-positive)': difference > 0, 'text-(--sim-loss)': difference < 0 }"
-      >
+      <span :class="{ 'text-positive': difference > 0, 'text-loss': difference < 0 }">
         {{ signed(difference) }}<template v-if="differenceRate"> ({{ differenceRate }})</template>
       </span>
     </div>
@@ -106,16 +104,16 @@ const comparedItems = computed<Difference[]>(() => {
       class="mt-1 grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-2 gap-y-1 text-right text-sm tabular-nums"
     >
       <span />
-      <span class="text-(--sim-muted)">{{ t('damage-calculation.compare.original') }}</span>
-      <span class="text-(--sim-muted)">{{ t('damage-calculation.compare.change') }}</span>
+      <span class="text-muted">{{ t('damage-calculation.compare.original') }}</span>
+      <span class="text-muted">{{ t('damage-calculation.compare.change') }}</span>
       <template v-for="(row, index) in comparedItems" :key="index">
         <span v-if="row.id" class="text-left" v-html="markText(t(damageItemTitleKeys[row.id]))" />
         <span v-else class="text-left">{{ t('damage-calculation.compare.selection') }}</span>
-        <span class="text-(--sim-muted)">{{ row.from }}</span>
+        <span class="text-muted">{{ row.from }}</span>
         <span>{{ row.change }}</span>
       </template>
     </div>
-    <p v-else class="mt-1 text-sm text-(--sim-muted)">
+    <p v-else class="text-muted mt-1 text-sm">
       {{ t('damage-calculation.compare.unchanged') }}
     </p>
   </div>

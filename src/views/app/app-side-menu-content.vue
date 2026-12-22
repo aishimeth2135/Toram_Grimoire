@@ -108,13 +108,13 @@ const openSettings = () => {
           <span class="min-w-0 grow">{{ t(groupKeys[group.id]) }}</span>
           <cy-icon
             :icon="expandedGroupId === group.id ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-            class="shrink-0 text-(--sim-muted)"
+            class="text-muted shrink-0"
             width="1rem"
           />
         </button>
         <div
           v-if="expandedGroupId === group.id"
-          class="app-side-menu-group-links my-1 ml-[22px] border-l border-(--sim-line) pl-2"
+          class="app-side-menu-group-links border-line my-1 ml-[22px] border-l pl-2"
         >
           <AppRouterLink
             v-for="link in group.links"
@@ -125,7 +125,7 @@ const openSettings = () => {
         </div>
       </div>
     </nav>
-    <div class="shrink-0 border-t border-(--sim-line) py-2 pr-3 pl-[6px]">
+    <div class="border-line shrink-0 border-t py-2 pr-3 pl-[6px]">
       <AppRouterLink :data="aboutRouteData" @navigate="emit('navigate')" />
       <AppNightModeToggle v-if="storageAvailable" />
       <button
@@ -144,7 +144,7 @@ const openSettings = () => {
 
 <style>
 .app-menu-paper {
-  background: var(--sim-paper);
+  background: var(--app-paper);
 
   &::before,
   &::after {
@@ -156,7 +156,7 @@ const openSettings = () => {
   &::before {
     mask-image: linear-gradient(to left, black 12px, transparent);
     inset: 6px 6px 6px auto;
-    border: 1px solid var(--sim-rule);
+    border: 1px solid var(--app-rule);
     border-left: none;
     border-radius: 0 10px 10px 0;
     width: 88px;
@@ -164,7 +164,7 @@ const openSettings = () => {
 
   &::after {
     inset: 0 0 0 auto;
-    background: linear-gradient(var(--sim-gold), var(--sim-rule) 50%, var(--sim-gold));
+    background: linear-gradient(var(--app-gold), var(--app-rule) 50%, var(--app-gold));
     width: 2px;
   }
 }

@@ -1,11 +1,7 @@
 <template>
   <div
     class="grid size-8 shrink-0 place-items-center rounded-full"
-    :class="
-      color === 'emerald'
-        ? 'bg-emerald-10 text-emerald-80'
-        : 'bg-(--skill-tint) text-(--skill-muted)'
-    "
+    :class="color === 'emerald' ? 'bg-emerald-10 text-emerald-80' : 'bg-haze text-muted'"
   >
     <cy-icon :icon="icon" class="text-inherit" />
   </div>

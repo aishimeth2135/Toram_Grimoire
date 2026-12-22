@@ -90,7 +90,7 @@ const downloadImage = () => {
     :title="t('character-simulator.skill-build.export-buile-title')"
     @close="visible = false"
   >
-    <div class="sticky -top-4 z-1 bg-(--sim-paper) pb-3">
+    <div class="bg-paper sticky -top-4 z-1 pb-3">
       <div class="sim-tabs grid grid-cols-2">
         <button
           v-for="mode in [ExportMode.Text, ExportMode.Image]"
@@ -109,21 +109,21 @@ const downloadImage = () => {
     </div>
     <h3 class="sim-title mb-2">{{ skillBuild.name }}<span class="sim-rule" /></h3>
     <div v-if="currentExportMode === ExportMode.Text">
-      <p class="mb-3 text-sm text-(--sim-muted)">
+      <p class="text-muted mb-3 text-sm">
         {{ t('character-simulator.skill-build.export-text-caption') }}
       </p>
       <div ref="exportedTextContent" class="tabular-nums select-text" v-html="exportedText" />
     </div>
     <div v-else>
-      <p v-if="generating" class="flex items-center gap-2 py-4 text-(--sim-muted)">
+      <p v-if="generating" class="text-muted flex items-center gap-2 py-4">
         <cy-icon icon="lucide:loader-circle" class="animate-spin" />
         {{ t('character-simulator.skill-build.generating-image') }}
       </p>
-      <p v-else-if="!exportedImage" class="py-4 text-(--sim-loss)">
+      <p v-else-if="!exportedImage" class="text-loss py-4">
         {{ t('character-simulator.skill-build.image-failed') }}
       </p>
       <template v-else>
-        <details class="mb-3 text-sm text-(--sim-muted)">
+        <details class="text-muted mb-3 text-sm">
           <summary class="min-h-11 cursor-pointer py-2">
             {{ t('character-simulator.skill-build.export-image-caption.0') }}
           </summary>

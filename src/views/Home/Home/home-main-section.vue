@@ -24,7 +24,7 @@ const { t } = useI18n()
           v-for="link in group.links"
           :key="link.pathName"
           :to="{ name: link.pathName }"
-          class="home-link relative flex min-w-0 items-center rounded-[10px] hover:bg-(--sim-adjust) hover:text-(--home-heading) focus-visible:bg-(--sim-adjust)"
+          class="home-link hover:bg-adjust focus-visible:bg-adjust relative flex min-w-0 items-center rounded-[10px] hover:text-(--home-heading)"
         >
           <cy-icon :icon="link.icon" width="max(23px, 1.22em)" class="text-(--home-icon)" />
           <span>{{ t(PAGE_TITLE_KEYS[link.pathName]) }}</span>
@@ -43,7 +43,7 @@ const { t } = useI18n()
 }
 
 h2 {
-  color: color-mix(in srgb, var(--home-heading) 38%, var(--sim-muted));
+  color: color-mix(in srgb, var(--home-heading) 38%, var(--app-muted));
 }
 
 @container home (width >= 560px) and (aspect-ratio >= 1.15) {
@@ -65,7 +65,7 @@ h2 {
   .grid-cols-2 &:nth-child(even)::before {
     position: absolute;
     inset: 24% auto 24% 0;
-    border-left: 1px solid var(--sim-line);
+    border-left: 1px solid var(--app-line);
     content: '';
   }
 
@@ -73,7 +73,7 @@ h2 {
   .grid-cols-2 &:nth-child(n + 3)::after {
     position: absolute;
     inset: 0 7% auto;
-    border-top: 1px solid var(--sim-line);
+    border-top: 1px solid var(--app-line);
     content: '';
   }
 }

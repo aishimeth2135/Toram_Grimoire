@@ -70,7 +70,7 @@ const disabledText = computed(() =>
   >
     <template v-for="group in groups" :key="group.name">
       <div v-if="group.skills.length" class="py-1">
-        <h3 class="mb-1 text-(--sim-muted)">{{ group.name }}</h3>
+        <h3 class="text-muted mb-1">{{ group.name }}</h3>
         <ul class="grid gap-x-6 @xl:grid-cols-2">
           <li
             v-for="item in group.skills"
@@ -79,9 +79,7 @@ const disabledText = computed(() =>
           >
             <cy-icon :icon="getSkillIconPath(item.skill)" class="shrink-0" />
             {{ item.skill.name }}
-            <span class="ml-auto shrink-0 text-(--sim-muted) tabular-nums"
-              >Lv. {{ item.skillLevel }}</span
-            >
+            <span class="text-muted ml-auto shrink-0 tabular-nums">Lv. {{ item.skillLevel }}</span>
           </li>
         </ul>
       </div>

@@ -8,7 +8,7 @@
     "
     @close="emit('close')"
   >
-    <div class="sticky -top-4 z-10 -mt-4 bg-(--sim-paper) py-3">
+    <div class="bg-paper sticky -top-4 z-10 -mt-4 py-3">
       <PaperSearch v-model="query" :placeholder="t('enchant-simulator.select-item.search')" />
     </div>
     <section v-for="category in filteredCategories" :key="category.origin.id" class="mb-3">
@@ -22,13 +22,13 @@
           @click="itemClick(item)"
         >
           {{ item.origin.statBase.title(item.type) }}
-          <span class="ml-auto text-sm whitespace-nowrap text-(--sim-muted) tabular-nums"
+          <span class="text-muted ml-auto text-sm whitespace-nowrap tabular-nums"
             >{{ item.origin.getPotential(item.type, tmpEquipment) }} pt</span
           >
         </PaperChoice>
       </div>
     </section>
-    <div v-if="!filteredCategories.length" class="py-4 text-center text-(--sim-muted)">
+    <div v-if="!filteredCategories.length" class="text-muted py-4 text-center">
       <p>{{ t('enchant-simulator.select-item.no-match') }}</p>
       <button class="sim-action" @click="query = ''">{{ t('global.clear') }}</button>
     </div>

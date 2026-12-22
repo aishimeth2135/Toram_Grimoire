@@ -221,16 +221,16 @@ watch(
     <section
       v-for="group in exportDatasDisplay"
       :key="group.id"
-      class="border-b border-(--sim-line) last:border-0"
+      class="border-line border-b last:border-0"
     >
-      <div class="sticky -top-4 z-1 flex items-center bg-(--sim-paper)">
+      <div class="bg-paper sticky -top-4 z-1 flex items-center">
         <PaperChoice
           class="flex-1"
           :selected="group.items.size === group.originalItems.length"
           @click="toggleItemAll(group)"
         >
           {{ group.title }}
-          <span class="ml-auto shrink-0 text-sm text-(--sim-muted) tabular-nums"
+          <span class="text-muted ml-auto shrink-0 text-sm tabular-nums"
             >{{ group.items.size }} / {{ group.originalItems.length }}</span
           >
         </PaperChoice>
@@ -252,11 +252,11 @@ watch(
     </section>
     <template #actions>
       <div class="w-full min-w-0 space-y-2">
-        <label class="flex items-center gap-2 text-sm text-(--sim-muted)">
+        <label class="text-muted flex items-center gap-2 text-sm">
           {{ t('character-simulator.save-load-control.file-name') }}
           <input
             v-model="exportFileName"
-            class="focus:border-primary-50 min-h-11 min-w-0 flex-1 rounded-xl border border-(--sim-line) bg-(--sim-paper) px-2 text-base text-(--sim-ink)"
+            class="focus:border-primary-50 border-line bg-paper text-ink min-h-11 min-w-0 flex-1 rounded-xl border px-2 text-base"
           />
         </label>
         <div class="flex flex-wrap items-center gap-1">

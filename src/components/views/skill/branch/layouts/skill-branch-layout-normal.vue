@@ -1,23 +1,19 @@
 <template>
   <div class="skill-branch-layout-normal">
-    <div class="rounded-[14px] border border-(--skill-line) bg-(--skill-paper) pb-2">
+    <div class="border-line bg-paper rounded-[14px] border pb-2">
       <div
-        class="flex min-h-11 items-center gap-2 rounded-t-[13px] border-b border-(--skill-line) bg-(--skill-tint) px-3 py-1.5 pr-12"
+        class="border-line bg-haze flex min-h-11 items-center gap-2 rounded-t-[13px] border-b px-3 py-1.5 pr-12"
       >
-        <cy-icon :icon="nameIcon" class="text-(--skill-gold)" />
+        <cy-icon :icon="nameIcon" class="text-gold" />
         <span>{{ container.get('name') }}</span>
-        <span class="h-px min-w-3 flex-1 bg-linear-to-r from-(--skill-rule) to-transparent" />
+        <span class="from-rule h-px min-w-3 flex-1 bg-linear-to-r to-transparent" />
       </div>
       <div class="flex items-start gap-2 px-2 pt-2 sm:gap-3 sm:px-3">
         <IconCircle :icon="mainIcon" />
         <div class="min-w-0 flex-1 pt-1">
           <div v-if="mainTitle" class="flex flex-wrap items-center gap-x-3 gap-y-1">
             <div v-html="mainTitle" />
-            <span
-              v-for="nameProp in nameProps"
-              :key="nameProp"
-              class="text-sm text-(--skill-muted)"
-            >
+            <span v-for="nameProp in nameProps" :key="nameProp" class="text-muted text-sm">
               {{ nameProp }}
             </span>
           </div>
@@ -38,7 +34,7 @@
               <span v-if="typeof contentData.title === 'string'">{{ contentData.title }}</span>
               <SkillBranchPropValue v-else :result="contentData.title" />
             </slot>
-            <span v-if="contentData.value" class="text-(--skill-ink)">
+            <span v-if="contentData.value" class="text-ink">
               <template v-if="typeof contentData.value === 'string'">{{
                 contentData.value
               }}</template>
@@ -53,16 +49,16 @@
         <div class="min-w-0 pt-1 text-sm">
           <div class="mb-1 flex flex-wrap items-center gap-x-2">
             {{ t('skill-query.branch.action-frame.title') }}
-            <span class="whitespace-nowrap text-(--skill-muted)">60F/1s</span>
+            <span class="text-muted whitespace-nowrap">60F/1s</span>
           </div>
-          <div class="flex flex-wrap gap-x-4 gap-y-1 text-(--skill-muted)">
+          <div class="text-muted flex flex-wrap gap-x-4 gap-y-1">
             <div class="flex items-center gap-2">
               {{ t('skill-query.branch.action-frame.title-base') }}
-              <span class="whitespace-nowrap text-(--skill-ink)">{{ actionFrameData.base }}</span>
+              <span class="text-ink whitespace-nowrap">{{ actionFrameData.base }}</span>
             </div>
             <div class="flex items-center gap-2">
               {{ t('skill-query.branch.action-frame.title-min') }}
-              <span class="whitespace-nowrap text-(--skill-ink)">{{ actionFrameData.min }}</span>
+              <span class="text-ink whitespace-nowrap">{{ actionFrameData.min }}</span>
             </div>
           </div>
         </div>
@@ -85,10 +81,8 @@
       </div>
     </div>
     <template v-if="extraColumns.length > 0 || hasExtraSlot">
-      <div class="ml-6 h-3 border-l border-(--skill-rule) sm:ml-7" />
-      <div
-        class="divide-y divide-(--skill-line) rounded-[14px] border border-(--skill-line) bg-(--skill-paper) px-2 sm:px-3"
-      >
+      <div class="border-rule ml-6 h-3 border-l sm:ml-7" />
+      <div class="divide-line border-line bg-paper divide-y rounded-[14px] border px-2 sm:px-3">
         <slot name="extra-columns-start" />
         <SkillBranchExtraColumn
           v-for="suffixData in extraColumns"
@@ -152,10 +146,10 @@ const toggleAreaDetailVisible = useToggle(areaDetailVisible)
 const hasExtraSlot = computed(() => slotNotEmpty(slots['extra-columns-start']))
 
 const typeMainColorMapping = {
-  normal: 'text-(--skill-ink)',
+  normal: 'text-ink',
   primary: 'text-primary-80',
-  gray: 'text-(--skill-muted)',
-  cyan: 'text-(--skill-positive)',
+  gray: 'text-muted',
+  cyan: 'text-positive',
 }
 
 const subContentDatas = computed(() => {

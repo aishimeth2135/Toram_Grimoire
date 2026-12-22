@@ -4,7 +4,7 @@
       <div
         v-for="container in normalStats"
         :key="container.stat.statId"
-        class="max-w-full border-b border-(--skill-line) pb-0.5"
+        class="border-line max-w-full border-b pb-0.5"
       >
         <SkillBranchPropValue :result="container" />
       </div>

@@ -219,7 +219,7 @@ const currentEquipmentRelatedCrystals = computed(() => {
           @click="toggleCrystal(option)"
         />
       </div>
-      <p v-if="!currentCrystalCategorys.length" class="p-3 text-sm text-(--sim-muted)">
+      <p v-if="!currentCrystalCategorys.length" class="text-muted p-3 text-sm">
         {{ t('common.tips.search-no-result') }}
       </p>
     </div>

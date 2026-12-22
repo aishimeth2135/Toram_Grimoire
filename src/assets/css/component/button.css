@@ -6,13 +6,13 @@
   border-radius: 12px;
   max-width: 100%;
   min-height: 44px;
-  color: var(--sim-ink);
+  color: var(--app-ink);
   text-align: left;
   overflow-wrap: anywhere;
 
   & .cy-button-base-icon {
     flex-shrink: 0;
-    color: var(--sim-muted);
+    color: var(--app-muted);
   }
 
   &:enabled:hover {
@@ -42,15 +42,11 @@
   }
 
   &:focus-visible {
-    outline-color: var(--color-primary-30);
+    outline-color: var(--app-primary-30);
   }
 
   &.theme-bright {
     --button-color-main: var(--app-primary-60);
-  }
-
-  &.theme-secondary {
-    --button-color-main: var(--app-gray-60);
   }
 
   &.theme-cyan {
@@ -77,6 +73,7 @@
     --button-color-main: var(--app-emerald-60);
   }
 
+  &.theme-secondary,
   &.theme-gray {
     --button-color-main: var(--app-gray-60);
   }

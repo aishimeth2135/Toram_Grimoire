@@ -76,13 +76,13 @@ const handleClick = async (
   padding: --spacing(1.5) 12px;
   width: 100%;
   min-height: 44px;
-  color: var(--sim-ink);
+  color: var(--app-ink);
 
   & > :first-child {
     flex: none;
     width: 20px;
     height: 20px;
-    color: var(--sim-muted);
+    color: var(--app-muted);
   }
 
   &:hover {

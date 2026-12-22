@@ -1,24 +1,21 @@
 <template>
-  <div class="rounded-[14px] border border-(--skill-line) bg-(--skill-paper) px-3">
+  <div class="border-line bg-paper rounded-[14px] border px-3">
     <div class="flex items-start gap-2 py-3 sm:gap-3">
       <IconCircle icon="game-icons:beveled-star" :color="enabled ? 'emerald' : 'primary'" />
       <div class="min-w-0 flex-1">
         <div class="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1">
           <span>{{ item.name }}</span>
-          <span class="text-sm text-(--skill-muted)">{{ t('common.Registlet.title') }}</span>
+          <span class="text-muted text-sm">{{ t('common.Registlet.title') }}</span>
           <cy-button-toggle
             v-if="registletItemState.setEnabled"
             v-model:selected="enabled"
             class="ml-auto min-h-11"
           />
-          <span
-            v-else-if="!enabled"
-            class="inline-flex items-center gap-1 text-sm text-(--skill-muted)"
-          >
+          <span v-else-if="!enabled" class="text-muted inline-flex items-center gap-1 text-sm">
             <cy-icon icon="lucide:circle-minus" small class="text-inherit" />
             {{ t('skill-query.registlet-disabled') }}
           </span>
-          <cy-icon v-else icon="lucide:check" class="text-(--skill-positive)" />
+          <cy-icon v-else icon="lucide:check" class="text-positive" />
         </div>
         <div class="mt-1 flex flex-wrap items-center gap-y-1">
           <template v-for="row in item.rows" :key="row.type + row.value">
@@ -27,7 +24,7 @@
               :text="row.value"
               :handle-value="handleValue"
             />
-            <div v-else-if="row.type === 'remark'" class="text-sm text-(--skill-muted)">
+            <div v-else-if="row.type === 'remark'" class="text-muted text-sm">
               {{ row.value }}
             </div>
           </template>
@@ -37,11 +34,11 @@
     <cy-transition>
       <div
         v-show="enabled"
-        class="flex max-w-sm flex-wrap items-center gap-2 border-t border-(--skill-line) py-2"
+        class="border-line flex max-w-sm flex-wrap items-center gap-2 border-t py-2"
       >
         <div class="min-w-0 flex-1 basis-24">
           <div>{{ t('skill-query.registlet-level') }}</div>
-          <div class="text-sm text-(--skill-muted)">
+          <div class="text-muted text-sm">
             {{ t('skill-query.registlet-max-level-title') }} {{ item.maxLevel }}
           </div>
         </div>

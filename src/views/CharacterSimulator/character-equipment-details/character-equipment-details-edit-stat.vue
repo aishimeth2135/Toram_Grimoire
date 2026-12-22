@@ -78,7 +78,7 @@ const getStatKey = (stat: StatRestriction) => stat.statId
           </EquipmentPropInputContainer>
         </template>
       </Draggable>
-      <div v-else class="py-2 text-sm text-(--sim-muted)">
+      <div v-else class="text-muted py-2 text-sm">
         {{ t('character-simulator.select-stats.stat-empty-tips') }}
       </div>
     </div>

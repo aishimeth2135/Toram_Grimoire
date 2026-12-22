@@ -73,12 +73,12 @@ const buildName = computed<string>({
           class="flex-1"
         >
           <template #badge="{ item }">
-            <span v-if="item.id === currentBuild.id" class="shrink-0 text-sm text-(--sim-positive)">
+            <span v-if="item.id === currentBuild.id" class="text-positive shrink-0 text-sm">
               {{ t('character-simulator.workbench.using') }}
             </span>
           </template>
         </PaperSelect>
-        <span v-if="active" class="flex shrink-0 items-center gap-1 text-sm text-(--sim-positive)"
+        <span v-if="active" class="text-positive flex shrink-0 items-center gap-1 text-sm"
           ><cy-icon icon="lucide:check" />{{ t('character-simulator.workbench.using') }}</span
         >
         <button
@@ -97,11 +97,11 @@ const buildName = computed<string>({
           <cy-icon icon="lucide:ellipsis" width="1.25rem" />
         </button>
       </div>
-      <p v-if="!active" class="mt-2 text-sm text-(--sim-muted)">
+      <p v-if="!active" class="text-muted mt-2 text-sm">
         {{ t('character-simulator.workbench.preview') }} ·
         {{ t('character-simulator.workbench.bound', { name: currentBuild.name }) }}
       </p>
-      <div v-if="managing" class="mt-3 border-t border-(--sim-line) pt-3">
+      <div v-if="managing" class="border-line mt-3 border-t pt-3">
         <cy-title-input v-model:value="buildName" icon="lucide:file-pen-line" />
         <div class="flex flex-wrap items-center gap-2">
           <button v-if="!buildsReadonly" class="sim-action" @click="emit('add-build')">
@@ -119,7 +119,7 @@ const buildName = computed<string>({
           </button>
         </div>
         <template v-if="!buildsReadonly && builds.length > 1">
-          <p class="py-2 text-sm text-(--sim-muted)">
+          <p class="text-muted py-2 text-sm">
             {{ t('character-simulator.build-common.move-tips') }}
           </p>
           <Draggable
@@ -129,7 +129,7 @@ const buildName = computed<string>({
             class="max-h-60 overflow-y-auto"
           >
             <template #item="{ element }"
-              ><div class="flex min-h-11 items-center gap-2 border-b border-(--sim-line)">
+              ><div class="border-line flex min-h-11 items-center gap-2 border-b">
                 <span class="build-grip cursor-move touch-none p-2"
                   ><cy-icon icon="lucide:grip-vertical" /></span
                 >{{ element.name }}

@@ -4,7 +4,7 @@
       <RenderText v-if="row.type === 'caption'" :text="row.value[0]" />
       <div v-else-if="row.type === 'list'" class="pl-2">
         <div v-for="rowValue in row.value" :key="rowValue" class="relative py-0.5 pl-5">
-          <span class="absolute top-2 left-0 size-1.5 rotate-45 bg-(--sim-rule)" />
+          <span class="bg-rule absolute top-2 left-0 size-1.5 rotate-45" />
           <RenderText :text="rowValue" />
         </div>
       </div>

@@ -39,9 +39,9 @@ const invalid = computed(
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-1 border-b border-(--sim-line) py-2">
+  <div class="border-line flex flex-wrap items-center gap-1 border-b py-2">
     <button
-      class="grid size-11 cursor-pointer place-items-center rounded-full border border-(--sim-line) disabled:cursor-default"
+      class="border-line grid size-11 cursor-pointer place-items-center rounded-full border disabled:cursor-default"
       :disabled="!bound || invalid || !skillBuild.getSkillLevel(skill)"
       @click="emit('inspect')"
     >
@@ -49,7 +49,7 @@ const invalid = computed(
     </button>
     <div class="min-w-20 grow basis-20">
       {{ skill.name }}
-      <div class="text-sm text-(--sim-muted)">
+      <div class="text-muted text-sm">
         Lv. {{ state.level }} · {{ t('character-simulator.workbench.star') }}
         {{ state.starGemLevel }}
       </div>

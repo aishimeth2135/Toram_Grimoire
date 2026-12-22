@@ -8,7 +8,7 @@
       transparent 22rem
     ),
     linear-gradient(205deg, var(--app-primary-10), transparent 26rem),
-    color-mix(in srgb, var(--skill-paper) 60%, var(--app-primary-5));
+    color-mix(in srgb, var(--app-paper) 60%, var(--app-primary-5));
 }
 
 .skill-query {
@@ -39,8 +39,8 @@
   gap: 8px;
   z-index: 15;
   margin: 0 -12px 12px;
-  border-bottom: 1px solid var(--skill-line);
-  background: var(--skill-paper);
+  border-bottom: 1px solid var(--app-line);
+  background: var(--app-paper);
   padding: 6px 12px;
   min-height: 60px;
 }
@@ -55,14 +55,14 @@
   border-radius: 12px;
   min-width: 44px;
   min-height: 44px;
-  color: var(--skill-muted);
+  color: var(--app-muted);
 }
 
 @media (width >= 30rem) {
   .sq-search {
     justify-content: start;
-    border: 1px solid var(--skill-line);
-    background: var(--skill-tint);
+    border: 1px solid var(--app-line);
+    background: var(--app-haze);
     padding-inline: 12px;
     width: min(42%, 24rem);
   }
@@ -75,9 +75,9 @@
 
 .sq-paper {
   box-shadow: 0 3px 12px color-mix(in srgb, var(--app-primary-90) 4%, transparent);
-  border: 1px solid var(--skill-line);
+  border: 1px solid var(--app-line);
   border-radius: 14px;
-  background: var(--skill-paper);
+  background: var(--app-paper);
   min-width: 0;
 }
 
@@ -93,7 +93,7 @@
 .sq-title::before {
   flex: none;
   clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
-  background: var(--skill-gold);
+  background: var(--app-gold);
   width: 13px;
   height: 17px;
   content: '';
@@ -101,7 +101,7 @@
 
 .sq-title::after {
   flex: 1;
-  background: linear-gradient(90deg, var(--skill-rule), transparent);
+  background: linear-gradient(90deg, var(--app-rule), transparent);
   min-width: 12px;
   height: 1px;
   content: '';
@@ -113,7 +113,7 @@
   align-items: stretch;
   gap: 3px;
   border-radius: 11px;
-  background: var(--skill-tabs);
+  background: var(--app-tabs);
   padding: 3px;
 }
 
@@ -125,7 +125,7 @@
   border-radius: 8px;
   padding: 3px;
   min-height: 44px;
-  color: var(--skill-muted);
+  color: var(--app-muted);
   font-size: 15px;
   text-align: center;
 }
@@ -137,7 +137,7 @@
 
 .sq-categories > .cy-tab[data-state='active'] {
   box-shadow: var(--shadow-sm);
-  background: var(--skill-paper);
+  background: var(--app-paper);
 }
 
 .sq-picker {
@@ -171,7 +171,7 @@
   border-radius: 8px;
   padding: 4px;
   min-height: 44px;
-  color: var(--skill-muted);
+  color: var(--app-muted);
   font-size: 15px;
 }
 
@@ -200,13 +200,13 @@
 
 .sq-diagram {
   border-radius: 14px;
-  background: var(--skill-paper);
+  background: var(--app-paper);
   padding-block: 8px;
   overflow: auto;
 }
 
 .sq-diagram .skill-name {
-  color: var(--skill-ink);
+  color: var(--app-ink);
 }
 
 .sq-tree-name {
@@ -230,9 +230,9 @@
   flex-wrap: wrap;
   align-items: center;
   z-index: 10;
-  border-bottom: 1px solid var(--skill-line);
+  border-bottom: 1px solid var(--app-line);
   border-radius: 14px 14px 0 0;
-  background: var(--skill-paper);
+  background: var(--app-paper);
   padding: 4px 8px;
 }
 
@@ -243,7 +243,7 @@
 .sq-menu > button + button::before {
   position: absolute;
   left: 0;
-  background: var(--skill-line);
+  background: var(--app-line);
   width: 1px;
   height: 18px;
   content: '';

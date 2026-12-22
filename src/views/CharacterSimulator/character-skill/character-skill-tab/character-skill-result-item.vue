@@ -10,7 +10,7 @@
     >
       {{ container.get('name') || t('skill-query.branch.effect.base-name') }}
     </PaperChoice>
-    <div :class="{ 'ml-2 border-l border-(--sim-line) pl-3': !hideName }">
+    <div :class="{ 'border-line ml-2 border-l pl-3': !hideName }">
       <div class="py-0.5">
         <SkillBranchPropValue
           v-if="container.statContainers.length === 0"

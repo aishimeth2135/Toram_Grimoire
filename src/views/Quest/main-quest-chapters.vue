@@ -85,7 +85,7 @@ function selectSection(section: MainQuestSection) {
               class="sim-action w-full justify-start! text-left"
               @click="jumpToChapter(chapter.id, hide)"
             >
-              <span class="w-6 shrink-0 text-(--sim-muted)">{{ chapter.id }}</span>
+              <span class="text-muted w-6 shrink-0">{{ chapter.id }}</span>
               {{ chapter.name }}
             </button>
           </template>
@@ -116,16 +116,16 @@ function selectSection(section: MainQuestSection) {
     </div>
     <div
       ref="list"
-      class="relative max-h-[min(22rem,45dvh)] overflow-y-auto border-t border-(--sim-line) @min-[848px]:max-h-[clamp(18rem,calc(100dvh-10rem),42rem)]"
+      class="border-line relative max-h-[min(22rem,45dvh)] overflow-y-auto border-t @min-[848px]:max-h-[clamp(18rem,calc(100dvh-10rem),42rem)]"
     >
       <div v-for="chapter in chapters" :key="chapter.id" ref="groups" :data-chapter="chapter.id">
         <h3
-          class="sticky top-0 z-1 flex items-baseline gap-2 bg-(--sim-haze) px-3 py-2 text-sm text-(--sim-muted) sm:px-4"
+          class="bg-haze text-muted sticky top-0 z-1 flex items-baseline gap-2 px-3 py-2 text-sm sm:px-4"
         >
-          <span class="text-(--sim-gold)">{{ String(chapter.id).padStart(2, '0') }}</span>
+          <span class="text-gold">{{ String(chapter.id).padStart(2, '0') }}</span>
           {{ chapter.name }}
         </h3>
-        <div class="divide-y divide-(--sim-line)">
+        <div class="divide-line divide-y">
           <MainQuestSectionItem
             v-for="section in chapter.sections"
             :key="section.index"

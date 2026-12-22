@@ -34,14 +34,14 @@
                 <cy-icon icon="lucide:ellipsis" />
               </button>
             </div>
-            <div v-if="manageVisible" class="mt-3 space-y-2 border-y border-(--sim-line) py-3">
+            <div v-if="manageVisible" class="border-line mt-3 space-y-2 border-y py-3">
               <label class="sim-search focus-within:border-primary-50!">
                 <cy-icon icon="lucide:pencil" />
                 <input
                   v-model="currentBuild.name"
                   maxlength="64"
                   :placeholder="t('enchant-simulator.build-name')"
-                  class="bg-transparent! text-(--sim-ink)"
+                  class="text-ink bg-transparent!"
                 />
               </label>
               <div class="flex flex-wrap items-center">
@@ -54,7 +54,7 @@
                 <button class="sim-action" @click="importBuild">
                   <cy-icon icon="lucide:download" />{{ t('global.import') }}
                 </button>
-                <button class="sim-action ml-auto text-(--sim-loss)!" @click="removeBuild">
+                <button class="sim-action text-loss! ml-auto" @click="removeBuild">
                   <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
                 </button>
               </div>
@@ -123,7 +123,7 @@
             class="sim-paper flex flex-col items-center gap-3 p-3"
             :class="{ 'py-8': !currentEquipment.allSteps.length }"
           >
-            <p v-if="!currentEquipment.allSteps.length" class="text-center text-(--sim-muted)">
+            <p v-if="!currentEquipment.allSteps.length" class="text-muted text-center">
               {{ t('enchant-simulator.empty-steps') }}
             </p>
             <button class="sim-action sim-primary" @click="appendStep">
@@ -144,9 +144,9 @@
                   resultVisible ? t('global.collapse') : t('enchant-simulator.result.stats')
                 }}</span
               >
-              <span v-if="currentEquipment.validSteps.length" class="text-sm text-(--sim-muted)"
+              <span v-if="currentEquipment.validSteps.length" class="text-muted text-sm"
                 >{{ t('enchant-simulator.success-rate') }}
-                <span class="text-base text-(--sim-ink) tabular-nums">{{ successRate }}</span></span
+                <span class="text-ink text-base tabular-nums">{{ successRate }}</span></span
               >
               <cy-icon :icon="resultVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'" />
             </button>

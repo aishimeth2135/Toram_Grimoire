@@ -35,17 +35,15 @@ useOverlayDismiss(panel, () => emit('close'))
   <Teleport to="#app-float-pages">
     <div
       ref="panel"
-      class="paper-theme paper-overlay fixed inset-0 z-60 flex items-end justify-center bg-[#352b40]/40 sm:items-center sm:p-4"
+      class="paper-theme paper-overlay bg-scrim fixed inset-0 z-60 flex items-end justify-center sm:items-center sm:p-4"
       @pointerdown.capture="handlePointerDown"
       @click.self="pressedBackdrop && emit('close')"
     >
       <section
-        class="flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-(--sim-paper) shadow-xl sm:rounded-3xl"
+        class="bg-paper flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl shadow-xl sm:rounded-3xl"
         :class="wide ? 'max-w-[980px]' : 'max-w-lg'"
       >
-        <div
-          class="flex shrink-0 items-center justify-between border-b border-(--sim-line) px-4 py-1"
-        >
+        <div class="border-line flex shrink-0 items-center justify-between border-b px-4 py-1">
           <h2 class="sim-title">{{ title }}<span class="sim-rule" /></h2>
           <button type="button" class="sim-action w-11 shrink-0" @click="emit('close')">
             <cy-icon icon="lucide:x" width="1.25rem" />
@@ -59,7 +57,7 @@ useOverlayDismiss(panel, () => emit('close'))
         </div>
         <div
           v-if="slots.actions"
-          class="flex shrink-0 flex-wrap justify-end gap-3 border-t border-(--sim-line) px-4 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]"
+          class="border-line flex shrink-0 flex-wrap justify-end gap-3 border-t px-4 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]"
         >
           <slot name="actions" />
         </div>

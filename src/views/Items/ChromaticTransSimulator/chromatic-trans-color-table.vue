@@ -37,12 +37,12 @@ const chromaticColors = getChromaticColors()
       </div>
       <div class="space-y-3">
         <ChromaticTransGrayscaleTable v-if="preview.white || preview.black" :pool="preview.pool" />
-        <div v-if="preview.lockedColor !== null" class="flex gap-2 text-sm text-(--sim-muted)">
-          <cy-icon icon="lucide:lock-keyhole" small class="icon-first-line text-(--sim-gold)" />
+        <div v-if="preview.lockedColor !== null" class="text-muted flex gap-2 text-sm">
+          <cy-icon icon="lucide:lock-keyhole" small class="icon-first-line text-gold" />
           {{ t('chromatic-trans-simulator.color-table-lock-tips', { color: preview.lockedColor }) }}
         </div>
         <template v-if="preview.pool.length">
-          <div class="flex flex-wrap items-center gap-x-2 text-sm text-(--sim-muted)">
+          <div class="text-muted flex flex-wrap items-center gap-x-2 text-sm">
             {{ t('chromatic-trans-simulator.pool') }}
             <span class="text-primary-80 tabular-nums">{{
               t('chromatic-trans-simulator.count', { count: preview.pool.length })
@@ -57,7 +57,7 @@ const chromaticColors = getChromaticColors()
             />
           </div>
         </template>
-        <p v-else class="text-sm text-(--sim-muted)">
+        <p v-else class="text-muted text-sm">
           {{ t('chromatic-trans-simulator.preview-hint') }}
         </p>
       </div>

@@ -107,7 +107,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
         {{ t('enchant-doll.equipment.set-config.title') }}
         <cy-icon :icon="setConfig ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
       </button>
-      <p v-if="config.characterLevel < CHARACTER_MAX_LEVEL" class="text-sm text-(--sim-loss)">
+      <p v-if="config.characterLevel < CHARACTER_MAX_LEVEL" class="text-loss text-sm">
         {{ t('enchant-doll.equipment.set-config.character-level-tips') }}
       </p>
       <EnchantCommonSetting v-if="setConfig" class="sim-paper w-full rounded-tr-sm! p-3 sm:p-5" />

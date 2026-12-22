@@ -17,7 +17,7 @@ const innerValue = defineModel<string>('value', { required: true })
         :id="inputId"
         v-model="innerValue"
         type="text"
-        class="min-h-[42px] w-full bg-transparent! pr-3 text-(--sim-ink)"
+        class="text-ink min-h-[42px] w-full bg-transparent! pr-3"
       />
     </div>
   </PaperInputBase>

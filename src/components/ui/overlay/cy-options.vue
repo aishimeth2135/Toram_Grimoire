@@ -41,7 +41,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
     <template #default="{ shown }">
       <slot name="title" :shown="shown">
         <div
-          class="hover:border-primary-30 flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-(--sim-line) bg-(--sim-paper) px-3"
+          class="hover:border-primary-30 border-line bg-paper flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3"
         >
           <slot v-if="value !== undefined && value !== null" name="item" :value="value" />
           <div v-else class="flex w-full justify-center py-0.5">
@@ -51,7 +51,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
       </slot>
     </template>
     <template #popper="{ hide }">
-      <div class="text-(--sim-ink)">
+      <div class="text-ink">
         <slot name="options">
           <ListboxRoot :model-value="selectedId" class="py-0.5">
             <ListboxItem
@@ -73,7 +73,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
           <button
             v-if="addable"
             type="button"
-            class="sim-action sticky bottom-0 w-full border-t border-(--sim-line) bg-(--sim-paper)"
+            class="sim-action border-line bg-paper sticky bottom-0 w-full border-t"
             @click="(emit('add-item'), hide())"
           >
             <div class="flex py-0.5">

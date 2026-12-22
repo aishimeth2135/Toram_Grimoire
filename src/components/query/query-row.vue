@@ -34,12 +34,12 @@ watch(
     >
       <cy-icon :icon="icon" width="1.5rem" class="text-primary-70" />
       <span class="min-w-0 flex-1">{{ name }}</span>
-      <div class="max-w-[46%] text-right text-sm text-(--sim-muted)">
+      <div class="text-muted max-w-[46%] text-right text-sm">
         <slot name="summary" />
       </div>
       <cy-icon
         :icon="open ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        :class="open ? 'text-primary-80' : 'text-(--sim-muted)'"
+        :class="open ? 'text-primary-80' : 'text-muted'"
       />
     </button>
     <div v-if="open" class="space-y-3 p-3 sm:px-4">

@@ -30,9 +30,9 @@ useOverlayDismiss(workspace, () => emit('close'))
   <Teleport to="#app-float-pages">
     <div
       ref="workspace"
-      class="paper-theme paper-overlay fixed inset-0 z-50 flex flex-col bg-(--sim-haze) pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      class="paper-theme paper-overlay bg-haze fixed inset-0 z-50 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
     >
-      <header class="shrink-0 border-b border-(--sim-line) bg-(--sim-paper)">
+      <header class="border-line bg-paper shrink-0 border-b">
         <div class="mx-auto flex max-w-(--app-screen-max-width) items-center gap-2 px-3 py-1">
           <h2 class="sim-title min-w-0">{{ title }}<span class="sim-rule" /></h2>
           <slot name="actions" />

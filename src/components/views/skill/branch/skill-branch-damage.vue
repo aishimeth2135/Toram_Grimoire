@@ -16,7 +16,7 @@
           keypath="skill-query.branch.damage.total-damage-caption"
           tag="div"
           scope="global"
-          class="mt-1 text-sm text-(--skill-muted)"
+          class="text-muted mt-1 text-sm"
         >
           <template #frequency>
             <SkillBranchPropValue :result="container.result('frequency')" />
@@ -31,12 +31,9 @@
           {{ t('skill-query.branch.damage.view-hit-damage') }}
           <cy-icon :icon="hitDamageVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
         </button>
-        <div
-          v-if="hitDamageVisible"
-          class="mt-2 divide-y divide-(--skill-line) rounded-xl bg-(--skill-tint) px-2"
-        >
+        <div v-if="hitDamageVisible" class="divide-line bg-haze mt-2 divide-y rounded-xl px-2">
           <div v-for="(hitContainer, index) in hitContainers" :key="index" class="py-2">
-            <div class="text-sm text-(--skill-muted)">
+            <div class="text-muted text-sm">
               {{ t('skill-query.branch.damage.hit-damage-label', { hit: index + 1 }) }}
             </div>
             <SkillDamageFormula :container="hitContainer" hide-base-caption />

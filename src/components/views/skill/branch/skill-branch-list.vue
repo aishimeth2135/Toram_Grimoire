@@ -4,9 +4,9 @@
       v-for="{ container, iid } in containerStates"
       :key="iid"
       class="flex items-start gap-2 px-2 py-0.5"
-      :class="{ 'text-sm text-(--skill-muted)': isTips }"
+      :class="{ 'text-muted text-sm': isTips }"
     >
-      <cy-icon icon="lucide:leaf" class="icon-first-line text-(--skill-gold)" width="1rem" />
+      <cy-icon icon="lucide:leaf" class="icon-first-line text-gold" width="1rem" />
       <SkillBranchPropValue :result="container.result('text')" />
     </div>
   </div>

@@ -86,7 +86,7 @@ const removeSkillBuild = () => {
     </template>
   </CommonBuildPage>
   <section v-else class="sim-paper flex flex-wrap items-center justify-between gap-2 p-4">
-    <p class="text-(--sim-muted)">{{ t('character-simulator.skill-build.no-any-build-tips') }}</p>
+    <p class="text-muted">{{ t('character-simulator.skill-build.no-any-build-tips') }}</p>
     <button class="sim-action sim-primary" @click="addSkillBuild">
       <cy-icon icon="lucide:plus" />{{ t('global.create') }}
     </button>

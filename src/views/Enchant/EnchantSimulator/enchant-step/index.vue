@@ -1,8 +1,8 @@
 <!-- this component is splitted to handle EnchantStep -->
 <template>
-  <section class="sim-paper px-3 py-2 sm:px-4" :class="{ 'border-(--sim-rule)!': step.isLastStep }">
+  <section class="sim-paper px-3 py-2 sm:px-4" :class="{ 'border-rule!': step.isLastStep }">
     <header class="flex flex-wrap items-center gap-1">
-      <h3 class="sim-title" :class="{ 'text-(--sim-loss)!': !step.hidden && step.afterLastStep }">
+      <h3 class="sim-title" :class="{ 'text-loss!': !step.hidden && step.afterLastStep }">
         {{ t('enchant-simulator.enchant-step') }} {{ step.index + 1 }}
         <span v-if="step.hidden" class="text-sm">{{ t('enchant-simulator.step.disabled') }}</span>
         <span v-else-if="step.isLastStep" class="text-primary-80 text-sm">{{
@@ -30,7 +30,7 @@
         </template>
         <template #popper="{ hide }">
           <div
-            class="paper-theme flex flex-col bg-(--sim-paper) p-1 [&>button]:justify-start"
+            class="paper-theme bg-paper flex flex-col p-1 [&>button]:justify-start"
             @click="hide"
           >
             <button class="sim-action" @click="insertStepBefore">
@@ -48,20 +48,20 @@
             >
               <cy-icon icon="lucide:arrow-down" />{{ t('enchant-simulator.step.step-move-down') }}
             </button>
-            <button class="sim-action text-(--sim-loss)!" @click="step.remove()">
+            <button class="sim-action text-loss!" @click="step.remove()">
               <cy-icon icon="lucide:trash-2" />{{ t('enchant-simulator.step.delete') }}
             </button>
           </div>
         </template>
       </cy-popover>
     </header>
-    <div class="divide-y divide-(--sim-line)">
+    <div class="divide-line divide-y">
       <EnchantStepStatView v-for="stat in step.stats" :key="stat.statId" :stat="stat" />
-      <p v-if="!step.stats.length" class="py-2 text-sm text-(--sim-muted)">
+      <p v-if="!step.stats.length" class="text-muted py-2 text-sm">
         {{ t('enchant-simulator.tips.step-empty') }}
       </p>
     </div>
-    <div class="flex flex-wrap items-center gap-1 border-t border-(--sim-line) pt-1">
+    <div class="border-line flex flex-wrap items-center gap-1 border-t pt-1">
       <button
         class="sim-action"
         :title="t('enchant-simulator.step.select-one-stat-item')"
@@ -87,22 +87,22 @@
       <PaperChoice :selected="isTypeEach" @click="toggleStepType">{{
         t('enchant-simulator.step.step-type-each')
       }}</PaperChoice>
-      <div class="ml-auto flex items-center gap-2 py-2 text-sm text-(--sim-muted)">
+      <div class="text-muted ml-auto flex items-center gap-2 py-2 text-sm">
         {{ t('enchant-simulator.remaining-potential') }}
         <span
           class="text-base whitespace-nowrap tabular-nums"
-          :class="step.remainingPotential < 0 ? 'text-(--sim-loss)' : 'text-(--sim-ink)'"
+          :class="step.remainingPotential < 0 ? 'text-loss' : 'text-ink'"
           >{{ step.remainingPotential }} pt</span
         >
       </div>
     </div>
-    <div v-if="isTypeEach" class="border-t border-(--sim-line)">
+    <div v-if="isTypeEach" class="border-line border-t">
       <PaperNumberField
         :value="step.step"
         :title="t('enchant-simulator.step.step-type-each-title')"
         @update:value="setStepSize"
       />
-      <p v-if="step.stats.length > 1" class="py-2 text-sm text-(--sim-loss)">
+      <p v-if="step.stats.length > 1" class="text-loss py-2 text-sm">
         {{ t('enchant-simulator.step.each-hint') }}
       </p>
     </div>

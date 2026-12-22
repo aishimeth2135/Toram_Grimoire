@@ -43,7 +43,7 @@
 
 ## 美術規格
 
-沿用[專案 primary](../../src/assets/css/config/color.json)、[現有字型設定](../../src/assets/css/font/font.css)與[原遊戲圖示](../../src/assets/images/)。範本的實際值在 [style.css](./style.css)。
+沿用[專案 primary](../../src/assets/css/colors.css)、[現有字型設定](../../src/assets/css/font/font.css)與[原遊戲圖示](../../src/assets/images/)。範本的實際值在 [style.css](./style.css)。
 
 裝備卡、裝備庫、導覽與外層面板採用 85% 不透明底色。手機的配置卡與清單也採用相同效果。文字和圖示維持原有透明度，技能樹、輸入框與彈窗內的卡片保留實色。瀏覽器不支援背景模糊或使用者偏好降低透明度時，卡片改用實色。
 

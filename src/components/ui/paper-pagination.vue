@@ -58,7 +58,7 @@ function selectInput(event: Event) {
       <cy-icon icon="lucide:chevron-left" />
     </PaginationPrev>
     <div
-      class="focus-within:border-primary-50 flex min-w-0 items-center gap-1 rounded-xl border border-(--sim-line) bg-(--sim-haze) pr-2 text-sm text-(--sim-muted)"
+      class="focus-within:border-primary-50 border-line bg-haze text-muted flex min-w-0 items-center gap-1 rounded-xl border pr-2 text-sm"
     >
       <input
         type="number"

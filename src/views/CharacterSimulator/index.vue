@@ -143,7 +143,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
       <header class="sim-header">
         <button class="sim-action min-w-0" @click="panel = 'players'">
           <span class="sim-avatar"><cy-icon icon="lucide:user-round" width="1.25rem" /></span>
-          <span class="truncate text-lg text-(--sim-ink)">
+          <span class="text-ink truncate text-lg">
             {{ characterStore.currentCharacter.name }}
           </span>
           <span class="shrink-0 text-sm">Lv. {{ characterStore.currentCharacter.level }}</span>
@@ -234,7 +234,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
               character.name
             }}　Lv. {{ character.level }}</span
           >
-          <span class="text-sm text-(--sim-muted)"
+          <span class="text-muted text-sm"
             >{{ builds.skillBuild.name }} · {{ builds.foodBuild.name }}</span
           >
         </button>

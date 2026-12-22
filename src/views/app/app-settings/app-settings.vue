@@ -179,19 +179,17 @@ const appFontOptions = [
     <template #title>
       <div class="flex w-full min-w-0 items-center gap-2">
         <cy-icon icon="lucide:settings" class="text-primary-80" />
-        <h2 class="text-lg text-(--sim-ink)">{{ t('app.settings.title') }}</h2>
-        <span class="ml-auto text-sm text-(--sim-muted) tabular-nums"
-          >v{{ mainStore.version }}</span
-        >
+        <h2 class="text-ink text-lg">{{ t('app.settings.title') }}</h2>
+        <span class="text-muted ml-auto text-sm tabular-nums">v{{ mainStore.version }}</span>
       </div>
     </template>
     <div class="flex flex-col gap-5">
       <div
         v-if="mainStore.serviceWorker.hasUpdate"
-        class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-(--sim-haze) p-3"
+        class="bg-haze flex flex-wrap items-center justify-between gap-2 rounded-xl p-3"
       >
         <span class="flex items-center gap-2">
-          <cy-icon icon="lucide:sparkles" class="text-(--sim-gold)" />
+          <cy-icon icon="lucide:sparkles" class="text-gold" />
           {{ t('app.settings.update.new-version-detected') }}
         </span>
         <button type="button" class="sim-action sim-primary" @click="swUpdate">
@@ -221,7 +219,7 @@ const appFontOptions = [
           v-model:value="primaryLanguage"
           :options="primaryLanguageOptions.map(getLanguageOption)"
         />
-        <h4 class="mt-3 text-(--sim-title-text)">
+        <h4 class="text-title mt-3">
           {{ t('app.settings.secondary-language.title') }}
         </h4>
         <p class="settings-description">
@@ -240,26 +238,18 @@ const appFontOptions = [
           :text="t('app.settings.storage-backup.restriction-homepage')"
         />
         <template v-else>
-          <button
-            type="button"
-            class="sim-action border border-(--sim-line)"
-            @click="saveLocalStorage"
-          >
+          <button type="button" class="sim-action border-line border" @click="saveLocalStorage">
             <cy-icon icon="lucide:download" class="text-current" />
             {{ t('app.settings.storage-backup.save') }}
           </button>
-          <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-(--sim-line) pt-3">
+          <div class="border-line mt-3 flex flex-wrap items-center gap-3 border-t pt-3">
             <div class="min-w-0 grow basis-64 space-y-1">
               <AppSettingsWarningText :text="t('app.settings.storage-backup.tips-1')" danger />
               <p class="settings-description">
                 {{ t('app.settings.storage-backup.tips-2') }}
               </p>
             </div>
-            <button
-              type="button"
-              class="sim-action border border-(--sim-line)"
-              @click="loadLocalStorage"
-            >
+            <button type="button" class="sim-action border-line border" @click="loadLocalStorage">
               <cy-icon icon="lucide:upload" class="text-current" />
               {{ t('app.settings.storage-backup.load') }}
             </button>
@@ -273,10 +263,10 @@ const appFontOptions = [
 <style>
 .app-settings {
   --modal-wide-width: 38rem;
-  --sim-title-text: var(--app-primary-90);
+  --app-title: var(--app-primary-90);
 
   .theme--night-mode & {
-    --sim-title-text: var(--app-primary-40);
+    --app-title: var(--app-primary-40);
   }
 
   .sim-title {
@@ -284,7 +274,7 @@ const appFontOptions = [
   }
 
   .settings-description {
-    color: color-mix(in srgb, var(--sim-ink) 60%, var(--sim-muted));
+    color: color-mix(in srgb, var(--app-ink) 60%, var(--app-muted));
     font-size: 0.9375rem;
     line-height: 1.5;
   }

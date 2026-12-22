@@ -79,7 +79,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
         <cy-icon :icon="skillIconPath" width="1.5rem" class="shrink-0" />
         <span class="min-w-0">
           {{ skillResultsState.skill.name }}
-          <span class="ml-1 inline-block text-sm text-nowrap text-(--sim-muted) tabular-nums"
+          <span class="text-muted ml-1 inline-block text-sm text-nowrap tabular-nums"
             >Lv. {{ skillResultsState.skillLevel }}</span
           >
         </span>
@@ -101,26 +101,22 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
           {{ t('character-simulator.character-damage.skill-settings') }}<span class="sim-rule" />
         </h4>
         <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" />
-        <div class="space-y-1 pt-2 text-sm text-(--sim-muted)">
+        <div class="text-muted space-y-1 pt-2 text-sm">
           <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}</p>
           <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}</p>
         </div>
       </div>
       <div v-if="!invalid" class="pb-2">
-        <div
-          class="flex flex-wrap items-center justify-between gap-x-2 border-b border-(--sim-rule) p-2"
-        >
-          <span class="text-sm text-(--sim-muted)">{{
-            t('character-simulator.workbench.expected')
-          }}</span>
+        <div class="border-rule flex flex-wrap items-center justify-between gap-x-2 border-b p-2">
+          <span class="text-muted text-sm">{{ t('character-simulator.workbench.expected') }}</span>
           <span v-if="total !== null" class="text-primary-80 ml-auto text-2xl tabular-nums">{{
             total.toLocaleString()
           }}</span>
-          <span v-else class="text-(--sim-muted)">{{
+          <span v-else class="text-muted">{{
             t('character-simulator.character-damage.no-result')
           }}</span>
         </div>
-        <div class="divide-y divide-(--sim-line)">
+        <div class="divide-line divide-y">
           <CharacterDamageSkillResultItem
             v-for="result in skillResultsState.results"
             :key="result.container.instanceId"

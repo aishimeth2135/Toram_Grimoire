@@ -29,7 +29,7 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
 </script>
 
 <template>
-  <div class="divide-y divide-(--sim-line)">
+  <div class="divide-line divide-y">
     <section v-if="state.currentMode === 'normal'" class="pb-2">
       <h3 class="sim-title p-2">{{ t('item-query.search-range') }}<span class="sim-rule" /></h3>
       <div class="grid grid-cols-2 sm:grid-cols-4">
@@ -56,13 +56,9 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
         </button>
       </div>
       <div class="space-y-2">
-        <div
-          v-for="field in weaponFields"
-          :key="field.id"
-          class="rounded-xl border border-(--sim-line)"
-        >
+        <div v-for="field in weaponFields" :key="field.id" class="border-line rounded-xl border">
           <PaperChoice
-            class="w-full bg-(--sim-haze) text-(--sim-muted)!"
+            class="bg-haze text-muted! w-full"
             :selected="isAllOptionsSelected(field.types)"
             @click="toggleAll(field.types, !isAllOptionsSelected(field.types))"
           >
@@ -80,7 +76,7 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
             </PaperChoice>
           </div>
         </div>
-        <div class="grid grid-cols-2 rounded-xl border border-(--sim-line) sm:grid-cols-3">
+        <div class="border-line grid grid-cols-2 rounded-xl border sm:grid-cols-3">
           <PaperChoice
             v-for="field in otherFields"
             :key="field.id"

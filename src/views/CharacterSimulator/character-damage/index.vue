@@ -78,7 +78,7 @@ const limitReached = computed(
       <template v-if="validResultStateGroups.length">
         <p
           v-if="limitReached"
-          class="sticky top-0 z-10 flex items-center gap-2 bg-(--sim-paper) py-2 text-sm text-(--sim-loss)"
+          class="bg-paper text-loss sticky top-0 z-10 flex items-center gap-2 py-2 text-sm"
         >
           <cy-icon icon="lucide:info" />
           {{ t('character-simulator.character-damage.limit-reached') }}
@@ -90,19 +90,19 @@ const limitReached = computed(
           :skill-results-states="group.states"
         />
       </template>
-      <div v-else class="flex flex-col items-center gap-3 px-3 py-6 text-center text-(--sim-muted)">
-        <cy-icon icon="lucide:swords" width="2rem" class="text-(--sim-gold)" />
+      <div v-else class="text-muted flex flex-col items-center gap-3 px-3 py-6 text-center">
+        <cy-icon icon="lucide:swords" width="2rem" class="text-gold" />
         <p>{{ t('character-simulator.character-damage.no-any-skill-tips') }}</p>
         <button class="sim-action sim-primary" @click="emit('skills')">
           {{ t('character-simulator.character-damage.go-to-skills') }}
         </button>
       </div>
-      <div class="mt-3 space-y-2 border-t border-(--sim-line) pt-3 text-sm text-(--sim-muted)">
+      <div class="border-line text-muted mt-3 space-y-2 border-t pt-3 text-sm">
         <p class="flex items-start gap-2">
           <cy-icon icon="lucide:info" small class="icon-first-line" />
           {{ t('character-simulator.character-damage.basic-tips.0') }}
         </p>
-        <p class="flex items-start gap-2 text-(--sim-loss)">
+        <p class="text-loss flex items-start gap-2">
           <cy-icon icon="lucide:triangle-alert" small class="icon-first-line" />
           {{ t('character-simulator.character-damage.test-version-tips') }}
         </p>
@@ -110,7 +110,7 @@ const limitReached = computed(
     </div>
     <CharacterDamageSettings
       :class="{ 'max-[800px]:hidden': tabIndex !== 1 }"
-      class="min-h-0 min-w-0 grow overflow-y-auto overscroll-contain min-[800px]:border-l min-[800px]:border-(--sim-line) min-[800px]:pl-4"
+      class="min-[800px]:border-line min-h-0 min-w-0 grow overflow-y-auto overscroll-contain min-[800px]:border-l min-[800px]:pl-4"
     />
   </div>
 </template>

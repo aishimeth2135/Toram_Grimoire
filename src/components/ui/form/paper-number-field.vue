@@ -20,13 +20,13 @@ const value = defineModel<number>('value', { required: true })
 
 <template>
   <div
-    class="flex flex-wrap items-center justify-between gap-2 border-b border-(--sim-line) py-1 last:border-0"
+    class="border-line flex flex-wrap items-center justify-between gap-2 border-b py-1 last:border-0"
   >
     <div class="min-w-0 grow basis-16 text-balance">
       <slot name="title">{{ title }}</slot>
       <div
         v-if="range && (range[0] !== null || range[1] !== null)"
-        class="text-sm text-(--sim-muted) tabular-nums"
+        class="text-muted text-sm tabular-nums"
       >
         <template v-if="range[0] === null">≤ {{ range[1] }}</template>
         <template v-else-if="range[1] === null">≥ {{ range[0] }}</template>
@@ -42,7 +42,7 @@ const value = defineModel<number>('value', { required: true })
         :step="step"
         input-width="4rem"
       />
-      <span class="max-w-12 min-w-4 text-sm text-(--sim-muted)">{{ unit }}</span>
+      <span class="text-muted max-w-12 min-w-4 text-sm">{{ unit }}</span>
     </div>
   </div>
 </template>

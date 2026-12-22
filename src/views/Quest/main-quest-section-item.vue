@@ -21,22 +21,19 @@ const { t } = useI18n()
 <template>
   <button
     type="button"
-    class="hover:enabled:bg-primary-5 flex min-h-11 w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left disabled:cursor-default disabled:text-(--sim-muted) sm:px-4"
+    class="hover:enabled:bg-primary-5 disabled:text-muted flex min-h-11 w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left disabled:cursor-default sm:px-4"
     :class="{
       'shadow-[inset_3px_0_var(--app-primary-50)]': inRange,
       'bg-primary-10 text-primary-80': isStart || isEnd,
     }"
   >
-    <span
-      class="min-w-9 shrink-0 text-sm"
-      :class="inRange ? 'text-primary-80' : 'text-(--sim-muted)'"
-    >
+    <span class="min-w-9 shrink-0 text-sm" :class="inRange ? 'text-primary-80' : 'text-muted'">
       {{ section.chapterId }}.{{ section.sectionId }}
     </span>
     <span class="min-w-0 flex-1">
       <span class="flex flex-wrap items-baseline justify-between gap-x-2">
         <span>{{ section.name }}</span>
-        <span class="text-sm whitespace-nowrap text-(--sim-muted)"
+        <span class="text-muted text-sm whitespace-nowrap"
           >{{ numberWithCommas(section.exp) }} EXP</span
         >
       </span>
@@ -50,11 +47,11 @@ const { t } = useI18n()
       </span>
       <span
         v-if="section.hasSubSection()"
-        class="mt-1 flex flex-wrap items-baseline justify-between gap-x-2 text-sm text-(--sim-muted)"
+        class="text-muted mt-1 flex flex-wrap items-baseline justify-between gap-x-2 text-sm"
       >
         <span>
           {{ section.skippableSubSection }}
-          <span :class="{ 'text-(--sim-loss)': skipped }">{{
+          <span :class="{ 'text-loss': skipped }">{{
             t(
               skipped
                 ? 'main-quest-calc.skipped'

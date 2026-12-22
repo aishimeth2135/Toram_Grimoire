@@ -86,7 +86,7 @@ const addRegistletBuild = () => {
           <CharacterRegistletList :registlet-build="selectedBuild" />
         </template>
         <template #tips>
-          <div class="mt-3 space-y-1 pt-3 text-sm text-(--sim-muted)">
+          <div class="text-muted mt-3 space-y-1 pt-3 text-sm">
             <p
               v-for="tip in ['main-tips-1', 'main-tips-2']"
               :key="tip"

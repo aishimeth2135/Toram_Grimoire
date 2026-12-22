@@ -29,7 +29,7 @@ const includedTags = computed<GlossaryTag[]>(() => Grimoire.Glossary.getIncluded
       <h3 class="sim-title mb-2">
         {{ t('glossary-query.related-terms') }}<span class="sim-rule" />
       </h3>
-      <div class="divide-y divide-(--sim-line) rounded-xl bg-(--sim-paper)">
+      <div class="divide-line bg-paper divide-y rounded-xl">
         <QueryRow
           v-for="related in includedTags"
           :key="related.name"

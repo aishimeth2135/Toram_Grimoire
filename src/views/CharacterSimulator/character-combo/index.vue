@@ -8,13 +8,13 @@
     />
     <button
       type="button"
-      class="sim-action w-full border border-(--sim-line) bg-(--sim-paper)"
+      class="sim-action border-line bg-paper w-full border"
       @click="currentCharacter.comboBuild.appendCombo()"
     >
       <cy-icon icon="lucide:plus" />
       {{ t('character-simulator.combo.add-combo') }}
     </button>
-    <div class="flex items-start gap-2 text-sm text-(--sim-muted)">
+    <div class="text-muted flex items-start gap-2 text-sm">
       <cy-icon icon="lucide:info" small class="icon-first-line" />
       <div class="space-y-1">
         <p>{{ t('character-simulator.combo.tips.0') }}</p>

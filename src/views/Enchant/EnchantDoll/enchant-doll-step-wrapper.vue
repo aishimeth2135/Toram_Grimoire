@@ -35,12 +35,12 @@ const { t } = useI18n()
           class="text-primary-70 mb-1.5 flex items-center gap-1 text-sm"
         >
           {{ t('app.page-title.enchant-doll') }}
-          <cy-icon small icon="lucide:sparkles" class="text-(--sim-gold)" />
+          <cy-icon small icon="lucide:sparkles" class="text-gold" />
         </div>
         <div class="sim-paper w-fit rounded-tl-sm! px-4 py-3 leading-relaxed">
           <p
             v-if="stepId === StepIds.Equipment && currentStep === stepId"
-            class="mb-1.5 text-balance text-(--sim-muted)"
+            class="text-muted mb-1.5 text-balance"
           >
             {{ t('enchant-doll.top-caption.0') }}
           </p>
@@ -49,7 +49,7 @@ const { t } = useI18n()
           </p>
           <p
             v-if="caption && currentStep === stepId"
-            class="mt-1 text-sm leading-relaxed text-balance text-(--sim-muted)"
+            class="text-muted mt-1 text-sm leading-relaxed text-balance"
           >
             {{ caption }}
           </p>
@@ -69,10 +69,10 @@ const { t } = useI18n()
     </div>
     <div
       v-else-if="sendLabel"
-      class="sim-paper ml-auto w-full max-w-lg rounded-tr-sm! border-(--sim-rule)! p-3 sm:p-4"
+      class="sim-paper border-rule! ml-auto w-full max-w-lg rounded-tr-sm! p-3 sm:p-4"
     >
       <slot />
-      <div class="mt-3 flex justify-end border-t border-(--sim-line) pt-3">
+      <div class="border-line mt-3 flex justify-end border-t pt-3">
         <button
           type="button"
           class="sim-action sim-primary"
@@ -80,7 +80,7 @@ const { t } = useI18n()
           @click="nextStep"
         >
           {{ sendLabel }}
-          <cy-icon icon="lucide:send-horizontal" class="text-[#fff]" />
+          <cy-icon icon="lucide:send-horizontal" class="text-on-primary" />
         </button>
       </div>
     </div>

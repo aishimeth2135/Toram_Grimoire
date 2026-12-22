@@ -17,7 +17,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="border-b border-(--sim-line) py-1 last:border-0">
+  <div class="border-line border-b py-1 last:border-0">
     <div class="flex items-start">
       <PaperRadio
         class="flex-1"
@@ -28,7 +28,7 @@ const { t } = useI18n()
       </PaperRadio>
       <button
         type="button"
-        class="sim-action w-11 shrink-0 text-(--sim-muted)!"
+        class="sim-action text-muted! w-11 shrink-0"
         :title="t('global.remove')"
         @click="item.remove()"
       >

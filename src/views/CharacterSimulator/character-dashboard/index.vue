@@ -51,7 +51,7 @@ const equipped = computed<EquippedSlot[]>(() =>
     <section class="sim-paper py-2 pr-2 pl-4">
       <div class="flex items-center gap-2">
         <h2 class="sim-title min-w-0">
-          <span class="text-lg text-(--sim-ink)">{{ character.name }}</span>
+          <span class="text-ink text-lg">{{ character.name }}</span>
           <span class="text-primary-80 shrink-0 text-sm tabular-nums"
             >Lv. {{ character.level }}</span
           >
@@ -66,17 +66,17 @@ const equipped = computed<EquippedSlot[]>(() =>
         </button>
       </div>
       <div v-if="validBaseStats.length" class="mb-1 flex flex-wrap items-baseline gap-x-4">
-        <span class="text-sm text-(--sim-muted)">{{
+        <span class="text-muted text-sm">{{
           t('character-simulator.character-basic.character-stat-points')
         }}</span>
         <dl class="flex flex-wrap gap-x-4 gap-y-1">
           <div v-for="stat in validBaseStats" :key="stat.name" class="flex items-baseline gap-2">
-            <dt class="text-sm text-(--sim-muted)">{{ stat.name }}</dt>
+            <dt class="text-muted text-sm">{{ stat.name }}</dt>
             <dd class="text-primary-80 text-lg tabular-nums">{{ stat.value }}</dd>
           </div>
         </dl>
       </div>
-      <p v-else class="pb-2 text-sm text-(--sim-muted)">
+      <p v-else class="text-muted pb-2 text-sm">
         {{ t('character-simulator.character-dashboard.no-points') }}
       </p>
     </section>
@@ -84,7 +84,7 @@ const equipped = computed<EquippedSlot[]>(() =>
       default-expanded
       :title="t('character-simulator.character-dashboard.character-build-title')"
     >
-      <div class="divide-y divide-(--sim-line) px-2">
+      <div class="divide-line divide-y px-2">
         <CharacterDashboardSideWrapper
           icon="lucide:swords"
           :label="t('character-simulator.equipment-info.equipment')"
@@ -106,7 +106,7 @@ const equipped = computed<EquippedSlot[]>(() =>
               />
             </span>
           </template>
-          <div class="divide-y divide-(--sim-line)">
+          <div class="divide-line divide-y">
             <CharacterDashboardEquipmentField
               v-for="slot in equipped"
               :key="slot.index"

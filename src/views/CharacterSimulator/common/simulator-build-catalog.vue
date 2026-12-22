@@ -57,17 +57,13 @@ const toggleDetail = (id: string) => {
 
 <template>
   <PaperSearch v-model="query" :placeholder="placeholder" />
-  <p class="my-2 text-sm text-(--sim-muted)">
+  <p class="text-muted my-2 text-sm">
     {{ t('character-simulator.workbench.catalog-tips') }}
   </p>
   <div v-if="results.length" class="max-h-[min(60dvh,36rem)] space-y-4 overflow-y-auto">
     <section v-for="group in results" :key="group.id">
       <h3 class="sim-title py-1">{{ group.name }}<span class="sim-rule" /></h3>
-      <div
-        v-for="item in group.items"
-        :key="item.id"
-        class="border-b border-(--sim-line) last:border-0"
-      >
+      <div v-for="item in group.items" :key="item.id" class="border-line border-b last:border-0">
         <div class="flex items-start">
           <PaperChoice
             class="flex-1"
@@ -76,10 +72,7 @@ const toggleDetail = (id: string) => {
             @click="emit('toggle', item)"
           >
             <span class="min-w-0">{{ item.name }}</span>
-            <span
-              v-if="selectedIds.has(item.id)"
-              class="ml-auto shrink-0 text-sm text-(--sim-positive)"
-            >
+            <span v-if="selectedIds.has(item.id)" class="text-positive ml-auto shrink-0 text-sm">
               {{ t('character-simulator.workbench.added') }}
             </span>
           </PaperChoice>
@@ -97,13 +90,13 @@ const toggleDetail = (id: string) => {
             <cy-icon :icon="expanded.has(item.id) ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
           </button>
         </div>
-        <div v-if="expanded.has(item.id)" class="pr-2 pb-3 pl-9 text-sm text-(--sim-muted)">
+        <div v-if="expanded.has(item.id)" class="text-muted pr-2 pb-3 pl-9 text-sm">
           <slot name="detail" :item="item" />
         </div>
       </div>
     </section>
   </div>
-  <div v-else class="py-6 text-center text-(--sim-muted)">
+  <div v-else class="text-muted py-6 text-center">
     <p>{{ t('common.tips.search-no-result') }}</p>
     <button v-if="query" type="button" class="sim-action mt-1" @click="query = ''">
       <cy-icon icon="lucide:x" />{{ t('global.clear') }}

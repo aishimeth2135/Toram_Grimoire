@@ -11,7 +11,7 @@ const { t } = useI18n()
 
 <template>
   <div
-    class="sim-adjust grid grid-cols-[minmax(4.25rem,1.2fr)_1fr_1.5fr] gap-1.5 rounded-[14px] border border-(--sim-line) bg-(--sim-paper) p-1.5 max-[365px]:gap-1 max-[365px]:p-1"
+    class="sim-adjust border-line bg-paper grid grid-cols-[minmax(4.25rem,1.2fr)_1fr_1.5fr] gap-1.5 rounded-[14px] border p-1.5 max-[365px]:gap-1 max-[365px]:p-1"
   >
     <div class="sim-tabs grid grid-cols-2">
       <button

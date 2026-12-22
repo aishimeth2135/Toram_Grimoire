@@ -24,14 +24,12 @@ const expanded = ref(props.defaultExpanded)
 <template>
   <section
     class="min-w-0 overflow-clip"
-    :class="
-      level === 'primary' ? 'sim-paper' : 'rounded-xl border border-(--sim-line) bg-(--sim-paper)'
-    "
+    :class="level === 'primary' ? 'sim-paper' : 'border-line bg-paper rounded-xl border'"
   >
     <button
       type="button"
       class="hover:bg-primary-5 flex min-h-12 w-full cursor-pointer items-center gap-2 px-4 py-2 text-left"
-      :class="{ 'border-b border-(--sim-line)': expanded }"
+      :class="{ 'border-line border-b': expanded }"
       @click="expanded = !expanded"
     >
       <span v-if="level === 'primary'" class="sim-title">{{ title }}<span class="sim-rule" /></span>

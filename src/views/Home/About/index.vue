@@ -122,7 +122,7 @@ const sponsors: SponsorGroup[] = [
           />
           <p
             v-if="chapter !== 'partnership'"
-            class="mb-4 text-center text-sm leading-relaxed text-(--sim-muted)"
+            class="text-muted mb-4 text-center text-sm leading-relaxed"
           >
             {{ t(`app.about.${chapter}.sub-title`) }}
           </p>
@@ -133,7 +133,7 @@ const sponsors: SponsorGroup[] = [
                 :key="row.label"
                 class="grid gap-1 @min-[440px]:contents"
               >
-                <dt class="flex items-center gap-2 text-sm text-(--sim-muted)">
+                <dt class="text-muted flex items-center gap-2 text-sm">
                   <cy-icon :icon="row.icon" width="18px" class="text-(--home-icon)" />
                   {{ t(`app.about.${chapter}.${row.label}`) }}
                 </dt>
@@ -153,7 +153,7 @@ const sponsors: SponsorGroup[] = [
             </dl>
             <div
               v-if="chapter === 'author'"
-              class="mt-4 grid divide-y divide-(--sim-line) overflow-hidden rounded-xl bg-(--sim-haze)"
+              class="divide-line bg-haze mt-4 grid divide-y overflow-hidden rounded-xl"
             >
               <a
                 v-for="link in authorLinks"
@@ -161,21 +161,16 @@ const sponsors: SponsorGroup[] = [
                 :href="link.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm hover:bg-(--sim-adjust) @min-[440px]:px-4"
+                class="group hover:bg-adjust grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm @min-[440px]:px-4"
               >
-                <span class="flex items-center gap-2 text-balance text-(--sim-muted)">
+                <span class="text-muted flex items-center gap-2 text-balance">
                   <cy-icon :icon="link.icon" width="20px" class="shrink-0 text-(--home-icon)" />
                   {{ t(link.caption) }}
                 </span>
                 <span
                   class="ml-auto flex min-h-8 items-center gap-1.5 text-(--home-heading) group-hover:underline"
                 >
-                  <cy-icon
-                    v-if="link.star"
-                    icon="lucide:star"
-                    width="17px"
-                    class="text-(--sim-gold)"
-                  />
+                  <cy-icon v-if="link.star" icon="lucide:star" width="17px" class="text-gold" />
                   {{ link.name }}
                   <cy-icon icon="lucide:arrow-up-right" width="16px" class="text-(--home-icon)" />
                 </span>
@@ -194,9 +189,9 @@ const sponsors: SponsorGroup[] = [
                   :key="member.name"
                   class="flex items-baseline gap-2"
                 >
-                  <span class="size-1.5 shrink-0 -translate-y-0.5 rotate-45 bg-(--sim-rule)" />
+                  <span class="bg-rule size-1.5 shrink-0 -translate-y-0.5 rotate-45" />
                   <span class="text-balance">{{ member.name }}</span>
-                  <span class="ml-auto shrink-0 text-sm text-(--sim-muted)">{{
+                  <span class="text-muted ml-auto shrink-0 text-sm">{{
                     member.gift ?? t('app.about.sponsor.spina')
                   }}</span>
                 </li>
@@ -208,7 +203,7 @@ const sponsors: SponsorGroup[] = [
           </div>
         </section>
         <footer
-          class="mt-7 border-t border-(--sim-line) pt-5 text-center text-sm leading-relaxed text-(--sim-muted)"
+          class="border-line text-muted mt-7 border-t pt-5 text-center text-sm leading-relaxed"
         >
           <i18n-t keypath="app.about.disclaimer" tag="p" scope="global">
             <template #link>

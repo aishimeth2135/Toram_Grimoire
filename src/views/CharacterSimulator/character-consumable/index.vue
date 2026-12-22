@@ -77,7 +77,7 @@ const addConsumableBuild = () => {
         :empty-text="t('character-simulator.consumable-build.default-tips')"
       >
         <template #settings="{ detailVisible }">
-          <p class="px-2 text-sm text-(--sim-muted)">
+          <p class="text-muted px-2 text-sm">
             {{ t('character-simulator.consumable-build.selection-tips') }}
           </p>
           <CharacterConsumableCategory

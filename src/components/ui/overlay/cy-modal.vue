@@ -12,11 +12,9 @@
       >
         <div class="modal-wrapper" :class="{ 'h-full': heightFull }">
           <div
-            class="flex h-full max-h-[94dvh] flex-col overflow-hidden rounded-t-[20px] border border-(--sim-line) bg-(--sim-paper) shadow-xl sm:rounded-[20px]"
+            class="border-line bg-paper flex h-full max-h-[94dvh] flex-col overflow-hidden rounded-t-[20px] border shadow-xl sm:rounded-[20px]"
           >
-            <header
-              class="flex shrink-0 items-center gap-2 border-b border-(--sim-line) py-1 pr-1 pl-4"
-            >
+            <header class="border-line flex shrink-0 items-center gap-2 border-b py-1 pr-1 pl-4">
               <DialogTitle
                 v-show="slots.title || title"
                 as="div"
@@ -40,7 +38,7 @@
             </div>
             <div
               v-if="footer"
-              class="flex shrink-0 flex-wrap justify-end gap-2 border-t border-(--sim-line) px-4 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]"
+              class="border-line flex shrink-0 flex-wrap justify-end gap-2 border-t px-4 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]"
             >
               <slot name="footer" :close-modal="closeModal">
                 <slot name="footer-actions" />
@@ -189,7 +187,7 @@ const { t } = useI18n()
 }
 
 .cy--modal-overlay {
-  background-color: #352b4066;
+  background-color: var(--app-scrim);
 }
 
 @keyframes cy-modal-fade-in {

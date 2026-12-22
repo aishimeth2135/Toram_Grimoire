@@ -96,7 +96,7 @@ const submitSelectedEquipments = () => {
       class="wd:grid wd:grid-cols-[minmax(0,1fr)_minmax(16rem,34%)] wd:grid-rows-1 mx-auto flex h-full max-w-5xl flex-col gap-3"
     >
       <section class="sim-paper flex min-h-0 min-w-0 grow flex-col overflow-hidden">
-        <div class="shrink-0 space-y-2 border-b border-(--sim-line) p-2">
+        <div class="border-line shrink-0 space-y-2 border-b p-2">
           <div class="sim-tabs grid grid-cols-2">
             <button
               class="sim-action"
@@ -127,7 +127,7 @@ const submitSelectedEquipments = () => {
             >
               <template #trigger>
                 <button
-                  class="sim-action w-full justify-between! border border-(--sim-line) bg-(--sim-paper) text-left"
+                  class="sim-action border-line bg-paper w-full justify-between! border text-left"
                 >
                   <cy-icon icon="lucide:list-filter" class="shrink-0" />
                   <span class="grow">
@@ -154,7 +154,7 @@ const submitSelectedEquipments = () => {
                 >
                   {{ item.text }}<cy-icon v-if="selectedStatOption === item" icon="lucide:check" />
                 </button>
-                <p v-if="!statOptionsSearchResults.length" class="p-3 text-(--sim-muted)">
+                <p v-if="!statOptionsSearchResults.length" class="text-muted p-3">
                   {{ t('character-simulator.main-tips.no-result') }}
                 </p>
               </template>
@@ -178,7 +178,7 @@ const submitSelectedEquipments = () => {
             :preview-stat="statModePreviewStatMap.get(result) ?? null"
             @submit="appendBagEquipment"
           />
-          <p v-if="!currentItems.length" class="p-6 text-center text-sm text-(--sim-muted)">
+          <p v-if="!currentItems.length" class="text-muted p-6 text-center text-sm">
             {{
               currentMode === EquipmentSearchMode.Stat && !selectedStatOption
                 ? t('character-simulator.append-equipments.search-stat-tips')
@@ -189,7 +189,7 @@ const submitSelectedEquipments = () => {
         <PaperPagination
           v-if="maxPage > 1"
           v-model:value="page"
-          class="shrink-0 border-t border-(--sim-line) py-1"
+          class="border-line shrink-0 border-t py-1"
           :max-page="maxPage"
         />
       </section>
@@ -205,7 +205,7 @@ const submitSelectedEquipments = () => {
           <button
             v-for="equip in appendedEquipments"
             :key="equip.id"
-            class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer items-center gap-2 border-t border-(--sim-line) px-2 text-left"
+            class="hover:bg-primary-5 border-line flex min-h-11 w-full cursor-pointer items-center gap-2 border-t px-2 text-left"
             @click="toggleAppendedEquipments(equip)"
           >
             <cy-icon
@@ -214,7 +214,7 @@ const submitSelectedEquipments = () => {
             <span class="min-w-0 grow wrap-anywhere">{{ equip.name }}</span>
             <cy-icon icon="lucide:x" class="text-primary-70" />
           </button>
-          <p v-if="!appendedEquipments.length" class="px-2 pb-1 text-sm text-(--sim-muted)">
+          <p v-if="!appendedEquipments.length" class="text-muted px-2 pb-1 text-sm">
             {{ t('character-simulator.append-equipments.selected-equipments-default-tips') }}
           </p>
         </div>

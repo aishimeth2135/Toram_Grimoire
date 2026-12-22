@@ -4,9 +4,7 @@
       <cy-icon :icon="getSkillIconPath(skill)" />
       <span>{{ skill.name }}</span>
     </div>
-    <div
-      class="inline-flex flex-wrap items-center gap-1 text-sm text-(--skill-muted,var(--app-gray-60))"
-    >
+    <div class="text-muted inline-flex flex-wrap items-center gap-1 text-sm">
       <span>{{ skill.parent.parent.name }}</span>
       <cy-icon icon="lucide:chevron-right" class="text-inherit" small />
       <span>{{ skill.parent.name }}</span>

@@ -20,7 +20,7 @@ const { t } = useI18n()
   <span class="flex min-w-0 grow items-center gap-3">
     <EquipmentIconCircle :equipment="equipment" :equipped="equipped" />
     <span class="min-w-0 grow wrap-anywhere">
-      <span class="text-(--sim-ink)"
+      <span class="text-ink"
         >{{ equipment.name }}
         <span
           v-if="equipment.supportRefining && equipment.refining > 0"
@@ -28,10 +28,8 @@ const { t } = useI18n()
           >+{{ equipment.refiningText }}</span
         >
       </span>
-      <span
-        class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--sim-muted) tabular-nums"
-      >
-        <span v-if="equipped" class="text-(--sim-positive)">{{
+      <span class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm tabular-nums">
+        <span v-if="equipped" class="text-positive">{{
           t('character-simulator.browse-equipments.equipped')
         }}</span>
         <span v-if="equipment.supportRefining"

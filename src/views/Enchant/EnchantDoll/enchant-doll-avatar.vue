@@ -24,7 +24,7 @@ const { t } = useI18n()
     popper-content-class="flex justify-center"
   >
     <span
-      class="group-hover:ring-primary-40 relative block size-full overflow-hidden rounded-full border-2 border-(--sim-paper) bg-(--sim-paper) ring-2 ring-(--sim-rule) transition-colors"
+      class="group-hover:ring-primary-40 border-paper bg-paper ring-rule relative block size-full overflow-hidden rounded-full border-2 ring-2 transition-colors"
     >
       <img
         :src="dollImage"
@@ -35,7 +35,7 @@ const { t } = useI18n()
     </span>
     <span
       v-if="large"
-      class="bg-primary-10 absolute right-0 bottom-0 grid size-6 place-items-center rounded-full border-2 border-(--sim-paper) sm:size-8"
+      class="bg-primary-10 border-paper absolute right-0 bottom-0 grid size-6 place-items-center rounded-full border-2 sm:size-8"
     >
       <cy-icon icon="lucide:zoom-in" small class="text-primary-70" />
     </span>
@@ -44,7 +44,7 @@ const { t } = useI18n()
         <img
           :src="dollImage"
           :alt="t('app.page-title.enchant-doll')"
-          class="max-h-[min(24rem,var(--cy-popper-available-height))] rounded-2xl border-2 border-(--sim-paper)"
+          class="border-paper max-h-[min(24rem,var(--cy-popper-available-height))] rounded-2xl border-2"
         />
       </button>
     </template>

@@ -4,7 +4,7 @@
       <PaperRadio class="grow" :selected="selected" @click="emit('select')">
         <span class="flex flex-wrap gap-x-3 text-sm tabular-nums">
           <span>{{ t('enchant-simulator.success-rate') }} {{ getSuccessRateDisplay(result) }}</span>
-          <span class="text-(--sim-muted)"
+          <span class="text-muted"
             >{{ t('enchant-simulator.result.operation-steps-quantity') }}
             {{ result.operationStepsQuantity }}</span
           >
@@ -18,7 +18,7 @@
         <cy-icon :icon="unfold ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
       </button>
     </div>
-    <div v-if="unfold" class="mb-3 rounded-xl border border-(--sim-line) p-2 sm:p-3">
+    <div v-if="unfold" class="border-line mb-3 rounded-xl border p-2 sm:p-3">
       <EnchantResult :equipment="result" />
     </div>
   </div>

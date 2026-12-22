@@ -26,7 +26,7 @@ const { t } = useI18n()
     >
       <template v-if="typeof resultItem.value === 'object'">
         <span>{{ resultItem.value.min }}</span>
-        <span><span class="text-(--sim-muted)">–</span>&nbsp;{{ resultItem.value.max }}</span>
+        <span><span class="text-muted">–</span>&nbsp;{{ resultItem.value.max }}</span>
       </template>
       <template v-else>{{ resultItem.value }}</template>
     </span>

@@ -93,19 +93,17 @@ function undoReset() {
           :class="
             activeIndex === index
               ? 'border-primary-70 bg-primary-10 text-primary-80'
-              : 'border-transparent text-(--sim-muted)'
+              : 'text-muted border-transparent'
           "
           :disabled="!container.steps[index]"
           @click="changeStep(index)"
         >
           <span
             class="grid size-6 shrink-0 place-items-center rounded-full text-sm tabular-nums"
-            :class="
-              activeIndex === index ? 'bg-(--sim-primary-solid) text-[#fff]' : 'bg-(--sim-tabs)'
-            "
+            :class="activeIndex === index ? 'bg-primary-solid text-on-primary' : 'bg-tabs'"
             >{{ index + 1 }}</span
           >
-          <span v-if="gem" class="text-balance text-(--sim-ink)">
+          <span v-if="gem" class="text-ink text-balance">
             {{ t(gemKeys[gem]) }}
           </span>
           <span v-else>{{
@@ -121,7 +119,7 @@ function undoReset() {
     >
       <section class="sim-paper min-w-0 px-2 pb-3 sm:px-4 sm:pb-4">
         <div
-          class="sticky top-0 z-1 mb-3 flex min-h-14 flex-wrap items-center gap-1 rounded-t-xl border-b border-(--sim-line) bg-(--sim-paper)"
+          class="border-line bg-paper sticky top-0 z-1 mb-3 flex min-h-14 flex-wrap items-center gap-1 rounded-t-xl border-b"
         >
           <h2 class="text-primary-80 mr-auto flex items-center gap-2">
             <cy-icon icon="lucide:gem" />
@@ -155,7 +153,7 @@ function undoReset() {
         />
       </section>
       <aside
-        class="sticky bottom-0 z-10 mt-auto flex max-h-[62dvh] min-w-0 flex-col gap-1 rounded-t-2xl bg-(--sim-haze) pb-[max(8px,env(safe-area-inset-bottom))] @min-[820px]/page:top-3 @min-[820px]/page:bottom-auto @min-[820px]/page:mt-0 @min-[820px]/page:max-h-[calc(100dvh-1rem)] @min-[820px]/page:gap-3"
+        class="bg-haze sticky bottom-0 z-10 mt-auto flex max-h-[62dvh] min-w-0 flex-col gap-1 rounded-t-2xl pb-[max(8px,env(safe-area-inset-bottom))] @min-[820px]/page:top-3 @min-[820px]/page:bottom-auto @min-[820px]/page:mt-0 @min-[820px]/page:max-h-[calc(100dvh-1rem)] @min-[820px]/page:gap-3"
       >
         <section class="sim-paper px-3 pb-3 @min-[820px]/page:p-4" aria-live="polite">
           <div class="flex items-center gap-2">
@@ -184,7 +182,7 @@ function undoReset() {
             />
           </div>
           <p
-            class="mt-2 text-sm text-(--sim-muted) @min-[820px]/page:block"
+            class="text-muted mt-2 text-sm @min-[820px]/page:block"
             :class="{ hidden: container.pool.length }"
           >
             {{
@@ -204,7 +202,7 @@ function undoReset() {
             <span v-if="preview.gem" class="text-primary-80 flex items-center gap-2">
               <cy-icon v-if="preview.gem === step.gem" icon="lucide:check" small />
               {{ t(gemKeys[preview.gem]) }}
-              <span v-if="preview.gem !== step.gem" class="text-sm text-(--sim-muted)">{{
+              <span v-if="preview.gem !== step.gem" class="text-muted text-sm">{{
                 t('chromatic-trans-simulator.pending')
               }}</span>
             </span>

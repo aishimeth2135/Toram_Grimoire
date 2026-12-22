@@ -1,9 +1,9 @@
 <template>
-  <div class="flex items-center justify-between border-b border-(--sim-line) py-2 pl-2">
+  <div class="border-line flex items-center justify-between border-b py-2 pl-2">
     <button
       type="button"
       class="flex min-h-11 min-w-0 grow cursor-pointer items-center gap-2 text-left"
-      :class="{ 'text-(--sim-positive)': selected }"
+      :class="{ 'text-positive': selected }"
       @click="selected = !selected"
     >
       <cy-icon
@@ -14,7 +14,7 @@
       <span class="min-w-0 wrap-anywhere">{{ food.stat().show() }}</span>
     </button>
     <div class="flex shrink-0 items-center gap-1">
-      <div class="hidden text-sm text-(--sim-muted) sm:block">Lv.</div>
+      <div class="text-muted hidden text-sm sm:block">Lv.</div>
       <PaperCounter v-model:value="level" compact :min="0" :max="10" />
     </div>
   </div>

@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-sm">
-    <span class="inline-flex items-center gap-1 text-(--skill-muted)">
+    <span class="text-muted inline-flex items-center gap-1">
       <cy-icon icon="lucide:link" small class="text-inherit" />
       {{ t('skill-query.branch.reference.base-title') }}
     </span>

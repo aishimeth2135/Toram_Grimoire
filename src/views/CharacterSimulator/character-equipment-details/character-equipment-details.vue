@@ -72,20 +72,20 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
   <article
     v-if="equipment && compact"
     class="sim-paper sim-equipment px-4 py-3.5"
-    :class="{ '[--sim-alpha:100%]': !equipped }"
+    :class="{ '[--app-paper-alpha:100%]': !equipped }"
   >
-    <div class="flex items-start gap-3 border-b border-(--sim-rule)/60 pb-2">
+    <div class="border-rule/60 flex items-start gap-3 border-b pb-2">
       <div
-        class="relative mt-1 grid size-15 shrink-0 place-items-center rounded-full border border-(--sim-rule) bg-radial from-(--sim-paper) from-40% to-(--sim-rule)/40 inset-ring-3 inset-ring-(--sim-paper)"
+        class="border-rule from-paper to-rule/40 inset-ring-paper relative mt-1 grid size-15 shrink-0 place-items-center rounded-full border bg-radial from-40% inset-ring-3"
       >
         <EquipmentIcon :equipment="equipment" width="2.25rem" /><span
-          class="absolute -bottom-1 size-2 rotate-45 bg-(--sim-gold)"
+          class="bg-gold absolute -bottom-1 size-2 rotate-45"
         />
       </div>
       <div class="min-w-0 grow">
         <div
           class="flex items-center gap-1 text-sm"
-          :class="equipped ? 'text-(--sim-positive)' : 'text-(--sim-muted)'"
+          :class="equipped ? 'text-positive' : 'text-muted'"
         >
           <cy-icon :icon="equipped ? 'lucide:circle-check' : 'lucide:arrow-right-left'" />{{
             equipped
@@ -113,35 +113,35 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
     </div>
     <div
       v-if="equipment.is(EquipmentKinds.Weapon) || equipment.is(EquipmentKinds.Armor)"
-      class="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-(--sim-muted)"
+      class="text-muted mt-2 flex flex-wrap items-center gap-x-2 text-sm"
     >
       {{ equipment.is(EquipmentKinds.Weapon) ? 'ATK' : 'DEF'
-      }}<span class="text-lg text-(--sim-ink)"
+      }}<span class="text-ink text-lg"
         >{{ equipment.basicValue
-        }}<span v-if="refiningAdditionAmount > 0" class="text-(--sim-positive)">
+        }}<span v-if="refiningAdditionAmount > 0" class="text-positive">
           +{{ refiningAdditionAmount }}</span
         ></span
       >
       <template v-if="equipment.supportStability"
-        ><span class="mx-1 h-4 border-l border-(--sim-line)" />{{
+        ><span class="border-line mx-1 h-4 border-l" />{{
           t('character-simulator.equipment-info.stability')
         }}
-        <span class="text-lg text-(--sim-ink)">{{ equipment.stability }}%</span></template
+        <span class="text-ink text-lg">{{ equipment.stability }}%</span></template
       >
     </div>
-    <div class="mt-2 grid grid-cols-2 gap-x-3 border-t border-(--sim-line) py-2">
+    <div class="border-line mt-2 grid grid-cols-2 gap-x-3 border-t py-2">
       <CharacterEquipmentDetailsStat
         v-for="stat in equipment.stats"
         :key="stat.statId"
         :stat="stat"
       />
-      <span v-if="!equipment.stats.length" class="col-span-2 text-sm text-(--sim-muted)">{{
+      <span v-if="!equipment.stats.length" class="text-muted col-span-2 text-sm">{{
         t('character-simulator.equipment-info.stat-empty')
       }}</span>
     </div>
     <div
       v-if="equipment.crystals.length"
-      class="flex flex-wrap gap-x-4 gap-y-1 border-t border-(--sim-line) pt-2 text-sm"
+      class="border-line flex flex-wrap gap-x-4 gap-y-1 border-t pt-2 text-sm"
     >
       <span v-for="crystal in equipment.crystals" :key="crystal.id" class="flex items-center gap-1"
         ><cy-icon :icon="crystal.crystalIconPath" />{{ crystal.name }}</span
@@ -174,7 +174,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       >
         <div class="flex items-center px-2 py-1">
           <div>
-            <div class="flex flex-wrap items-center text-(--sim-ink)">
+            <div class="text-ink flex flex-wrap items-center">
               {{ equipment.name }}
               <span
                 v-if="equipment.supportRefining && equipment.refining > 0"
@@ -183,12 +183,12 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
                 {{ `+${equipment.refiningText}` }}
               </span>
             </div>
-            <div class="text-sm text-(--sim-muted)">
+            <div class="text-muted text-sm">
               {{ t(equipmentCategoryKeys[equipment.type]) }}
             </div>
           </div>
           <div
-            class="ml-auto flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-(--sim-line)"
+            class="border-line ml-auto flex size-11 shrink-0 items-center justify-center rounded-full border-2"
           >
             <EquipmentIcon :equipment="equipment" width="1.5rem" />
           </div>
@@ -197,12 +197,10 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
           v-if="equipment.is(EquipmentKinds.Weapon) || equipment.is(EquipmentKinds.Armor)"
           class="mt-0.5 pb-1.5"
         >
-          <div class="border-b border-(--sim-line) px-2.5">
-            <div v-if="equipment.is(EquipmentKinds.Weapon)" class="text-xs text-(--sim-muted)">
-              ATK
-            </div>
-            <div v-else class="text-xs text-(--sim-muted)">DEF</div>
-            <div class="flex w-full items-center text-(--sim-ink)">
+          <div class="border-line border-b px-2.5">
+            <div v-if="equipment.is(EquipmentKinds.Weapon)" class="text-muted text-xs">ATK</div>
+            <div v-else class="text-muted text-xs">DEF</div>
+            <div class="text-ink flex w-full items-center">
               {{ equipment.basicValue }}
               <span
                 v-if="refiningAdditionAmount > 0"
@@ -211,7 +209,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
               >
                 +{{ refiningAdditionAmount }}
               </span>
-              <span v-if="equipment.supportStability" class="ml-auto text-sm text-(--sim-ink)">
+              <span v-if="equipment.supportStability" class="text-ink ml-auto text-sm">
                 {{ `${equipment.stability}%` }}
               </span>
             </div>
@@ -230,7 +228,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
             :stat="stat"
           />
         </div>
-        <div v-else class="pt-1 text-sm text-(--sim-muted)">
+        <div v-else class="text-muted pt-1 text-sm">
           {{ t('character-simulator.equipment-info.stat-empty') }}
         </div>
       </CharacterEquipmentDetailsSelection>
@@ -247,10 +245,10 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
             class="flex w-full items-center pl-2"
           >
             <cy-icon :icon="crystal.crystalIconPath" />
-            <span class="ml-1 text-sm text-(--sim-ink)">{{ crystal.name }}</span>
+            <span class="text-ink ml-1 text-sm">{{ crystal.name }}</span>
           </div>
         </template>
-        <div v-else class="px-2 text-sm text-(--sim-muted)">
+        <div v-else class="text-muted px-2 text-sm">
           {{ t('character-simulator.equipment-info.crystal-empty') }}
         </div>
       </CharacterEquipmentDetailsSelection>
@@ -265,7 +263,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
           :equipment-trait="equipment.trait"
           class="py-0.5"
         />
-        <div v-else class="text-sm text-(--sim-muted)">
+        <div v-else class="text-muted text-sm">
           {{ t('character-simulator.equipment-info.trait-empty') }}
         </div>
       </CharacterEquipmentDetailsSelection>
@@ -275,7 +273,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       />
     </cy-tabs>
   </div>
-  <div v-else class="flex w-66 justify-center border border-(--sim-line) py-8">
+  <div v-else class="border-line flex w-66 justify-center border py-8">
     <cy-icon icon="lucide:ellipsis" width="2rem" />
   </div>
 </template>

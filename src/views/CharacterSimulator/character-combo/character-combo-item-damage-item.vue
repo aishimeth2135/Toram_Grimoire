@@ -2,7 +2,7 @@
   <div class="px-0.5 py-2">
     <div class="flex items-center">
       <div class="mr-3 flex min-w-0">
-        <div class="gap-icon inline-flex items-center text-(--sim-ink)">
+        <div class="gap-icon text-ink inline-flex items-center">
           <cy-icon :icon="skillIconPath" />
           {{ skillResultsState.skill.name }}
         </div>
@@ -28,8 +28,8 @@
       </div>
     </div>
     <div v-if="previousSkillNextResultsState" class="pt-1">
-      <div class="gap-icon inline-flex items-center text-sm text-(--sim-muted)">
-        <cy-icon small class="text-(--sim-muted)" />
+      <div class="gap-icon text-muted inline-flex items-center text-sm">
+        <cy-icon small class="text-muted" />
         {{ t('character-simulator.combo.damage-calc.previous-skill-next-title') }}
       </div>
       <div class="pl-5">

@@ -1,48 +1,16 @@
-:root {
-  --sim-paper: #fffefd;
-  --sim-primary-solid: #cf286b;
-  --sim-ink: #352b40;
-  --sim-muted: #74677b;
-  --sim-line: #ebdfe0;
-  --sim-gold: #bb8b46;
-  --sim-rule: #d8be9c;
-  --sim-tabs: #f2e7e9;
-  --sim-adjust: #f8eaee;
-  --sim-shadow: 0 3px 12px #7143560b, 0 1px 2px #55243a05;
-  --sim-positive: #18746e;
-  --sim-loss: #ae3548;
-  --sim-haze: #fbf6f5;
-  --sim-alpha: 100%;
-  --sim-title-text: var(--sim-muted);
-}
-
 :is(.sim-theme, .paper-theme) {
-  color: var(--sim-ink);
+  color: var(--app-ink);
   font-weight: 400;
   font-synthesis: none;
   overflow-wrap: anywhere;
 }
 
-html.theme--night-mode {
-  --sim-paper: #282330;
-  --sim-ink: #f7ecf7;
-  --sim-muted: #cbbecd;
-  --sim-line: #514354;
-  --sim-gold: #d4ab71;
-  --sim-rule: #997954;
-  --sim-tabs: #453746;
-  --sim-adjust: #503445;
-  --sim-positive: #77daca;
-  --sim-loss: #ffa0ad;
-  --sim-haze: #1f1925;
-}
-
 .sim-paper {
-  box-shadow: var(--sim-shadow);
-  border: 1px solid var(--sim-line);
+  box-shadow: var(--app-paper-shadow);
+  border: 1px solid var(--app-line);
   border-radius: 14px;
-  background: var(--sim-paper);
-  background: color-mix(in srgb, var(--sim-paper) var(--sim-alpha), transparent);
+  background: var(--app-paper);
+  background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
 }
 
 .sim-title {
@@ -50,7 +18,7 @@ html.theme--night-mode {
   flex: 1;
   align-items: center;
   gap: 10px;
-  color: var(--sim-title-text);
+  color: var(--app-title);
   font-weight: normal;
   font-size: 1rem;
 }
@@ -58,7 +26,7 @@ html.theme--night-mode {
 .sim-title::before {
   flex: none;
   clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
-  background: linear-gradient(115deg, #d7a95a, var(--sim-gold));
+  background: linear-gradient(115deg, var(--app-gold-highlight), var(--app-gold));
   width: 13px;
   height: 17px;
   content: '';
@@ -67,7 +35,7 @@ html.theme--night-mode {
 .sim-rule {
   position: relative;
   flex: 1;
-  background: linear-gradient(90deg, var(--sim-rule), transparent);
+  background: linear-gradient(90deg, var(--app-rule), transparent);
   min-width: 12px;
   height: 1px;
 }
@@ -77,7 +45,7 @@ html.theme--night-mode {
   top: -2px;
   left: 0;
   transform: rotate(45deg);
-  background: var(--sim-rule);
+  background: var(--app-rule);
   width: 5px;
   height: 5px;
   content: '';
@@ -102,14 +70,14 @@ html.theme--night-mode {
 }
 
 .sim-action.sim-primary {
-  background: var(--sim-primary-solid);
+  background: var(--app-primary-solid);
   padding-inline: 18px;
-  color: #fff;
+  color: var(--app-on-primary);
 }
 
 .sim-action.sim-primary:enabled:hover {
-  background: #a91956;
-  color: #fff;
+  background: var(--app-primary-solid-hover);
+  color: var(--app-on-primary);
 }
 
 .sim-action:disabled {
@@ -119,7 +87,7 @@ html.theme--night-mode {
 
 .sim-tabs {
   border-radius: 11px;
-  background: var(--sim-tabs);
+  background: var(--app-tabs);
   padding: 3px;
 }
 
@@ -127,7 +95,7 @@ html.theme--night-mode {
   border-radius: 8px;
   padding-inline: 4px;
   min-width: 0;
-  color: var(--sim-muted);
+  color: var(--app-muted);
   font-size: 15px;
 }
 
@@ -136,8 +104,8 @@ html.theme--night-mode {
 }
 
 .sim-tabs > .sim-action.active {
-  box-shadow: 0 1px 5px #482a3914;
-  background: var(--sim-paper);
+  box-shadow: var(--app-tab-shadow);
+  background: var(--app-paper);
   color: var(--app-primary-80);
 }
 
@@ -145,18 +113,18 @@ html.theme--night-mode {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--sim-line);
+  border: 1px solid var(--app-line);
   border-radius: 12px;
-  background: var(--sim-paper);
+  background: var(--app-paper);
   padding-inline: 12px;
-  color: var(--sim-muted);
+  color: var(--app-muted);
 }
 
 .sim-search input {
   width: 100%;
   min-width: 0;
   min-height: 42px;
-  color: var(--sim-ink);
+  color: var(--app-ink);
 }
 
 .sim-action > svg,
@@ -165,7 +133,7 @@ html.theme--night-mode {
 }
 
 :is(.sim-theme, .paper-theme, .sim-search) input::placeholder {
-  color: var(--sim-muted);
+  color: var(--app-muted);
 }
 
 body:has(#app-float-pages .paper-overlay) #app-root {

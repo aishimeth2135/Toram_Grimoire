@@ -4,7 +4,7 @@
       <div>{{ container.get('name') }}</div>
       <div
         v-if="container.has('min') || container.has('max')"
-        class="flex flex-wrap items-center gap-1 text-sm text-(--skill-muted)"
+        class="text-muted flex flex-wrap items-center gap-1 text-sm"
       >
         <SkillBranchPropValue v-if="container.has('min')" :result="container.result('min')" />
         <cy-icon icon="lucide:move-horizontal" class="text-inherit" small />
@@ -21,7 +21,7 @@
         :step="stackStep"
       />
       <span v-else class="text-lg">{{ stackValue }}</span>
-      <span v-if="container.get('unit')" class="text-sm text-(--skill-muted)">{{
+      <span v-if="container.get('unit')" class="text-muted text-sm">{{
         container.get('unit')
       }}</span>
     </div>

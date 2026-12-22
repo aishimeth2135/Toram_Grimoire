@@ -39,8 +39,8 @@ const requirements = computed<string[]>(() => {
 </script>
 
 <template>
-  <div class="text-sm text-(--sim-loss)">
+  <div class="text-loss text-sm">
     {{ t('character-simulator.skill-build.skill-invalid') }}
-    <span class="text-(--sim-muted)">{{ requirements.join(' / ') }}</span>
+    <span class="text-muted">{{ requirements.join(' / ') }}</span>
   </div>
 </template>

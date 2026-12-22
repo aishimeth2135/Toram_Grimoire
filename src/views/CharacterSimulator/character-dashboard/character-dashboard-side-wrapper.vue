@@ -50,11 +50,11 @@ const edit = () => {
           <cy-icon :icon="icon" width="1.25rem" class="text-primary-80" />
         </span>
         <span class="grid min-w-0 grow items-center gap-x-3 @min-[30rem]:grid-cols-[7rem_1fr]">
-          <span class="text-sm text-(--sim-muted)">{{ label }}</span>
+          <span class="text-muted text-sm">{{ label }}</span>
           <span class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
             <span class="tabular-nums">{{ title }}</span>
             <slot name="summary" />
-            <span v-if="disabledText" class="text-sm text-(--sim-loss)">{{ disabledText }}</span>
+            <span v-if="disabledText" class="text-loss text-sm">{{ disabledText }}</span>
           </span>
         </span>
         <cy-icon
@@ -68,8 +68,8 @@ const edit = () => {
         }}
       </button>
     </div>
-    <div v-if="expanded" class="mx-2 border-t border-(--sim-line) py-2 text-sm">
-      <p v-if="emptyText" class="py-1 text-(--sim-muted)">{{ emptyText }}</p>
+    <div v-if="expanded" class="border-line mx-2 border-t py-2 text-sm">
+      <p v-if="emptyText" class="text-muted py-1">{{ emptyText }}</p>
       <slot v-else />
     </div>
   </div>

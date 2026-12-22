@@ -1,5 +1,5 @@
 <template>
-  <div class="w-44 shrink-0 border-r border-(--sim-line) pr-2">
+  <div class="border-line w-44 shrink-0 border-r pr-2">
     <div class="flex items-start">
       <button
         type="button"
@@ -42,17 +42,17 @@
         </template>
       </CyOptions>
       <dl class="grid grid-cols-[1fr_auto] gap-x-2 gap-y-1 px-2 text-sm tabular-nums">
-        <dt class="text-(--sim-muted)">{{ t('character-simulator.combo.rate') }}</dt>
+        <dt class="text-muted">{{ t('character-simulator.combo.rate') }}</dt>
         <dd class="text-right">{{ comboSkillState.rate }}%</dd>
-        <dt class="text-(--sim-muted)">MP</dt>
+        <dt class="text-muted">MP</dt>
         <dd class="text-right">{{ comboSkillState.mpCost }}</dd>
         <template v-if="damageRatio !== null">
-          <dt class="text-(--sim-muted)">{{ t('character-simulator.combo.damage-ratio') }}</dt>
+          <dt class="text-muted">{{ t('character-simulator.combo.damage-ratio') }}</dt>
           <dd class="text-right">{{ damageRatio }}%</dd>
         </template>
       </dl>
     </template>
-    <p v-else-if="currentSkill" class="text-sm text-(--sim-loss)">
+    <p v-else-if="currentSkill" class="text-loss text-sm">
       {{ t('character-simulator.combo.unavailable') }}
     </p>
   </div>

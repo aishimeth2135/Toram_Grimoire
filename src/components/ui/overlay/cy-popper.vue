@@ -72,9 +72,9 @@ const selectInput = () => {
     border-radius: 14px;
 
     & > .popper-content {
-      border: 1px solid var(--sim-line);
+      border: 1px solid var(--app-line);
       border-radius: 14px;
-      background-color: var(--sim-paper);
+      background-color: var(--app-paper);
       overflow: clip;
     }
   }

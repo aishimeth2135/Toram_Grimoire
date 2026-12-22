@@ -38,7 +38,7 @@ const settingStore = useSettingStore()
   padding-inline: 12px;
   width: 100%;
   min-height: 44px;
-  color: var(--sim-ink);
+  color: var(--app-ink);
   text-align: left;
 
   > div {

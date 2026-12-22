@@ -115,7 +115,7 @@ defineSlots<Slots>()
 @supports (backdrop-filter: blur(6px)) {
   @media not (prefers-reduced-transparency: reduce) {
     .home-directory .sim-paper {
-      --sim-alpha: 88%;
+      --app-paper-alpha: 88%;
       backdrop-filter: blur(6px);
     }
   }

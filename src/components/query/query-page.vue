@@ -51,37 +51,34 @@ const pageChanged = async () => {
         class="sim-paper mb-1 scroll-mt-13 min-[880px]:scroll-mt-3"
       >
         <header
-          class="flex min-h-13 flex-wrap items-center gap-2 border-b border-(--sim-line) px-3 sm:px-4"
+          class="border-line flex min-h-13 flex-wrap items-center gap-2 border-b px-3 sm:px-4"
         >
           <h1 class="sim-title whitespace-nowrap max-[360px]:gap-1!">
-            <span class="text-(--sim-ink)">{{ title }}</span>
+            <span class="text-ink">{{ title }}</span>
             <span class="text-sm">{{ countText }}</span>
             <span class="sim-rule hidden min-[360px]:block" />
           </h1>
           <slot name="header" />
         </header>
-        <div class="@container divide-y divide-(--sim-line)">
+        <div class="divide-line @container divide-y">
           <slot :items="currentItems" />
         </div>
         <PaperPagination
           v-if="!paginationUseless"
           v-model:value="page"
-          class="border-t border-(--sim-line) py-2"
+          class="border-line border-t py-2"
           :max-page="maxPage"
           @changed="pageChanged"
         />
       </section>
-      <div
-        v-else
-        class="flex grow flex-col items-center justify-center gap-3 py-10 text-(--sim-muted)"
-      >
+      <div v-else class="text-muted flex grow flex-col items-center justify-center gap-3 py-10">
         <cy-icon
           :icon="needsStat ? 'lucide:scroll-text' : 'lucide:search-x'"
           width="2rem"
-          class="text-(--sim-gold)"
+          class="text-gold"
         />
         {{ emptyText }}
-        <button v-if="!needsStat" class="sim-action bg-(--sim-paper)" @click="emit('reset')">
+        <button v-if="!needsStat" class="sim-action bg-paper" @click="emit('reset')">
           <cy-icon icon="lucide:rotate-ccw" />{{ t('common.item-query.reset-conditions') }}
         </button>
       </div>
@@ -100,7 +97,7 @@ const pageChanged = async () => {
       color-mix(in srgb, var(--app-blue-10) 56%, transparent),
       transparent 22rem
     ),
-    linear-gradient(200deg, var(--app-primary-10), transparent 26rem), var(--sim-haze);
+    linear-gradient(200deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
   font-variant-numeric: tabular-nums;
 }
 

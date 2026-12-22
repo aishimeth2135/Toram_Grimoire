@@ -3,49 +3,39 @@
     <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-nums">
       <span
         v-if="container.has('extra_constant') && frequencyVisible"
-        class="h-5 border-l-2 border-(--skill-gold)"
+        class="border-gold h-5 border-l-2"
       />
-      <span v-if="container.has('constant')" class="h-5 border-l-2 border-(--skill-rule)" />
+      <span v-if="container.has('constant')" class="border-rule h-5 border-l-2" />
       <span v-if="container.has('base')">{{ container.get('base') }}</span>
       <div
         v-if="container.has('constant')"
-        class="inline-flex max-w-full items-center gap-1 border-r-2 border-(--skill-rule) pr-1.5"
+        class="border-rule inline-flex max-w-full items-center gap-1 border-r-2 pr-1.5"
       >
-        <cy-icon
-          v-if="container.has('base')"
-          icon="lucide:plus"
-          small
-          class="text-(--skill-muted)"
-        />
+        <cy-icon v-if="container.has('base')" icon="lucide:plus" small class="text-muted" />
         <SkillBranchPropValue :result="container.result('constant')" />
       </div>
       <div class="inline-flex max-w-full items-center gap-1">
-        <cy-icon icon="lucide:x" small class="text-(--skill-muted)" />
+        <cy-icon icon="lucide:x" small class="text-muted" />
         <SkillBranchPropValue :result="container.result('multiplier')" />
       </div>
       <div
         v-if="container.has('extra_constant')"
         class="inline-flex max-w-full items-center gap-1"
-        :class="{ 'border-r-2 border-(--skill-gold) pr-1.5': frequencyVisible }"
+        :class="{ 'border-gold border-r-2 pr-1.5': frequencyVisible }"
       >
-        <cy-icon icon="lucide:plus" small class="text-(--skill-muted)" />
+        <cy-icon icon="lucide:plus" small class="text-muted" />
         <SkillBranchPropValue :result="container.result('extra_constant')" />
       </div>
       <div v-if="frequencyVisible" class="inline-flex max-w-full items-center gap-1">
-        <cy-icon
-          v-if="container.has('frequency')"
-          icon="lucide:x"
-          small
-          class="text-(--skill-muted)"
-        />
+        <cy-icon v-if="container.has('frequency')" icon="lucide:x" small class="text-muted" />
         <SkillBranchPropValue :result="container.result('frequency')" />
       </div>
     </div>
     <div
       v-if="container.has('@custom-base-caption') && !hideBaseCaption"
-      class="mt-1 text-sm text-(--skill-muted)"
+      class="text-muted mt-1 text-sm"
     >
-      <div class="text-(--skill-ink)">{{ container.get('base') }}</div>
+      <div class="text-ink">{{ container.get('base') }}</div>
       <SkillBranchPropValue :result="container.result('@custom-base-caption')" />
     </div>
   </div>

@@ -75,7 +75,7 @@ const otherObtains = computed<BagItemObtain[]>(() =>
           consumable.heal.mp !== undefined ||
           consumable.duration.time
         "
-        class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-(--sim-muted)"
+        class="text-muted flex flex-wrap gap-x-4 gap-y-1 text-sm"
         :class="{ 'mt-2': consumable.stats.length }"
       >
         <template v-for="resource in healResources" :key="resource">
@@ -95,16 +95,13 @@ const otherObtains = computed<BagItemObtain[]>(() =>
           >
         </template>
       </div>
-      <p v-else-if="!consumable.stats.length" class="text-sm text-(--sim-muted)">
+      <p v-else-if="!consumable.stats.length" class="text-muted text-sm">
         {{ t('consumable-query.no-any-stat-tips') }}
       </p>
       <p v-if="caption" class="mt-2 text-sm whitespace-pre-line">{{ caption }}</p>
-      <ul
-        v-if="restrictionLabels.length"
-        class="mt-2 flex flex-wrap gap-x-3 text-sm text-(--sim-loss)"
-      >
+      <ul v-if="restrictionLabels.length" class="text-loss mt-2 flex flex-wrap gap-x-3 text-sm">
         <li v-for="label in restrictionLabels" :key="label" class="flex items-center gap-1">
-          <cy-icon icon="lucide:ban" small class="text-(--sim-loss)" />{{ label }}
+          <cy-icon icon="lucide:ban" small class="text-loss" />{{ label }}
         </li>
       </ul>
     </template>
@@ -131,7 +128,7 @@ const otherObtains = computed<BagItemObtain[]>(() =>
         :type-label="obtainTypeLabel"
         show-context
       />
-      <p v-else class="text-sm text-(--sim-muted)">
+      <p v-else class="text-muted text-sm">
         {{ t('consumable-query.no-any-obtain-tips') }}
       </p>
     </section>

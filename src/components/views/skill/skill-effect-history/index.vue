@@ -7,7 +7,7 @@
       :computing="rootComputingContainer"
     />
   </div>
-  <div v-else class="rounded-xl bg-(--skill-tint) p-3 text-sm text-(--skill-muted)">
+  <div v-else class="bg-haze text-muted rounded-xl p-3 text-sm">
     {{ t('skill-query.historical-record-equipment-type-invalid-tips') }}
   </div>
 </template>

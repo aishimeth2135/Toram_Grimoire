@@ -18,7 +18,7 @@ const change = (input: HTMLInputElement) => {
 </script>
 
 <template>
-  <div class="flex shrink-0 items-center rounded-xl border border-(--sim-line) bg-(--sim-paper)">
+  <div class="border-line bg-paper flex shrink-0 items-center rounded-xl border">
     <button
       class="sim-action"
       :class="compact ? 'w-9 px-1! sm:w-11' : 'w-11'"

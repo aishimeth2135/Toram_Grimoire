@@ -36,14 +36,14 @@ const displayedItems = computed<ConsumableBuild['items']>(() =>
       displayedItems.length ? '' : t('character-simulator.character-dashboard.no-consumable')
     "
   >
-    <ul class="divide-y divide-(--sim-line) tabular-nums">
+    <ul class="divide-line divide-y tabular-nums">
       <li
         v-for="item in displayedItems"
         :key="item.base.id"
         class="flex items-center justify-between gap-3 py-2"
       >
         <span>{{ item.base.name }}</span>
-        <span class="text-right text-(--sim-muted)">{{ item.belongCategory.base.name }}</span>
+        <span class="text-muted text-right">{{ item.belongCategory.base.name }}</span>
       </li>
     </ul>
   </CharacterDashboardSideWrapper>

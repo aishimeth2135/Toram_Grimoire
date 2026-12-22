@@ -51,13 +51,13 @@ const { displayedItems } = useEquipmentsDisplayedItems()
         </button>
       </template>
       <template #default="{ hide }">
-        <p class="px-2 py-1 text-sm text-(--sim-muted)">
+        <p class="text-muted px-2 py-1 text-sm">
           {{ t('character-simulator.create-custom-equipment.select-equipment-type-message') }}
         </p>
         <div
           v-for="[category, types] of displayedItems"
           :key="category"
-          class="grid grid-cols-2 gap-1 border-b border-(--sim-line) py-1 last:border-0"
+          class="border-line grid grid-cols-2 gap-1 border-b py-1 last:border-0"
         >
           <button
             v-for="item in types"

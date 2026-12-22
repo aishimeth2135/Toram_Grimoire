@@ -2,26 +2,16 @@
 .skill-theme,
 .skill-effect-wrapper,
 .skill-popover {
-  --skill-paper: var(--sim-paper, var(--app-white));
-  --skill-ink: var(--sim-ink, var(--app-gray-90));
-  --skill-muted: var(--sim-muted, var(--app-gray-60));
-  --skill-line: var(--sim-line, var(--app-gray-20));
-  --skill-gold: var(--sim-gold, var(--app-orange-50));
-  --skill-rule: var(--sim-rule, var(--app-orange-20));
-  --skill-positive: var(--sim-positive, var(--app-emerald-70));
-  --skill-loss: var(--sim-loss, var(--app-red-70));
-  --skill-tint: var(--sim-haze, var(--app-gray-5));
-  --skill-tabs: var(--sim-tabs, color-mix(in srgb, var(--app-primary-10) 42%, var(--app-gray-10)));
-  color: var(--skill-ink);
+  color: var(--app-ink);
   font-synthesis: none;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
 .skill-popover {
-  border: 1px solid var(--skill-line);
+  border: 1px solid var(--app-line);
   border-radius: 14px;
-  background: var(--skill-paper);
+  background: var(--app-paper);
 }
 
 .skill-action {

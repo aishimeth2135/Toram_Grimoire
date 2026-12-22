@@ -64,7 +64,7 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
   &.not-plain {
     gap: 3px;
     border-radius: 11px;
-    background: var(--sim-tabs);
+    background: var(--app-tabs);
     padding: 3px;
 
     & > .cy-tab {
@@ -75,8 +75,8 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
     }
 
     & > .cy-tab[data-state='active'] {
-      box-shadow: var(--sim-shadow);
-      background: var(--sim-paper);
+      box-shadow: var(--app-paper-shadow);
+      background: var(--app-paper);
     }
 
     &.cy-tabs-v > .cy-tab {

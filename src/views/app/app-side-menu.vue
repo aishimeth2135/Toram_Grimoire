@@ -81,7 +81,7 @@ const canHover = window.matchMedia('(hover: hover)')
 @media (width >= 880px) and (hover: hover) {
   .app-left-menu--wrapper:hover {
     --aside-width: var(--app-side-menu-width);
-    box-shadow: var(--sim-shadow);
+    box-shadow: var(--app-paper-shadow);
   }
 }
 

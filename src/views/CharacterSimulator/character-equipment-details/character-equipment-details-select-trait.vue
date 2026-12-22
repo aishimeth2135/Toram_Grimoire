@@ -50,7 +50,7 @@ const toggleTrait = (item: EquipmentTraitItem) => {
         :selected="isTraitSelected(item)"
         @select="toggleTrait(item)"
       />
-      <p v-if="!currentTraitItems.length" class="p-3 text-sm text-(--sim-muted)">
+      <p v-if="!currentTraitItems.length" class="text-muted p-3 text-sm">
         {{ t('common.tips.search-no-result') }}
       </p>
     </div>

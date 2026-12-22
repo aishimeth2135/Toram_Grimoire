@@ -6,14 +6,14 @@
         <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
       </button>
     </div>
-    <div class="flex items-center gap-1 rounded-xl bg-(--sim-haze) px-3 py-2">
+    <div class="bg-haze flex items-center gap-1 rounded-xl px-3 py-2">
       <dl class="grid grow grid-cols-2 gap-2">
         <div>
-          <dt class="text-sm text-(--sim-muted)">{{ t('enchant-simulator.success-rate') }}</dt>
+          <dt class="text-muted text-sm">{{ t('enchant-simulator.success-rate') }}</dt>
           <dd class="text-lg whitespace-nowrap">{{ successRate }}</dd>
         </div>
         <div>
-          <dt class="text-sm text-(--sim-muted)">
+          <dt class="text-muted text-sm">
             {{ t('enchant-simulator.expected-success-rate') }}
           </dt>
           <dd class="text-primary-80 text-lg whitespace-nowrap">{{ expectedSuccessRate }}</dd>
@@ -28,7 +28,7 @@
         <cy-icon icon="lucide:info" />
       </button>
     </div>
-    <div v-if="showRates" class="space-y-2 text-sm leading-relaxed text-(--sim-muted)">
+    <div v-if="showRates" class="text-muted space-y-2 text-sm leading-relaxed">
       <p v-for="text in successRateDetailCaptions" :key="text" v-html="text" />
     </div>
     <button class="sim-action w-full justify-between!" @click="toggleResultStatsVisible">
@@ -40,19 +40,19 @@
         <span
           v-for="item in enchantResultStats"
           :key="item.stat.statId"
-          :class="item.negative ? 'text-(--sim-loss)' : 'text-(--sim-positive)'"
+          :class="item.negative ? 'text-loss' : 'text-positive'"
           >{{ item.text }}</span
         >
       </div>
       <dl
-        class="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-x-4 gap-y-1 border-t border-(--sim-line) pt-2 text-sm"
+        class="border-line grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-x-4 gap-y-1 border-t pt-2 text-sm"
       >
         <div
           v-for="item in enchantResultMaterials"
           :key="item.title"
           class="flex items-center justify-between gap-1"
         >
-          <dt class="text-(--sim-muted)">{{ item.title }}</dt>
+          <dt class="text-muted">{{ item.title }}</dt>
           <dd>{{ item.value }}</dd>
         </div>
       </dl>
@@ -61,16 +61,16 @@
       {{ t('enchant-simulator.result.operation-steps-quantity') }}
       {{ equipment.operationStepsQuantity }}<span class="sim-rule" />
     </h3>
-    <ol class="divide-y divide-(--sim-line)">
+    <ol class="divide-line divide-y">
       <li v-for="(item, idx) in enchantResult" :key="item.iid" class="flex items-start gap-2 py-2">
-        <span class="shrink-0 whitespace-nowrap text-(--sim-gold)">{{ idx + 1 }}.</span>
+        <span class="text-gold shrink-0 whitespace-nowrap">{{ idx + 1 }}.</span>
         <div class="flex min-w-0 grow flex-wrap items-baseline gap-x-2 gap-y-1">
           <template v-for="(part, index) in item.parts" :key="index">
             <span v-if="typeof part === 'string'">{{ part }}</span>
-            <span v-else :class="{ 'text-(--sim-loss)': part.negative }">{{ part.text }}</span>
+            <span v-else :class="{ 'text-loss': part.negative }">{{ part.text }}</span>
           </template>
           <span
-            class="ml-auto inline-flex items-center gap-1 text-sm whitespace-nowrap text-(--sim-muted)"
+            class="text-muted ml-auto inline-flex items-center gap-1 text-sm whitespace-nowrap"
             :title="t('enchant-simulator.remaining-potential')"
           >
             <cy-icon icon="lucide:sparkles" small />{{ item.remainingPotential }} pt
@@ -79,7 +79,7 @@
       </li>
     </ol>
   </div>
-  <div v-else class="space-y-3 py-3 text-(--sim-muted)">
+  <div v-else class="text-muted space-y-3 py-3">
     <h2 class="sim-title">{{ t('enchant-simulator.result.stats') }}<span class="sim-rule" /></h2>
     <p class="text-sm">{{ t('enchant-simulator.result.empty') }}</p>
   </div>

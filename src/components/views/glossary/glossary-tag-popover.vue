@@ -15,7 +15,7 @@
       <GlossaryTagContent :tag="currentTag" />
     </template>
   </cy-popover>
-  <span v-else class="text-(--sim-muted)">
+  <span v-else class="text-muted">
     {{ displayName ?? name }}
   </span>
 </template>

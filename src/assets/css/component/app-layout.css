@@ -64,7 +64,7 @@
       margin-right: --spacing(1);
       box-shadow: var(--shadow-xs);
       border-width: 2px;
-      border-color: var(--color-primary-30);
+      border-color: var(--app-primary-30);
       width: 50%;
       height: 100%;
       overflow-y: auto;

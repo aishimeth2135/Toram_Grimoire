@@ -1,9 +1,9 @@
 <template>
   <cy-transition>
-    <div class="mt-2 flex flex-wrap items-center gap-4 rounded-xl bg-(--skill-tint) p-3">
+    <div class="bg-haze mt-2 flex flex-wrap items-center gap-4 rounded-xl p-3">
       <div class="max-w-full min-w-0">
         <SkillAreaAnimation :container="container" class="max-h-64 max-w-full" />
-        <div class="mt-2 flex flex-wrap justify-center gap-3 text-sm text-(--skill-muted)">
+        <div class="text-muted mt-2 flex flex-wrap justify-center gap-3 text-sm">
           <div class="flex items-center">
             <cy-icon
               icon="lucide:circle-small"
@@ -26,9 +26,7 @@
         <table>
           <tbody>
             <tr v-for="key in displayAttrsKeys" :key="key">
-              <td
-                class="border-r border-(--skill-line) py-0.5 pr-3 text-right text-sm text-(--skill-muted)"
-              >
+              <td class="border-line text-muted border-r py-0.5 pr-3 text-right text-sm">
                 {{ displayContainer.title(key) }}
               </td>
               <td class="pl-3">

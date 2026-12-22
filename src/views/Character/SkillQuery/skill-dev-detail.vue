@@ -1,7 +1,7 @@
 <template>
-  <div class="divide-y divide-(--skill-line) bg-(--skill-paper) text-sm">
+  <div class="divide-line bg-paper divide-y text-sm">
     <div v-for="eft in skill.effects" :key="eft.effectId" class="py-2">
-      <div class="space-y-3 border-l-2 border-(--skill-rule) px-3 py-2">
+      <div class="border-rule space-y-3 border-l-2 px-3 py-2">
         <div>
           <SkillEquipmentButton :equipments="convertEffectEquipment(eft)" />
         </div>
@@ -33,7 +33,7 @@
         <div
           v-for="(history, historyIdx) in eft.historys"
           :key="historyIdx"
-          class="border-t border-l-2 border-(--skill-line) px-3 pt-2 pb-3"
+          class="border-line border-t border-l-2 px-3 pt-2 pb-3"
         >
           <div class="text-blue-70">{{ history.date }}</div>
           <div class="mt-2">

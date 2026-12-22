@@ -34,9 +34,9 @@ const enabledCount = computed(() =>
 
 <template>
   <div class="mb-2 flex flex-wrap items-center justify-between gap-x-2">
-    <div class="flex items-center gap-3 text-sm text-(--sim-muted) tabular-nums">
+    <div class="text-muted flex items-center gap-3 text-sm tabular-nums">
       <span>{{ t('character-simulator.workbench.added') }} {{ items.length }}</span>
-      <span :class="{ 'text-(--sim-positive)': enabledCount }">
+      <span :class="{ 'text-positive': enabledCount }">
         {{ t('character-simulator.workbench.on') }} {{ enabledCount }}
       </span>
     </div>
@@ -44,7 +44,7 @@ const enabledCount = computed(() =>
       disableLabel
     }}</cy-button-toggle>
   </div>
-  <p v-if="disabled" class="mb-3 text-sm text-(--sim-loss)">
+  <p v-if="disabled" class="text-loss mb-3 text-sm">
     {{ t('character-simulator.workbench.effects-disabled') }}
   </p>
   <div class="sim-tabs grid grid-cols-2">
@@ -72,7 +72,7 @@ const enabledCount = computed(() =>
       <slot name="settings" :detail-visible="detailVisible" />
     </template>
     <div v-else class="space-y-3 py-6 text-center">
-      <p class="text-(--sim-muted)">{{ emptyText }}</p>
+      <p class="text-muted">{{ emptyText }}</p>
       <button type="button" class="sim-action sim-primary" @click="showList = true">
         <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.overview') }}
       </button>

@@ -102,9 +102,7 @@ onBeforeRouteLeave(() => {
             : 'bottom-[calc(100%+8px)] max-h-[min(36rem,calc(var(--visible-height)-8rem-env(safe-area-inset-bottom)))]'
         "
       >
-        <header
-          class="flex shrink-0 items-center gap-1 border-b border-(--sim-line) py-1 pr-1 pl-3"
-        >
+        <header class="border-line flex shrink-0 items-center gap-1 border-b py-1 pr-1 pl-3">
           <h2 class="sim-title">
             {{ panelTitle }}
             <span class="text-sm">{{ countText }}</span>
@@ -126,12 +124,12 @@ onBeforeRouteLeave(() => {
           custom
           placement="top-start"
           class="shrink-0"
-          popper-content-class="paper-theme rounded-[14px] border border-(--sim-line) bg-(--sim-paper) p-1 shadow-lg"
+          popper-content-class="paper-theme rounded-[14px] border border-line bg-paper p-1 shadow-lg"
         >
           <template #default="{ shown }">
             <button
               type="button"
-              class="sim-action gap-0.5! bg-(--sim-tabs) px-1! text-sm sm:gap-1.5! sm:px-2! sm:text-base"
+              class="sim-action bg-tabs gap-0.5! px-1! text-sm sm:gap-1.5! sm:px-2! sm:text-base"
               :class="{ active: shown }"
               @click="emit('close')"
             >

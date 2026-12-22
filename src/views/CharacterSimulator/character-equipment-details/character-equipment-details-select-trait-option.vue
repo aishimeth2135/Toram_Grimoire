@@ -23,7 +23,7 @@ const showDetail = ref(false)
 </script>
 
 <template>
-  <div class="border-b border-(--sim-line)">
+  <div class="border-line border-b">
     <div class="flex items-center">
       <PaperRadio class="grow" :selected="selected" @click="emit('select')">
         {{ traitItem.name }}
@@ -35,7 +35,7 @@ const showDetail = ref(false)
     <EquipmentTraitCaption
       v-if="showDetail"
       :trait-item="traitItem"
-      class="px-2 pb-3 text-sm text-(--sim-muted)"
+      class="text-muted px-2 pb-3 text-sm"
     />
   </div>
 </template>

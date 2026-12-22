@@ -54,7 +54,7 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
       >{{ t('character-simulator.character-stat-detail.show-detail-preview') }}</cy-button-toggle
     >
   </div>
-  <div v-if="!categoryResults.length" class="py-4 text-sm text-(--sim-muted)">
+  <div v-if="!categoryResults.length" class="text-muted py-4 text-sm">
     {{ t('character-simulator.main-tips.no-result') }}
   </div>
   <div v-for="data in categoryResults" :key="data.name" class="my-4">

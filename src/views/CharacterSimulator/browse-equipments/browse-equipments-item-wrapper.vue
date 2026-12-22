@@ -26,7 +26,7 @@ const { device } = useDevice()
 <template>
   <cy-popover placement="right-start" triggers="hover" custom :disabled="!device.isWideLarge">
     <div
-      class="border-b border-(--sim-line) transition-colors"
+      class="border-line border-b transition-colors"
       :class="
         selected ? 'bg-primary-10 shadow-[inset_3px_0_var(--app-primary-70)]' : 'hover:bg-primary-5'
       "
@@ -39,7 +39,7 @@ const { device } = useDevice()
           :equipment="equipment"
           :equipped="equipped"
           compact
-          class="[--sim-alpha:100%]!"
+          class="[--app-paper-alpha:100%]!"
         />
       </div>
     </template>

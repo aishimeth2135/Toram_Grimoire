@@ -16,10 +16,10 @@ const emit = defineEmits<Emits>()
 
 <template>
   <div>
-    <div class="flex w-full items-center border-b border-(--sim-line) py-1">
+    <div class="border-line flex w-full items-center border-b py-1">
       <div class="flex shrink-0 items-center">
         <cy-icon :icon="crystal.crystalIconPath" />
-        <span class="ml-1.5 text-sm text-(--sim-ink)">{{ crystal.name }}</span>
+        <span class="text-ink ml-1.5 text-sm">{{ crystal.name }}</span>
       </div>
       <button class="sim-action ml-auto" @click="emit('remove', crystal)">
         <cy-icon icon="lucide:x" />

@@ -13,7 +13,7 @@ defineProps<Props>()
     keypath="character-simulator.character-stat-detail.equipped-with-text"
     tag="span"
     scope="global"
-    class="text-(--sim-muted)"
+    class="text-muted"
   >
     <template #equip>
       <span class="text-primary-80 mx-1">

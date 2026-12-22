@@ -2,7 +2,7 @@
   <cy-list-item :selected="selected" :pure="disabled">
     <div class="flex w-full items-center" :class="{ 'opacity-50': disabled }">
       <EquipmentTitle :equipment="equipment" :class="{ 'text-primary-80': current }" />
-      <cy-icon v-if="current" icon="lucide:locate-fixed" class="ml-auto text-(--sim-positive)" />
+      <cy-icon v-if="current" icon="lucide:locate-fixed" class="text-positive ml-auto" />
       <slot name="title-end" />
     </div>
     <div v-if="$slots.content" class="w-full">

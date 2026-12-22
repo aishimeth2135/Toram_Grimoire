@@ -116,7 +116,7 @@ const disableAllButtonTitle = computed(() => {
 <template>
   <div v-if="groups.length">
     <div
-      class="sticky top-14 z-5 flex flex-wrap items-center justify-between gap-1 rounded-xl bg-(--sim-paper) py-1"
+      class="bg-paper sticky top-14 z-5 flex flex-wrap items-center justify-between gap-1 rounded-xl py-1"
     >
       <PaperChoice :selected="allSkillEnabled" @click="allSkillEnabled = !allSkillEnabled">{{
         t('global.select-all')
@@ -129,7 +129,7 @@ const disableAllButtonTitle = computed(() => {
           <h3 class="sim-title mb-2 pt-4">
             {{ t('character-simulator.skill-build.buff-skills') }}<span class="sim-rule" />
           </h3>
-          <div class="space-y-1 pb-2 text-sm text-(--sim-muted)">
+          <div class="text-muted space-y-1 pb-2 text-sm">
             <p>{{ t('character-simulator.skill-build.buff-skills-tips-1') }}</p>
             <p>{{ t('character-simulator.skill-build.buff-skills-tips-2') }}</p>
           </div>
@@ -144,7 +144,7 @@ const disableAllButtonTitle = computed(() => {
     </div>
   </div>
   <div v-else class="flex flex-wrap items-center justify-between gap-2 py-2">
-    <p class="text-(--sim-muted)">{{ t('character-simulator.skill-build.no-effects') }}</p>
+    <p class="text-muted">{{ t('character-simulator.skill-build.no-effects') }}</p>
     <button class="sim-action" @click="emit('overview')">
       <cy-icon icon="lucide:network" />{{ t('character-simulator.workbench.overview') }}
     </button>

@@ -17,7 +17,7 @@ const grayStyleColors = getGrayStyleColors()
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-2 text-sm text-(--sim-muted)">
+  <div class="text-muted flex flex-wrap items-center gap-2 text-sm">
     {{ t('chromatic-trans-simulator.gray-table') }}
     <div class="grid w-full max-w-42 grid-cols-5 gap-0.5">
       <ChromaticTransSwatch

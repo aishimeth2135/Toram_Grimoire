@@ -1,9 +1,5 @@
 <template>
-  <svg
-    class="pointer-events-none absolute text-(--sim-gold)"
-    viewBox="0 0 50 32"
-    fill="currentColor"
-  >
+  <svg class="text-gold pointer-events-none absolute" viewBox="0 0 50 32" fill="currentColor">
     <path
       d="M3 30Q5 8 43 4M9 18Q12 6 28 4"
       stroke="currentColor"

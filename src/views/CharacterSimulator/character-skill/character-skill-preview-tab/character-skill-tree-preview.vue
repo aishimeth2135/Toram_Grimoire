@@ -88,7 +88,7 @@ const confirm = () => {
       </button>
     </div>
     <CharacterSkillBottomMenu class="sticky top-14 z-5 mb-2" />
-    <div v-if="view !== 'list'" class="overflow-x-auto rounded-xl bg-(--sim-paper) py-2">
+    <div v-if="view !== 'list'" class="bg-paper overflow-x-auto rounded-xl py-2">
       <SkillTreeDiagram
         :class="view === 'full' ? 'h-auto w-full' : 'max-w-none'"
         :skill-tree="skillTree"
@@ -111,7 +111,7 @@ const confirm = () => {
       :title="t('character-simulator.skill-build.effected-skills-title')"
       @close="pending = null"
     >
-      <p class="text-sm text-(--sim-muted)">
+      <p class="text-muted text-sm">
         {{ t('character-simulator.skill-build.apply-skill-level-tips.0') }}
       </p>
       <div
@@ -124,7 +124,7 @@ const confirm = () => {
           ...affected,
         ]"
         :key="item.skill.skillId"
-        class="flex min-h-11 items-center justify-between border-b border-(--sim-line)"
+        class="border-line flex min-h-11 items-center justify-between border-b"
       >
         {{ item.skill.name
         }}<span class="text-primary-80 shrink-0"

@@ -40,17 +40,17 @@ const rates = computed<ChapterRate[]>(() =>
       {{ t('main-quest-calc.exp-rate-overview-button-title') }}
       <cy-icon :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="ml-auto" />
     </button>
-    <div v-if="expanded" class="space-y-3 border-t border-(--sim-line) py-3">
+    <div v-if="expanded" class="border-line space-y-3 border-t py-3">
       <div v-for="chapter in rates" :key="chapter.id">
         <div class="flex items-baseline gap-2 text-sm">
-          <span class="text-(--sim-muted)">{{ String(chapter.id).padStart(2, '0') }}</span>
+          <span class="text-muted">{{ String(chapter.id).padStart(2, '0') }}</span>
           <span>{{ chapter.name }}</span>
-          <span class="ml-auto whitespace-nowrap text-(--sim-muted)"
+          <span class="text-muted ml-auto whitespace-nowrap"
             >{{ numberWithCommas(chapter.exp) }} EXP</span
           >
         </div>
         <div class="flex items-center gap-2">
-          <div class="h-2 grow overflow-hidden rounded-full bg-(--sim-tabs)">
+          <div class="bg-tabs h-2 grow overflow-hidden rounded-full">
             <div class="bg-primary-60 h-full rounded-full" :style="{ width: chapter.rate + '%' }" />
           </div>
           <span class="text-primary-80 min-w-13 text-right text-sm">{{ chapter.rate }}%</span>

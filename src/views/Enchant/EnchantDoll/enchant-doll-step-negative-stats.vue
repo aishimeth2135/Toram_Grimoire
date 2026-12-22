@@ -95,7 +95,7 @@ const reply = computed(() => {
         <cy-icon icon="lucide:circle-plus" />{{ t('enchant-doll.select-item') }}
       </button>
     </div>
-    <div v-if="negativeStatsState.auto" class="mt-3 space-y-3 rounded-xl bg-(--sim-haze) p-3">
+    <div v-if="negativeStatsState.auto" class="bg-haze mt-3 space-y-3 rounded-xl p-3">
       <PaperChoice
         v-if="isWeapon"
         :selected="doll.config.containsNaturalMpRegenConstant"
@@ -106,7 +106,7 @@ const reply = computed(() => {
         {{ t('enchant-doll.select-negatives.contains-natural-mp-regen-constant') }}
       </PaperChoice>
       <div v-else>
-        <p class="mb-1 text-sm text-(--sim-muted)">
+        <p class="text-muted mb-1 text-sm">
           {{ t('enchant-doll.select-negatives.select-config.base-type.title') }}
         </p>
         <div class="flex flex-wrap">
@@ -120,7 +120,7 @@ const reply = computed(() => {
         </div>
       </div>
       <div>
-        <p class="mb-1 text-sm text-(--sim-muted)">
+        <p class="text-muted mb-1 text-sm">
           {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.title') }}
         </p>
         <div class="flex flex-wrap">
@@ -133,12 +133,12 @@ const reply = computed(() => {
           >
         </div>
       </div>
-      <p v-if="negativeStats.length < doll.numNegativeStats" class="text-sm text-(--sim-loss)">
+      <p v-if="negativeStats.length < doll.numNegativeStats" class="text-loss text-sm">
         {{ t('enchant-doll.select-negatives.stats-from-auto-not-enough.0') }}
       </p>
     </div>
     <EnchantDollStatList :stats="negativeStats" negative @remove="removeNegativeStat" />
-    <div class="mt-3 space-y-1 text-sm text-(--sim-muted)">
+    <div class="text-muted mt-3 space-y-1 text-sm">
       <p v-if="equipmentState.autoFindPotentialMinimum">
         {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum') }}
       </p>

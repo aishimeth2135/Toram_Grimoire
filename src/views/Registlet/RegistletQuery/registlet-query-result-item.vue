@@ -33,9 +33,7 @@ const { registletQueryState: state } = useRegistletQueryState()
       <template v-else>{{ t('registlet-query.detail.obtain-levels-all') }}</template>
     </template>
     <RegistletCaption :registlet-item="item" rows-class="space-y-1" />
-    <dl
-      class="flex flex-wrap gap-x-6 gap-y-2 border-t border-(--sim-line) pt-2 text-sm text-(--sim-muted)"
-    >
+    <dl class="border-line text-muted flex flex-wrap gap-x-6 gap-y-2 border-t pt-2 text-sm">
       <div v-if="state.displayMode === 'obtain-level'" class="flex items-baseline gap-2">
         <dt>{{ t('registlet-query.display-mode.category') }}</dt>
         <dd class="text-primary-80 text-base">{{ t(registletCategoryKeys[item.category.id]) }}</dd>
@@ -59,7 +57,7 @@ const { registletQueryState: state } = useRegistletQueryState()
         <dt>{{ t('registlet-query.detail.powder-cost') }}</dt>
         <dd class="text-primary-80 text-base whitespace-nowrap">
           {{ item.powderCost }}
-          <span v-if="item.powderCostAdditional !== null" class="text-sm text-(--sim-muted)"
+          <span v-if="item.powderCostAdditional !== null" class="text-muted text-sm"
             >({{ item.powderCostAdditional }})</span
           >
         </dd>

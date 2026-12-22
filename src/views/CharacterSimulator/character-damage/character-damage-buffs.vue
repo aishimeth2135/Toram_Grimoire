@@ -87,10 +87,7 @@ const toggleOption = (option: BuffOption) => {
     />
     <div class="max-h-[40dvh] space-y-1 overflow-y-auto overscroll-contain">
       <template v-for="(option, index) in options" :key="option.id">
-        <h6
-          v-if="option.kind !== options[index - 1]?.kind"
-          class="px-2 py-1 text-sm text-(--sim-muted)"
-        >
+        <h6 v-if="option.kind !== options[index - 1]?.kind" class="text-muted px-2 py-1 text-sm">
           {{ t(groupTitles[option.kind]) }}
         </h6>
         <PaperChoice
@@ -101,7 +98,7 @@ const toggleOption = (option: BuffOption) => {
         >
           <div class="min-w-0">
             {{ option.name }}
-            <div v-if="selectedIds.includes(option.id)" class="space-y-1 text-sm text-(--sim-ink)">
+            <div v-if="selectedIds.includes(option.id)" class="text-ink space-y-1 text-sm">
               <template v-if="option.kind === 'skill'">
                 <CharacterSkillItemStats
                   :stat-containers="option.result.container.statContainers"
@@ -131,7 +128,7 @@ const toggleOption = (option: BuffOption) => {
           </div>
         </PaperChoice>
       </template>
-      <p v-if="!options.length" class="py-3 text-center text-sm text-(--sim-muted)">
+      <p v-if="!options.length" class="text-muted py-3 text-center text-sm">
         {{ t('common.tips.search-no-result') }}
       </p>
     </div>

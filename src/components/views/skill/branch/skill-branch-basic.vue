@@ -2,8 +2,8 @@
   <table class="max-w-full text-left">
     <tbody>
       <tr v-for="{ key, icon, title, result } in attrDatas" :key="key">
-        <th class="border-r border-(--skill-line) py-0.5 pr-3 pl-2 text-left font-normal">
-          <div class="flex items-center gap-2 text-sm text-(--skill-muted)">
+        <th class="border-line border-r py-0.5 pr-3 pl-2 text-left font-normal">
+          <div class="text-muted flex items-center gap-2 text-sm">
             <cy-icon :icon="icon" class="text-inherit" />
             {{ title }}
           </div>

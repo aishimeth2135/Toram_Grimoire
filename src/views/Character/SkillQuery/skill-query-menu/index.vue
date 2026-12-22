@@ -42,7 +42,7 @@
             <h2 class="sq-title">{{ t('skill-query.switch-equipment') }}</h2>
             <button class="skill-action w-11" @click="hide"><cy-icon icon="lucide:x" /></button>
           </div>
-          <p class="mb-3 text-sm text-(--skill-muted)">
+          <p class="text-muted mb-3 text-sm">
             {{ t('skill-query.quick-switch-equipment-type-caption') }}
           </p>
           <SkillSwitchEffectButtons
@@ -64,16 +64,16 @@
           <cy-icon :icon="shown ? 'lucide:x' : 'lucide:sliders-horizontal'" width="1.125rem" />
         </template>
         <template #popper="{ hide }">
-          <div class="sticky top-0 z-1 flex items-center gap-2 bg-(--skill-paper) py-1">
+          <div class="bg-paper sticky top-0 z-1 flex items-center gap-2 py-1">
             <h2 class="sq-title">{{ t('skill-query.settings') }}</h2>
             <button class="skill-action w-11" @click="hide"><cy-icon icon="lucide:x" /></button>
           </div>
           <div
             v-for="{ key, value } in equipmentOptions"
             :key="key"
-            class="mb-2 border-b border-(--skill-line) pb-1"
+            class="border-line mb-2 border-b pb-1"
           >
-            <div class="text-sm text-(--skill-muted)">{{ t(equipmentTitleKeys[key]) }}</div>
+            <div class="text-muted text-sm">{{ t(equipmentTitleKeys[key]) }}</div>
             <cy-button-radio-group
               :value="selectedEquipment[key]"
               @update:value="toggleCurrentEquipment(key, $event)"
@@ -93,7 +93,7 @@
           <div class="flex items-center justify-between gap-2 py-1">
             <div>
               {{ t('skill-query.skill-level') }}
-              <div class="text-sm text-(--skill-muted)">1 – 10</div>
+              <div class="text-muted text-sm">1 – 10</div>
             </div>
             <cy-input-counter
               v-model:value="skillLevel"
@@ -105,7 +105,7 @@
           <div class="flex items-center justify-between gap-2 py-1">
             <div>
               {{ t('skill-query.character-level') }}
-              <div class="text-sm text-(--skill-muted)">1 – {{ CHARACTER_MAX_LEVEL }}</div>
+              <div class="text-muted text-sm">1 – {{ CHARACTER_MAX_LEVEL }}</div>
             </div>
             <cy-input-counter
               v-model:value="characterLevel"
@@ -115,7 +115,7 @@
               input-width="3.5rem"
             />
           </div>
-          <div class="mt-2 border-t border-(--skill-line) pt-3 text-sm text-(--skill-muted)">
+          <div class="border-line text-muted mt-2 border-t pt-3 text-sm">
             {{ t('skill-query.formula-display-mode.title') }}
           </div>
           <cy-button-radio-group v-model:value="formulaDisplayMode">

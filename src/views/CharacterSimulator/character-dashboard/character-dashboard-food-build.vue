@@ -32,14 +32,14 @@ const displayedItems = computed<FoodsBuild['selectedFoods']>(() => props.foodBui
     "
     :empty-text="displayedItems.length ? '' : t('character-simulator.character-dashboard.no-food')"
   >
-    <ul class="divide-y divide-(--sim-line) tabular-nums">
+    <ul class="divide-line divide-y tabular-nums">
       <li
         v-for="item in displayedItems"
         :key="item.foodBase.foodBaseId"
         class="flex items-center justify-between gap-3 py-2"
       >
         <span>{{ item.stat().show() }}</span>
-        <span class="shrink-0 text-(--sim-muted)">Lv. {{ item.level }}</span>
+        <span class="text-muted shrink-0">Lv. {{ item.level }}</span>
       </li>
     </ul>
   </CharacterDashboardSideWrapper>

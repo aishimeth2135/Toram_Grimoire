@@ -42,7 +42,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
 </script>
 
 <template>
-  <div class="border-t border-(--sim-line) py-2">
+  <div class="border-line border-t py-2">
     <div class="flex items-center gap-1">
       <PaperChoice
         class="grow"
@@ -52,7 +52,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
         <cy-icon :icon="skillIconPath" width="1.5rem" class="shrink-0" />
         <span class="min-w-0">
           {{ skillResultsState.skill.name }}
-          <span class="ml-1 inline-block text-sm text-nowrap text-(--sim-muted) tabular-nums"
+          <span class="text-muted ml-1 inline-block text-sm text-nowrap tabular-nums"
             >Lv. {{ skillResultsState.skillLevel }}</span
           >
         </span>
@@ -72,14 +72,14 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
         {{ t('character-simulator.character-damage.skill-settings') }}<span class="sim-rule" />
       </h4>
       <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" />
-      <div class="space-y-1 pt-2 text-sm text-(--sim-muted)">
+      <div class="text-muted space-y-1 pt-2 text-sm">
         <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}</p>
         <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}</p>
       </div>
     </div>
     <SkillEquipmentRequirements v-if="invalid" class="px-2 pt-1" :skill="skillResultsState.skill" />
     <div v-else class="px-2 pt-1 tabular-nums" :class="{ 'opacity-60': !skillState.enabled }">
-      <p v-if="hasMultipleEffects" class="text-sm text-(--sim-muted)">
+      <p v-if="hasMultipleEffects" class="text-muted text-sm">
         {{ t('character-simulator.skill-build.skill-multiple-effects') }}
       </p>
       <CharacterSkillResultItem

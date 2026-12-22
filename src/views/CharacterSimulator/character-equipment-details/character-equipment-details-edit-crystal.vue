@@ -35,7 +35,7 @@ watch(
         <div
           v-for="({ reference }, index) in equipment.missingCrystalRefs"
           :key="index"
-          class="flex items-center gap-2 text-sm text-(--sim-muted)"
+          class="text-muted flex items-center gap-2 text-sm"
         >
           <span>{{
             t('character-simulator.select-crystals.missing-crystal', { name: reference.name })
@@ -56,16 +56,13 @@ watch(
             @remove="equipment.removeCrystal($event)"
           />
         </div>
-        <div
-          v-else-if="!equipment.missingCrystalRefs.length"
-          class="py-2 text-sm text-(--sim-muted)"
-        >
+        <div v-else-if="!equipment.missingCrystalRefs.length" class="text-muted py-2 text-sm">
           {{ t('character-simulator.select-crystals.crystal-empty-tips') }}
         </div>
       </template>
       <CharacterEquipmentDetailsSelectCrystal v-else :equipment="equipment" />
     </template>
-    <div v-else class="text-sm text-(--sim-muted)">
+    <div v-else class="text-muted text-sm">
       {{ t('character-simulator.select-crystals.equipment-type-not-support-crystal-tips') }}
     </div>
   </div>

@@ -13,7 +13,7 @@ defineProps<Props>()
 <template>
   <span
     v-if="equipment.labels.length"
-    class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--sim-muted)"
+    class="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
   >
     <span
       v-for="label in equipment.labels"

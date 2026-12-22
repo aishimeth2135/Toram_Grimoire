@@ -81,7 +81,7 @@ const groups = computed<GemGroup[]>(() => {
           @leave="emit('preview', null)"
         />
       </div>
-      <div v-if="group.id === 'grayscale'" class="mt-1 px-2 text-sm text-(--sim-muted)">
+      <div v-if="group.id === 'grayscale'" class="text-muted mt-1 px-2 text-sm">
         <div>
           {{ t('chromatic-trans-simulator.grayscale-tips-1') }}
         </div>

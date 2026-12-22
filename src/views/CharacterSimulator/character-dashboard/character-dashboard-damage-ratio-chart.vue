@@ -40,7 +40,7 @@ const ratios = computed<DamageRatio[]>(() => {
         {{ ratio.label }}
         <span class="shrink-0 tabular-nums">{{ ratio.percent.toFixed(2) }}%</span>
       </div>
-      <div class="h-2 overflow-hidden rounded-full bg-(--sim-tabs)">
+      <div class="bg-tabs h-2 overflow-hidden rounded-full">
         <div
           class="h-full rounded-full"
           :style="{ width: ratio.percent + '%', backgroundColor: ratio.color }"

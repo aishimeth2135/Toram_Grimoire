@@ -71,19 +71,19 @@ const getContainerItems = (container: CalcItemContainer) => {
         <cy-icon v-if="selected" icon="lucide:crosshair" small class="text-primary-70!" />
         {{ term.title }}
       </h3>
-      <span v-if="term.container.hidden" class="text-sm text-(--sim-muted)">{{
+      <span v-if="term.container.hidden" class="text-muted text-sm">{{
         t('damage-calculation.inapplicable')
       }}</span>
-      <span v-else-if="term.inactive" class="text-sm text-(--sim-muted)">{{
+      <span v-else-if="term.inactive" class="text-muted text-sm">{{
         t('damage-calculation.disabled')
       }}</span>
       <span
         class="ml-auto tabular-nums"
-        :class="term.inactive ? 'text-(--sim-muted)' : 'text-primary-80'"
+        :class="term.inactive ? 'text-muted' : 'text-primary-80'"
         >{{ term.value }}</span
       >
     </div>
-    <div class="min-w-0 grow divide-y divide-(--sim-line)">
+    <div class="divide-line min-w-0 grow divide-y">
       <div
         v-for="container in term.editableContainers"
         :key="container.base.id"
@@ -96,8 +96,8 @@ const getContainerItems = (container: CalcItemContainer) => {
           :title="t(container.enabled ? 'damage-calculation.disable' : 'damage-calculation.enable')"
         />
         <div
-          class="@container/fields min-w-0 grow divide-y divide-(--sim-line)"
-          :class="{ 'text-(--sim-muted)': !container.enabled || container.hidden }"
+          class="divide-line @container/fields min-w-0 grow divide-y"
+          :class="{ 'text-muted': !container.enabled || container.hidden }"
         >
           <div v-for="(item, index) in getContainerItems(container)" :key="item.base.id + index">
             <PaperNumberField
@@ -113,7 +113,7 @@ const getContainerItems = (container: CalcItemContainer) => {
                   <cy-icon icon="lucide:pencil" />
                   <input
                     v-model="item.name"
-                    class="bg-transparent! text-(--sim-ink)"
+                    class="text-ink bg-transparent!"
                     :placeholder="t(damageItemTitleKeys[item.base.id])"
                   />
                 </label>
@@ -129,10 +129,7 @@ const getContainerItems = (container: CalcItemContainer) => {
               </template>
             </PaperNumberField>
             <div v-if="item.isCustom()" class="flex justify-end">
-              <button
-                class="sim-action text-(--sim-loss)!"
-                @click="removeCustomItem(container, item)"
-              >
+              <button class="sim-action text-loss!" @click="removeCustomItem(container, item)">
                 <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
               </button>
             </div>

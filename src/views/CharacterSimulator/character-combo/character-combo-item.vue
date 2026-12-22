@@ -21,7 +21,7 @@
       />
       <button
         type="button"
-        class="sim-action shrink-0 border border-(--sim-line)"
+        class="sim-action border-line shrink-0 border"
         @click="selectComboSkill(combo.appendSkill())"
       >
         <cy-icon icon="lucide:plus" />
@@ -29,12 +29,12 @@
       </button>
     </div>
     <div v-if="damageCalcEnabled" class="mt-2">
-      <div class="flex items-center gap-2 rounded-xl bg-(--sim-haze) px-3 py-2">
+      <div class="bg-haze flex items-center gap-2 rounded-xl px-3 py-2">
         <cy-icon icon="lucide:sword" class="text-primary-70" />
         {{ t('character-simulator.combo.damage-calc.damage-sum-title') }}
         <span class="text-primary-80 ml-auto text-lg tabular-nums">{{ expectedDamageSum }}</span>
       </div>
-      <div class="divide-y divide-(--sim-line)">
+      <div class="divide-line divide-y">
         <CharacterComboItemDamageItem
           v-for="{ resultsState, comboSkillState } in comboSkillStateItems"
           :key="resultsState.skill.skillId"

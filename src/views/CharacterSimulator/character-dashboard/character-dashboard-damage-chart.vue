@@ -24,8 +24,8 @@ const numberFormatter = new Intl.NumberFormat(undefined, {
 
 const getOptions = (element: HTMLCanvasElement): ChartOptions<'line'> => {
   const theme = getComputedStyle(element)
-  const labelColor = theme.getPropertyValue('--sim-muted').trim()
-  const gridColor = theme.getPropertyValue('--sim-line').trim()
+  const labelColor = theme.getPropertyValue('--app-muted').trim()
+  const gridColor = theme.getPropertyValue('--app-line').trim()
 
   return {
     responsive: true,

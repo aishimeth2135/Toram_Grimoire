@@ -61,7 +61,7 @@ const confirmRemoval = () => {
         <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.add-tree') }}
       </button>
     </template>
-    <div class="sticky top-0 z-1 bg-(--sim-paper) pb-2">
+    <div class="bg-paper sticky top-0 z-1 pb-2">
       <PaperSearch
         v-model="query"
         :placeholder="t('character-simulator.skill-build.search-trees')"
@@ -79,7 +79,7 @@ const confirmRemoval = () => {
           {{ tree.name }}
         </PaperChoice>
         <div v-if="pendingRemoval === tree" class="p-2">
-          <p class="text-sm text-(--sim-loss)">
+          <p class="text-loss text-sm">
             {{ t('character-simulator.skill-build.remove-tree-warning', { name: tree.name }) }}
           </p>
           <div class="flex justify-end gap-2">
@@ -93,7 +93,7 @@ const confirmRemoval = () => {
         </div>
       </div>
     </section>
-    <p v-if="!groups.length" class="py-3 text-center text-sm text-(--sim-muted)">
+    <p v-if="!groups.length" class="text-muted py-3 text-center text-sm">
       {{ t('common.tips.search-no-result') }}
     </p>
   </PaperMenu>

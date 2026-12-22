@@ -69,7 +69,7 @@ const selectInput = (event: MouseEvent) => {
 <template>
   <div class="flex min-w-0 shrink-0">
     <NumberFieldRoot
-      class="focus-within:border-primary-50 inline-flex max-w-full items-center rounded-xl border border-(--sim-line) bg-(--sim-paper) text-(--sim-ink) tabular-nums"
+      class="focus-within:border-primary-50 border-line bg-paper text-ink inline-flex max-w-full items-center rounded-xl border tabular-nums"
       :class="{ 'opacity-50': disabled, 'flex-wrap px-2': !inline }"
       :model-value="value"
       :min="min"
@@ -81,7 +81,7 @@ const selectInput = (event: MouseEvent) => {
       :format-options="{ useGrouping: false, maximumFractionDigits: 20 }"
       @update:model-value="setValue"
     >
-      <div v-if="$slots['title'] || title" class="mr-2 inline-flex items-center text-(--sim-muted)">
+      <div v-if="$slots['title'] || title" class="text-muted mr-2 inline-flex items-center">
         <slot name="title">
           {{ title }}
         </slot>
@@ -113,7 +113,7 @@ const selectInput = (event: MouseEvent) => {
           :disabled="disabled || value >= max"
           @click="setValue(max)"
         />
-        <span v-if="$slots['unit'] || unit" class="mr-2 text-sm text-(--sim-muted)">
+        <span v-if="$slots['unit'] || unit" class="text-muted mr-2 text-sm">
           <slot name="unit">
             {{ unit }}
           </slot>

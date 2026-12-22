@@ -94,11 +94,11 @@ const higherIsBetter = new Set([
     <div
       class="mt-3 grid grid-cols-[1fr_minmax(4rem,auto)_minmax(4rem,auto)] items-center gap-x-2 text-right tabular-nums"
     >
-      <div class="text-left text-sm text-(--sim-muted)">
+      <div class="text-muted text-left text-sm">
         {{ t('character-simulator.workbench.stats') }}
       </div>
-      <div class="text-sm text-(--sim-muted)">{{ t('character-simulator.workbench.before') }}</div>
-      <div class="text-sm text-(--sim-muted)">{{ t('character-simulator.workbench.delta') }}</div>
+      <div class="text-muted text-sm">{{ t('character-simulator.workbench.before') }}</div>
+      <div class="text-muted text-sm">{{ t('character-simulator.workbench.delta') }}</div>
       <template v-for="(row, i) in filtered" :key="row.id">
         <div
           v-if="filtered[i - 1]?.group !== row.group"
@@ -112,15 +112,15 @@ const higherIsBetter = new Set([
           :class="
             higherIsBetter.has(row.id) && row.delta !== 0
               ? row.delta > 0
-                ? 'text-(--sim-positive)'
-                : 'text-(--sim-loss)'
+                ? 'text-positive'
+                : 'text-loss'
               : ''
           "
           >{{ row.difference }}</span
         >
       </template>
     </div>
-    <p v-if="!filtered.length" class="py-4 text-(--sim-muted)">
+    <p v-if="!filtered.length" class="text-muted py-4">
       {{
         !query && changedOnly
           ? t('character-simulator.main-tips.character-stats-compare-no-result')

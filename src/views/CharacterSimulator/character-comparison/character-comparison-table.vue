@@ -43,7 +43,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
           <tr>
             <th
               scope="col"
-              class="sticky left-0 min-w-22 bg-(--sim-paper) p-2 text-left text-sm font-normal text-(--sim-muted)"
+              class="bg-paper text-muted sticky left-0 min-w-22 p-2 text-left text-sm font-normal"
             >
               {{ t('character-simulator.character-stats') }}
             </th>
@@ -51,7 +51,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
               v-for="(column, index) in columns"
               :key="column.character.id"
               scope="col"
-              :class="index === 0 ? 'bg-primary-10 text-primary-80' : 'text-(--sim-muted)'"
+              :class="index === 0 ? 'bg-primary-10 text-primary-80' : 'text-muted'"
               class="min-w-22 p-2 text-sm font-normal"
               :style="{ width: 100 / (columns.length + 1) + '%' }"
             >
@@ -64,7 +64,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
           <tr v-for="stat in stats" :key="stat.id">
             <th
               scope="row"
-              class="sticky left-0 border-t border-(--sim-line) bg-(--sim-paper) p-2 text-left text-sm font-normal"
+              class="border-line bg-paper sticky left-0 border-t p-2 text-left text-sm font-normal"
             >
               {{ stat.name }}
             </th>
@@ -72,7 +72,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
               v-for="(column, index) in columns"
               :key="column.character.id"
               :class="{ 'bg-primary-5 text-primary-80': index === 0 }"
-              class="border-t border-(--sim-line) p-2 whitespace-nowrap"
+              class="border-line border-t p-2 whitespace-nowrap"
             >
               {{ displayValue(column, stat.id) }}
             </td>
@@ -80,7 +80,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
         </tbody>
       </table>
     </div>
-    <p v-else class="p-4 text-sm text-(--sim-muted)">
+    <p v-else class="text-muted p-4 text-sm">
       {{ t('character-simulator.character-comparison.no-stats') }}
     </p>
   </CharacterDashboardSection>

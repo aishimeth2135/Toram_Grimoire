@@ -39,7 +39,7 @@ const fieldEquipments = computed<CharacterEquipment[]>(() => {
       @copy="copyEquipment"
       @remove="removeEquipment"
     />
-    <p v-if="!fieldEquipments.length" class="p-4 text-sm text-(--sim-muted)">
+    <p v-if="!fieldEquipments.length" class="text-muted p-4 text-sm">
       {{ t('character-simulator.character-dashboard.no--any-equipment-tips') }}
     </p>
   </div>

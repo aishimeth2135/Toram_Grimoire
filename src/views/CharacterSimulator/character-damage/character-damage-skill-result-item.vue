@@ -107,15 +107,15 @@ const selectedBuffCount = computed(() => {
         v-model:selected="branchState(result.container.branchItem).enabled"
         class="min-h-11"
       />
-      <div class="min-w-0 grow basis-20 text-balance" :class="{ 'text-(--sim-muted)': !enabled }">
+      <div class="min-w-0 grow basis-20 text-balance" :class="{ 'text-muted': !enabled }">
         {{ result.container.get('name') }}
-        <span v-if="damageSourceType === 'additional'" class="text-sm text-(--sim-muted)">
+        <span v-if="damageSourceType === 'additional'" class="text-muted text-sm">
           {{ t('character-simulator.character-damage.damage-source.additional') }}
         </span>
       </div>
       <div
         class="ml-auto flex flex-wrap items-center justify-end gap-1 tabular-nums"
-        :class="enabled && valid ? 'text-primary-80' : 'text-(--sim-muted)'"
+        :class="enabled && valid ? 'text-primary-80' : 'text-muted'"
       >
         <span v-if="!enabled" class="text-sm">{{
           t('character-simulator.character-damage.excluded')
@@ -133,7 +133,7 @@ const selectedBuffCount = computed(() => {
     <div
       v-for="bonus in damageSourceBonuses"
       :key="bonus.id"
-      class="flex items-center gap-2 px-2 text-sm text-(--sim-positive)"
+      class="text-positive flex items-center gap-2 px-2 text-sm"
     >
       <cy-icon icon="lucide:crosshair" />
       <span>{{ bonus.name }}</span>
@@ -157,15 +157,12 @@ const selectedBuffCount = computed(() => {
         <cy-icon :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
       </button>
     </div>
-    <section
-      v-show="buffsVisible"
-      class="my-2 rounded-xl border border-(--sim-line) bg-(--sim-haze) p-2 sm:p-3"
-    >
+    <section v-show="buffsVisible" class="border-line bg-haze my-2 rounded-xl border p-2 sm:p-3">
       <h5 class="sim-title mb-2">
         {{ t('character-simulator.character-damage.select-buffs') }}<span class="sim-rule" />
       </h5>
       <template v-if="statExtraContainers.length">
-        <h6 class="px-2 py-1 text-sm text-(--sim-muted)">
+        <h6 class="text-muted px-2 py-1 text-sm">
           {{ t('character-simulator.character-damage.self-optional-buffs') }}
         </h6>
         <PaperChoice
@@ -188,7 +185,7 @@ const selectedBuffCount = computed(() => {
               :stat-containers="extra.statContainers"
             />
             <div v-else-if="extra.has('dual_element')" class="flex flex-wrap items-center gap-x-2">
-              <span v-if="extra.has('condition')" class="text-(--sim-muted)">{{
+              <span v-if="extra.has('condition')" class="text-muted">{{
                 extra.get('condition')
               }}</span>
               {{ t('skill-query.branch.dual-element-title') }}
@@ -201,7 +198,7 @@ const selectedBuffCount = computed(() => {
     </section>
     <section
       v-if="detailVisible"
-      class="my-2 rounded-xl border border-(--sim-line) bg-(--sim-haze) px-2 py-1 text-sm sm:px-3"
+      class="border-line bg-haze my-2 rounded-xl border px-2 py-1 text-sm sm:px-3"
     >
       <h5 class="sim-title py-1">
         {{ t('character-simulator.character-damage.breakdown') }}<span class="sim-rule" />
@@ -209,8 +206,8 @@ const selectedBuffCount = computed(() => {
       <div
         v-for="item in calculationItems"
         :key="item.id"
-        class="flex flex-wrap items-center justify-between gap-x-2 border-b border-(--sim-line) py-2 last:border-0"
-        :class="{ 'text-(--sim-muted)': item.hidden }"
+        class="border-line flex flex-wrap items-center justify-between gap-x-2 border-b py-2 last:border-0"
+        :class="{ 'text-muted': item.hidden }"
       >
         <span v-html="markText(t(damageItemTitleKeys[item.id]))" />
         <span v-if="item.hidden" class="text-sm">{{

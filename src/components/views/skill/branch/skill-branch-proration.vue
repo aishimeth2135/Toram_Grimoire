@@ -1,7 +1,7 @@
 <template>
-  <div class="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-xl bg-(--skill-tint) px-3 py-2">
+  <div class="bg-haze flex flex-wrap items-center gap-x-5 gap-y-1 rounded-xl px-3 py-2">
     <div v-for="key in ['proration', 'damage']" :key="key" class="flex items-center gap-2">
-      <span class="inline-flex items-center gap-1 text-sm text-(--skill-muted)">
+      <span class="text-muted inline-flex items-center gap-1 text-sm">
         <cy-icon icon="lucide:sword" class="text-inherit" small />
         {{ container.title(key) }}
       </span>

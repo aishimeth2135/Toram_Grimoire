@@ -76,13 +76,13 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
 <template>
   <div>
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <span v-if="trees.length" class="text-sm text-(--sim-muted) tabular-nums"
+      <span v-if="trees.length" class="text-muted text-sm tabular-nums"
         >{{ t('character-simulator.workbench.level') }} {{ points.level }}　{{
           t('character-simulator.workbench.star')
         }}
         {{ points.starGemLevel }}</span
       >
-      <span v-else class="py-3 text-(--sim-muted)">{{
+      <span v-else class="text-muted py-3">{{
         t('character-simulator.skill-build.no-any-skill-tips.0')
       }}</span>
       <div class="flex flex-wrap items-center gap-1">
@@ -111,7 +111,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
         :skill-tree="selectedTree"
         @inspect="inspectedSkill = $event"
       />
-      <p class="mt-2 text-sm text-(--sim-muted)">
+      <p class="text-muted mt-2 text-sm">
         {{
           isCurrentSkillBuild
             ? t('character-simulator.skill-build.skill-inspect.inspect-caption-1')

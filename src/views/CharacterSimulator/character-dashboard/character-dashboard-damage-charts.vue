@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
           {{ t('character-simulator.character-dashboard.damage-chart.include-resistance') }}
         </cy-button-toggle>
       </div>
-      <p class="text-sm text-(--sim-muted) tabular-nums">{{ damageChartTips }}</p>
+      <p class="text-muted text-sm tabular-nums">{{ damageChartTips }}</p>
       <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <li
           v-for="(series, index) in damageChartSeries"
@@ -353,7 +353,7 @@ onBeforeUnmount(() => {
         </li>
       </ul>
       <div
-        class="grid gap-5 border-t border-(--sim-line) pt-3 @min-[50rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+        class="border-line grid gap-5 border-t pt-3 @min-[50rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
       >
         <div class="min-w-0">
           <h3 class="mb-3">
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
         </div>
         <div>
           <h3>{{ t('character-simulator.character-dashboard.damage-chart.comparison-title') }}</h3>
-          <p class="mt-1 mb-3 text-sm text-(--sim-muted)">
+          <p class="text-muted mt-1 mb-3 text-sm">
             {{ t('character-simulator.character-dashboard.damage-chart.ratio-tips') }}
           </p>
           <CharacterDashboardDamageRatioChart :series="damageChartSeries" />
@@ -379,7 +379,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div v-else class="space-y-3 p-4 text-center">
-      <p class="text-sm text-(--sim-muted)">
+      <p class="text-muted text-sm">
         {{ t('character-simulator.character-dashboard.damage-chart.no-skill-tips') }}
       </p>
       <button type="button" class="sim-action sim-primary" @click="panel = 'damage'">

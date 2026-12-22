@@ -8,10 +8,7 @@ withDefaults(defineProps<Props>(), { danger: false })
 </script>
 
 <template>
-  <p
-    class="flex items-start gap-2 text-sm"
-    :class="danger ? 'text-(--sim-loss)' : 'text-primary-80'"
-  >
+  <p class="flex items-start gap-2 text-sm" :class="danger ? 'text-loss' : 'text-primary-80'">
     <cy-icon
       class="icon-first-line text-current"
       small

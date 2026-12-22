@@ -97,7 +97,7 @@ const displayedSources = computed<DisplayedSource[]>(() => {
       class="flex items-baseline justify-between gap-2"
     >
       <div class="min-w-0 wrap-anywhere">
-        <span class="text-(--sim-muted)">{{ source.category }}</span>
+        <span class="text-muted">{{ source.category }}</span>
         <span v-if="source.name" class="ml-1.5">{{ source.name }}</span>
       </div>
       <span class="shrink-0 whitespace-nowrap tabular-nums">{{ source.value }}</span>

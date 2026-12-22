@@ -44,7 +44,7 @@ const materialTypes = [0, 1, 2, 3, 4, 5]
         >
           {{ t('enchant-simulator.experts-customization-2-skill') }}
         </PaperChoice>
-        <div class="text-sm text-(--sim-muted)">
+        <div class="text-muted text-sm">
           {{ t('enchant-simulator.experts-customization-2-skill-desc') }}
         </div>
       </div>
@@ -55,7 +55,7 @@ const materialTypes = [0, 1, 2, 3, 4, 5]
           :title="t('enchant-simulator.material-anvil-skill-level-sum')"
           :range="[0, 40]"
         />
-        <div class="mt-1 text-sm text-(--sim-muted)">
+        <div class="text-muted mt-1 text-sm">
           {{ t('enchant-simulator.material-anvil-skill-level-desc') }}
         </div>
       </div>

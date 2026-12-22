@@ -52,7 +52,7 @@ watch(
     :class="{ 'bar-visible': barVisible }"
   >
     <div
-      class="app-mobile-menu-bar absolute inset-0 flex items-center border-b border-(--sim-line)"
+      class="app-mobile-menu-bar border-line absolute inset-0 flex items-center border-b"
       :inert="!barVisible"
     >
       <button
@@ -110,7 +110,7 @@ watch(
 }
 
 .app-mobile-menu-bar {
-  background-color: var(--sim-paper);
+  background-color: var(--app-paper);
   padding: calc(env(safe-area-inset-top) + --spacing(1)) --spacing(3) --spacing(1)
     calc(env(safe-area-inset-left) + --spacing(3));
 }

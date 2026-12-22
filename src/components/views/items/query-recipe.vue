@@ -17,13 +17,13 @@ const fields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
 <template>
   <section>
     <h3 class="sim-title mb-2">{{ t(`${namespace}.recipe.title`) }}<span class="sim-rule" /></h3>
-    <p v-if="!recipe" class="text-sm text-(--sim-muted)">
+    <p v-if="!recipe" class="text-muted text-sm">
       {{ t('common.item-query.recipe.no-data') }}
     </p>
     <template v-else>
       <div
         v-if="fields.some(field => recipe?.[field] !== undefined)"
-        class="mb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-(--sim-muted)"
+        class="text-muted mb-2 flex flex-wrap gap-x-4 gap-y-1 text-sm"
       >
         <template v-for="field in fields" :key="field">
           <span v-if="recipe[field] !== undefined"
@@ -33,7 +33,7 @@ const fields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
         </template>
       </div>
       <div v-if="recipe.cost !== undefined" class="flex items-center gap-2">
-        <cy-icon icon="lucide:coins" class="text-(--sim-gold)" />{{ t(`${namespace}.recipe.cost`) }}
+        <cy-icon icon="lucide:coins" class="text-gold" />{{ t(`${namespace}.recipe.cost`) }}
         <span class="text-primary-80 ml-auto whitespace-nowrap">{{ recipe.cost }}s</span>
       </div>
       <div
@@ -41,7 +41,7 @@ const fields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
         :key="index"
         class="flex items-center gap-2"
       >
-        <cy-icon icon="lucide:box" class="text-(--sim-muted)" />{{ material.name }}
+        <cy-icon icon="lucide:box" class="text-muted" />{{ material.name }}
         <span class="text-primary-80 ml-auto whitespace-nowrap">×{{ material.quantity }}</span>
       </div>
     </template>

@@ -31,7 +31,7 @@ const { t } = useI18n()
       />
     </div>
     <div v-if="equipment.customTypeList">
-      <div class="text-sm text-(--sim-muted)">
+      <div class="text-muted text-sm">
         {{ t('character-simulator.equipment-basic-editor.equipment-type') }}
       </div>
       <div class="flex flex-wrap gap-1">
@@ -74,7 +74,7 @@ const { t } = useI18n()
       <PaperChoice :selected="equipment.isCustom" @click="equipment.isCustom = !equipment.isCustom">
         {{ t('character-simulator.equipment-basic-editor.mark-as-custom-title') }}
       </PaperChoice>
-      <div class="px-2.5 text-sm text-(--sim-muted)">
+      <div class="text-muted px-2.5 text-sm">
         {{ t('character-simulator.equipment-basic-editor.mark-as-custom-caption') }}
       </div>
     </div>

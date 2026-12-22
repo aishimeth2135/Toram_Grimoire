@@ -1,6 +1,6 @@
 <template>
   <div class="flex flex-wrap items-center gap-x-2 gap-y-1 py-1 tabular-nums">
-    <span v-if="isSingleValue" class="text-sm text-(--skill-muted)">
+    <span v-if="isSingleValue" class="text-muted text-sm">
       {{ t('skill-query.branch.heal.constant-prefix') }}
     </span>
     <SkillBranchPropValue v-if="container.has('constant')" :result="container.result('constant')" />
@@ -13,10 +13,10 @@
         v-if="idx > 0 || container.has('constant')"
         icon="lucide:plus"
         small
-        class="text-(--skill-muted)"
+        class="text-muted"
       />
       <span>{{ item.text }}</span>
-      <cy-icon icon="lucide:x" small class="text-(--skill-muted)" />
+      <cy-icon icon="lucide:x" small class="text-muted" />
       <SkillBranchPropValue :result="container.result(item.key)" />
     </div>
   </div>

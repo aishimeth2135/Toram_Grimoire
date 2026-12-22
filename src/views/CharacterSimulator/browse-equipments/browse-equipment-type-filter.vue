@@ -41,7 +41,7 @@ const changed = computed(
         <cy-icon icon="lucide:funnel" width="1.25rem" />
         <span
           v-if="changed"
-          class="absolute top-0 right-0 rounded-full bg-[#cf286b] px-1 text-xs text-white"
+          class="bg-primary-solid text-on-primary absolute top-0 right-0 rounded-full px-1 text-xs"
           >{{ types.length }}</span
         >
       </button>
@@ -50,7 +50,7 @@ const changed = computed(
       <div
         v-for="[key, options] in displayedItems"
         :key="key"
-        class="grid grid-cols-2 gap-1 border-b border-(--sim-line) py-1 last:border-0"
+        class="border-line grid grid-cols-2 gap-1 border-b py-1 last:border-0"
       >
         <PaperChoice
           v-for="type in options"

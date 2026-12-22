@@ -81,7 +81,7 @@ const toMax = () => {
       @focus="($event.target as HTMLInputElement).select()"
       @keydown.enter="($event.target as HTMLInputElement).blur()"
     />
-    <span v-if="unit" class="text-sm text-(--sim-muted)">{{ unit }}</span>
+    <span v-if="unit" class="text-muted text-sm">{{ unit }}</span>
     <button
       class="sim-action w-11 shrink-0"
       :disabled="parsedRange.min !== null && innerValue <= parsedRange.min"

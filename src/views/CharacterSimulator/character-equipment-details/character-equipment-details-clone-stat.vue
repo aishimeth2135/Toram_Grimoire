@@ -79,12 +79,12 @@ const submit = () => {
         <div
           v-for="stat in currentPartStats.invalidStats"
           :key="stat.statId"
-          class="flex min-h-11 items-center gap-2 px-2 text-(--sim-muted)"
+          class="text-muted flex min-h-11 items-center gap-2 px-2"
         >
           <cy-icon icon="lucide:ban" />{{ stat.show() }}
         </div>
       </template>
-      <div v-else class="space-y-2 text-sm text-(--sim-muted)">
+      <div v-else class="text-muted space-y-2 text-sm">
         <p>{{ t('character-simulator.equipment-basic-editor.clone-stats.caption-1') }}</p>
         <p>{{ t('character-simulator.equipment-basic-editor.clone-stats.caption-2') }}</p>
       </div>

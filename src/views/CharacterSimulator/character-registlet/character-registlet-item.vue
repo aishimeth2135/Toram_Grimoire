@@ -19,7 +19,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="@container border-b border-(--sim-line) py-1 last:border-0">
+  <div class="border-line @container border-b py-1 last:border-0">
     <div class="flex flex-wrap gap-x-2" :class="detailVisible ? 'items-start' : 'items-center'">
       <div class="min-w-0 flex-1">
         <PaperChoice
@@ -33,7 +33,7 @@ const { t } = useI18n()
         >
           <span class="min-w-0 text-balance">{{ item.base.name }}</span>
         </PaperChoice>
-        <h4 v-if="detailVisible" class="hidden pl-9 text-sm text-(--sim-muted) @md:block">
+        <h4 v-if="detailVisible" class="text-muted hidden pl-9 text-sm @md:block">
           {{ t('character-simulator.registlet-build.detail') }}
         </h4>
       </div>
@@ -49,7 +49,7 @@ const { t } = useI18n()
       />
       <button
         type="button"
-        class="sim-action w-11 shrink-0 text-(--sim-muted)!"
+        class="sim-action text-muted! w-11 shrink-0"
         :title="t('global.remove')"
         @click="item.remove()"
       >

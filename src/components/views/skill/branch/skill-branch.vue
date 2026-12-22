@@ -10,7 +10,7 @@
           v-if="currentEffectEquipments && subContentVisible"
           class="mb-2 flex min-h-11 flex-wrap items-center gap-2 pr-12"
         >
-          <span class="text-sm text-(--skill-muted)">
+          <span class="text-muted text-sm">
             {{ t('skill-query.branch.current-effect-equipments-prefix') }}
           </span>
           <SkillEquipmentButton :equipments="currentEffectEquipments" selected disabled />
@@ -32,7 +32,7 @@
       <cy-transition>
         <div v-if="!sub && subContentVisible">
           <div class="flex flex-wrap items-center gap-2 py-2">
-            <span class="text-sm text-(--skill-muted)">
+            <span class="text-muted text-sm">
               {{ t('skill-query.branch.compared-effect-equipments-prefix') }}
             </span>
             <SkillEquipmentButton
@@ -54,7 +54,7 @@
     </div>
     <div
       v-if="skillBranchItem.groupState.isGroupEnd && !sub"
-      class="mt-4 h-px bg-linear-to-r from-(--skill-rule) to-transparent"
+      class="from-rule mt-4 h-px bg-linear-to-r to-transparent"
     />
   </div>
 </template>
