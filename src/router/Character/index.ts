@@ -108,6 +108,7 @@ export default {
       component: () => import('@/views/Character/SkillQuery/index.vue'),
       meta: {
         title: PAGE_TITLE_KEYS[AppRouteNames.SkillQuery],
+        wideLayout: true,
       },
       beforeEnter: createCharacterViewInitGuard(
         [LocaleViewNamespaces.SkillQuery],

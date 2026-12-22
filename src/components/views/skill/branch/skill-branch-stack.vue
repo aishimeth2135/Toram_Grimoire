@@ -1,35 +1,30 @@
 <template>
-  <div class="flex flex-wrap items-center p-1 pb-0.5 pr-3">
-    <div class="mt-0.5">
+  <div class="flex max-w-sm flex-wrap items-center gap-x-3 gap-y-1 px-2">
+    <div class="min-w-0 flex-1 basis-24">
+      <div>{{ container.get('name') }}</div>
+      <div
+        v-if="container.has('min') || container.has('max')"
+        class="flex flex-wrap items-center gap-1 text-sm text-(--skill-muted)"
+      >
+        <SkillBranchPropValue v-if="container.has('min')" :result="container.result('min')" />
+        <cy-icon icon="lucide:move-horizontal" class="text-inherit" small />
+        <SkillBranchPropValue v-if="container.has('max')" :result="container.result('max')" />
+      </div>
+    </div>
+    <div class="flex items-center gap-1">
       <cy-input-counter
         v-if="stackEditable"
         v-model:value="stackValue"
+        class="skill-counter"
+        inline
         :range="stackValueRange"
         :input-width="getStackInputWidth(container)"
         :step="stackStep"
-        :title="container.get('name')"
-      >
-        <template v-if="container.get('unit')" #unit>
-          <span class="text-primary-50">{{ container.get('unit') }}</span>
-        </template>
-      </cy-input-counter>
-      <div v-else class="border-primary-20 flex items-center gap-3.5 border px-3 py-1">
-        <div class="text-primary-80">
-          {{ container.get('name') }}
-        </div>
-        <div class="gap-icon-tight flex items-center">
-          <span class="text-primary-50">{{ stackValue }}</span>
-          <span v-if="container.get('unit')" class="text-primary-50">
-            {{ container.get('unit') }}
-          </span>
-        </div>
-      </div>
-    </div>
-    <div class="text-primary-30 ml-4 mt-0.5 flex items-center space-x-1">
-      <cy-icon icon="icon-park-outline:inner-shadow-top-right" class="mr-2" />
-      <skill-branch-prop-value v-if="container.has('min')" :result="container.result('min')" />
-      <cy-icon icon="mdi:tilde" width="0.8rem" />
-      <skill-branch-prop-value v-if="container.has('max')" :result="container.result('max')" />
+      />
+      <span v-else class="text-lg">{{ stackValue }}</span>
+      <span v-if="container.get('unit')" class="text-sm text-(--skill-muted)">{{
+        container.get('unit')
+      }}</span>
     </div>
   </div>
 </template>

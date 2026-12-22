@@ -1,16 +1,19 @@
 <template>
-  <div class="flex items-start pb-0.5 pl-2.5">
+  <div class="flex items-start gap-2 py-2 sm:gap-3">
     <IconCircle :icon="icon" />
-    <div class="pl-3 pt-1">
-      <div class="flex items-center">
-        <div class="text-red-60" v-html="title"></div>
-        <div v-if="titleProps" class="text-emerald-60 ml-3 flex items-center space-x-1.5 text-sm">
+    <div class="min-w-0 flex-1 pt-1">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div class="text-(--skill-ink)" v-html="title"></div>
+        <div
+          v-if="titleProps"
+          class="flex flex-wrap items-center gap-1.5 text-sm text-(--skill-muted)"
+        >
           <span v-for="titleProp in titleProps" :key="titleProp" class="inline-block">
             {{ titleProp }}
           </span>
         </div>
       </div>
-      <div class="min-h-8" :class="{ 'flex flex-wrap': !selfBuffResults?.length }">
+      <div class="py-0.5" :class="{ 'flex flex-wrap': !selfBuffResults?.length }">
         <SkillBranchPropValue
           v-for="selfBuffResult in selfBuffResults"
           :key="selfBuffResult.key"

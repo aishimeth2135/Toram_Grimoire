@@ -1,17 +1,17 @@
 <template>
-  <div class="flex w-full flex-wrap items-center space-x-4 px-3 py-1">
-    <cy-icon icon="lucide:link" small class="mr-1" />
-    <span class="text-primary-30 mr-2.5 text-sm">
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 text-sm">
+    <span class="inline-flex items-center gap-1 text-(--skill-muted)">
+      <cy-icon icon="lucide:link" small class="text-inherit" />
       {{ t('skill-query.branch.reference.base-title') }}
     </span>
-    <span v-if="container.has('text')">
-      {{ container.get('text') }}
-    </span>
-    <div>
-      <a target="_blank" :href="container.get('url')" class="text-primary-50 underline">
-        {{ container.get('url_text') }}
-      </a>
-    </div>
+    <span v-if="container.has('text')">{{ container.get('text') }}</span>
+    <a
+      target="_blank"
+      :href="container.get('url')"
+      class="text-primary-80 underline underline-offset-4"
+    >
+      {{ container.get('url_text') }}
+    </a>
   </div>
 </template>
 

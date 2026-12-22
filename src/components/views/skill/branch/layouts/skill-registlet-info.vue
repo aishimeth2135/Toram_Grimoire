@@ -1,22 +1,33 @@
 <template>
-  <div class="border-emerald-30 relative rounded-sm border-2 border-l-4 bg-white pt-2.5">
-    <div class="flex items-start pb-3 pl-2.5">
-      <IconCircle icon="game-icons:beveled-star" color="emerald" />
-      <div class="pl-3 pr-2 pt-1">
-        <div class="flex items-center">
-          <div class="text-emerald-60">{{ item.name }}</div>
-          <div class="text-emerald-30 ml-3 text-sm">
-            {{ t('common.Registlet.title') }}
-          </div>
+  <div class="rounded-[14px] border border-(--skill-line) bg-(--skill-paper) px-3">
+    <div class="flex items-start gap-2 py-3 sm:gap-3">
+      <IconCircle icon="game-icons:beveled-star" :color="enabled ? 'emerald' : 'primary'" />
+      <div class="min-w-0 flex-1">
+        <div class="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1">
+          <span>{{ item.name }}</span>
+          <span class="text-sm text-(--skill-muted)">{{ t('common.Registlet.title') }}</span>
+          <cy-button-toggle
+            v-if="registletItemState.setEnabled"
+            v-model:selected="enabled"
+            class="ml-auto min-h-11"
+          />
+          <span
+            v-else-if="!enabled"
+            class="inline-flex items-center gap-1 text-sm text-(--skill-muted)"
+          >
+            <cy-icon icon="lucide:circle-minus" small class="text-inherit" />
+            {{ t('skill-query.registlet-disabled') }}
+          </span>
+          <cy-icon v-else icon="lucide:check" class="text-(--skill-positive)" />
         </div>
-        <div class="mt-1 flex flex-wrap items-center space-y-2" style="min-height: 2rem">
+        <div class="mt-1 flex flex-wrap items-center gap-y-1">
           <template v-for="row in item.rows" :key="row.type + row.value">
             <RegistletCaptionValue
               v-if="row.type === 'caption'"
               :text="row.value"
               :handle-value="handleValue"
             />
-            <div v-else-if="row.type === 'remark'" class="text-primary-40 text-sm">
+            <div v-else-if="row.type === 'remark'" class="text-sm text-(--skill-muted)">
               {{ row.value }}
             </div>
           </template>
@@ -24,33 +35,26 @@
       </div>
     </div>
     <cy-transition>
-      <div v-show="registletItemState.enabled" class="border-emerald-20 border-t px-4 pb-3 pt-4">
-        <div>
-          <cy-input-counter
-            v-if="registletItemState.setLevel"
-            v-model:value="level"
-            :title="t('skill-query.registlet-level')"
-            :range="[0, registletItemState.item.maxLevel]"
-          />
-          <div v-else class="text-primary-50 text-sm">
-            {{ t('skill-query.registlet-level') }}: {{ level }}
-          </div>
-          <div class="text-primary-30 mt-3 flex items-center pl-0.5 text-sm">
-            <cy-icon icon="lucide:arrow-big-up" class="mr-1 text-inherit" small />
-            {{ t('skill-query.registlet-max-level-title') }}
-            <div class="text-primary-50 ml-2">
-              {{ registletItemState.item.maxLevel }}
-            </div>
+      <div
+        v-show="enabled"
+        class="flex max-w-sm flex-wrap items-center gap-2 border-t border-(--skill-line) py-2"
+      >
+        <div class="min-w-0 flex-1 basis-24">
+          <div>{{ t('skill-query.registlet-level') }}</div>
+          <div class="text-sm text-(--skill-muted)">
+            {{ t('skill-query.registlet-max-level-title') }} {{ item.maxLevel }}
           </div>
         </div>
+        <cy-input-counter
+          v-if="registletItemState.setLevel"
+          v-model:value="level"
+          class="skill-counter"
+          inline
+          :range="[0, item.maxLevel]"
+        />
+        <span v-else class="text-lg">{{ level }}</span>
       </div>
     </cy-transition>
-    <cy-button-toggle
-      v-if="registletItemState.setEnabled"
-      v-model:selected="enabled"
-      color="emerald"
-      class="absolute right-0 top-1.5"
-    />
   </div>
 </template>
 

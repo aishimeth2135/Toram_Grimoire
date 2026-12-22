@@ -1,6 +1,10 @@
+import type { InjectionKey } from 'vue'
+
 import { CommonTextParseItemIds, TextResultContainerPart } from '@/lib/common/ResultContainer'
 import { TextResultContainerPartTypes } from '@/lib/common/ResultContainer'
 import { type TextParseItem, getCommonTextParseItem } from '@/lib/common/ResultContainer'
+
+export const GlossaryPopoverClassKey: InjectionKey<string> = Symbol('GlossaryPopoverClass')
 
 export const getTextParseItems = (() => {
   let items: TextParseItem[]

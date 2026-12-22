@@ -57,15 +57,14 @@ const areaDatas = computed(() => {
 
   const datas: AreaElement[] = []
 
-  const body_style = getComputedStyle(document.body)
-  const pcolorl = body_style.getPropertyValue('--app-primary-20').trim(),
-    pcolorl3 = body_style.getPropertyValue('--app-primary-50').trim(),
-    pcolorWaterBlue = body_style.getPropertyValue('--app-blue-60').trim(),
-    pcolorRed = body_style.getPropertyValue('--app-orange-60').trim()
+  // SVG animate needs resolved colors to interpolate the fill.
+  const palette = getComputedStyle(document.body)
+  const areaColor = palette.getPropertyValue('--app-primary-20').trim()
+  const activeColor = palette.getPropertyValue('--app-primary-50').trim()
 
   const padding = 1,
-    charaColor = pcolorWaterBlue,
-    targetColor = pcolorRed,
+    charaColor = 'var(--app-blue-70)',
+    targetColor = 'var(--app-orange-70)',
     unitRadius = 0.3,
     moveDistanceFix = 3
 
@@ -131,7 +130,7 @@ const areaDatas = computed(() => {
         cx: grid(ax),
         cy: grid(ay),
         r: grid(radius),
-        fill: pcolorl,
+        fill: areaColor,
       },
       animations: [],
     }
@@ -140,7 +139,7 @@ const areaDatas = computed(() => {
       type: 'animate',
       attrs: {
         attributeName: 'fill',
-        values: `${pcolorl};${pcolorl3};${pcolorl};${pcolorl}`,
+        values: `${areaColor};${activeColor};${areaColor};${areaColor}`,
         keyTimes: '0;.1;.6;1',
         dur: '2.5s',
         repeatCount: 'indefinite',
@@ -195,7 +194,7 @@ const areaDatas = computed(() => {
         cx: grid(ax),
         cy: grid(ay),
         r: grid(radius),
-        fill: pcolorl,
+        fill: areaColor,
       },
       animations: [],
     }
@@ -208,7 +207,7 @@ const areaDatas = computed(() => {
         type: 'animate',
         attrs: {
           attributeName: 'fill',
-          values: `${pcolorl};${pcolorl3};${pcolorl3};${pcolorl}`,
+          values: `${areaColor};${activeColor};${activeColor};${areaColor}`,
           keyTimes: '0;.3;.6;1',
           dur: '2s',
           repeatCount: 'indefinite',
@@ -247,7 +246,7 @@ const areaDatas = computed(() => {
         )},0 0 1,${grid(ax)} ${grid(ay - radius)}L${grid(endx)} ${grid(
           endy - radius
         )}A${grid(radius)} ${grid(radius)},0 0 1,${grid(endx)} ${grid(endy + radius)}Z`,
-        fill: pcolorl,
+        fill: areaColor,
       },
     }
 
@@ -326,7 +325,7 @@ const areaDatas = computed(() => {
       type: 'path',
       attrs: {
         d: areaSectorD,
-        fill: pcolorl,
+        fill: areaColor,
       },
     })
 
@@ -334,7 +333,7 @@ const areaDatas = computed(() => {
       type: 'path',
       attrs: {
         d: startSectorD,
-        fill: pcolorl3,
+        fill: activeColor,
       },
       animations: [
         {
@@ -351,7 +350,7 @@ const areaDatas = computed(() => {
           type: 'animate',
           attrs: {
             attributeName: 'fill',
-            values: `${pcolorl};${pcolorl3};${pcolorl3};${pcolorl}`,
+            values: `${areaColor};${activeColor};${activeColor};${areaColor}`,
             keyTimes: '0;.3;.6;1',
             dur: '2s',
             repeatCount: 'indefinite',

@@ -1,45 +1,52 @@
 <template>
-  <div>
-    <div class="damage-formula-main inline-flex flex-wrap items-center">
-      <div class="damage-formula-main-first" />
+  <div class="py-1">
+    <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1 tabular-nums">
       <span
         v-if="container.has('extra_constant') && frequencyVisible"
-        class="divider border-orange-60"
+        class="h-5 border-l-2 border-(--skill-gold)"
       />
-      <span v-if="container.has('constant')" class="divider" />
-      <span v-if="container.has('base')" class="attr-item">
-        {{ container.get('base') }}
-      </span>
-      <template v-if="container.has('constant')">
-        <cy-icon v-if="container.has('base')" icon="lucide:plus" />
-        <SkillBranchPropValue class="attr-item" :result="container.result('constant')" />
-        <span class="divider" />
-      </template>
-      <cy-icon icon="lucide:x" />
-      <SkillBranchPropValue class="attr-item" :result="container.result('multiplier')" />
-      <template v-if="container.has('extra_constant')">
-        <cy-icon icon="lucide:plus" />
-        <SkillBranchPropValue class="attr-item" :result="container.result('extra_constant')" />
-        <span v-if="frequencyVisible" class="divider border-orange-60" />
-      </template>
-      <cy-icon v-if="frequencyVisible && container.has('frequency')" icon="lucide:x" />
-      <SkillBranchPropValue
-        v-if="frequencyVisible"
-        class="attr-item"
-        :result="container.result('frequency')"
-      />
+      <span v-if="container.has('constant')" class="h-5 border-l-2 border-(--skill-rule)" />
+      <span v-if="container.has('base')">{{ container.get('base') }}</span>
+      <div
+        v-if="container.has('constant')"
+        class="inline-flex max-w-full items-center gap-1 border-r-2 border-(--skill-rule) pr-1.5"
+      >
+        <cy-icon
+          v-if="container.has('base')"
+          icon="lucide:plus"
+          small
+          class="text-(--skill-muted)"
+        />
+        <SkillBranchPropValue :result="container.result('constant')" />
+      </div>
+      <div class="inline-flex max-w-full items-center gap-1">
+        <cy-icon icon="lucide:x" small class="text-(--skill-muted)" />
+        <SkillBranchPropValue :result="container.result('multiplier')" />
+      </div>
+      <div
+        v-if="container.has('extra_constant')"
+        class="inline-flex max-w-full items-center gap-1"
+        :class="{ 'border-r-2 border-(--skill-gold) pr-1.5': frequencyVisible }"
+      >
+        <cy-icon icon="lucide:plus" small class="text-(--skill-muted)" />
+        <SkillBranchPropValue :result="container.result('extra_constant')" />
+      </div>
+      <div v-if="frequencyVisible" class="inline-flex max-w-full items-center gap-1">
+        <cy-icon
+          v-if="container.has('frequency')"
+          icon="lucide:x"
+          small
+          class="text-(--skill-muted)"
+        />
+        <SkillBranchPropValue :result="container.result('frequency')" />
+      </div>
     </div>
     <div
       v-if="container.has('@custom-base-caption') && !hideBaseCaption"
-      class="mb-1.5 mt-1 text-sm"
+      class="mt-1 text-sm text-(--skill-muted)"
     >
-      <div class="text-orange-60">
-        {{ container.get('base') }}
-      </div>
-      <SkillBranchPropValue
-        class="text-primary-50"
-        :result="container.result('@custom-base-caption')"
-      />
+      <div class="text-(--skill-ink)">{{ container.get('base') }}</div>
+      <SkillBranchPropValue :result="container.result('@custom-base-caption')" />
     </div>
   </div>
 </template>
@@ -71,30 +78,3 @@ const frequencyVisible = computed(() => {
   )
 })
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.divider {
-  margin-inline: --spacing(2);
-  border-left-width: 2px;
-  border-color: var(--color-primary-30);
-  height: --spacing(6);
-}
-
-.attr-item {
-  display: inline-flex;
-  align-items: center;
-  margin-block: --spacing(1);
-  padding-inline: --spacing(1.5);
-  padding-block: --spacing(0.5);
-}
-
-.damage-formula-main > .damage-formula-main-first + .divider {
-  margin-left: --spacing(0.5);
-}
-
-.damage-formula-main > .damage-formula-main-first + .attr-item {
-  padding-left: --spacing(0);
-}
-</style>

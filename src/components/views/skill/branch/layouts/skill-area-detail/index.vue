@@ -1,35 +1,37 @@
 <template>
   <cy-transition>
-    <div class="m-3 flex flex-wrap items-center p-3">
-      <div>
+    <div class="mt-2 flex flex-wrap items-center gap-4 rounded-xl bg-(--skill-tint) p-3">
+      <div class="max-w-full min-w-0">
         <SkillAreaAnimation :container="container" class="max-h-64 max-w-full" />
-        <div class="flex justify-center text-sm">
+        <div class="mt-2 flex flex-wrap justify-center gap-3 text-sm text-(--skill-muted)">
           <div class="flex items-center">
             <cy-icon
               icon="lucide:circle-small"
-              class="text-blue-60 mr-1 [&>circle]:fill-current"
+              class="text-blue-70 mr-1 [&>circle]:fill-current"
               small
             />
             {{ t('skill-query.branch.skill-area.point: character') }}
           </div>
-          <div class="ml-2.5 flex items-center">
+          <div class="flex items-center">
             <cy-icon
               icon="lucide:circle-small"
-              class="text-orange-60 mr-1 [&>circle]:fill-current"
+              class="text-orange-70 mr-1 [&>circle]:fill-current"
               small
             />
             {{ t('skill-query.branch.skill-area.point: target') }}
           </div>
         </div>
       </div>
-      <div class="pl-4 pt-4">
+      <div class="min-w-0">
         <table>
           <tbody>
             <tr v-for="key in displayAttrsKeys" :key="key">
-              <td class="border-primary-20 border-r-2 pr-2 text-right text-gray-50">
+              <td
+                class="border-r border-(--skill-line) py-0.5 pr-3 text-right text-sm text-(--skill-muted)"
+              >
                 {{ displayContainer.title(key) }}
               </td>
-              <td class="text-primary-60 pl-2">
+              <td class="pl-3">
                 <SkillBranchPropValue :result="displayContainer.result(key)" />
               </td>
             </tr>

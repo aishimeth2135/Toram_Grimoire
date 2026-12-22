@@ -5,11 +5,12 @@
       :container="container"
       :sub-contents="subContents"
       :extra-columns="extraSuffixBranchDatas"
+      name-icon="lucide:heart-pulse"
       main-icon="lucide:cross"
       :main-title="container.get('type')"
       :has-area="hasArea"
     >
-      <skillHealFormula :container="container" />
+      <SkillHealFormula :container="container" />
     </SkillBranchLayoutNormal>
   </div>
 </template>
@@ -22,7 +23,7 @@ import { SkillBranchItem, SkillComputingContainer } from '@/lib/Skill/SkillCompu
 import { HealHandler } from '@/lib/Skill/SkillDisplay'
 
 import SkillBranchLayoutNormal from './layouts/skill-branch-layout-normal.vue'
-import skillHealFormula from './layouts/skill-heal-formula.vue'
+import SkillHealFormula from './layouts/skill-heal-formula.vue'
 
 import { type NormalLayoutSubContent } from './layouts/setup'
 import { setupCommonExtraSuffixBranches } from './setup'

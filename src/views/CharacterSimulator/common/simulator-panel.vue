@@ -19,6 +19,13 @@ withDefaults(defineProps<Props>(), { wide: false })
 const emit = defineEmits<Emits>()
 const slots = defineSlots<Slots>()
 
+// A tab can shrink the panel on mouse down, leaving the pointer over the backdrop.
+let pressedBackdrop = false
+
+const handlePointerDown = (event: PointerEvent) => {
+  pressedBackdrop = event.target === event.currentTarget
+}
+
 const handleKey = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     emit('close')
@@ -37,7 +44,8 @@ useSimulatorBack(
   <Teleport to="#app-float-pages">
     <div
       class="sim-theme fixed inset-0 z-60 flex items-end justify-center bg-[#352b40]/40 sm:items-center sm:p-4"
-      @click.self="emit('close')"
+      @pointerdown.capture="handlePointerDown"
+      @click.self="pressedBackdrop && emit('close')"
     >
       <section
         class="flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-(--sim-paper) shadow-xl sm:rounded-3xl"

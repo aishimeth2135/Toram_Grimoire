@@ -1,13 +1,15 @@
 <template>
-  <div class="flex flex-wrap items-center">
-    <cy-icon :icon="getSkillIconPath(skill)" class="mr-1.5" />
-    <span class="text-fuchsia-60 mr-3">
-      {{ skill.name }}
-    </span>
-    <div class="my-0.5 flex items-center space-x-1 pl-1">
-      <div class="text-primary-30 text-sm">{{ skill.parent.parent.name }}</div>
-      <cy-icon icon="lucide:chevron-right" small />
-      <div class="text-primary-30 text-sm">{{ skill.parent.name }}</div>
+  <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+    <div class="inline-flex items-center gap-2">
+      <cy-icon :icon="getSkillIconPath(skill)" />
+      <span>{{ skill.name }}</span>
+    </div>
+    <div
+      class="inline-flex flex-wrap items-center gap-1 text-sm text-(--skill-muted,var(--app-gray-60))"
+    >
+      <span>{{ skill.parent.parent.name }}</span>
+      <cy-icon icon="lucide:chevron-right" class="text-inherit" small />
+      <span>{{ skill.parent.name }}</span>
     </div>
   </div>
 </template>

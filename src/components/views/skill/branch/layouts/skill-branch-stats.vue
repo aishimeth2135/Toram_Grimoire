@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div v-if="normalStats.length > 0" class="py-0.5">
+    <div v-if="normalStats.length > 0" class="flex flex-wrap gap-x-4 gap-y-1 py-0.5">
       <div
         v-for="container in normalStats"
         :key="container.stat.statId"
-        class="cy--text-underline text-primary-30 mb-1.5 mr-4 pb-0.5"
+        class="max-w-full border-b border-(--skill-line) pb-0.5"
       >
         <SkillBranchPropValue :result="container" />
       </div>

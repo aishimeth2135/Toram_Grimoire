@@ -1,16 +1,14 @@
 <template>
-  <div class="pl-3">
-    <table class="align-middle">
+  <table class="max-w-full text-left">
+    <tbody>
       <tr v-for="{ key, icon, title, result } in attrDatas" :key="key">
-        <td class="border-primary-30 border-r pr-2">
-          <div class="flex">
-            <div class="gap-icon text-primary-90 inline-flex items-center">
-              <cy-icon :icon="icon" class="text-primary-30" />
-              {{ title }}
-            </div>
+        <th class="border-r border-(--skill-line) py-0.5 pr-3 pl-2 text-left font-normal">
+          <div class="flex items-center gap-2 text-sm text-(--skill-muted)">
+            <cy-icon :icon="icon" class="text-inherit" />
+            {{ title }}
           </div>
-        </td>
-        <td class="text-primary-60 pl-2">
+        </th>
+        <td class="py-0.5 pl-3">
           <SkillBranchPropValue
             :result="result"
             :parse-glossary-tag="
@@ -20,8 +18,8 @@
           />
         </td>
       </tr>
-    </table>
-  </div>
+    </tbody>
+  </table>
 </template>
 
 <script lang="ts">

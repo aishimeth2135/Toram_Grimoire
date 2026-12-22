@@ -2,11 +2,12 @@
   <cy-popover
     v-if="currentBranchItem && rootComputingContainer"
     tag="span"
-    class="inline-block px-0.5"
+    class="inline-block max-w-full px-0.5"
     triggers="click hover"
-    popper-content-class="border-0!"
+    custom
+    popper-content-class="skill-popover shadow-md"
   >
-    <span class="text-cyan-60 cursor-pointer underline">
+    <span class="text-cyan-70 cursor-pointer underline underline-offset-4">
       {{ currentBranchItem.prop('name') }}
     </span>
     <template #popper>
@@ -19,7 +20,7 @@
       />
     </template>
   </cy-popover>
-  <span v-else class="text-red-60">
+  <span v-else class="text-red-70">
     {{ branchName }}
   </span>
 </template>

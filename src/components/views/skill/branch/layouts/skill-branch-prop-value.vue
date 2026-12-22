@@ -5,8 +5,8 @@
   </span>
   <template v-else-if="!!(result instanceof SkillBranchStatResult)">
     <RenderText v-if="result.displayCaption" :result="result.displayCaption" />
-    <span v-else class="inline-flex items-center">
-      <RenderText class="text-primary-90" :result="result.statResultData.title" />
+    <span v-else class="inline-flex max-w-full flex-wrap items-baseline gap-x-1 tabular-nums">
+      <RenderText :result="result.statResultData.title" />
       <span>
         <RenderResult :key="result.instanceId" />
       </span>

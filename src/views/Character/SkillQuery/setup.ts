@@ -30,7 +30,7 @@ export const useSkillQueryState = defineState(() => {
 
   const updateCurrentSkillTreeCategory = (category: SkillTreeCategory) => {
     currentSkillTreeCategory.value = category
-    currentSkillTree.value = null
+    currentSkillTree.value = category.skillTrees[0] ?? null
     currentSkill.value = null
   }
 

@@ -25,6 +25,7 @@ import GlossaryTagPopover from '@/components/views/glossary/glossary-tag-popover
 
 import SkillLinkPopover from './skill-link-popover.vue'
 
+import '../../skill-effect.css'
 import './skill-branch-formula.css'
 
 export interface NormalLayoutSubContent {
@@ -83,7 +84,7 @@ function renderContainerContent(
   const registletNode =
     registletResult && registletResult !== '0'
       ? h('span', {
-          class: 'text-emerald-50 ml-0.5',
+          class: 'text-emerald-70 ml-0.5',
           innerHTML: registletResult.startsWith('-') ? registletResult : `+${registletResult}`,
         })
       : null
@@ -96,7 +97,7 @@ function renderContainerContent(
       ? h('span', { class: 'cy--text-separate' }, [valueNode, registletNode])
       : valueNode
   const sign = getContainerStatSign(container, originalFormula)
-  const statSign = sign ? h('span', { class: 'text-primary-50' }, sign) : null
+  const statSign = sign ? h('span', { class: 'text-primary-80' }, sign) : null
   return h('span', { class: classNames }, [statSign, mainNode, unit])
 }
 
@@ -129,7 +130,8 @@ function _renderContainerResult(
     {
       tag: 'span',
       triggers: 'hover click',
-      popperContentClass: 'skill-branch-formula-popper-content px-3 py-2',
+      custom: true,
+      popperContentClass: 'skill-popover skill-branch-formula-popper-content px-3 py-2 shadow-md',
       class: 'skill-branch-formula-popover-wrapper cursor-pointer rounded-sm',
       onMouseenter: (event: MouseEvent) => {
         setFormulaHovered(event.currentTarget as HTMLElement, true)
@@ -187,12 +189,12 @@ export function renderTextParts(parts: SkillBranchTextResultPartValue[]) {
         const childs = renderTextParts(part.parts)
         const classNames = ['cy--text-separate']
         if (part.unit) {
-          return h('span', { class: 'text-primary-50' }, [
+          return h('span', { class: 'text-primary-80' }, [
             h('span', { class: classNames }, childs),
             part.unit,
           ])
         }
-        classNames.push('text-primary-50')
+        classNames.push('text-primary-80')
         return h('span', { class: classNames }, childs)
       }
 
@@ -211,7 +213,7 @@ export function renderTextParts(parts: SkillBranchTextResultPartValue[]) {
           return h(SkillBranchPopover, { branchName: part.value })
         }
         if (part.subType === 'mark') {
-          return h('span', { class: 'text-primary-50' }, part.value)
+          return h('span', { class: 'text-primary-80' }, part.value)
         }
       }
       return h('span', part.value)
