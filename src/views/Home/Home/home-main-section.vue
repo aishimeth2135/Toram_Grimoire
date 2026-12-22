@@ -1,24 +1,14 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
 
-import { ROUTE_LINK_GROUPS, type RouteLinkData } from '@/shared/consts/route'
+import { ROUTE_LINK_GROUPS } from '@/shared/consts/route'
 
-import { AppRouteNames } from '@/router/enums'
 import { PAGE_TITLE_KEYS } from '@/router/pageTitles'
 
 import CourtyardHeading from '../courtyard-heading.vue'
 import CourtyardPaper from '../courtyard-paper.vue'
 
 const { t } = useI18n()
-
-const homeIcons: Partial<Record<RouteLinkData['pathName'], string>> = {
-  [AppRouteNames.CharacterSimulator]: 'lucide:user-round',
-  [AppRouteNames.EnchantDoll]: 'lucide:sparkles',
-  [AppRouteNames.MainQuestCalc]: 'lucide:scroll-text',
-  [AppRouteNames.CrystalQuery]: 'lucide:gem',
-  [AppRouteNames.EnchantSimulator]: 'lucide:hammer',
-  [AppRouteNames.GlossaryQuery]: 'lucide:tags',
-}
 </script>
 
 <template>
@@ -36,11 +26,7 @@ const homeIcons: Partial<Record<RouteLinkData['pathName'], string>> = {
           :to="{ name: link.pathName }"
           class="home-link relative flex min-w-0 items-center rounded-[10px] hover:bg-(--sim-adjust) hover:text-(--home-heading) focus-visible:bg-(--sim-adjust)"
         >
-          <cy-icon
-            :icon="homeIcons[link.pathName] ?? link.icon"
-            width="max(23px, 1.22em)"
-            class="text-(--home-icon)"
-          />
+          <cy-icon :icon="link.icon" width="max(23px, 1.22em)" class="text-(--home-icon)" />
           <span>{{ t(PAGE_TITLE_KEYS[link.pathName]) }}</span>
           <span class="ml-auto hidden @min-[551px]:flex">
             <cy-icon icon="lucide:chevron-right" width="0.95em" class="text-(--home-icon)" />

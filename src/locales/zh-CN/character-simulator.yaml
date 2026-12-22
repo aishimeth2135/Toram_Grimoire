@@ -14,16 +14,22 @@ character-comparison:
   compare-characters: 除了当前角色，最多可选择{num}个角色进行比较。
   table-limits: 已选取 {selected}/{selectionLimit} 个表格，共 {total}/{totalLimit} 个表格。
   shared-tables-tips: 表格由所有角色共用，编辑或删除会套用到所有使用此表格的角色。
+  edit-table: 编辑对照表格
+  table-name: 表格名称
+  delete-table: 删除「{name}」后，所有角色都会失去这份表格，且无法复原。
+  choose-characters: 选择对照角色
+  no-match: 找不到符合的角色能力，请更换搜索字或清除搜索。
+  no-selection: 尚未选择角色能力。
 build-limit-reached: 此配置数量不可以超过{num}。
 custom-equipment:
   button-title: 自订装备
 character-basic:
-  title: 角色设定
+  title: 角色设置
   character-level: 角色等级
   character-name: 角色名称
   character-stat-points: 角色能力点数
   character-optional-base-stat: 角色个人能力
-  copy-character-success: 已成功复制「{name}」
+  copy-character-success: 已成功拷贝「{name}」
   remove-character-success: 已成功移除「{name}」
   restore-character-success: 已复原被删除的「{name}」
   at-least-one-character: 必须至少留下一个角色。
@@ -31,7 +37,14 @@ character-basic:
 character-dashboard:
   title: 总览
   character-build-title: 角色配置
-  no--any-equipment-tips: 还没有装备任何装备。点击右侧的按钮来编辑装备。
+  no-points: 尚未分配能力点数，可编辑角色设置来配点。
+  no--any-equipment-tips: 目前没有穿戴装备，可编辑装备来选择。
+  disabled: 已禁用
+  disabled-group: '{name}已禁用'
+  no-skill: 目前没有可显示的主动或被动技能效果，可编辑技能配置查看。
+  no-food: 尚未选取料理，可编辑料理配置来选择。
+  no-consumable: 目前没有已激活且提供能力的消耗品，可编辑消耗品配置查看。
+  no-registlet: 目前没有已激活的能力类托环，可编辑托环配置查看。
   damage-chart:
     title: 伤害计算图表
     include-resistance: 计算双抗
@@ -43,89 +56,104 @@ character-dashboard:
     y-axis-title: 伤害期望值 (m)
     damage-title: 伤害量
     comparison-title: 伤害比较
+    ratio-tips: 以平均伤害最高的技能为 100%。
     tips: 双抗取0~30%，双防取{min}~{max}。
     tips-without-resistance: 双抗固定为0%，双防取{min}~{max}。
-    no-skill-tips: 目前没有可以计算的伤害技能，请到画面右下角的伤害计算面板中进行启用。
+    no-skill-tips: 目前没有可以计算的伤害技能，请到伤害计算面板中进行激活。
 character-equipments-manage:
   title: 管理所有装备
-  mode-selections-title: 选择检视模式
-  mode-common: 一般模式
-  mode-common-caption: 此模式下，可以透过拖曳装备来调整排序。
-  mode-batch-move: 多选移动模式
-  mode-batch-move-caption: 此模式下分成两个步骤。第一步为勾选要移动的装备，可复选；第二步选择勾选的装备要移动的位置。
+  mode-selections-title: 选择查看模式
+  mode-common: 拖曳排序
+  mode-common-caption: 拖曳装备旁的握把来调整顺序。
+  mode-batch-move: 多选移动
+  mode-batch-move-caption: 先选要移动的装备，再选择要放在哪件装备后方。
   mode-batch-move-steps:
     step-select-caption: 请选择要移动的装备。
     move-to-head-caption: 请选择要移动的位置。目前没有选择，会移动至最前方。
     move-to-equipment-behind-caption: 请选择要移动的位置。目前为移动至{name}后面。
-  mode-label: 修改标签模式
-  mode-label-caption: 此模式下，于标签列表选择一个标签后，点击装备可以新增/移除该装备的标签。
+  mode-label: 修改标签
+  mode-label-caption: 先选一个标签，再点装备来加入或移除标签。
   batch-sorting-title: 批量排序
   batch-sorting-by-equipment-type: 以装备类型排序
   batch-sorting-by-label: 以标签排序，有标签的排前方
   batch-sorting-by-label-end: 以标签排序，有标签的排后方
 browse-equipments:
-  append-equipments: 新增装备
+  search: 搜索装备
+  search-scope: 可搜索名称、类型、能力或锻晶
+  reset-filters: 重设搜索与筛选
+  no-labels: 尚未创建装备标签
+  incompatible: 不兼容
+  custom: 自订
+  by-name: 名称
+  by-stat: 能力
+  sort-value: 依数值排序
+  stat-search: 搜索能力
+  selected-count: '已选 {num} 件'
+  change-color: 变更标签色彩
+  choose: 选择
+  adjust: 调整
+  append-equipments: 添加装备
   equip-label: 装备
   equip-cancel-label: 取消装备
   select-equipment-tips: 选择的装备会显示在这里
   remove-equipment-tips: 已移除装备「{name}」。
   removed-equipment-restore-tips: 已复原装备「{name}」。
-  copy-equipment-tips: 已复制装备。
-  no-any-equipment-tips: 这里目前空空的...请点选右上角的按扭来新增装备0.0
-  serach-no-equipment-tips: 没有搜寻到任何装备。
+  copy-equipment-tips: 已拷贝装备。
+  no-any-equipment-tips: 装备库还是空的，从数据库添加或自订一件装备。
+  serach-no-equipment-tips: 没有搜索到任何装备。
   double-click-to-select-tips: 提示：可以透过双击来直接更换装备
   equipped: 装备中
   click-edit-tips: 或是点击上方各区块可以直接编辑
   auto-arrange-success-tips: 自动整理成功。
   equipped-equipments-title: 装备中的装备
 append-equipments:
-  title: 新增装备
-  search-equipment-placeholder: 搜寻装备名称...
+  title: 添加装备
+  search-equipment-placeholder: 搜索装备名称...
   search-equipment-selected-text: '{num}件装备已被选取'
-  search-text-empty-tips: 搜寻的关键字须至少一个字元。
-  append-equipments-success-tips: 已成功新增{num}件装备。
+  search-text-empty-tips: 搜索的关键字须至少一个字符。
+  append-equipments-success-tips: 已成功添加{num}件装备。
   selected-equipments-cleared-tips: 已清除选取的装备。
   selected-equipments-default-tips: 已选取的装备会显示在这里。
   search-stat-tips: 点击此处以选择能力
   current-selected-stat: 目前能力
 create-custom-equipment:
   equipment-default-name: 自订{type}
-  select-equipment-type-message: 请选择新增的自订装备的类型
+  select-equipment-type-message: 请选择添加的自订装备的类型
 equipment-info:
   equipment: 装备
   stability: 稳定度
   refining: 精炼值
   stat-empty: 此装备没有能力
-  crystal-empty: 此装备没有缎晶
+  crystal-empty: 此装备没有锻晶
   trait-empty: 此装备没有装备特性
 equipment-basic-editor:
-  title: 装备设定
+  title: 装备设置
   select-equipment-to-edit-tips: 选择要编辑的装备
   clone-stats:
-    caption-1: 此功能可以透过复制其他装备的能力，来新增能力到目前的装备上。
-    caption-2: 选择一件装备后，该装备的能力会显示在这里。可以从中勾选想要复制的装备能力。
+    caption-1: 此功能可以透过拷贝其他装备的能力，来添加能力到目前的装备上。
+    caption-2: 选择一件装备后，该装备的能力会显示在这里。可以从中勾选想要拷贝的装备能力。
   equipment-name: 装备名称
   equipment-type: 装备类型
   equipment-label: 装备标签
   label-delete: 删除标签
-  label-empty-caption: 目前还没有任何标签～点选上方的按扭来新增一个标签。
+  label-empty-caption: 目前还没有任何标签～点击上方的按扭来添加一个标签。
   only-one-element-stat-tips: 一件装备只能拥有一个属性，请确认编辑中的能力清单。
   mark-as-custom-title: 此装备为自订装备
-  mark-as-custom-caption: 表示此装备是透过自订装备新增的装备，通常不用特别设定。在装备能力的「快速替换」功能中，只有自订装备的能力会被包含进去。
+  mark-as-custom-caption: 表示此装备是透过自订装备添加的装备，通常不用特别设置。在装备能力的「快速替换」功能中，只有自订装备的能力会被包含进去。
 select-stats:
   select-tab: 选择能力
   quick-replace-tab: 快速替换
   quick-replace-positive: 快速替换正属
   quick-replace-negative: 快速替换负属
   quick-replace-success: 快速替换成功。
-  stat-empty-tips: 此装备还没有能力，点选右上角的按钮来新增。
+  stat-empty-tips: 此装备还没有能力，切换到「选择」即可添加。
 select-crystals:
   missing-crystal: '找不到锻晶：{name}'
   title: 选择锻晶
   show-crystal-stats: 显示锻晶能力
   filter-all-crystal: 全部锻晶
-  filter-last-crystal: 高阶锻晶
-  search-placeholder: 搜寻缎晶
+  filter-last-crystal: 高级锻晶
+  search-placeholder: 搜索锻晶
   selected-crystals: 已选择的锻晶
   category-title:
     - 武器
@@ -133,70 +161,81 @@ select-crystals:
     - 追加装备
     - 特殊装备
     - 通用
-  equipment-type-not-support-crystal-tips: 此装备类型不支援锻晶。
-  crystal-empty-tips: 此装备还没有锻晶，点选右上角的按钮来新增。
+  equipment-type-not-support-crystal-tips: 此装备类型不支持锻晶。
+  crystal-empty-tips: 此装备还没有锻晶，切换到「选择」即可添加。
 select-trait:
   trait-stack: 层数
-  equipment-type-not-support-trait-tips: 此装备类型不支援装备特性。
-  trait-empty-tips: 此装备还没有装备特性，点选右上角的按钮来新增。
+  equipment-type-not-support-trait-tips: 此装备类型不支持装备特性。
+  trait-empty-tips: 此装备还没有装备特性，切换到「选择」即可添加。
 skill-build:
   title: 技能
   passive-skills: 被动技能
   active-skills: 主动技能
   buff-skills: 增益类技能
   buff-skills-tips-1: 此处列出所有增益类技能，包含「下一招技能...」类的增益或其他类型的增益。
-  buff-skills-tips-2: 启用的增益技能不会直接影响角色能力，选项会出现在画面右下的伤害计算面板中。
+  buff-skills-tips-2: 激活的增益技能不会直接影响角色能力，选项会出现在伤害计算面板中。
   skills-preview: 技能一览
+  no-effects: 这份配置还没有可调整的技能效果。
+  search-trees: 搜索技能树
+  remove-tree-warning: 移除「{name}」会清除这棵技能树的技能等级与星石等级，无法复原。
   skill-trees-directory:
     title: 技能树目录
     caption: 透过点击技能树名称可以快速移动到对应的技能树。
-  disable-skills: 停用{type}
+  disable-skills: 禁用{type}
   display-stats-only: 仅显示有影响角色能力的技能效果
-  user-set-title: 参数数值设定
+  user-set-title: 参数数值设置
   stack-default-name: 技能层数
   skill-effect-default-name: 技能效果
   skill-invalid: 装备不符。
   skill-inspect:
     title: 技能清单
-    select-build-to-inspect: 目前没有使用此技能配置，所有技能都无法查看详细资讯。
-    inspect-caption-1: 点选技能图示可以直接查看详细技能效果。
+    select-build-to-inspect: 目前没有使用此技能配置，所有技能都无法查看详细信息。
+    inspect-caption-1: 点击技能图标可以直接查看详细技能效果。
     inspect-caption-2: 灰色的技能表示当前装备不符，无法查看。
   skill-multiple-effects: 包含多个效果。
   formula-text:
     target_def: 目标防御
     target_level: 目标等级
   apply-skill-level-tips:
-    - 此次调整技能等级尚未储存。
+    - 此次调整技能等级尚未保存。
     - 更新技能的等级时，系统将自动更新同一技能树上相关联技能的技能等级。若确定要更改请按下上方的确认按钮。
   effected-skills-title: 受影响的技能
-  no-any-build-tips: 还没有建立任何配置喔～请先透过左上方的选单进入「技能模拟器」，建立新的技能配置。
+  no-any-build-tips: 尚未创建技能配置。
   no-any-skill-tips:
-    - 这个配置目前空空如也0.0
-    - 请点选右侧的按钮来新增技能树。
+    - 这份配置还没有技能树。
+    - 添加技能树后即可调整技能等级与星石。
   skill-tree-empty-tips: 这个技能树还没有任何技能。
-  export-buile-title: 汇出配置
-  export-text: 汇出文字
-  export-text-caption: 以下为系统自动产生的技能清单，按下按钮可以快速复制。复制后可再依需求自行编辑。
-  export-image: 汇出图片
+  export-buile-title: 导出配置
+  export-text: 导出文字
+  export-text-caption: 拷贝技能清单后，可以贴到其他地方编辑或分享。
+  export-image: 导出图片
+  generating-image: 正在产生技能树图片…
+  image-failed: 无法产生图片，请重新打开导出面板再试一次。
   export-image-caption:
-    - 以下为系统自动产生的技能技能图片，按下按钮可以直接进行下载。
-    - 于IOS系统上使用此功能下载图片时，一部分浏览器还不支援「设定档名」的功能，因此下载图片时可能会发生副档名不为PNG的问题。若遇到此问题，请在下载图片后自行将档名改成「XXX.png」，该图片就可以正常显示。
-    - 如果无法透过按钮下载图片，可使用浏览器预设的下载图片的方式进行下载。例如：于电脑上操作时，通常是在图片上点滑鼠右键接着按下储存。
-  skill-branch-state-save-tips-1: 齿轮内设定的数值会自动保存。若该技能的资料大幅更新，其储存的数值可能会重置。
-  skill-branch-state-save-tips-2: 在更换装备类型导致技能效果出现变化时，齿轮内设定的数值会分开储存。
+    - 图片下载说明
+    - 部分 iOS 浏览器无法指定文件名。若下载的图片无法打开，请将扩展名改为 .png。
+    - 若无法下载，也可以长按图片或按鼠标右键保存。
+  skill-branch-state-save-tips-1: 齿轮内设置的数值会自动保存。若该技能的数据大幅更新，其保存的数值可能会重置。
+  skill-branch-state-save-tips-2: 在更换装备类型导致技能效果出现变化时，齿轮内设置的数值会分开保存。
 character-damage:
   title: 伤害计算
   self-optional-buffs: 可选加成
   select-buffs: 其他增益
   damage-source:
     additional: 追击伤害
-  target-options-title: 目标数值设定
-  options-base-title: 基本设定
-  element-none: 无设定
+  target-options-title: 目标数值设置
+  options-base-title: 基本设置
+  element-none: 无设置
   no-result: 伤害公式待更新
   range-damage-title: 目标距离判定
-  no-any-skill-tips: 目前还没有任何伤害技能～请在技能配置中配置伤害技能以使用伤害计算器0.0
-  test-version-tips: 此功能目前还在测试阶段，某些技能的例外状况还在补齐资料中，可能导致计算结果有误。
+  no-any-skill-tips: 目前的技能配置没有伤害技能。请先学习伤害技能，再回来查看结果。
+  go-to-skills: 前往技能配置
+  limit-reached: 已达技能选取上限。请先取消一个已选技能，再选取其他技能。
+  skill-settings: 技能设置
+  search-buffs: 搜索技能、托环或目标异常状态
+  breakdown: 计算明细
+  excluded: 未计入
+  test-version-tips: 此功能目前还在测试阶段，某些技能的例外状况还在补齐数据中，可能导致计算结果有误。
   basic-tips:
     - 伤害计算的结果皆为考虑稳定度、命中率、暴击率等所计算出的伤害期望值。
 enemy-debuffs:
@@ -217,7 +256,11 @@ enemy-elements:
   dark: 暗属性
 character-stat-detail:
   show-detail-preview: 显示简化版数值
+  short-preview: 简化数值
   toggle-detail-visibility-caption: 点击任意能力可查看其数值细节。
+  original-value: 原始值
+  minimum: 下限
+  maximum: 上限
   base-value: 基础值
   init-value: 初始值
   additional-value: 额外加成
@@ -256,35 +299,39 @@ build-common:
   move-tips: 透过拖曳可以调整顺序
 food-build:
   title: 料理
-  disable-foods: 停用料理
+  disable-foods: 禁用料理
   food-build: 料理配置
   food-build-name: 料理配置名称
   food-list: 料理清单
-  copy-food-build-success-tips: 复制料理配置成功。
+  copy-food-build-success-tips: 拷贝料理配置成功。
   remove-food-build-success-tips: 移除料理配置成功。
   restore-food-build-success-tips: 复原料理配置成功。
   selected-food-limit-reached: 可选取的料理数量已达上限。
   introduction:
-    - 透过点击前方的圆点来选取最多五个料理。
-    - 原本是0级的料理在提升等级时会自动选取。
+    - 点击料理名称即可选取，最多五道。
+    - 从 0 级提升时会自动选取。
 registlet-build:
   title: 雷吉斯托环
-  disable-registlet: 停用雷吉斯托环
+  disable-registlet: 禁用雷吉斯托环
   registlet-build: 托环配置
-  registlet-settings: 托环设定
+  registlet-settings: 托环设置
   registlet-list: 托环一览
-  show-detail: 显示详细资讯
-  default-tips: 这里空空如也0.0，请至「托环一览」新增项目。
-  main-tips-1: 目前还是测试版，部分技能的资料可能尚未补齐而导致该托环没有效果。发现有哪些托环漏掉时可以反应给开发团队。
-  main-tips-2: 目前仅支援与数值相关的托环，例如：角色能力加成、技能倍率、技能伤害次数等。部分条件较复杂的托环可能尚未支援。
+  show-detail: 显示详细信息
+  detail: 详细信息
+  search: 搜索托环名称
+  default-tips: 这份配置还没有托环。
+  main-tips-1: 目前还是测试版，部分技能的数据可能尚未补齐而导致该托环没有效果。发现有哪些托环漏掉时可以反应给开发团队。
+  main-tips-2: 目前仅支持与数值相关的托环，例如：角色能力加成、技能倍率、技能伤害次数等。部分条件较复杂的托环可能尚未支持。
 consumable-build:
   title: 消耗品
-  disable-consumable: 停用消耗品
+  disable-consumable: 禁用消耗品
   consumable: 消耗品
   consumable-build: 消耗品配置
-  consumable-settings: 消耗品设定
+  consumable-settings: 消耗品设置
   consumable-list: 消耗品一览
-  default-tips: 这里空空如也0.0，请至「消耗品一览」新增项目。
+  search: 搜索消耗品名称
+  selection-tips: 每类只能激活一项，再点一次可取消。
+  default-tips: 这份配置还没有消耗品。
 combo:
   tags:
     consecutive: 连击
@@ -302,28 +349,74 @@ combo:
     damage-sum-title: 总伤害
     previous-skill-next-title: 上一招技能提供的额外效果
   tips:
-    - 连击的伤害计算功能仅用于伤害试算，相关设定并不会储存。
+    - 连击的伤害计算功能仅用于伤害试算，相关设置并不会保存。
     - 使用伤害计算功能时，预设会将每个技能的所有伤害加起来。然而有部分技能带有多种伤害，这类的技能需要自行选择哪些伤害要纳入计算，这部分还请注意。
 save-load-control:
-  title: 存档
-  export-save-data-title: 汇出角色模拟器资料
-  export-save-data-caption: 可以将角色模拟器的资料汇出成一个档案，用于备份或分享给他人。可以自行选择想要汇出的角色、装备、技能配置或料理配置。
+  title: 存盘
+  export-save-data-title: 导出角色模拟器数据
+  transfer: 文件导出与导入
+  local: 本机存盘
+  file-name: 文件名
+  auto-save-caption: 进入角色模拟时会自动读取本机存盘，离开时自动保存。
+  export-save-data-caption: 选择角色、装备、技能配置、料理配置或比较表，导出成文件以备份或分享。
   export-save-data-tips:
-    - 汇入资料后不会覆盖原本的档案。
-  auto-save-success-tips: 自动存档成功。
+    - 导入的存盘会添加于现有存盘尾端，原有存盘会保留。
+  auto-save-success-tips: 自动存盘成功。
   auto-load-success-tips: 自动读取成功。
-  manual-save-button-title: 手动存档
+  manual-save-button-title: 手动存盘
   manual-load-button-title: 手动读取
-  manual-save-load-caption: 正常情况下，系统会在使用者离开页面或进入页面时自动进行存档或读档。但如果有需要的话，下面的按钮提供手动存档或读档的功能。
-  deleta-all-data-title: 删除角色模拟器资料
-  deleta-all-data-success-tips: 成功删除角色模拟器所有资料，系统也已关闭自动存档功能。请重新整理网页。
+  manual-save-load-caption: 手动读取会还原到上次存盘的状态，尚未保存的变更会消失。
+  deleta-all-data-title: 删除角色模拟器数据
+  deleta-all-data-success-tips: 成功删除角色模拟器所有数据，系统也已关闭自动存盘功能。请刷新网页。
   deleta-all-data-counter-title: 计数器
   deleta-all-data-caption:
-    - 在某些情况下，角色模拟器的档案可能毁损，导致系统无法正常运行。使用下方的按钮可以删除角色模拟器所有资料。自动存档功能也将暂时失效，意即当前的资料将不会自动储存。
-    - 请将下方的计数器数值调整到10，删除按钮就会出现。
-    - 将资料删除成功后，请立即重新整理，来让系统重新初始化。
-  export-build: 汇出配置
+    - 这会删除本机所有角色模拟存盘，无法复原。删除后会暂停自动存盘，请立即刷新页面。
+    - 将计数器调到 10 后，才会显示删除按钮。
+    - 自动存盘已禁用。请先导出要保留的数据，再刷新页面。
+  export-build: 导出配置
 main-tips:
-  no-equipment-selected: 这个栏位是空的
+  no-equipment-selected: 这个字段是空的
   no-result: 找不到任何结果0.0
   character-stats-compare-no-result: 没有任何能力值变化。
+workbench:
+  more: 更多
+  stats: 能力
+  damage: 伤害
+  switch: 切换角色
+  manage: 管理
+  using: 使用中
+  bound: '目前使用「{name}」'
+  slots: [主手, 副手, 身体, 追加, 特殊, 时装]
+  avatar: '时装 {n}'
+  shelf: 装备库
+  candidate: 候选装备
+  compare: 面板能力比较
+  changed: 变动
+  before: 原数值
+  delta: 差值
+  search-stats: 搜索角色能力
+  replace: '更换{slot}'
+  remove: 卸下
+  removed-sub: 副手与新主手不兼容，将一并卸下。
+  changed-slot: '已更新{slot}装备。'
+  incompatible: 目前字段或主手与此装备不兼容。
+  add-tree: 添加技能树
+  full: 全图
+  zoom: 放大
+  list: 清单
+  level: 等级
+  star: 星石
+  overview: 前往一览
+  target: 基本与目标设置
+  expected: 伤害期望值
+  selection: 已选取
+  details: 查看详情
+  original: 目前装备
+  edit: 编辑
+  preview: 预览
+  settings: 配置设置
+  on: 已激活
+  added: 已加入
+  effects-disabled: 已禁用全部效果，仍可编辑配置。
+  catalog-tips: 勾选加入配置，取消勾选即移除。
+  search: 搜索

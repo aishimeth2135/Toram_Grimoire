@@ -37,21 +37,21 @@ side-menu:
     search: 查詢
     other: 其他
 page-title:
-  chromatic-trans-simulator: 色彩煉成模擬
-  trait-query: 特性查詢
+  chromatic-trans-simulator: 色彩煉成
+  trait-query: 裝備特性
   base: 布偶的魔法書
   character-simulator: 角色模擬
   skill-simulator: 技能模擬
-  skill-query: 技能查詢
-  item-query: 裝備查詢
-  crystal-query: 鍛晶查詢
-  consumable-query: 消耗品查詢
-  registlet-query: 托環查詢
+  skill-query: 技能
+  item-query: 裝備
+  crystal-query: 鍛晶
+  consumable-query: 消耗品
+  registlet-query: 雷吉斯托環
   damage-calculation: 傷害計算
   enchant-simulator: 附魔模擬
   enchant-doll: 附魔布偶
   glossary-query: 名詞清單
-  main-quest-calc: 主線任務計算
+  main-quest-calc: 主線任務
   book-main: 文章模板
   book-preview: 文章模板預覽
   home: 主頁

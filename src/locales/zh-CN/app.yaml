@@ -1,47 +1,57 @@
 loading-message:
-  Stats: 载入角色能力清单
-  CharacterStats: 载入角色模拟器资料
-  Items: 载入装备资料
-  Crystals: 载入锻晶资料
-  Skill: 载入技能资料
-  Glossary: 载入名词解释
-  Enchant: 载入附魔资料
-  DamageCalculation: 载入伤害计算器
-  Food: 载入料理资料
-  Registlet: 载入雷吉斯托环资料
-  Consumables: 载入消耗品资料
-  Quest: 载入任务资料
-  EquipmentTrait: 载入装备特性资料
+  Stats: 加载角色能力清单
+  CharacterStats: 加载角色模拟器数据
+  Items: 加载装备数据
+  Crystals: 加载锻晶数据
+  Skill: 加载技能数据
+  Glossary: 加载名词解释
+  Enchant: 加载附魔数据
+  DamageCalculation: 加载伤害计算器
+  Food: 加载料理数据
+  Registlet: 加载雷吉斯托环数据
+  Consumables: 加载消耗品数据
+  Quest: 加载任务数据
+  EquipmentTrait: 加载装备特性数据
   init: 初始化
   bottom-tips:
-    0: 初次载入需要较长的时间，请稍候...
-    1: 若载入途中发生错误，请先试着重新整理网页。
-  init-locale: 载入语言资料
-  load-failed: 载入失败，请稍后重试。
-  retry: 重新载入
-  retrying: 重新载入中
+    0: 初次加载需要较长的时间，请稍候...
+    1: 若加载途中发生错误，请先试着刷新网页。
+  init-locale: 加载语言数据
+  load-failed: 加载失败，请稍后重试。
+  retry: 重新加载
+  retrying: 重新加载中
 home:
   groups:
     main: 冒险助手
-    search: 资料查询
+    search: 数据查找
     other: 其他工具
   about: 关于本站
+skill-dataset:
+  home: 返回首页
+side-menu:
+  title: 功能菜单
+  pin: 固定侧栏
+  unpin: 取消固定侧栏
+  groups:
+    main: 主要功能
+    search: 查找
+    other: 其他
 page-title:
-  chromatic-trans-simulator: 色彩炼成模拟
-  trait-query: 特性查询
+  chromatic-trans-simulator: 色彩炼成
+  trait-query: 装备特性
   base: 布偶的魔法书
   character-simulator: 角色模拟
   skill-simulator: 技能模拟
-  skill-query: 技能查询
-  item-query: 道具查询
-  crystal-query: 锻晶查询
-  consumable-query: 消耗品查询
-  registlet-query: 托环查询
+  skill-query: 技能
+  item-query: 装备
+  crystal-query: 锻晶
+  consumable-query: 消耗品
+  registlet-query: 雷吉斯托环
   damage-calculation: 伤害计算
   enchant-simulator: 附魔模拟
   enchant-doll: 附魔布偶
   glossary-query: 名词清单
-  main-quest-calc: 主线任务计算
+  main-quest-calc: 主线任务
   book-main: 文章模板
   book-preview: 文章模板预览
   home: 主页
@@ -58,8 +68,8 @@ about:
     title: 团队
     sub-title: 感谢整个魔法书制作团队0.0
     main: 主要成员
-    skill-data: 技能资料协助
-    equipment-data: 装备资料协助
+    skill-data: 技能数据协助
+    equipment-data: 装备数据协助
   sponsor:
     title: 赞助
     sub-title: 感谢所有游戏内愿意提供赞助的人～
@@ -72,35 +82,35 @@ about:
     contents:
       - 若有任何联系作者的需要，可寄信至魔法书专用的信箱(此页面开头)。也可以于游戏中进行私讯，本人比较常在信天翁之巢出没。
       - 如果有任何意见、问题或疑似BUG的情形，都欢迎联系作者。
-      - 如果有意愿协助资料上的测试、输入或翻译，或有意愿赞助（游戏内的资源），也欢迎洽询作者。
+      - 如果有意愿协助数据上的测试、输入或翻译，或有意愿赞助（游戏内的资源），也欢迎洽询作者。
   partnership:
     title: 合作
     join: 加入
-  disclaimer: 托兰异世录为{link}所营运之游戏。本网站只是一个分享资料的小地方。
+  disclaimer: 托兰异世录为{link}所营运之游戏。本网站只是一个分享数据的小地方。
 settings:
-  title: 设定
+  title: 设置
   update:
     new-version-detected: 侦测到新版本
     force-update: 立即更新
-    new-version-detected-tips: 侦测到新版本，可到设定里进行手动更新。
+    new-version-detected-tips: 侦测到新版本，可到设置里进行手动更新。
   night-mode:
     title: 夜间模式
-    caption: 如果喜欢黑色为主色的介面，可以切换成夜间模式。
+    caption: 如果喜欢黑色为主色的界面，可以切换成夜间模式。
   switch-font:
-    title: 更改字体
-    caption: 若字体显示有问题（特定装置会发生），或是不喜欢现在的预设字体，可以切换字体为基本字体。
+    title: 字体
+    caption: 若文字显示异常，可以切换为基本字体。首次加载字体可能需要几秒钟。
     tips-1: 切换后可能要花费数秒的时间下载字体，才能完成替换。
     default-font: 预设字体
     base-font: 基本字体
   set-rem:
-    title: 调整页面大小
-    caption: 可以手动设定页面的距离单位，来等比例调整页面所有元素的大小。
+    title: 页面大小
+    caption: 数值越大，文字与界面就越大。
     rem-title: 距离单位
-    tips-1: 可调整范围为120~200，预设值为160。
+    tips-1: 默认值为 160。
   primary-language:
-    title: 语言设定
-    caption: 这里可以设定页面主要显示的语言，预设情况下会使用目前浏览器的语言。
-    tips-1: 设定完毕后，页面需重新整理方得生效。
+    title: 语言
+    caption: 选择主要语言。「自动判定」会使用浏览器的语言。
+    tips-1: 变更主要或次要语言后，请刷新页面才会生效。
     tips-2: 尚未翻译的部分依然会显示其他语言。
     lang-title:
       auto: 自动判定
@@ -109,24 +119,24 @@ settings:
       ja: 日本语
       zh-CN: 简体中文
   secondary-language:
-    title: 次要语言设定
-    caption: 这里可以设定第二优先级的语言。简单来说，若主要的语言还没有翻译，便会优先显示这边设定的语言。
-    tips-1: 设定完毕后，页面需重新整理方得生效。
-    tips-2: 若第二优先级语言依然没有翻译，则会显示原始资料（一般而言是繁体中文）。
+    title: 次要语言
+    caption: 主要语言缺少翻译时，会改用次要语言。
+    tips-1: 设置完毕后，页面需刷新方得生效。
+    tips-2: 两者都没有翻译时，会显示原文（通常是繁体中文）。
   storage-backup:
-    title: 存档备份及还原
-    caption: 魔法书的存档功能皆是利用浏览器本身的功能，将资料储存在装置上，因此可能因为清除浏览资料或更换装置等因素导致存档遗失。下方的按钮提供备份或还原魔法书存档资料的功能，也可以使用他人提供的档案或跨浏览器进行资料的还原。
-    tips-1: 进行还原后，原本的资料将会被覆盖。
-    tips-2: 读取成功后，请直接重新整理网页来确保系统正确初始化。
+    title: 存盘备份及还原
+    caption: 存盘保存在这个浏览器。清除浏览数据或更换设备前，请先下载备份。你可以在其他浏览器用备份档还原。
+    tips-1: 还原会覆盖这个浏览器中的魔法书数据。
+    tips-2: 请选择 .txt 备份档，还原成功后立即刷新页面。
     save: 备份
     load: 还原
-    save-success-tips: 存档成功。
-    save-failed-tips: 存档失败。
+    save-success-tips: 存盘成功。
+    save-failed-tips: 存盘失败。
     load-success-tips: 还原成功。
     load-failed-tips: 读取失败。
-    wrong-file-type-tips: 读取的档案必须为文字（.txt）档。
+    wrong-file-type-tips: 读取的文件必须为文字（.txt）档。
     restriction-homepage: 为避免发生无法预期的错误，此功能限制只能在首页使用。
 features:
-  copy-to-clipboard-success-tips: 已复制文本至剪贴簿。
-  copy-url-to-clipboard-success-tips: 已复制网址至剪贴簿。
-  localStorage-inavailable-tips: 此浏览器版本无法使用内建储存功能。
+  copy-to-clipboard-success-tips: 已拷贝文本至剪贴板。
+  copy-url-to-clipboard-success-tips: 已拷贝网址至剪贴板。
+  localStorage-inavailable-tips: 此浏览器版本无法使用内置保存功能。

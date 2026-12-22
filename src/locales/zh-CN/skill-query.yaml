@@ -1,26 +1,35 @@
-skill-info: 技能资讯
+skill-info: 技能信息
 historical-record: 历史纪录
 historical-record-equipment-type-invalid-tips: 目前选取的装备类型没有历史纪录。
 select-skill: 选择技能
-main-menu-title-common: 基本设定
+main-menu-title-common: 基本设置
 skill-level: 技能等级
 character-level: 角色等级
 registlet-level: 雷吉斯托环等级
+registlet-disabled: 已禁用
 registlet-level-abbreviation: 托环等级
-registlet-info-tip: 关于雷吉斯托环的详细资讯，请查看{link}。
+registlet-info-tip: 关于雷吉斯托环的详细信息，请查看{link}。
 registlet-max-level-title: 最大等级
-search-tips: 点击这里来搜寻技能
-quick-switch-equipment-type-caption: 这里可以快速切换目前技能的装备类型。
+search-tips: 搜索技能名称
+search-empty: 找不到符合的技能，请试试其他名称。
+skill-list: 技能清单
+skill-tree: 技能树
+tree-full: 全图
+tree-zoom: 原尺寸
+back-to-tree: 回到技能树
+switch-equipment: 切换装备
+settings: 查找设置
+quick-switch-equipment-type-caption: 选择装备组合后，技能效果会立即更新。
 go-to-skill: 查看
 formula-display-mode:
   title: 公式显示模式
   normal: 一般
   original-formula: 显示原始公式
-branch-added: 新增
+branch-added: 添加
 branch-removed: 移除
 no-any-skill-effect-match-message:
   - 目前选取的技能与装备不相符。
-  - 可以透过下方的按钮快速切换装备类型或是选择其他技能。
+  - 请切换为相符的装备组合，或选择其他技能。
 equipment:
   no-select: 任意
   none: 通用
@@ -121,7 +130,7 @@ branch:
       AOE: 范围
     title:
       normal_attack: 一般攻击的伤害提升
-    ailment-caption: 有{chance}机率使目标陷入{name}。
+    ailment-caption: 有{chance}概率使目标陷入{name}。
     effective_area:
       circle: 圆形
       line: 直线
@@ -240,4 +249,4 @@ branch:
     'effective_area: title': 类型
     'radius: title': 作用半径
   reference:
-    base-title: 参考连结
+    base-title: 参考链接

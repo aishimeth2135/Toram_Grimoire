@@ -6521,13 +6521,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chinese-conv@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "chinese-conv@npm:4.1.0"
-  checksum: 10c0/97473356229a790806de42552ef59831bf0fc79f1dbec12184e91626e4d05f014aa4bf43bcabaddba98bd6d2e996a729a167fae3f3c64fcdd3570d7f2d39e41d
-  languageName: node
-  linkType: hard
-
 "chownr@npm:^3.0.0":
   version: 3.0.0
   resolution: "chownr@npm:3.0.0"
@@ -9844,6 +9837,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"opencc-js@npm:^1.4.2":
+  version: 1.4.2
+  resolution: "opencc-js@npm:1.4.2"
+  checksum: 10c0/68e7bcb24b46301861b87f2b4070cad19518d77d728ef8fc8c8e096e922806441f7bff6dcb03f9602248dd883ffe75cd36f0f522150a4e22f1910a342968bfd6
+  languageName: node
+  linkType: hard
+
 "optionator@npm:^0.9.3":
   version: 0.9.3
   resolution: "optionator@npm:0.9.3"
@@ -11585,7 +11585,6 @@ __metadata:
     "@vue/tsconfig": "npm:^0.9.1"
     assert: "npm:^2.1.0"
     chart.js: "npm:^4.5.1"
-    chinese-conv: "npm:^4.1.0"
     culori: "npm:^4.0.2"
     dompurify: "npm:^3.4.18"
     escape-string-regexp: "npm:^5.0.0"
@@ -11598,6 +11597,7 @@ __metadata:
     lz-string: "npm:1.5.0"
     marked: "npm:^18.2.1"
     marked-gfm-heading-id: "npm:^4.1.4"
+    opencc-js: "npm:^1.4.2"
     os-browserify: "npm:^0.3.0"
     papaparse: "npm:^5.7.0"
     pinia: "npm:^4.1.0"

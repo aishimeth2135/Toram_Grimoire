@@ -1,3 +1,6 @@
+results: '{count} 种特性'
+search-placeholder: 搜索特性名称、说明或能力
+no-results-tips: 找不到符合条件的特性
 category:
   stat: 角色能力
   special: 特殊

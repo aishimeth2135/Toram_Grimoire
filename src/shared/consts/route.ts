@@ -24,11 +24,11 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
         pathName: AppRouteNames.CharacterSimulator,
       },
       {
-        icon: 'lucide:square-sparkles',
+        icon: 'lucide:sparkles',
         pathName: AppRouteNames.EnchantDoll,
       },
       {
-        icon: 'lucide:book-search',
+        icon: 'lucide:scroll-text',
         pathName: AppRouteNames.MainQuestCalc,
       },
     ],
@@ -74,11 +74,11 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
         pathName: AppRouteNames.ChromaticTransSimulator,
       },
       {
-        icon: 'mdi:cube-scan',
+        icon: 'lucide:square-sparkles',
         pathName: AppRouteNames.EnchantSimulator,
       },
       {
-        icon: 'lucide:tag',
+        icon: 'lucide:tags',
         pathName: AppRouteNames.GlossaryQuery,
       },
       {

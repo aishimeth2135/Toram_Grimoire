@@ -31,16 +31,16 @@ page-title:
   character-simulator: Character Simulator
   trait-query: Trait Search
   skill-simulator: Skill Simulator
-  skill-query: Skill Info
-  item-query: Item Search
-  registlet-query: Registlet Search
-  crystal-query: Xtal Search
-  consumable-query: Consumables Search
+  skill-query: Skill
+  item-query: Item
+  registlet-query: Registlet
+  crystal-query: Xtal
+  consumable-query: Consumables
   damage-calculation: Damage Calculator
   enchant-simulator: Statting Simulator
-  enchant-doll: Statting Calculator Doll
+  enchant-doll: Statting Doll
   glossary-query: Glossary
-  main-quest-calc: Main Quest Calculator
+  main-quest-calc: Main Quest
   book-main: Book Template
   book-preview: Book Template Preview
   home: Home
