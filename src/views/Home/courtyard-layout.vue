@@ -37,9 +37,9 @@ defineSlots<Slots>()
 <style>
 .home-courtyard {
   container: home / size;
-  --home-study: url('./Home/images/study.webp');
-  --home-arcade: url('./Home/images/arcade.webp');
+  --home-panorama: url('./Home/images/study.webp');
   --home-mobile: url('./Home/images/mobile.webp');
+  --home-meadow: url('./Home/images/mobile-meadow.webp');
   --home-title: #503254;
   --home-subtitle: #91335b;
   --home-title-shadow: 0 0 5px #fffefa, 0 1px 2px #fffcf5;
@@ -50,9 +50,9 @@ defineSlots<Slots>()
 }
 
 .theme--night-mode .home-courtyard {
-  --home-study: url('./Home/images/study-night.webp');
-  --home-arcade: url('./Home/images/arcade-night.webp');
+  --home-panorama: url('./Home/images/study-night.webp');
   --home-mobile: url('./Home/images/mobile-night.webp');
+  --home-meadow: url('./Home/images/mobile-meadow-night.webp');
   --home-title: #fff9ee;
   --home-subtitle: #ffebb4;
   --home-title-shadow: 0 0 5px #201642, 0 1px 2px #1c1038;
@@ -64,7 +64,7 @@ defineSlots<Slots>()
 
 .home-scene {
   /* 桌緣依滿版插畫計算，避免入口內的 cqw 改以紙箋寬度為準。 */
-  --home-cover: calc(100vw * 511 / 941);
+  --home-cover: calc(100vw * 826 / 1536);
   --home-space: calc(100cqh - var(--home-cover));
   --home-gap: clamp(8px, var(--home-space) / 8 - 32px, 16px);
   /* 首屏為兩張紙箋的標題、邊框與內距各留 52px，另留最多 16px 卡距及 16px 上下空間。 */
@@ -83,12 +83,15 @@ defineSlots<Slots>()
   &::before {
     top: var(--home-cover);
     z-index: -2;
-    background: var(--home-mobile) center bottom / 100% 145% no-repeat;
+    background: var(--home-meadow) center / 100% 100% no-repeat;
   }
 
   &::after {
-    mask-image: linear-gradient(black 56cqw, transparent 75cqw);
+    /* 3:2 書房圖只在桌緣下方的空白天空淡出。 */
+    bottom: auto;
+    mask-image: linear-gradient(black 82%, transparent);
     background: var(--home-mobile) center top / 100% auto no-repeat;
+    aspect-ratio: 3 / 2;
   }
 }
 
@@ -123,38 +126,28 @@ defineSlots<Slots>()
 
 @container home (width >= 560px) and (aspect-ratio >= 1.15) {
   .home-scene {
-    /* 較窄時把書房連同標題稍向左移，讓第一個拱門的月亮露出來。 */
-    --home-offset: clamp(0px, calc(85cqh + 294px - 100cqw), 8cqh);
     --home-link-height: max(66px, 8cqh);
     --home-gap: clamp(5px, 3cqh - 5px, 26px);
+    /* 3:1 全景固定左側書房，依容器高度等比縮放，只裁右側迴廊。 */
+    background: var(--home-panorama) left top / auto 100% no-repeat;
     height: 100%;
 
-    &::before {
-      inset: 0 0 0 calc(-1 * var(--home-offset));
-      background: var(--home-study) left top / auto 100% no-repeat;
-    }
-
-    /* 屋瓦橫跨全寬，橫梁以下在原圖 x=969 漸接。遮罩向左延伸 110px，讓整根柱子取自迴廊。 */
+    &::before,
     &::after {
-      --home-join: calc(100cqh * 969 / 941 - var(--home-offset));
-      mask:
-        linear-gradient(black 6.9%, transparent 7.1%),
-        linear-gradient(
-          to right,
-          transparent calc(var(--home-join) - 0.5cqh),
-          black var(--home-join)
-        ),
-        url('./Home/images/arcade-column-mask.svg') calc(var(--home-join) - 100cqh * 110 / 941)
-          top / auto 100% no-repeat;
-      background: var(--home-arcade) var(--home-join) top / auto 100% repeat-x;
+      background: none;
+      content: none;
     }
   }
 
   .home-content {
-    padding: 6px max(env(safe-area-inset-right), 4cqh) max(6px, env(safe-area-inset-bottom))
-      calc(81cqh - var(--home-offset));
+    padding: 6px max(env(safe-area-inset-right), 4cqh) max(6px, env(safe-area-inset-bottom)) 86cqh;
     height: 100%;
     overflow-y: auto;
+
+    /* 扣掉左右內距後不足 250px 時，讓紙箋從桌緣開始，避免只遮住半個月亮。 */
+    @media (width < calc(90dvh + 250px)) {
+      padding-left: 74cqh;
+    }
   }
 
   .home-fixed .home-content {
