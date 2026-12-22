@@ -116,6 +116,7 @@ const addCharacter = () => {
     v-if="currentCharacter"
     v-model:selected-build="selectedCharacter"
     v-model:builds="characters"
+    icon="lucide:user-round"
     :current-build="currentCharacter"
     @select-build="characterStore.setCurrentCharacter"
     @add-build="addCharacter"
@@ -124,7 +125,9 @@ const addCharacter = () => {
   >
     <template #content>
       <div class="flex items-center justify-between gap-2 border-b border-(--sim-line) pb-3">
-        <h2 class="sim-title">{{ selectedCharacter.name }} · Lv.</h2>
+        <h2 class="sim-title">
+          {{ t('character-simulator.character-basic.character-level') }}<span class="sim-rule" />
+        </h2>
         <SimulatorCounter
           v-model:value="selectedCharacter.level"
           :min="0"
@@ -132,8 +135,9 @@ const addCharacter = () => {
           :title="t('character-simulator.character-basic.character-level')"
         />
       </div>
-      <h3 class="my-3 text-(--sim-muted)">
+      <h3 class="sim-title my-3">
         {{ t('character-simulator.character-basic.character-stat-points') }}
+        <span class="sim-rule" />
       </h3>
       <div
         v-for="stat in selectedCharacter.normalBaseStats"
@@ -143,8 +147,9 @@ const addCharacter = () => {
         <span class="pl-2 text-lg">{{ stat.name }}</span>
         <SimulatorCounter v-model:value="stat.value" :min="1" :max="900" />
       </div>
-      <h3 class="my-3 text-(--sim-muted)">
+      <h3 class="sim-title my-3">
         {{ t('character-simulator.character-basic.character-optional-base-stat') }}
+        <span class="sim-rule" />
       </h3>
       <cy-button-radio-group
         :value="selectedCharacter.optionalBaseStat?.name ?? null"

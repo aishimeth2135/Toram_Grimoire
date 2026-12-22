@@ -11,13 +11,13 @@ const { t } = useI18n()
 
 <template>
   <div
-    class="flex flex-wrap items-center justify-between gap-1 rounded-xl border border-(--sim-line) bg-(--sim-paper) p-1 text-sm"
+    class="sim-adjust grid grid-cols-[minmax(4.25rem,1.2fr)_1fr_1.5fr] gap-1.5 rounded-[14px] border border-(--sim-line) bg-(--sim-paper) p-1.5 max-[365px]:gap-1 max-[365px]:p-1"
   >
-    <div class="flex">
+    <div class="sim-tabs grid grid-cols-2">
       <button
         v-for="mode in [SkillLevelMode.Level, SkillLevelMode.StarGem]"
         :key="mode"
-        class="sim-action px-2!"
+        class="sim-action"
         :class="{ active: skillLevelIncreaseMode === mode }"
         @click="skillLevelIncreaseMode = mode"
       >
@@ -28,22 +28,22 @@ const { t } = useI18n()
         }}
       </button>
     </div>
-    <div class="flex">
+    <div class="sim-tabs grid grid-cols-2">
       <button
         v-for="sign in [1, -1]"
         :key="sign"
-        class="sim-action w-9 sm:w-11"
+        class="sim-action"
         :class="{ active: skillLevelIncreaseSign === sign }"
         @click="skillLevelIncreaseSign = sign"
       >
         <cy-icon :icon="sign === 1 ? 'lucide:plus' : 'lucide:minus'" />
       </button>
     </div>
-    <div class="flex">
+    <div class="sim-tabs grid grid-cols-3">
       <button
         v-for="step in [1, 5, 10]"
         :key="step"
-        class="sim-action w-8 px-1! whitespace-nowrap sm:w-11"
+        class="sim-action"
         :class="{ active: skillLevelIncreaseStep === step }"
         @click="skillLevelIncreaseStep = step"
       >

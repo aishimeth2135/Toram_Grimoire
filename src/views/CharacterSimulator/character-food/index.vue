@@ -8,9 +8,6 @@ import { useCharacterFoodStore } from '@/stores/views/character/food-build'
 
 import { useNotify } from '@/shared/composables/Notify'
 
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
-
 import CommonBuildPage from '../common/common-build-page.vue'
 import CharacterFoodItem from './character-food-item.vue'
 
@@ -114,16 +111,14 @@ const addFoodBuild = () => {
           </div>
         </div>
       </div>
-      <CardRowsWrapper v-if="selectedBuild" class="mt-3">
-        <CardRows :class="{ 'opacity-50': disableAll }">
-          <CharacterFoodItem
-            v-for="food in selectedBuild.foods"
-            :key="food.foodBase.foodBaseId"
-            :food-build="selectedBuild"
-            :food="food"
-          />
-        </CardRows>
-      </CardRowsWrapper>
+      <div v-if="selectedBuild" class="mt-3" :class="{ 'opacity-50': disableAll }">
+        <CharacterFoodItem
+          v-for="food in selectedBuild.foods"
+          :key="food.foodBase.foodBaseId"
+          :food-build="selectedBuild"
+          :food="food"
+        />
+      </div>
     </template>
   </CommonBuildPage>
 </template>

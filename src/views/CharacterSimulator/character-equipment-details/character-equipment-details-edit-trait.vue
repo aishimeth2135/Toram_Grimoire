@@ -40,24 +40,21 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
         <span>{{
           t('equipment-trait.saved-trait-missing', { id: equipment.missingTrait.id })
         }}</span>
-        <cy-button-icon
-          icon="lucide:circle-x"
-          color="gray"
-          class="ml-auto"
+        <button
+          class="sim-action ml-auto w-11 shrink-0"
           :aria-label="t('equipment-trait.remove-saved-trait')"
           @click="equipment.removeTrait()"
-        />
+        >
+          <cy-icon icon="lucide:x" />
+        </button>
       </div>
       <template v-if="!isEditing">
         <div v-if="equipment.trait">
-          <div class="border-gray-20 flex w-full items-center border-b py-1">
+          <div class="flex w-full items-center border-b border-(--sim-line) py-1">
             <CharacterEquipmentTraitTitle :equipment-trait="equipment.trait" />
-            <cy-button-icon
-              icon="lucide:circle-x"
-              color="gray"
-              class="ml-auto"
-              @click="equipment.removeTrait()"
-            />
+            <button class="sim-action ml-auto w-11 shrink-0" @click="equipment.removeTrait()">
+              <cy-icon icon="lucide:x" />
+            </button>
           </div>
           <div class="mt-2 pl-1.5">
             <EquipmentTraitCaption :trait-item="equipment.trait!.base" class="text-sm" />
@@ -78,13 +75,13 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
             />
           </div>
         </div>
-        <div v-else-if="!equipment.missingTrait" class="text-primary-60 py-2 text-sm">
+        <div v-else-if="!equipment.missingTrait" class="py-2 text-sm text-(--sim-muted)">
           {{ t('character-simulator.select-trait.trait-empty-tips') }}
         </div>
       </template>
       <CharacterEquipmentDetailsSelectTrait v-else :equipment="equipment" />
     </template>
-    <div v-else class="text-primary-60 text-sm">
+    <div v-else class="text-sm text-(--sim-muted)">
       {{ t('character-simulator.select-trait.equipment-type-not-support-trait-tips') }}
     </div>
   </div>

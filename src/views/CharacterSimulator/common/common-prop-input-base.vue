@@ -21,14 +21,13 @@ const setInputFocus = (value: boolean) => {
 </script>
 
 <template>
-  <div class="w-full">
-    <div class="text-gray-60 px-1.5 text-sm">{{ title }}</div>
-    <label
-      class="border-primary-20 flex cursor-text border-b px-1.5 py-1 duration-150"
-      :class="{ 'border-primary-70': focus }"
-      :for="inputId"
+  <div class="w-full min-w-0">
+    <label :for="inputId" class="mb-1 block text-sm text-(--sim-muted)">{{ title }}</label>
+    <div
+      class="flex min-h-11 items-center rounded-xl border bg-(--sim-paper) pl-3"
+      :class="focus ? 'border-primary-50' : 'border-(--sim-line)'"
     >
       <slot :input-id="inputId" :set-input-focus="setInputFocus" />
-    </label>
+    </div>
   </div>
 </template>

@@ -70,33 +70,43 @@ const toMax = () => {
 </script>
 
 <template>
-  <CommonPropInputBase
-    v-slot="{ inputId, setInputFocus }"
-    :title="title"
-    :class="maxButton ? 'max-w-40' : 'max-w-32'"
-  >
-    <div class="relative min-w-4" @click.stop>
-      <div class="invisible h-6">{{ innerValue }}</div>
-      <input
-        :id="inputId"
-        ref="inputElement"
-        v-model="innerValue"
-        type="number"
-        class="text-primary-70 absolute left-0 top-0 w-full bg-transparent"
-        @focus="setInputFocus(true)"
-        @blur="setInputFocus(false)"
-      />
-    </div>
-    <div v-if="unit" class="text-primary-40 pl-1 pr-2">{{ unit }}</div>
-    <div class="ml-auto flex shrink-0 items-center">
-      <cy-button-icon icon="lucide:circle-minus" @click="incValue(-1)" />
-      <cy-button-icon icon="lucide:circle-plus" @click="incValue(1)" />
-      <cy-button-icon
-        v-if="maxButton"
-        icon="lucide:circle-chevron-right"
-        color="blue"
-        @click="toMax"
-      />
-    </div>
+  <CommonPropInputBase v-slot="{ inputId, setInputFocus }" :title="title">
+    <input
+      :id="inputId"
+      v-model="innerValue"
+      type="number"
+      :min="parsedRange.min ?? undefined"
+      :max="parsedRange.max ?? undefined"
+      class="min-h-[42px] min-w-0 grow [appearance:textfield] bg-transparent! text-lg tabular-nums [&::-webkit-inner-spin-button]:appearance-none"
+      @focus="
+        setInputFocus(true)
+        ;($event.target as HTMLInputElement).select()
+      "
+      @blur="setInputFocus(false)"
+      @keydown.enter="($event.target as HTMLInputElement).blur()"
+    />
+    <span v-if="unit" class="text-sm text-(--sim-muted)">{{ unit }}</span>
+    <button
+      class="sim-action w-11 shrink-0"
+      :disabled="parsedRange.min !== null && innerValue <= parsedRange.min"
+      @click="incValue(-1)"
+    >
+      <cy-icon icon="lucide:minus" />
+    </button>
+    <button
+      class="sim-action w-11 shrink-0"
+      :disabled="parsedRange.max !== null && innerValue >= parsedRange.max"
+      @click="incValue(1)"
+    >
+      <cy-icon icon="lucide:plus" />
+    </button>
+    <button
+      v-if="maxButton"
+      class="sim-action w-11 shrink-0"
+      :disabled="innerValue === parsedRange.max"
+      @click="toMax"
+    >
+      <cy-icon icon="lucide:chevrons-right" />
+    </button>
   </CommonPropInputBase>
 </template>

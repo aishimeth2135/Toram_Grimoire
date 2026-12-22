@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n'
 
 import type { CharacterStatCategoryResult } from '@/stores/views/character/setup'
 
+import SimulatorSearch from '../common/simulator-search.vue'
+
 interface Props {
   before: CharacterStatCategoryResult[]
   after: CharacterStatCategoryResult[]
@@ -80,7 +82,7 @@ const higherIsBetter = new Set([
 
 <template>
   <div>
-    <div class="mb-2 flex gap-1">
+    <div class="sim-tabs mb-2 grid grid-cols-2">
       <button class="sim-action" :class="{ active: changedOnly }" @click="changedOnly = true">
         {{ t('character-simulator.workbench.changed') }} {{ changes.length }}
       </button>
@@ -88,12 +90,10 @@ const higherIsBetter = new Set([
         {{ t('global.all') }} {{ rows.length }}
       </button>
     </div>
-    <label class="sim-search"
-      ><cy-icon icon="lucide:search" /><input
-        v-model="query"
-        type="search"
-        :placeholder="t('character-simulator.workbench.search-stats')"
-    /></label>
+    <SimulatorSearch
+      v-model="query"
+      :placeholder="t('character-simulator.workbench.search-stats')"
+    />
     <div
       class="mt-3 grid grid-cols-[1fr_minmax(4rem,auto)_minmax(4rem,auto)] items-center gap-x-2 text-right tabular-nums"
     >

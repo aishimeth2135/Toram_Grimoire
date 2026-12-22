@@ -38,7 +38,8 @@ const expanded = ref(props.defaultExpanded)
           <cy-icon :icon="titleIcon" />
           {{ title }}
         </div>
-        <span class="gap-icon ml-auto flex shrink-0 items-center text-sm text-(--sim-muted)">
+        <span class="sim-rule" />
+        <span class="gap-icon flex shrink-0 items-center text-sm text-(--sim-muted)">
           <cy-icon small :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
           {{ expanded ? t('global.collapse') : t('global.expand') }}
         </span>

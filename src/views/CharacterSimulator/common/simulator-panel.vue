@@ -46,7 +46,7 @@ useSimulatorBack(
         <div
           class="flex shrink-0 items-center justify-between border-b border-(--sim-line) px-4 py-1"
         >
-          <h2 class="sim-title">{{ title }}</h2>
+          <h2 class="sim-title">{{ title }}<span class="sim-rule" /></h2>
           <button class="sim-action" @click="emit('close')">
             <cy-icon icon="lucide:x" width="1.25rem" />
           </button>

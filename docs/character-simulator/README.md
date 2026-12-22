@@ -1,5 +1,7 @@
 # 櫻庭手札｜角色模擬改版提案
 
+> 後續調整角色模擬、其他頁面或共用元件時，請先看[新版 UI/UX 設計準則](../ui-ux-guidelines.md)。本頁保留最初的設計取捨、互動範本與驗收情境。
+
 建議先做「換一件裝備，確認能力變化」這條完整流程。它同時考驗圖示辨識、長名稱、正負數值、搜尋、比較與復原。通過這一關，再把同一套操作延伸到技能和其他配置。
 
 - [並排操作三個手機畫面](http://localhost:9039/static/character-simulator-review.htm) · [直接開啟八頁範本](http://localhost:9039/static/character-simulator.htm) · [目前網站](http://localhost:9039/character/equipment)

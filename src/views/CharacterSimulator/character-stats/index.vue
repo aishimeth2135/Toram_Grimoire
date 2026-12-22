@@ -7,6 +7,8 @@ import { useCharacterStore } from '@/stores/views/character'
 
 import type { CharacterStatCategoryResult } from '@/stores/views/character/setup'
 
+import SimulatorSearch from '../common/simulator-search.vue'
+
 import CharacterStatItem from './character-stat-item.vue'
 
 import { useCharacterSimulatorState } from '../setup'
@@ -39,12 +41,7 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
 </script>
 
 <template>
-  <label class="sim-search"
-    ><cy-icon icon="lucide:search" /><input
-      v-model="query"
-      type="search"
-      :placeholder="t('character-simulator.workbench.search-stats')"
-  /></label>
+  <SimulatorSearch v-model="query" :placeholder="t('character-simulator.workbench.search-stats')" />
   <div class="py-2">
     <cy-button-toggle
       v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
@@ -55,9 +52,10 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
     {{ t('character-simulator.main-tips.no-result') }}
   </div>
   <div v-for="data in categoryResults" :key="data.name" class="mb-4">
-    <div class="text-primary-80 bg-primary-5 rounded-lg px-2 py-1 text-sm">
+    <h2 class="sim-title mb-1">
       {{ data.name }}
-    </div>
+      <span class="sim-rule" />
+    </h2>
     <CharacterStatItem
       v-for="stat in data.stats"
       :key="data.name + stat.id"

@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import type { VNodeChild } from 'vue'
+
 import { useDevice } from '@/shared/composables/Device'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
@@ -8,18 +10,38 @@ import CharacterEquipmentDetails from '../character-equipment-details/character-
 interface Props {
   equipment: CharacterEquipment
   equipped: boolean
+  selected: boolean
+}
+
+interface Slots {
+  default(): VNodeChild
 }
 
 defineProps<Props>()
+defineSlots<Slots>()
 
 const { device } = useDevice()
 </script>
 
 <template>
   <cy-popover placement="right-start" triggers="hover" custom :disabled="!device.isWideLarge">
-    <slot />
+    <div
+      class="border-b border-(--sim-line) transition-colors"
+      :class="
+        selected ? 'bg-primary-10 shadow-[inset_3px_0_var(--app-primary-70)]' : 'hover:bg-primary-5'
+      "
+    >
+      <slot />
+    </div>
     <template #popper>
-      <CharacterEquipmentDetails :equipment="equipment" :equipped="equipped" class="m-3" />
+      <div class="sim-theme pointer-events-none w-88 max-w-full">
+        <CharacterEquipmentDetails
+          :equipment="equipment"
+          :equipped="equipped"
+          compact
+          class="[--sim-alpha:100%]!"
+        />
+      </div>
     </template>
   </cy-popover>
 </template>

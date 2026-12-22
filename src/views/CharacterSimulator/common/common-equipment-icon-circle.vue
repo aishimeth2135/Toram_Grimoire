@@ -15,14 +15,14 @@ withDefaults(defineProps<Props>(), {
 
 <template>
   <div
-    class="relative flex size-9 shrink-0 items-center justify-center rounded-full border-2"
-    :class="equipped ? 'border-primary-40' : 'border-primary-10'"
+    class="relative grid size-10 shrink-0 place-items-center rounded-full border bg-(--sim-paper)"
+    :class="equipped ? 'border-(--sim-positive)' : 'border-(--sim-line)'"
   >
-    <CommonEquipmentIcon :equipment="equipment" width="1.25rem" />
+    <CommonEquipmentIcon :equipment="equipment" width="1.5rem" />
     <cy-icon
       v-if="equipped"
       icon="lucide:circle-check"
-      class="text-red-60 absolute -right-1.5 -top-1.5 bg-white"
+      class="absolute -right-1 -bottom-1 rounded-full bg-(--sim-paper) text-(--sim-positive)"
     />
   </div>
 </template>

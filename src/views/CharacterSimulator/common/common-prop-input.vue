@@ -11,14 +11,13 @@ const innerValue = defineModel<string>('value', { required: true })
 </script>
 
 <template>
-  <CommonPropInputBase v-slot="{ inputId, setInputFocus }" :title="title" class="max-w-60">
+  <CommonPropInputBase v-slot="{ inputId, setInputFocus }" :title="title">
     <div class="w-full" @click.stop>
       <input
         :id="inputId"
-        ref="inputElement"
         v-model="innerValue"
         type="text"
-        class="text-primary-70 w-full bg-transparent"
+        class="min-h-[42px] w-full bg-transparent! pr-3 text-(--sim-ink)"
         @focus="setInputFocus(true)"
         @blur="setInputFocus(false)"
       />

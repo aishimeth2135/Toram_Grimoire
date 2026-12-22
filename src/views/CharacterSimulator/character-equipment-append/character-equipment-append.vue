@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { type Ref, computed, nextTick, ref, useTemplateRef } from 'vue'
+import { type Ref, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
@@ -10,19 +10,15 @@ import { useToggleList } from '@/shared/composables/State'
 import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEquipment'
 import { BagEquipment } from '@/lib/Items/BagItem'
 
-import FloatPageContent from '@/components/app-layout/float-page/float-page-content.vue'
-import FloatPageSide from '@/components/app-layout/float-page/float-page-side.vue'
-import FloatPage from '@/components/app-layout/float-page/float-page.vue'
-import CardRow from '@/components/card/card-row.vue'
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
-
 import BrowseEquipmentTypeFilter from '../browse-equipments/browse-equipment-type-filter.vue'
-import CommonSearchInput from '../common/common-search-input.vue'
-import CommonSearchableItemsPopover from '../common/common-searchable-items-popover.vue'
+import { useEquipmentsDisplayedItems } from '../browse-equipments/setup'
+import SimulatorMenu from '../common/simulator-menu.vue'
+import SimulatorPagination from '../common/simulator-pagination.vue'
+import SimulatorSearch from '../common/simulator-search.vue'
+import SimulatorWorkspace from '../common/simulator-workspace.vue'
 import CharacterEquipmentAppendItem from './character-equipment-append-item.vue'
 
-import { EquipmentSearchMode, type StatOption, useEquipmentsSearch } from './setup'
+import { EquipmentSearchMode, useEquipmentsSearch } from './setup'
 
 interface Props {
   visible: boolean
@@ -36,7 +32,9 @@ const emit = defineEmits<Emits>()
 
 const { t } = useI18n()
 
-const selectedEquipmentTypes: Ref<EquipmentTypes[]> = ref([])
+const { allTypes } = useEquipmentsDisplayedItems()
+
+const selectedEquipmentTypes = ref<EquipmentTypes[]>(allTypes.slice())
 
 const {
   currentMode,
@@ -49,23 +47,16 @@ const {
   sortByValue,
 } = useEquipmentsSearch(selectedEquipmentTypes)
 
-const selectedStatIds = computed(() => {
-  if (!selectedStatOption.value) {
-    return []
-  }
-  return [selectedStatOption.value.id]
-})
-
 const { currentItems, page, maxPage } = usePageControl({
   items: searchResults,
   step: 30,
 })
 
-const topElement = useTemplateRef('topElement')
-const pageChanged = async () => {
-  await nextTick()
-  topElement.value?.scrollIntoView({ behavior: 'smooth' })
-}
+const results = useTemplateRef('results')
+
+watch([page, searchResults], () => {
+  results.value?.scrollTo({ top: 0 })
+})
 
 const appendedEquipments = ref([]) as Ref<CharacterEquipment[]>
 
@@ -84,132 +75,145 @@ const submitSelectedEquipments = () => {
   appendedEquipments.value = []
   emit('update:visible', false)
 }
-
-const selectStatOption = (option: StatOption) => {
-  selectedStatOption.value = option
-}
 </script>
 
 <template>
-  <FloatPage
+  <SimulatorWorkspace
+    v-if="visible"
     :title="t('character-simulator.append-equipments.title')"
-    title-icon="lucide:square-plus"
-    :visible="visible"
-    columns="40rem"
-    @update:visible="emit('update:visible', $event)"
+    @close="emit('update:visible', false)"
   >
-    <FloatPageSide>
-      <div class="flex h-full flex-col px-2">
-        <div class="flex w-full max-w-sm items-center self-end">
-          <div class="flex grow items-center">
-            <div
-              class="border-primary-30 hover:bg-primary-10 flex shrink-0 cursor-pointer items-center self-stretch rounded-l-full border border-r-0 pr-2 pl-3 duration-150"
-              @click="
-                currentMode =
-                  currentMode === EquipmentSearchMode.Normal
-                    ? EquipmentSearchMode.Stat
-                    : EquipmentSearchMode.Normal
-              "
+    <template #actions>
+      <button
+        class="sim-action sim-primary"
+        :disabled="!appendedEquipments.length"
+        @click="submitSelectedEquipments"
+      >
+        {{ t('global.confirm') }} {{ appendedEquipments.length }}
+      </button>
+    </template>
+    <div
+      class="wd:grid wd:grid-cols-[minmax(0,1fr)_minmax(16rem,34%)] wd:grid-rows-1 mx-auto flex h-full max-w-5xl flex-col gap-3"
+    >
+      <section class="sim-paper flex min-h-0 min-w-0 grow flex-col overflow-hidden">
+        <div class="shrink-0 space-y-2 border-b border-(--sim-line) p-2">
+          <div class="sim-tabs grid grid-cols-2">
+            <button
+              class="sim-action"
+              :class="{ active: currentMode === EquipmentSearchMode.Normal }"
+              @click="currentMode = EquipmentSearchMode.Normal"
             >
-              <cy-icon icon="lucide:arrow-left-right" />
-            </div>
-            <div class="border-primary-30 grow rounded-r-full border">
-              <div v-if="currentMode === EquipmentSearchMode.Normal">
-                <CommonSearchInput v-model="normalSearchText" behind />
-              </div>
-              <CommonSearchableItemsPopover
-                v-else-if="currentMode === EquipmentSearchMode.Stat"
-                v-model:search-text="statSearchText"
-                :items="statOptionsSearchResults"
-                :selected-item-ids="selectedStatIds"
-                class="py-1.5 pr-4 pl-3"
-                close-on-select
-                @select-item="selectStatOption"
-              >
-                <div v-if="!selectedStatOption" class="text-primary-30 text-sm">
-                  {{ t('character-simulator.append-equipments.search-stat-tips') }}
-                </div>
-                <template v-else>
-                  <div class="text-primary-30 mr-2.5 text-sm">
-                    {{ t('character-simulator.append-equipments.current-selected-stat') }}
-                  </div>
-                  <div class="text-primary-80">
-                    {{ selectedStatOption.text }}
-                  </div>
-                </template>
-                <template #item="{ item }">
-                  {{ item.text }}
-                </template>
-              </CommonSearchableItemsPopover>
-            </div>
+              {{ t('character-simulator.browse-equipments.by-name') }}
+            </button>
+            <button
+              class="sim-action"
+              :class="{ active: currentMode === EquipmentSearchMode.Stat }"
+              @click="currentMode = EquipmentSearchMode.Stat"
+            >
+              {{ t('character-simulator.browse-equipments.by-stat') }}
+            </button>
           </div>
-          <div class="ml-2 flex shrink-0 items-center">
-            <BrowseEquipmentTypeFilter v-model="selectedEquipmentTypes" />
-            <cy-button-circle
-              icon="lucide:arrow-down-wide-narrow"
-              color="orange"
-              class="ml-2"
-              small
-              toggle
-              :selected="sortByValue"
-              @click="sortByValue = !sortByValue"
+          <div class="flex items-center gap-1">
+            <SimulatorSearch
+              v-if="currentMode === EquipmentSearchMode.Normal"
+              v-model="normalSearchText"
+              class="grow"
+              :placeholder="t('character-simulator.append-equipments.search-equipment-placeholder')"
             />
-          </div>
-        </div>
-        <CardRowsWrapper class="wd:max-h-none mt-3 flex max-h-96 grow flex-col overflow-x-auto">
-          <div class="h-full min-h-0 min-w-min grow overflow-y-auto">
-            <div ref="topElement"></div>
-            <CardRows v-if="currentItems.length > 0">
-              <CharacterEquipmentAppendItem
-                v-for="result in currentItems"
-                :key="result.id"
-                :equipment="result"
-                :preview-stat="statModePreviewStatMap.get(result) ?? null"
-                @submit="appendBagEquipment"
-              />
-            </CardRows>
-            <div v-else class="flex h-full items-center justify-center p-6">
-              <cy-icon icon="lucide:search-slash" width="2.5rem" class="text-gray-30" />
-            </div>
-          </div>
-        </CardRowsWrapper>
-        <div class="mt-3 shrink-0">
-          <cy-pagination v-model:value="page" :max-page="maxPage" @changed="pageChanged" />
-        </div>
-      </div>
-    </FloatPageSide>
-    <FloatPageContent>
-      <div class="w-full max-w-sm px-2">
-        <div class="flex justify-end pb-3">
-          <cy-button-action
-            icon="lucide:check"
-            :disabled="appendedEquipments.length === 0"
-            @click="submitSelectedEquipments"
-          >
-            {{ t('global.confirm') }}
-          </cy-button-action>
-        </div>
-        <CardRowsWrapper class="mb-4">
-          <CardRows v-if="appendedEquipments.length > 0">
-            <CardRow
-              v-for="(equip, idx) in appendedEquipments"
-              :key="equip.id + idx"
-              class="flex cursor-pointer items-center px-3.5 py-2.5"
-              @click="toggleAppendedEquipments(equip)"
+            <SimulatorMenu
+              v-else
+              class="min-w-0 grow"
+              :title="t('character-simulator.browse-equipments.by-stat')"
             >
-              <cy-icon icon="lucide:x" class="mr-3.5" />
-              <cy-icon v-if="!equip.origin!.unknownCategory" :icon="equip.getCategoryImagePath()" />
-              <cy-icon v-else icon="lucide:star" />
-              <div class="ml-2 w-40">
-                {{ equip.name }}
-              </div>
-            </CardRow>
-          </CardRows>
-          <div v-else class="text-primary-40 px-6 py-4 text-sm">
-            {{ t('character-simulator.append-equipments.selected-equipments-default-tips') }}
+              <template #trigger>
+                <button
+                  class="sim-action w-full justify-between! border border-(--sim-line) bg-(--sim-paper) text-left"
+                >
+                  <cy-icon icon="lucide:list-filter" class="shrink-0" />
+                  <span class="grow">
+                    {{
+                      selectedStatOption?.text ??
+                      t('character-simulator.append-equipments.search-stat-tips')
+                    }}
+                  </span>
+                  <cy-icon icon="lucide:chevron-down" class="shrink-0" />
+                </button>
+              </template>
+              <template #default="{ hide }">
+                <SimulatorSearch
+                  v-model="statSearchText"
+                  class="sticky top-0 z-1"
+                  :placeholder="t('character-simulator.browse-equipments.stat-search')"
+                />
+                <button
+                  v-for="item in statOptionsSearchResults"
+                  :key="item.id"
+                  class="sim-action w-full justify-start! text-left"
+                  :class="{ active: selectedStatOption === item }"
+                  @click="((selectedStatOption = item), hide())"
+                >
+                  {{ item.text }}<cy-icon v-if="selectedStatOption === item" icon="lucide:check" />
+                </button>
+                <p v-if="!statOptionsSearchResults.length" class="p-3 text-(--sim-muted)">
+                  {{ t('character-simulator.main-tips.no-result') }}
+                </p>
+              </template>
+            </SimulatorMenu>
+            <BrowseEquipmentTypeFilter v-model="selectedEquipmentTypes" :defaults="allTypes" />
+            <button
+              class="sim-action w-11 shrink-0"
+              :title="t('character-simulator.browse-equipments.sort-value')"
+              :class="{ active: sortByValue }"
+              @click="sortByValue = !sortByValue"
+            >
+              <cy-icon icon="lucide:arrow-down-wide-narrow" />
+            </button>
           </div>
-        </CardRowsWrapper>
-      </div>
-    </FloatPageContent>
-  </FloatPage>
+        </div>
+        <div ref="results" class="min-h-0 grow overflow-y-auto overscroll-contain">
+          <CharacterEquipmentAppendItem
+            v-for="result in currentItems"
+            :key="result.id"
+            :equipment="result"
+            :preview-stat="statModePreviewStatMap.get(result) ?? null"
+            @submit="appendBagEquipment"
+          />
+          <p v-if="!currentItems.length" class="p-6 text-center text-sm text-(--sim-muted)">
+            {{
+              currentMode === EquipmentSearchMode.Stat && !selectedStatOption
+                ? t('character-simulator.append-equipments.search-stat-tips')
+                : t('character-simulator.browse-equipments.serach-no-equipment-tips')
+            }}
+          </p>
+        </div>
+        <SimulatorPagination v-if="maxPage > 1" v-model="page" :max-page="maxPage" />
+      </section>
+      <section class="sim-paper wd:max-h-full flex max-h-[28%] shrink-0 flex-col overflow-hidden">
+        <h2 class="sim-title m-3 flex-none!">
+          {{
+            t('character-simulator.browse-equipments.selected-count', {
+              num: appendedEquipments.length,
+            })
+          }}<span class="sim-rule" />
+        </h2>
+        <div class="min-h-0 overflow-y-auto overscroll-contain px-2 pb-2">
+          <button
+            v-for="equip in appendedEquipments"
+            :key="equip.id"
+            class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer items-center gap-2 border-t border-(--sim-line) px-2 text-left"
+            @click="toggleAppendedEquipments(equip)"
+          >
+            <cy-icon
+              :icon="equip.origin?.unknownCategory ? 'lucide:star' : equip.getCategoryImagePath()"
+            />
+            <span class="min-w-0 grow wrap-anywhere">{{ equip.name }}</span>
+            <cy-icon icon="lucide:x" class="text-primary-70" />
+          </button>
+          <p v-if="!appendedEquipments.length" class="px-2 pb-1 text-sm text-(--sim-muted)">
+            {{ t('character-simulator.append-equipments.selected-equipments-default-tips') }}
+          </p>
+        </div>
+      </section>
+    </div>
+  </SimulatorWorkspace>
 </template>

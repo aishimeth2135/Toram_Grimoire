@@ -10,6 +10,7 @@ import { useNotify } from '@/shared/composables/Notify'
 import { type Character, type EquipmentField, EquipmentFieldTypes } from '@/lib/Character/Character'
 import { type CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEquipment'
 
+import EquipmentBrowseActions from '../browse-equipments/equipment-browse-actions.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
 import { getEquipmentFieldFilterOptions, useEquipmentActions } from '../browse-equipments/setup'
 import CharacterEquipmentDetails from '../character-equipment-details/character-equipment-details.vue'
@@ -18,7 +19,7 @@ import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
 import SimulatorPanel from '../common/simulator-panel.vue'
 import CharacterStatCompare from '../character-stats/character-stat-compare.vue'
 
-import { useSimulatorBack, useCharacterSimulatorState } from '../setup'
+import { useCharacterSimulatorState } from '../setup'
 
 defineOptions({ name: 'CharacterEquipmentFields' })
 
@@ -28,7 +29,14 @@ const store = useCharacterStore()
 const { currentCharacter, equipments } = storeToRefs(store)
 const { editEquipment } = useCharacterSimulatorState()
 const equipmentTypes = getEquipmentFieldFilterOptions()
-const icons = ['sword', 'shield', 'shirt', 'crown', 'gem', 'sparkles']
+const icons = [
+  'lucide:sword',
+  'lucide:shield',
+  'lucide:shirt',
+  'lucide:crown',
+  'lucide:gem',
+  'lucide:sparkles',
+]
 const slot = ref(0)
 
 interface FieldTab {
@@ -41,7 +49,7 @@ const tabs = computed<FieldTab[]>(() =>
   icons.map((icon, idx) => {
     const index = idx === 5 ? Math.max(5, slot.value) : idx
     return {
-      icon: 'lucide:' + icon,
+      icon,
       index,
       equipment: currentCharacter.value.equipmentFields[index].equipment,
     }
@@ -57,12 +65,6 @@ const slotName = computed(() =>
     : t('character-simulator.workbench.avatar', { n: slot.value - 4 })
 )
 const equipmentsManageVisible = ref(false)
-useSimulatorBack(
-  () => equipmentsManageVisible.value,
-  () => {
-    equipmentsManageVisible.value = false
-  }
-)
 
 const candidate = shallowRef<CharacterEquipment | null>(null)
 const compatible = computed(
@@ -187,7 +189,7 @@ const editCandidate = () => {
         <span v-if="slot === tab.index" class="bg-primary-70 absolute -bottom-1 size-2 rotate-45" />
       </button>
     </div>
-    <div v-if="slot >= 5" class="mb-3 grid grid-cols-3">
+    <div v-if="slot >= 5" class="sim-tabs mb-3 grid grid-cols-3">
       <button
         v-for="n in 3"
         :key="n"
@@ -214,8 +216,10 @@ const editCandidate = () => {
         </div>
       </div>
       <div class="min-w-0">
-        <div class="mb-2 flex items-center justify-between">
-          <h2 class="sim-title">{{ t('character-simulator.workbench.shelf') }}</h2>
+        <div class="mb-2 flex items-center gap-2">
+          <h2 class="sim-title">
+            {{ t('character-simulator.workbench.shelf') }}<span class="sim-rule" />
+          </h2>
           <button
             v-if="currentField.equipment"
             class="sim-action text-sm"
@@ -227,8 +231,8 @@ const editCandidate = () => {
         <BrowseEquipmentsMain
           :selected-equipment="null"
           :current-field="currentField"
-          allow-equip
-          class="sim-paper h-[clamp(24rem,65dvh,50rem)] overflow-clip"
+          class="sim-paper overflow-clip"
+          :class="{ 'h-[clamp(24rem,65dvh,50rem)]': equipments.length }"
           @update:selected-equipment="candidate = $event"
         >
           <template #additional-actions
@@ -237,8 +241,11 @@ const editCandidate = () => {
               :title="t('character-simulator.character-equipments-manage.title')"
               @click="equipmentsManageVisible = true"
             >
-              <cy-icon icon="lucide:ellipsis" /></button
-          ></template>
+              <cy-icon icon="lucide:sliders-horizontal" />{{
+                t('character-simulator.workbench.manage')
+              }}
+            </button></template
+          >
         </BrowseEquipmentsMain>
         <CharacterEquipmentsManage v-model:visible="equipmentsManageVisible" />
       </div>
@@ -247,14 +254,11 @@ const editCandidate = () => {
       <div class="grid items-start gap-5 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <CharacterEquipmentDetails :equipment="candidate" :is-sub="isSub" compact />
-          <div class="mt-1 flex justify-end">
-            <button class="sim-action text-sm" @click="copyEquipment">
-              <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
-            </button>
-            <button class="sim-action text-sm" @click="removeCandidate">
-              <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
-            </button>
-          </div>
+          <EquipmentBrowseActions
+            class="mt-1 border-none"
+            @copy="copyEquipment"
+            @remove="removeCandidate"
+          />
           <div v-if="currentField.equipment" class="mt-3 text-sm text-(--sim-muted)">
             {{ t('character-simulator.workbench.original') }}　{{ currentField.equipment.name }}
             <span v-if="currentField.equipment.refining"
@@ -266,7 +270,9 @@ const editCandidate = () => {
           </p>
         </div>
         <div v-if="compatible" class="min-w-0 min-[760px]:max-h-[65dvh] min-[760px]:overflow-auto">
-          <h2 class="sim-title mb-2">{{ t('character-simulator.workbench.compare') }}</h2>
+          <h2 class="sim-title mb-2">
+            {{ t('character-simulator.workbench.compare') }}<span class="sim-rule" />
+          </h2>
           <CharacterStatCompare
             :before="store.characterStatCategoryResults"
             :after="comparedStats"

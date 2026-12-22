@@ -7,11 +7,7 @@ import { useToggleList } from '@/shared/composables/State'
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import { StatRestriction } from '@/lib/Character/Stat'
 
-import CardRow from '@/components/card/card-row.vue'
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
-import IconSelection from '@/components/common/icon-selection.vue'
-
+import SimulatorChoice from '../common/simulator-choice.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
 
 interface Props {
@@ -69,44 +65,38 @@ const submit = () => {
 </script>
 
 <template>
-  <div class="wd-lg:flex w-full">
-    <div class="wd-lg:mr-6 wd-lg:w-xs shrink-0 px-2 pb-6 pt-2">
-      <CardRowsWrapper>
-        <CardRows v-if="current">
-          <CardRow
-            v-for="stat in currentPartStats.validStats"
-            :key="stat.statId"
-            class="flex cursor-pointer items-center px-4 py-2"
-            hover
-            @click="toggleItem(stat)"
-          >
-            <IconSelection :selected="itemSelected(stat)" class="mr-3.5" />
-            {{ stat.show() }}
-          </CardRow>
-          <CardRow
-            v-for="stat in currentPartStats.invalidStats"
-            :key="stat.statId"
-            class="text-gray-60 flex items-center px-4 py-2 opacity-50"
-          >
-            <cy-icon icon="lucide:ban" class="mr-3" />
-            {{ stat.show() }}
-          </CardRow>
-        </CardRows>
-        <div v-else class="text-primary-40 px-6 py-4 text-sm">
-          <div class="mb-2">
-            {{ t('character-simulator.equipment-basic-editor.clone-stats.caption-1') }}
-          </div>
-          <div>
-            {{ t('character-simulator.equipment-basic-editor.clone-stats.caption-2') }}
-          </div>
+  <div class="sim-theme wd-lg:grid-cols-[20rem_minmax(0,1fr)] grid w-full gap-3">
+    <div class="sim-paper p-3">
+      <template v-if="current">
+        <SimulatorChoice
+          v-for="stat in currentPartStats.validStats"
+          :key="stat.statId"
+          class="w-full"
+          :selected="itemSelected(stat)"
+          @click="toggleItem(stat)"
+          >{{ stat.show() }}</SimulatorChoice
+        >
+        <div
+          v-for="stat in currentPartStats.invalidStats"
+          :key="stat.statId"
+          class="flex min-h-11 items-center gap-2 px-2 text-(--sim-muted)"
+        >
+          <cy-icon icon="lucide:ban" />{{ stat.show() }}
         </div>
-      </CardRowsWrapper>
-      <div class="mt-4 text-right">
-        <cy-button-action icon="lucide:check" :disabled="currentStats.length === 0" @click="submit">
-          {{ t('global.confirm') }}
-        </cy-button-action>
+      </template>
+      <div v-else class="space-y-2 text-sm text-(--sim-muted)">
+        <p>{{ t('character-simulator.equipment-basic-editor.clone-stats.caption-1') }}</p>
+        <p>{{ t('character-simulator.equipment-basic-editor.clone-stats.caption-2') }}</p>
+      </div>
+      <div class="mt-3 text-right">
+        <button class="sim-action sim-primary" :disabled="!currentStats.length" @click="submit">
+          <cy-icon icon="lucide:check" />{{ t('global.confirm') }}
+        </button>
       </div>
     </div>
-    <BrowseEquipmentsMain v-model:selected-equipment="current" class="grow" />
+    <BrowseEquipmentsMain
+      v-model:selected-equipment="current"
+      class="sim-paper h-[65dvh] overflow-hidden"
+    />
   </div>
 </template>

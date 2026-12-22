@@ -59,7 +59,7 @@ const removeSkillBuild = () => {
     @remove-build="removeSkillBuild"
   >
     <template #content>
-      <div v-if="buildMatched" class="grid grid-cols-3 text-sm">
+      <div v-if="buildMatched" class="sim-tabs grid grid-cols-3">
         <button
           v-for="tab in [
             { id: 2, label: t('character-simulator.skill-build.skills-preview') },
@@ -67,7 +67,7 @@ const removeSkillBuild = () => {
             { id: 1, label: t('character-simulator.skill-build.passive-skills') },
           ]"
           :key="tab.id"
-          class="sim-action px-1!"
+          class="sim-action"
           :class="{ active: currentTab === tab.id }"
           @click="currentTab = tab.id"
         >

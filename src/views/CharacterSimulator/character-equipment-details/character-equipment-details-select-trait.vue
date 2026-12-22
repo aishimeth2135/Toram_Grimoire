@@ -8,10 +8,7 @@ import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon.
 import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
-import CardRowsDelegation from '@/components/card/card-rows-delegation.vue'
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-
-import CommonSearchInput from '../common/common-search-input.vue'
+import SimulatorSearch from '../common/simulator-search.vue'
 import CharacterEquipmentDetailsSelectTraitOption from './character-equipment-details-select-trait-option.vue'
 
 interface Props {
@@ -43,21 +40,19 @@ const toggleTrait = (item: EquipmentTraitItem) => {
 </script>
 
 <template>
-  <div class="wd-lg:max-h-none flex max-h-96 min-h-0 max-w-xs grow flex-col">
-    <CardRowsWrapper class="flex grow flex-col">
-      <div class="pb-1">
-        <CommonSearchInput v-model="searchText" :placeholder="t('global.search')" is-header />
-      </div>
-      <div class="grow overflow-y-auto py-2">
-        <CardRowsDelegation @row-clicked="toggleTrait">
-          <CharacterEquipmentDetailsSelectTraitOption
-            v-for="item in currentTraitItems"
-            :key="item.id"
-            :trait-item="item"
-            :selected="isTraitSelected(item)"
-          />
-        </CardRowsDelegation>
-      </div>
-    </CardRowsWrapper>
+  <div class="wd-lg:max-h-none flex max-h-96 min-h-0 grow flex-col gap-2">
+    <SimulatorSearch v-model="searchText" class="shrink-0" :placeholder="t('global.search')" />
+    <div class="min-h-0 grow overflow-y-auto">
+      <CharacterEquipmentDetailsSelectTraitOption
+        v-for="item in currentTraitItems"
+        :key="item.id"
+        :trait-item="item"
+        :selected="isTraitSelected(item)"
+        @select="toggleTrait(item)"
+      />
+      <p v-if="!currentTraitItems.length" class="p-3 text-sm text-(--sim-muted)">
+        {{ t('common.tips.search-no-result') }}
+      </p>
+    </div>
   </div>
 </template>

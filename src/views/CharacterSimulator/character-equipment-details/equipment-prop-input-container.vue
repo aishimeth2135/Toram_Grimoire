@@ -6,7 +6,7 @@
         <slot name="append" />
       </div>
     </div>
-    <div class="ml-2 self-start">
+    <div class="ml-1 grid h-11 w-8 shrink-0 touch-none place-items-center self-end">
       <slot name="end" />
     </div>
   </div>

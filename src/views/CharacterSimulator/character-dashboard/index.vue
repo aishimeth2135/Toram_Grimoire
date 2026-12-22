@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 
-import type { CharacterStatResultWithId } from '@/stores/views/character/setup'
+import type { Character } from '@/lib/Character/Character'
 
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
@@ -28,12 +28,10 @@ const { t } = useI18n()
 const characterStore = useCharacterStore()
 const { currentCharacter: character } = storeToRefs(characterStore)
 
-const importantStats = computed<CharacterStatResultWithId[]>(() =>
-  characterStore.characterStatCategoryResults
-    .flatMap(group => group.stats)
-    .filter(
-      stat => !stat.hidden && ['max_hp', 'max_mp', 'atk', 'matk', 'def', 'mdef'].includes(stat.id)
-    )
+const validBaseStats = computed<Character['baseStats']>(() =>
+  character.value.baseStats
+    .filter(stat => stat.value > 1)
+    .sort((left, right) => right.value - left.value)
 )
 
 const characterState = computed(() => characterStore.getCharacterState(character.value))
@@ -48,21 +46,17 @@ const { setCurrentTab } = useCharacterSimulatorState()
         class="sim-title w-full cursor-pointer text-left"
         @click="setCurrentTab(CharacterSimulatorRouteNames.Basic)"
       >
-        {{ character.name }} · Lv. {{ character.level
-        }}<cy-icon icon="lucide:pencil" class="ml-auto" />
+        {{ character.name }} · Lv. {{ character.level }}
+        <span class="sim-rule" />
+        <cy-icon icon="lucide:pencil" />
       </button>
-      <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-(--sim-muted)">
-        <span v-for="stat in character.baseStats" :key="stat.name"
-          >{{ stat.name }} {{ stat.value }}</span
-        >
-      </div>
-      <div class="mt-3 grid grid-cols-2 gap-2 border-t border-(--sim-line) pt-3 sm:grid-cols-3">
+      <div v-if="validBaseStats.length" class="mt-3 flex flex-wrap gap-2">
         <div
-          v-for="stat in importantStats"
-          :key="stat.id"
-          class="bg-primary-5 flex flex-wrap items-center justify-between gap-1 rounded-lg px-2 py-1 text-sm"
+          v-for="stat in validBaseStats"
+          :key="stat.name"
+          class="bg-primary-5 flex items-center gap-3 rounded-lg px-3 py-1 text-sm"
         >
-          {{ stat.name }} <span class="text-primary-80 text-lg">{{ stat.displayValue }}</span>
+          {{ stat.name }} <span class="text-primary-80 text-lg">{{ stat.value }}</span>
         </div>
       </div>
     </div>

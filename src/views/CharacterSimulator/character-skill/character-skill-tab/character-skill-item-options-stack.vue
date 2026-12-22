@@ -1,6 +1,14 @@
 <template>
-  <div class="flex flex-wrap items-center p-1 pr-3">
-    <div class="mr-2 mt-0.5">
+  <SimulatorNumberField
+    v-if="simulator"
+    v-model:value="stackValue"
+    :range="stackValueRange"
+    :step="stackStep"
+    :title="container.get('name')"
+    :unit="container.get('unit')"
+  />
+  <div v-else class="flex flex-wrap items-center p-1 pr-3">
+    <div class="mt-0.5 mr-2">
       <cy-input-counter
         v-model:value="stackValue"
         :range="stackValueRange"
@@ -37,13 +45,16 @@ import { toInt } from '@/shared/utils/number'
 import { SkillBranchItem } from '@/lib/Skill/SkillComputing'
 import { DisplayDataContainer, getStackInputWidth } from '@/lib/Skill/SkillDisplay'
 
+import SimulatorNumberField from '../../common/simulator-number-field.vue'
+
 import { setStackValue } from './utils'
 
 interface Props {
   container: DisplayDataContainer<SkillBranchItem>
+  simulator?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { simulator: false })
 const characterStore = useCharacterStore()
 
 const { container } = toRefs(props)
@@ -67,7 +78,7 @@ const stackValueRangeOrigin: ComputedRef<[string, string]> = computed(() => {
   return [container.value.get('min'), container.value.get('max')]
 })
 
-const stackValueRange = computed(() => {
+const stackValueRange = computed<[number | null, number | null]>(() => {
   const max = toInt(stackValueRangeOrigin.value[1])
   const min = toInt(stackValueRangeOrigin.value[0])
   return [min, max]

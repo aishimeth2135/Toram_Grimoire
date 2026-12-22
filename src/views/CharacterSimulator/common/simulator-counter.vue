@@ -3,9 +3,10 @@ interface Props {
   min: number
   max: number
   compact?: boolean
+  step?: number
 }
 
-const props = withDefaults(defineProps<Props>(), { compact: false })
+const props = withDefaults(defineProps<Props>(), { compact: false, step: 1 })
 const value = defineModel<number>('value', { required: true })
 
 const change = (input: HTMLInputElement) => {
@@ -22,7 +23,7 @@ const change = (input: HTMLInputElement) => {
       class="sim-action"
       :class="compact ? 'w-9 px-1! sm:w-11' : 'w-11'"
       :disabled="value <= min"
-      @click="value--"
+      @click="value -= step"
     >
       <cy-icon icon="lucide:minus" />
     </button>
@@ -42,7 +43,7 @@ const change = (input: HTMLInputElement) => {
       class="sim-action"
       :class="compact ? 'w-9 px-1! sm:w-11' : 'w-11'"
       :disabled="value >= max"
-      @click="value++"
+      @click="value += step"
     >
       <cy-icon icon="lucide:plus" />
     </button>

@@ -1,12 +1,10 @@
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
 import { useDevice } from '@/shared/composables/Device'
 
-import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import CardRow from '@/components/card/card-row.vue'
-
-import CharacterEquipmentLabels from '../character-equipment-details/character-equipment-labels.vue'
-import CommonEquipmentIconCircle from '../common/common-equipment-icon-circle.vue'
 import BrowseEquipmentInfoSimplified from './browse-equipment-info-simplified.vue'
 import BrowseEquipmentsItemWrapper from './browse-equipments-item-wrapper.vue'
 import EquipmentBrowseActions from './equipment-browse-actions.vue'
@@ -14,51 +12,53 @@ import EquipmentBrowseTitle from './equipment-browse-title.vue'
 
 interface Props {
   equipment: CharacterEquipment
-  selected?: boolean
   equipped?: boolean
   invalid?: boolean
-  allowEquip?: boolean
-}
-interface Emits {
-  (evt: 'equip', equipment: CharacterEquipment): void
-  (evt: 'equip-cancel'): void
 }
 
-withDefaults(defineProps<Props>(), {
-  selected: false,
-  equipped: false,
-  invalid: false,
-  allowEquip: false,
-})
+interface Emits {
+  (evt: 'copy'): void
+  (evt: 'remove'): void
+}
+
+withDefaults(defineProps<Props>(), { equipped: false, invalid: false })
+
 const emit = defineEmits<Emits>()
 
+const selectedEquipment = defineModel<CharacterEquipment | null>('selectedEquipment', {
+  required: true,
+})
+
 const { device } = useDevice()
+const { t } = useI18n()
 </script>
 
 <template>
-  <BrowseEquipmentsItemWrapper :equipment="equipment" :equipped="equipped">
-    <CardRow
-      class="cursor-pointer rounded-sm border"
-      :class="[{ 'opacity-25': invalid }, selected ? 'border-primary-50' : 'border-transparent']"
-      hover
+  <BrowseEquipmentsItemWrapper
+    :equipment="equipment"
+    :equipped="equipped"
+    :selected="selectedEquipment === equipment"
+  >
+    <button
+      class="flex min-h-16 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left"
+      @click="selectedEquipment = equipment"
     >
-      <div class="flex px-3.5 py-2">
-        <CommonEquipmentIconCircle :equipment="equipment" :equipped="equipped" class="mr-2.5" />
-        <div class="grow">
-          <EquipmentBrowseTitle :equipment="equipment" class="mr-5" />
-          <CharacterEquipmentLabels :equipment="equipment" class="px-1 pb-0.5" />
-        </div>
-      </div>
-      <BrowseEquipmentInfoSimplified v-if="selected && device.isMobile" :equipment="equipment" />
-      <div v-if="selected" class="border-primary-10 border-t py-1">
-        <EquipmentBrowseActions
-          :equipment="equipment"
-          :equipped="equipped"
-          :equip-disabled="!allowEquip"
-          @equip="emit('equip', $event)"
-          @equip-cancel="emit('equip-cancel')"
-        />
-      </div>
-    </CardRow>
+      <EquipmentBrowseTitle :equipment="equipment" :equipped="equipped" />
+      <span
+        v-if="invalid"
+        class="shrink-0 text-sm text-(--sim-loss)"
+        :title="t('character-simulator.workbench.incompatible')"
+        >{{ t('character-simulator.browse-equipments.incompatible') }}</span
+      >
+      <cy-icon
+        v-else
+        :icon="selectedEquipment === equipment ? 'lucide:check' : 'lucide:chevron-right'"
+        class="text-primary-70"
+      />
+    </button>
+    <template v-if="selectedEquipment === equipment">
+      <BrowseEquipmentInfoSimplified v-if="device.isMobile" :equipment="equipment" />
+      <EquipmentBrowseActions @copy="emit('copy')" @remove="emit('remove')" />
+    </template>
   </BrowseEquipmentsItemWrapper>
 </template>
