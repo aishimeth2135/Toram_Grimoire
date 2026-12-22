@@ -100,10 +100,10 @@ const toggleDisplayMode = (isListMode: boolean) => {
 </script>
 
 <template>
-  <div class="max-w-180 flex grow flex-col">
-    <div class="flex w-full shrink-0 flex-wrap items-center justify-end px-2 pb-1">
+  <div class="flex min-w-0 grow flex-col">
+    <div class="flex w-full shrink-0 flex-wrap items-center justify-between px-2 py-1">
       <slot name="additional-actions" />
-      <CharacterEquipmentAppendActions class="ml-2 mr-5" />
+      <CharacterEquipmentAppendActions class="mr-auto" />
       <CommonSwitchModeButton
         :is-left="displayMode === DisplayModes.List"
         left-icon="lucide:list"
@@ -111,8 +111,8 @@ const toggleDisplayMode = (isListMode: boolean) => {
         @update:is-left="toggleDisplayMode"
       />
     </div>
-    <div class="border-primary-20 mx-2 mt-2 flex min-h-0 grow flex-col rounded-sm border py-0.5">
-      <div class="border-primary-20 shrink-0 border-b px-2 py-1">
+    <div class="flex min-h-0 grow flex-col border-t border-(--sim-line) py-0.5">
+      <div class="shrink-0 border-b border-(--sim-line) p-2">
         <BrowseEquipmentsMainFilters
           v-model="filteredEquipments"
           v-model:current-field-types="currentFieldTypes"
@@ -120,7 +120,7 @@ const toggleDisplayMode = (isListMode: boolean) => {
         />
       </div>
       <div
-        v-if="displayMode === DisplayModes.Grid"
+        v-if="displayMode === DisplayModes.Grid && !allowEquip"
         class="border-primary-10 m-3 mb-2 flex shrink-0 flex-wrap items-center border py-1"
       >
         <template v-if="selectedEquipment">
@@ -169,7 +169,8 @@ const toggleDisplayMode = (isListMode: boolean) => {
           {{ t('character-simulator.browse-equipments.serach-no-equipment-tips') }}
         </div>
         <div v-else class="text-primary-40 px-4 py-3 text-sm">
-          {{ t('character-simulator.browse-equipments.no-any-equipment-tips') }}
+          {{ t('character-simulator.browse-equipments.no-any-equipment-tips')
+          }}<CharacterEquipmentAppendActions class="mt-3" />
         </div>
       </div>
     </div>

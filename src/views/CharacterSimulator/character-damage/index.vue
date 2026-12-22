@@ -1,14 +1,17 @@
 <template>
-  <SideFloat :visible="visible" content-class="pt-2 pb-4 px-2" @close="emit('close')">
-    <cy-tabs v-model="tabIndex" class="mx-2 mb-4">
-      <cy-tab :value="0">
+  <div class="min-[800px]:grid min-[800px]:grid-cols-[minmax(0,1fr)_340px] min-[800px]:gap-4">
+    <div class="mb-3 grid grid-cols-2 min-[800px]:hidden">
+      <button class="sim-action" :class="{ active: tabIndex === 0 }" @click="tabIndex = 0">
         {{ t('character-simulator.character-damage.title') }}
-      </cy-tab>
-      <cy-tab :value="1">
-        {{ t('character-simulator.character-damage.options-base-title') }}
-      </cy-tab>
-    </cy-tabs>
-    <div v-if="tabIndex === 0" class="px-3">
+      </button>
+      <button class="sim-action" :class="{ active: tabIndex === 1 }" @click="tabIndex = 1">
+        {{ t('character-simulator.workbench.target') }}
+      </button>
+    </div>
+    <div
+      :class="{ 'max-[800px]:hidden': tabIndex !== 0 }"
+      class="min-w-0 min-[800px]:max-h-[76dvh] min-[800px]:overflow-y-auto"
+    >
       <div v-if="validResultStates.length > 0" class="w-full overflow-x-auto py-4">
         <CardRowsWrapper>
           <CharacterDamageSkillGroup
@@ -21,7 +24,10 @@
       </div>
       <cy-default-tips v-else>
         {{ t('character-simulator.character-damage.no-any-skill-tips') }}
-      </cy-default-tips>
+        <button class="sim-action sim-primary mt-3" @click="emit('skills')">
+          {{ t('character-simulator.skill-build.title') }}
+        </button></cy-default-tips
+      >
       <div class="mt-2 space-y-2">
         <div class="gap-icon text-red-60 flex items-start text-sm">
           <cy-icon icon="lucide:info" small class="icon-first-line text-red-40" />
@@ -41,7 +47,10 @@
         </div>
       </div>
     </div>
-    <div v-if="tabIndex === 1" class="px-3">
+    <div
+      :class="{ 'max-[800px]:hidden': tabIndex !== 1 }"
+      class="min-w-0 min-[800px]:max-h-[76dvh] min-[800px]:overflow-y-auto min-[800px]:border-l min-[800px]:border-(--sim-line) min-[800px]:pl-4"
+    >
       <RenderSectionHeader :title="t('character-simulator.character-damage.options-base-title')" />
       <div class="mt-3 space-y-2">
         <cy-input-counter
@@ -114,7 +123,7 @@
         />
       </div>
     </div>
-  </SideFloat>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -128,19 +137,14 @@ import { CalculationItemIds } from '@/lib/Damage/DamageCalculation'
 import { EnemyElements } from '@/lib/Enemy/Enemy'
 import type { SkillTree } from '@/lib/Skill/Skill'
 
-import SideFloat from '@/components/app-layout/side-float/side-float.vue'
 import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
 
 import CharacterDamageSkillGroup from './character-damage-skill-group.vue'
 
-interface Props {
-  visible: boolean
-}
 interface Emits {
-  (evt: 'close'): void
+  (evt: 'skills'): void
 }
 
-defineProps<Props>()
 const emit = defineEmits<Emits>()
 
 defineOptions({
@@ -162,16 +166,26 @@ const validResultStates = computed(() => {
   return skillResultsStates.value.filter(state => skillBuild.getSkillLevel(state.skill) > 0)
 })
 
-const validResultStateGroups = computed(() => {
-  const groups = new Map<SkillTree, SkillResultsState[]>()
-  validResultStates.value.forEach(state => {
-    const skillTree = state.skill.parent
-    const states = groups.get(skillTree) ?? []
-    states.push(state)
-    groups.set(skillTree, states)
-  })
-  return Array.from(groups, ([skillTree, states]) => ({ skillTree, states }))
-})
+const validResultStateGroups = computed<{ skillTree: SkillTree; states: SkillResultsState[] }[]>(
+  () => {
+    const groups = new Map<SkillTree, SkillResultsState[]>()
+    validResultStates.value.forEach(state => {
+      const skillTree = state.skill.parent
+      const states = groups.get(skillTree) ?? []
+      states.push(state)
+      groups.set(skillTree, states)
+    })
+
+    const enabled = (state: SkillResultsState) =>
+      characterStore.currentCharacterState.skillBuild.isDamageCalculationSkillEnabled(state.skill)
+    return Array.from(groups, ([skillTree, states]) => ({
+      skillTree,
+      states: states.sort((first, second) => Number(enabled(second)) - Number(enabled(first))),
+    })).sort(
+      (first, second) => Number(second.states.some(enabled)) - Number(first.states.some(enabled))
+    )
+  }
+)
 
 const elementOptions: {
   text: string
@@ -226,6 +240,10 @@ const rangeDamageOptions: {
 ]
 
 const RenderSectionHeader = ({ title }: { title: string }) => {
-  return h('div', { class: 'text-gray-40 mt-6 flex items-center text-sm' }, title)
+  return h(
+    'div',
+    { class: 'text-primary-80 mt-4 flex items-center border-b border-primary-10 pb-2 text-lg' },
+    title
+  )
 }
 </script>

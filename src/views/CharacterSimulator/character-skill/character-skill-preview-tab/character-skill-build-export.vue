@@ -11,6 +11,8 @@ import { getSkillBuildImageDataURL, getSkillBuildText } from '@/lib/Character/Sk
 
 import FloatPage from '@/components/app-layout/float-page/float-page.vue'
 
+import { useSimulatorBack } from '../../setup'
+
 interface Props {
   skillBuild: SkillBuild
 }
@@ -21,6 +23,13 @@ const notify = useNotify()
 const { device } = useDevice()
 
 const visible = ref(false)
+
+useSimulatorBack(
+  () => visible.value,
+  () => {
+    visible.value = false
+  }
+)
 
 const ExportMode = {
   Text: 0,

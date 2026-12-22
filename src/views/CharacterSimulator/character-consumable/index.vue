@@ -70,28 +70,38 @@ const addConsumableBuild = () => {
     @remove-build="removeSelectedConsumableBuild"
   >
     <template #header>
-      <div class="mb-2">
+      <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
         <cy-button-toggle v-model:selected="disableAll">
           {{ t('character-simulator.consumable-build.disable-consumable') }}
         </cy-button-toggle>
+        <span class="text-sm text-(--sim-muted)"
+          >{{ t('character-simulator.workbench.added') }} {{ selectedBuild.items.length }} ·
+          {{ t('character-simulator.workbench.on') }}
+          {{ disableAll ? 0 : selectedBuild.items.filter(item => item.enabled).length }}</span
+        >
       </div>
     </template>
     <template #content>
-      <cy-tabs v-model="currentTab">
-        <cy-tab :value="0">
-          {{ t('character-simulator.consumable-build.consumable-settings') }}
-        </cy-tab>
-        <cy-tab :value="1">
+      <div class="mt-2 grid grid-cols-2">
+        <button class="sim-action" :class="{ active: currentTab === 0 }" @click="currentTab = 0">
+          {{ t('character-simulator.workbench.settings') }}
+        </button>
+        <button class="sim-action" :class="{ active: currentTab === 1 }" @click="currentTab = 1">
           {{ t('character-simulator.consumable-build.consumable-list') }}
-        </cy-tab>
-      </cy-tabs>
-      <div v-if="selectedBuild" class="min-w-90 overflow-x-auto py-4">
+        </button>
+      </div>
+      <div v-if="selectedBuild" class="min-w-0 py-3">
         <CharacterConsumableSettings
           v-if="currentTab === 0"
           :consumable-build="selectedBuild"
           :disabled="disableAll"
         />
-        <CharacterConsumableList v-else :consumable-build="selectedBuild" />
+        <div v-if="currentTab === 0 && !selectedBuild.items.length" class="text-center">
+          <button class="sim-action sim-primary" @click="currentTab = 1">
+            <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.overview') }}
+          </button>
+        </div>
+        <CharacterConsumableList v-show="currentTab === 1" :consumable-build="selectedBuild" />
       </div>
     </template>
   </CommonBuildPage>

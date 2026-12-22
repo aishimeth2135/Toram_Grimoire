@@ -28,15 +28,12 @@ const allSkillTreeCategorys = Grimoire.Skill.skillRoot.skillTreeCategorys.map(ca
 <template>
   <cy-popover placement="bottom-end">
     <template #default="{ shown }">
-      <cy-button-circle
-        small
-        icon="lucide:pencil"
-        :selected="shown"
-        :aria-label="t('character-simulator.skill-build.no-any-skill-tips.1')"
-      />
+      <button class="sim-action" :class="{ active: shown }">
+        <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.add-tree') }}
+      </button>
     </template>
     <template #popper>
-      <div class="px-3 py-2">
+      <div class="max-h-[65dvh] overflow-auto overscroll-contain px-3 py-2">
         <div v-for="{ category, skillTrees } in allSkillTreeCategorys" :key="category.id">
           <div class="text-primary-40 py-0.5 text-sm">
             {{ category.name }}

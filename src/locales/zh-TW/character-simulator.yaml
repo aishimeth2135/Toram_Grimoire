@@ -31,7 +31,7 @@ character-basic:
 character-dashboard:
   title: 總覽
   character-build-title: 角色配置
-  no--any-equipment-tips: 還沒有裝備任何裝備。點擊右側的按鈕來編輯裝備。
+  no--any-equipment-tips: 還沒有裝備任何裝備。可到「裝備」選擇。
   damage-chart:
     title: 傷害計算圖表
     include-resistance: 計算雙抗
@@ -45,7 +45,7 @@ character-dashboard:
     comparison-title: 傷害比較
     tips: 雙抗取0~30%，雙防取{min}~{max}。
     tips-without-resistance: 雙抗固定為0%，雙防取{min}~{max}。
-    no-skill-tips: 目前沒有可以計算的傷害技能，請到畫面右下角的傷害計算面板中進行啟用。
+    no-skill-tips: 目前沒有可以計算的傷害技能，請到傷害計算面板中進行啟用。
 character-equipments-manage:
   title: 管理所有裝備
   mode-selections-title: 選擇檢視模式
@@ -71,7 +71,7 @@ browse-equipments:
   remove-equipment-tips: 已移除裝備「{name}」。
   removed-equipment-restore-tips: 已復原裝備「{name}」。
   copy-equipment-tips: 已複製裝備。
-  no-any-equipment-tips: 這裡目前空空的...請點選右上角的按扭來新增裝備0.0
+  no-any-equipment-tips: 裝備庫還是空的，從資料庫新增或自訂一件裝備。
   serach-no-equipment-tips: 沒有搜尋到任何裝備。
   double-click-to-select-tips: 提示：可以透過雙擊來直接更換裝備
   equipped: 裝備中
@@ -145,7 +145,7 @@ skill-build:
   active-skills: 主動技能
   buff-skills: 增益類技能
   buff-skills-tips-1: 此處列出所有增益類技能，包含「下一招技能...」類的增益或其他類型的增益。
-  buff-skills-tips-2: 啟用的增益技能不會直接影響角色能力，選項會出現在畫面右下的傷害計算面板中。
+  buff-skills-tips-2: 啟用的增益技能不會直接影響角色能力，選項會出現在傷害計算面板中。
   skills-preview: 技能一覽
   skill-trees-directory:
     title: 技能樹目錄
@@ -265,8 +265,8 @@ food-build:
   restore-food-build-success-tips: 復原料理配置成功。
   selected-food-limit-reached: 可選取的料理數量已達上限。
   introduction:
-    - 透過點擊前方的圓點來選取最多五個料理。
-    - 原本是0級的料理在提升等級時會自動選取。
+    - 點選料理名稱即可選取，最多五道。
+    - 從 0 級提升時會自動選取。
 registlet-build:
   title: 雷吉斯托環
   disable-registlet: 停用雷吉斯托環
@@ -327,3 +327,43 @@ main-tips:
   no-equipment-selected: 這個欄位是空的
   no-result: 找不到任何結果0.0
   character-stats-compare-no-result: 沒有任何能力值變化。
+workbench:
+  more: 更多
+  stats: 能力
+  damage: 傷害
+  switch: 切換角色
+  manage: 管理
+  using: 使用中
+  bound: '目前使用「{name}」'
+  slots: [主手, 副手, 身體, 追加, 特殊, 時裝]
+  avatar: '時裝 {n}'
+  shelf: 裝備庫
+  candidate: 候選裝備
+  compare: 面板能力比較
+  changed: 變動
+  before: 原數值
+  delta: 差值
+  search-stats: 搜尋角色能力
+  replace: '更換{slot}'
+  remove: 卸下
+  removed-sub: 副手與新主手不相容，將一併卸下。
+  changed-slot: '已更新{slot}裝備。'
+  incompatible: 目前欄位或主手與此裝備不相容。
+  add-tree: 新增技能樹
+  full: 全圖
+  zoom: 放大
+  list: 清單
+  level: 等級
+  star: 星石
+  overview: 前往一覽
+  target: 基本與目標設定
+  expected: 傷害期望值
+  selection: 已選取
+  details: 查看詳情
+  original: 目前裝備
+  edit: 編輯
+  preview: 預覽
+  settings: 配置設定
+  on: 已啟用
+  added: 已加入
+  search: 搜尋

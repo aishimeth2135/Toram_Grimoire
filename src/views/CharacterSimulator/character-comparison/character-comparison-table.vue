@@ -47,17 +47,18 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
           <tr>
             <th
               scope="col"
-              class="border-primary-30 text-primary-40 border-b px-3 py-1.5 text-left text-sm font-normal"
+              class="border-primary-30 text-primary-80 sticky left-0 border-b bg-white px-3 py-1.5 text-left text-sm font-normal"
             >
               {{ t('character-simulator.character-stats') }}
             </th>
             <th
-              v-for="column in columns"
+              v-for="(column, index) in columns"
               :key="column.character.id"
               scope="col"
-              class="border-primary-30 text-primary-40 truncate whitespace-nowrap border-b px-3 py-1.5 text-left text-sm font-normal"
+              :class="index === 0 ? 'bg-primary-10 text-primary-80' : 'text-gray-60'"
+              class="border-primary-30 border-b px-3 py-1.5 text-left text-sm font-normal"
             >
-              {{ column.character.name }}
+              <cy-icon v-if="index === 0" icon="lucide:check" /> {{ column.character.name }}
             </th>
           </tr>
         </thead>
@@ -65,13 +66,14 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
           <tr v-for="stat in stats" :key="stat.id">
             <th
               scope="row"
-              class="border-primary-20 text-gray-70 truncate whitespace-nowrap border-b px-3 py-1.5 text-left text-sm font-normal"
+              class="border-primary-20 text-gray-70 sticky left-0 border-b bg-white px-3 py-1.5 text-left text-sm font-normal"
             >
               {{ stat.name }}
             </th>
             <td
-              v-for="column in columns"
+              v-for="(column, index) in columns"
               :key="column.character.id"
+              :class="{ 'bg-primary-5': index === 0 }"
               class="border-primary-20 text-primary-80 border-b px-3 py-1.5"
             >
               {{ displayValue(column, stat.id) }}

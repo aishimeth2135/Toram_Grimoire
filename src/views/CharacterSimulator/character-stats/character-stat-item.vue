@@ -1,8 +1,11 @@
 <template>
   <div>
-    <div class="flex cursor-pointer items-center py-0.5" @click="detailVisible = !detailVisible">
+    <div
+      class="flex min-h-10 cursor-pointer flex-wrap items-center justify-between border-b border-(--sim-line) p-1"
+      @click="detailVisible = !detailVisible"
+    >
       <template v-if="!statResult.origin.isBoolStat">
-        <div class="text-gray-60 min-w-8">
+        <div class="min-w-8">
           {{ statResult.name }}
         </div>
         <span
@@ -21,7 +24,10 @@
       <span v-else class="text-primary-60">
         {{ statResult.name }}
       </span>
-      <div v-if="showPreviewValues" class="text-primary-30 ml-4 flex items-center space-x-2">
+      <div
+        v-if="showPreviewValues"
+        class="flex w-full flex-wrap items-center space-x-2 text-sm text-(--sim-muted)"
+      >
         <div v-for="data in showStatDetailDatas.datas" :key="data.id">
           {{ data.title.value }}
         </div>

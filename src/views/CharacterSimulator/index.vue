@@ -1,188 +1,131 @@
-<!-- eslint-disable vue/multi-word-component-names -->
-<template>
-  <AppLayoutMain>
-    <div class="flex w-full grow flex-col overflow-x-auto">
-      <CharacterStats
-        :visible="characterStatsVisible"
-        @close="toggleCharacterStatsVisible(false)"
-      />
-      <CharacterDamage :visible="damageVisible" @close="toggleDamageVisible(false)" />
-      <div class="flex grow flex-col">
-        <AppLayoutTopSticky>
-          <cy-tabs
-            :model-value="String(route.name ?? '')"
-            class="mx-2 mt-2 mb-4 rounded-sm border bg-white"
-            @update:model-value="navigateToTab"
-          >
-            <cy-tab v-for="tab in tabDatas" :key="tab.path" :value="tab.path">
-              {{ tab.text }}
-            </cy-tab>
-          </cy-tabs>
-        </AppLayoutTopSticky>
-        <router-view />
-      </div>
-    </div>
-    <AppLayoutBottom>
-      <template v-if="route.name === CharacterSimulatorRouteNames.Skill" #main-custom>
-        <CharacterSkillBottomMenu />
-      </template>
-      <template #side-buttons>
-        <cy-button-circle
-          icon="lucide:arrow-up-to-line"
-          color="blue"
-          float
-          @click="scrollToPageTop"
-        />
-        <cy-button-circle
-          :selected="damageVisible"
-          icon="lucide:calculator"
-          :aria-label="t('character-simulator.character-damage.title')"
-          color="orange"
-          float
-          toggle
-          @click="toggleMainContents(false).and(toggleDamageVisible)"
-        />
-        <cy-button-circle
-          :selected="characterStatsVisible"
-          icon="lucide:contact-round"
-          color="bright"
-          float
-          toggle
-          @click="toggleMainContents(false).and(toggleCharacterStatsVisible)"
-        />
-        <!-- <cy-button-circle
-          v-if="mainStore.devMode"
-          :selected="mainContents.combo"
-          icon="mdi:selection-ellipse-arrow-inside"
-          color="emerald"
-          float
-          toggle
-          @click="toggle('mainContents/combo', null, false)"
-        /> -->
-      </template>
-    </AppLayoutBottom>
-    <CharacterEquipmentDetailsFloat
-      v-model:equipment="editedCurrentEquipment"
-      :init-mode="editedEquipmentEditMode"
-      @close="editedCurrentEquipment = null"
-    />
-    <!-- <CharacterComboSelectSkill
-      :visible="!!currentComboSkillState.current"
-      :is-lead="currentComboSkillState.current?.index === 0"
-      @submit="setComboSkill"
-      @close="currentComboSkillState.current = null"
-    /> -->
-  </AppLayoutMain>
-</template>
-
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { computed, ref, useTemplateRef, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useCharacterStore } from '@/stores/views/character'
 
-import { useAppPageActions } from '@/shared/composables/App'
 import { useAutoSave } from '@/shared/composables/AutoSave'
-import { registViewStatesCleaning, useToggle, useToggleGroup } from '@/shared/composables/State'
+import { useResizeObserver } from '@/shared/composables/ElementObserver'
+import { registViewStatesCleaning } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
-import AppLayoutTopSticky from '@/components/app-layout/app-layout-top-sticky.vue'
-import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
+import { CharacterSimulatorRouteNames as Pages } from '@/router/Character/enums'
 
 import CharacterDamage from './character-damage/index.vue'
 import CharacterEquipmentDetailsFloat from './character-equipment-details/character-equipment-details-float.vue'
-import CharacterSkillBottomMenu from './character-skill/character-skill-bottom-menu.vue'
 import CharacterStats from './character-stats/index.vue'
+import SimulatorPanel from './common/simulator-panel.vue'
 
-import { useCharacterSimulatorState } from './setup'
+import { useSimulatorBack, useCharacterSimulatorState } from './setup'
 
-defineOptions({
-  name: 'CharacterSimulator',
-})
+defineOptions({ name: 'CharacterSimulator' })
 
 const { t } = useI18n()
-
-const characterStatsVisible = ref(false)
-const toggleCharacterStatsVisible = useToggle(characterStatsVisible)
-const damageVisible = ref(false)
-const toggleDamageVisible = useToggle(damageVisible)
-// const comboVisible = ref(false)
-
-const toggleMainContents = useToggleGroup([toggleCharacterStatsVisible, toggleDamageVisible])
-
-const { scrollToPageTop } = useAppPageActions()
-
 const characterStore = useCharacterStore()
 const route = useRoute()
 const router = useRouter()
+const { editedCurrentEquipment, editedEquipmentEditMode } = useCharacterSimulatorState()
+const panel = ref<'more' | 'players' | 'stats' | 'damage' | null>(null)
+const book = useTemplateRef('book')
+const wide = ref(false)
 
-const navigateToTab = (name: string) => {
+useResizeObserver(book, () => {
+  wide.value = (book.value?.clientWidth ?? 0) >= 1000
+})
+
+watch(wide, () => {
+  if (panel.value === 'stats' || panel.value === 'more') {
+    panel.value = null
+  }
+})
+
+useSimulatorBack(
+  () => !!editedCurrentEquipment.value,
+  () => {
+    editedCurrentEquipment.value = null
+  }
+)
+
+const navigate = async (name: string) => {
+  panel.value = null
+  await nextTick()
   if (route.name !== name) {
-    void router.push({ name })
+    await router.push({ name })
   }
 }
 
-const { editedCurrentEquipment, editedEquipmentEditMode } = useCharacterSimulatorState()
+const openBinding = (name: string) => {
+  // Return to the active builds even when another configuration was being previewed.
+  characterStore.setCurrentCharacter(characterStore.currentCharacter)
+  void navigate(name)
+}
 
-const tabDatas = computed(() => {
-  const options = []
+const selectCharacter = (character: typeof characterStore.currentCharacter) => {
+  characterStore.setCurrentCharacter(character)
+  panel.value = null
+}
 
-  options.push(
+interface PlayerOption {
+  character: typeof characterStore.currentCharacter
+  builds: typeof characterStore.currentCharacterState
+}
+
+const players = computed<PlayerOption[]>(() =>
+  characterStore.characters.map(character => ({
+    character,
+    builds: characterStore.getCharacterState(character),
+  }))
+)
+const bindings = computed<typeof characterStore.currentCharacterState>(
+  () => characterStore.currentCharacterState
+)
+
+const tabDatas = computed<{ path: Pages; icon: string; text: string }[]>(() => {
+  return [
     {
-      path: CharacterSimulatorRouteNames.Basic,
+      path: Pages.Basic,
       icon: 'lucide:user-round',
       text: t('character-simulator.character-basic.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Dashboard,
-      icon: 'lucide:user-round',
+      path: Pages.Dashboard,
+      icon: 'lucide:layout-dashboard',
       text: t('character-simulator.character-dashboard.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Equipment,
-      icon: 'lucide:square',
+      path: Pages.Equipment,
+      icon: 'lucide:swords',
       text: t('character-simulator.equipment-info.equipment'),
     },
     {
-      path: CharacterSimulatorRouteNames.Skill,
-      icon: 'lucide:layers',
+      path: Pages.Skill,
+      icon: 'lucide:network',
       text: t('character-simulator.skill-build.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Food,
+      path: Pages.Food,
       icon: 'lucide:apple',
       text: t('character-simulator.food-build.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Registlet,
-      icon: 'game-icons:beveled-star',
+      path: Pages.Registlet,
+      icon: 'lucide:gem',
       text: t('character-simulator.registlet-build.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Consumable,
+      path: Pages.Consumable,
       icon: 'lucide:flask-round',
       text: t('character-simulator.consumable-build.title'),
     },
     {
-      path: CharacterSimulatorRouteNames.Save,
-      icon: 'lucide:ghost',
+      path: Pages.Save,
+      icon: 'lucide:save',
       text: t('character-simulator.save-load-control.title'),
-    }
-  )
-
-  return options
+    },
+  ]
 })
-
-// const setComboSkill = (skill: Skill) => {
-//   if (!currentComboSkillState.current) {
-//     return
-//   }
-//   currentComboSkillState.current.setSkill(skill)
-//   currentComboSkillState.current = null
-// }
 
 useAutoSave({
   save: () => {
@@ -195,3 +138,140 @@ useAutoSave({
 
 registViewStatesCleaning(ViewNames.CharacterSimulator)
 </script>
+
+<template>
+  <AppLayoutMain class="sim-theme sim-background">
+    <div ref="book" class="sim-book grow" :class="{ 'sim-wide': wide }">
+      <header class="sim-header">
+        <button class="sim-action min-w-0" @click="panel = 'players'">
+          <span class="sim-avatar"><cy-icon icon="lucide:user-round" width="1.25rem" /></span>
+          <span class="truncate text-lg text-(--sim-ink)">{{
+            characterStore.currentCharacter.name
+          }}</span>
+          <span class="shrink-0 text-sm">Lv. {{ characterStore.currentCharacter.level }}</span>
+          <cy-icon icon="lucide:chevron-down" />
+        </button>
+        <template v-if="wide">
+          <button
+            v-for="link in [
+              { page: Pages.Skill, build: bindings.skillBuild, icon: 'lucide:network' },
+              { page: Pages.Food, build: bindings.foodBuild, icon: 'lucide:apple' },
+            ]"
+            :key="link.page"
+            class="sim-action max-w-52 min-w-0 text-sm"
+            @click="openBinding(link.page)"
+          >
+            <cy-icon :icon="link.icon" /><span class="truncate">{{ link.build.name }}</span>
+          </button>
+        </template>
+        <div class="ml-auto flex shrink-0 gap-1">
+          <button v-if="!wide" class="sim-action" @click="panel = 'stats'">
+            <cy-icon icon="lucide:contact-round" />{{ t('character-simulator.workbench.stats') }}
+          </button>
+          <button class="sim-action bg-primary-10" @click="panel = 'damage'">
+            <cy-icon icon="lucide:calculator" />{{
+              wide
+                ? t('character-simulator.character-damage.title')
+                : t('character-simulator.workbench.damage')
+            }}
+          </button>
+        </div>
+      </header>
+      <div class="sim-workspace">
+        <nav class="sim-nav sim-paper">
+          <button
+            v-for="tab in tabDatas.slice(0, wide ? 8 : 4)"
+            :key="tab.path"
+            :class="{ active: route.name === tab.path }"
+            @click="navigate(tab.path)"
+          >
+            <cy-icon :icon="tab.icon" width="1.3rem" />{{ tab.text }}
+          </button>
+          <button
+            v-if="!wide"
+            :class="{ active: tabDatas.slice(4).some(tab => tab.path === route.name) }"
+            @click="panel = 'more'"
+          >
+            <cy-icon icon="lucide:layout-grid" width="1.3rem" />{{
+              t('character-simulator.workbench.more')
+            }}
+          </button>
+        </nav>
+        <section class="min-w-0 wrap-anywhere">
+          <router-view />
+        </section>
+        <aside
+          v-if="wide"
+          class="sim-paper sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain p-4"
+        >
+          <h2 class="sim-title mb-3">{{ t('character-simulator.character-stats') }}</h2>
+          <CharacterStats />
+        </aside>
+      </div>
+      <SimulatorPanel
+        v-if="panel === 'players'"
+        :title="t('character-simulator.workbench.switch')"
+        @close="panel = null"
+      >
+        <button
+          v-for="{ character, builds } in players"
+          :key="character.id"
+          class="hover:bg-primary-5 flex min-h-16 w-full cursor-pointer flex-col items-start gap-1 rounded-xl p-3 text-left wrap-anywhere"
+          :class="{ 'bg-primary-10': character === characterStore.currentCharacter }"
+          @click="selectCharacter(character)"
+        >
+          <span class="flex items-center gap-2"
+            ><cy-icon v-if="character === characterStore.currentCharacter" icon="lucide:check" />{{
+              character.name
+            }}　Lv. {{ character.level }}</span
+          >
+          <span class="text-sm text-(--sim-muted)"
+            >{{ builds.skillBuild.name }} · {{ builds.foodBuild.name }}</span
+          >
+        </button>
+        <template #actions
+          ><button class="sim-action" @click="navigate(Pages.Basic)">
+            <cy-icon icon="lucide:settings-2" />{{ t('character-simulator.character-basic.title') }}
+          </button></template
+        >
+      </SimulatorPanel>
+      <SimulatorPanel
+        v-if="panel === 'more'"
+        :title="t('character-simulator.workbench.more')"
+        @close="panel = null"
+      >
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            v-for="tab in tabDatas.slice(4)"
+            :key="tab.path"
+            class="sim-action"
+            :class="{ active: route.name === tab.path }"
+            @click="navigate(tab.path)"
+          >
+            <cy-icon :icon="tab.icon" />{{ tab.text }}
+          </button>
+        </div>
+      </SimulatorPanel>
+      <SimulatorPanel
+        v-if="panel === 'stats'"
+        :title="t('character-simulator.character-stats')"
+        @close="panel = null"
+        ><CharacterStats
+      /></SimulatorPanel>
+      <SimulatorPanel
+        v-if="panel === 'damage'"
+        wide
+        :title="t('character-simulator.character-damage.title')"
+        @close="panel = null"
+        ><CharacterDamage @skills="navigate(Pages.Skill)"
+      /></SimulatorPanel>
+      <CharacterEquipmentDetailsFloat
+        v-model:equipment="editedCurrentEquipment"
+        :init-mode="editedEquipmentEditMode"
+        @close="editedCurrentEquipment = null"
+      />
+    </div>
+  </AppLayoutMain>
+</template>
+
+<style src="./simulator.css"></style>

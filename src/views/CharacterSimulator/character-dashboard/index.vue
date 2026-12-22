@@ -5,6 +5,8 @@ import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 
+import type { CharacterStatResultWithId } from '@/stores/views/character/setup'
+
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterComparison from '../character-comparison/character-comparison.vue'
@@ -26,11 +28,13 @@ const { t } = useI18n()
 const characterStore = useCharacterStore()
 const { currentCharacter: character } = storeToRefs(characterStore)
 
-const validBaseStats = computed(() => {
-  return character.value.baseStats
-    .filter(item => item.value > 1)
-    .sort((item1, item2) => item2.value - item1.value)
-})
+const importantStats = computed<CharacterStatResultWithId[]>(() =>
+  characterStore.characterStatCategoryResults
+    .flatMap(group => group.stats)
+    .filter(
+      stat => !stat.hidden && ['max_hp', 'max_mp', 'atk', 'matk', 'def', 'mdef'].includes(stat.id)
+    )
+)
 
 const characterState = computed(() => characterStore.getCharacterState(character.value))
 
@@ -38,57 +42,65 @@ const { setCurrentTab } = useCharacterSimulatorState()
 </script>
 
 <template>
-  <div class="flex flex-col gap-y-6 p-3">
-    <div class="border-primary-20 wd:flex wd:items-stretch border shadow-xs">
-      <div class="wd:max-w-xs w-full shrink-0 px-8 py-5">
-        <div class="border-primary-10 text-primary-80 -mx-1 border-b px-1">
-          {{ character.name }}
-        </div>
-        <div class="text-primary-40 mt-3">{{ `Lv.${character.level}` }}</div>
-      </div>
-
-      <div v-if="validBaseStats.length > 0" class="flex flex-wrap items-center gap-4 px-4 py-5">
-        <div
-          v-for="(baseStat, idx) in validBaseStats"
-          :key="baseStat.name"
-          :class="idx === 0 ? 'border-red-50' : 'border-primary-30'"
-          class="border-primary-30 flex size-18 flex-col items-center justify-center rounded-full border-2 leading-snug"
+  <div class="flex min-w-0 flex-col gap-3">
+    <div class="sim-paper p-4">
+      <button
+        class="sim-title w-full cursor-pointer text-left"
+        @click="setCurrentTab(CharacterSimulatorRouteNames.Basic)"
+      >
+        {{ character.name }} · Lv. {{ character.level
+        }}<cy-icon icon="lucide:pencil" class="ml-auto" />
+      </button>
+      <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-(--sim-muted)">
+        <span v-for="stat in character.baseStats" :key="stat.name"
+          >{{ stat.name }} {{ stat.value }}</span
         >
-          <span class="text-primary-50 text-sm leading-tight">
-            {{ baseStat.name }}
-          </span>
-          <span class="text-primary-80">
-            {{ baseStat.value }}
-          </span>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-2 border-t border-(--sim-line) pt-3 sm:grid-cols-3">
+        <div
+          v-for="stat in importantStats"
+          :key="stat.id"
+          class="bg-primary-5 flex flex-wrap items-center justify-between gap-1 rounded-lg px-2 py-1 text-sm"
+        >
+          {{ stat.name }} <span class="text-primary-80 text-lg">{{ stat.displayValue }}</span>
         </div>
       </div>
     </div>
     <CharacterDashboardSection
+      default-expanded
       :title="t('character-simulator.character-dashboard.character-build-title')"
       title-icon="lucide:layout-dashboard"
     >
-      <div class="wd:flex wd:items-stretch">
-        <div class="wd:border-r wd:border-primary-10 relative w-full py-2">
-          <cy-button-icon
-            icon="lucide:square-pen"
-            class="absolute top-2 right-2"
+      <div class="grid min-w-0 @min-[1120px]:grid-cols-2">
+        <div class="relative w-full min-w-0 border-b border-(--sim-line) py-2">
+          <details>
+            <summary class="text-primary-80 cursor-pointer px-4 py-2">
+              {{ t('character-simulator.equipment-info.equipment') }} ·
+              {{ character.equipmentFields.filter(field => !field.isEmpty).length }} /
+              {{ character.equipmentFields.length }}
+            </summary>
+            <template v-if="character.equipmentFields.some(field => !field.isEmpty)">
+              <CharacterDashboardEquipmentField
+                v-for="(equipmentField, idx) in character.equipmentFields.filter(
+                  field => field.equipment
+                )"
+                :key="equipmentField.fieldId"
+                :equipment-field="equipmentField"
+                :class="idx % 2 !== 0 ? 'bg-primary-5/50' : ''"
+              />
+            </template>
+            <div v-else class="text-primary-40 px-4 py-2 text-sm">
+              {{ t('character-simulator.character-dashboard.no--any-equipment-tips') }}
+            </div>
+          </details>
+          <button
+            class="sim-action absolute top-2 right-2"
             @click="setCurrentTab(CharacterSimulatorRouteNames.Equipment)"
-          />
-          <template v-if="character.equipmentFields.some(field => !field.isEmpty)">
-            <CharacterDashboardEquipmentField
-              v-for="(equipmentField, idx) in character.equipmentFields.filter(
-                field => field.equipment
-              )"
-              :key="equipmentField.fieldId"
-              :equipment-field="equipmentField"
-              :class="idx % 2 !== 0 ? 'bg-primary-5/50' : ''"
-            />
-          </template>
-          <div v-else class="text-primary-40 px-4 py-2 text-sm">
-            {{ t('character-simulator.character-dashboard.no--any-equipment-tips') }}
-          </div>
+          >
+            <cy-icon icon="lucide:square-pen" />
+          </button>
         </div>
-        <div class="wd:max-w-sm flex w-full shrink-0 flex-col items-start">
+        <div class="flex w-full min-w-0 flex-col items-start">
           <CharacterDashboardSkillBuild
             v-if="characterState.skillBuild"
             :skill-build="characterState.skillBuild"

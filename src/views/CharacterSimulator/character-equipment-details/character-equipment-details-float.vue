@@ -39,11 +39,17 @@ const currentMode = ref<CharacterEquipmentEditModes | null>(
 watch(
   () => props.initMode,
   newValue => {
-    if (newValue) {
+    if (newValue !== null && newValue !== undefined) {
       currentMode.value = newValue
     }
   }
 )
+
+watch(equipment, (value, old) => {
+  if (value && !old) {
+    currentMode.value = props.initMode ?? CharacterEquipmentEditModes.Basic
+  }
+})
 
 const updateCurrentMode = (value: CharacterEquipmentEditModes | null) => {
   currentMode.value = value
@@ -74,7 +80,7 @@ const browseMode = ref(BrowseMode.Equipped)
         />
         <div
           v-if="equipment"
-          class="max-w-88 wd:mx-4 wd:my-0 wd:h-full wd:w-88 my-6 w-full overflow-y-auto px-4"
+          class="wd:mx-4 wd:my-0 wd:h-full wd:w-88 my-6 w-full max-w-88 overflow-y-auto px-4"
         >
           <CharacterEquipmentDetailsEditBasic
             v-if="currentMode === CharacterEquipmentEditModes.Basic"
@@ -95,7 +101,7 @@ const browseMode = ref(BrowseMode.Equipped)
         </div>
       </div>
       <div
-        class="max-w-181 border-primary-10 wd:grow wd-lg:h-full flex max-h-full flex-col rounded-sm border bg-white pb-2"
+        class="border-primary-10 wd:grow wd-lg:h-full flex max-h-full max-w-181 flex-col rounded-sm border bg-white pb-2"
       >
         <div class="text-gray-40 px-3 pt-2 text-sm">
           {{ t('character-simulator.equipment-basic-editor.select-equipment-to-edit-tips') }}

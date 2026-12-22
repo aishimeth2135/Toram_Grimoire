@@ -70,6 +70,7 @@ const toggleDetailVisible = (itemId: string) => {
   <div class="flex max-h-128 flex-col">
     <CommonSearchableItems
       v-model:search-text="searchText"
+      class="max-w-none!"
       :placeholder="t('global.search')"
       :items="searchResults"
       :selected-item-ids="selectedItemIds"
@@ -83,6 +84,11 @@ const toggleDetailVisible = (itemId: string) => {
         <div class="min-w-0 grow">
           <div class="flex items-center">
             <div>{{ item.name }}</div>
+            <span
+              v-if="selectedItemIds.includes(item.id)"
+              class="ml-2 shrink-0 text-sm text-(--sim-positive)"
+              >{{ t('character-simulator.workbench.added') }}</span
+            >
             <cy-button-icon
               :icon="
                 detailVisibleItemIds.has(item.id)

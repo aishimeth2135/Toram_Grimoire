@@ -1,159 +1,298 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia'
-import { type Ref, ref, watch } from 'vue'
+import { computed, shallowRef, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 
-import { useDevice } from '@/shared/composables/Device'
+import { useNotify } from '@/shared/composables/Notify'
 
-import { EquipmentField, EquipmentFieldTypes } from '@/lib/Character/Character'
-import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEquipment'
+import { type Character, type EquipmentField, EquipmentFieldTypes } from '@/lib/Character/Character'
+import { type CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEquipment'
 
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
+import { getEquipmentFieldFilterOptions, useEquipmentActions } from '../browse-equipments/setup'
 import CharacterEquipmentDetails from '../character-equipment-details/character-equipment-details.vue'
 import CharacterEquipmentsManage from '../character-equipments-manage/character-equipments-manage.vue'
 import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
+import SimulatorPanel from '../common/simulator-panel.vue'
+import CharacterStatCompare from '../character-stats/character-stat-compare.vue'
 
-defineOptions({
-  name: 'CharacterEquipmentFields',
-})
+import { useSimulatorBack, useCharacterSimulatorState } from '../setup'
+
+defineOptions({ name: 'CharacterEquipmentFields' })
 
 const { t } = useI18n()
-const { device } = useDevice()
+const notify = useNotify()
+const store = useCharacterStore()
+const { currentCharacter, equipments } = storeToRefs(store)
+const { editEquipment } = useCharacterSimulatorState()
+const equipmentTypes = getEquipmentFieldFilterOptions()
+const icons = ['sword', 'shield', 'shirt', 'crown', 'gem', 'sparkles']
+const slot = ref(0)
 
-const { currentCharacter, equipments } = storeToRefs(useCharacterStore())
-
-const currentField = ref(currentCharacter.value.equipmentFields[0]) as Ref<EquipmentField>
-
-const selectField = (fieldId: string) => {
-  const field = currentCharacter.value.equipmentFields.find(item => item.fieldId === fieldId)
-  if (field) {
-    currentField.value = field
-  }
+interface FieldTab {
+  icon: string
+  index: number
+  equipment: CharacterEquipment | null
 }
 
+const tabs = computed<FieldTab[]>(() =>
+  icons.map((icon, idx) => {
+    const index = idx === 5 ? Math.max(5, slot.value) : idx
+    return {
+      icon: 'lucide:' + icon,
+      index,
+      equipment: currentCharacter.value.equipmentFields[index].equipment,
+    }
+  })
+)
+const currentField = computed<EquipmentField>(
+  () => currentCharacter.value.equipmentFields[slot.value]
+)
+const isSub = computed(() => currentField.value.type === EquipmentFieldTypes.SubWeapon)
+const slotName = computed(() =>
+  slot.value < 5
+    ? t('character-simulator.workbench.slots.' + slot.value)
+    : t('character-simulator.workbench.avatar', { n: slot.value - 4 })
+)
 const equipmentsManageVisible = ref(false)
+useSimulatorBack(
+  () => equipmentsManageVisible.value,
+  () => {
+    equipmentsManageVisible.value = false
+  }
+)
 
-watch(currentCharacter, newValue => {
-  currentField.value = newValue.equipmentFields[0]
-})
-
-const selectedEquipment: Ref<CharacterEquipment | null> = ref(null)
+const candidate = shallowRef<CharacterEquipment | null>(null)
+const compatible = computed(
+  () =>
+    !!candidate.value &&
+    equipmentTypes.get(currentField.value.type)?.includes(candidate.value.type) &&
+    (!isSub.value || currentCharacter.value.subWeaponValid(candidate.value.type))
+)
 
 watch(currentField, () => {
-  selectedEquipment.value = null
+  candidate.value = null
 })
 
 watch(
   () => equipments.value.length,
-  (value, oldValue) => {
-    if (value < oldValue && selectedEquipment.value) {
-      const find = equipments.value.some(
-        equip => equip.instanceId === selectedEquipment.value!.instanceId
-      )
-      if (!find) {
-        selectedEquipment.value = null
-      }
+  () => {
+    if (candidate.value && !equipments.value.includes(candidate.value)) {
+      candidate.value = null
     }
   }
 )
 
-const applySelectedEquipment = (equip: CharacterEquipment | null) => {
-  currentField.value.setEquipment(equip)
+const preview = computed<Character>(() => {
+  const copy = currentCharacter.value.clone()
+  if (compatible.value) {
+    copy.equipmentFields[slot.value].setEquipment(candidate.value)
+  }
+  return copy
+})
+
+const losesSub = computed(
+  () =>
+    !!currentCharacter.value.fieldEquipment(EquipmentFieldTypes.SubWeapon) &&
+    !preview.value.fieldEquipment(EquipmentFieldTypes.SubWeapon)
+)
+
+const comparedStats = store.setupCharacterComparedStatCategoryResults(preview, currentCharacter)
+
+const applyEquipment = (equipment: CharacterEquipment | null) => {
+  if (equipment && !compatible.value) {
+    return
+  }
+
+  const character = currentCharacter.value
+  const field = currentField.value
+  const previous = field.equipment
+  const sub = character.equipmentField(EquipmentFieldTypes.SubWeapon)
+  const previousSub = sub.equipment
+
+  field.setEquipment(equipment)
+  const restoreSub = field.type === EquipmentFieldTypes.MainWeapon && previousSub !== sub.equipment
+  candidate.value = null
+
+  notify.undo(t('character-simulator.workbench.changed-slot', { slot: slotName.value }), {
+    icon: 'lucide:arrow-right-left',
+    label: t('global.recovery'),
+    onUndo: () => {
+      if (
+        !store.characters.includes(character) ||
+        field.equipment !== equipment ||
+        (previous && !store.equipments.includes(previous))
+      ) {
+        return false
+      }
+      if (
+        restoreSub &&
+        (sub.equipment || !previousSub || !store.equipments.includes(previousSub))
+      ) {
+        return false
+      }
+      if (field === sub && previous && !character.subWeaponValid(previous.type)) {
+        return false
+      }
+      if (
+        field.type === EquipmentFieldTypes.MainWeapon &&
+        sub.equipment &&
+        !character.subWeaponValid(sub.equipment.type, previous?.type ?? EquipmentTypes.Empty)
+      ) {
+        return false
+      }
+
+      field.setEquipment(previous)
+      if (restoreSub) {
+        sub.setEquipment(previousSub)
+      }
+    },
+  })
 }
 
-const selectEquipment = (equip: CharacterEquipment | null) => {
-  if (equip && equip === selectedEquipment.value) {
-    applySelectedEquipment(equip)
-  } else {
-    selectedEquipment.value = equip
-  }
+const { copyEquipment, removeEquipment } = useEquipmentActions(candidate)
+
+const removeCandidate = () => {
+  removeEquipment()
+  candidate.value = null
 }
 
-const getFieldDefaultIcon = (field: EquipmentField): string => {
-  if (field.type === EquipmentFieldTypes.BodyArmor) {
-    return CharacterEquipment.getImagePath(EquipmentTypes.BodyNormal)
+const editCandidate = () => {
+  if (candidate.value) {
+    editEquipment(candidate.value)
   }
-  if (field.type === EquipmentFieldTypes.Additional) {
-    return CharacterEquipment.getImagePath(EquipmentTypes.Additional)
-  }
-  if (field.type === EquipmentFieldTypes.Special) {
-    return CharacterEquipment.getImagePath(EquipmentTypes.Special)
-  }
-
-  return 'lucide:circle'
+  candidate.value = null
 }
 </script>
 
 <template>
-  <div class="flex grow flex-col">
-    <div class="wd-lg:flex-row flex w-full grow flex-col px-2">
-      <div class="wd:flex-nowrap flex shrink-0 flex-wrap items-start">
-        <cy-tabs
-          :model-value="currentField.fieldId"
-          :direction="device.isWide ? 'vertical' : 'horizontal'"
-          :class="
-            device.isWide
-              ? 'bg-primary-5/50 mr-6 rounded-full py-4'
-              : 'border-primary-10 mb-4 border-b'
-          "
-          plain
-          @update:model-value="selectField"
-        >
-          <cy-tab
-            v-for="field in currentCharacter.equipmentFields"
-            :key="field.fieldId"
-            :value="field.fieldId"
-            class="hover:bg-primary-10 px-5 py-3"
-            :class="{ 'bg-primary-10': currentField === field }"
-          >
-            <CommonEquipmentIcon
-              v-if="field.equipment"
-              :equipment="field.equipment"
-              width="1.5rem"
-            />
-            <cy-icon v-else width="1.5rem" :icon="getFieldDefaultIcon(field)" class="opacity-50" />
-          </cy-tab>
-        </cy-tabs>
-        <div class="wd:px-0 wd-lg:pb-0 px-2 py-4">
-          <CharacterEquipmentDetails :equipment="currentField.equipment" equipped />
-        </div>
-        <div v-if="!device.isMobile" class="wd:px-8 wd-lg:pb-0 px-2 py-4">
-          <CharacterEquipmentDetails
-            :equipment="selectedEquipment"
-            :equipped="selectedEquipment === currentField.equipment"
-          />
+  <div>
+    <div class="mb-3 grid grid-cols-6 border-b border-(--sim-line)">
+      <button
+        v-for="(tab, i) in tabs"
+        :key="tab.icon"
+        class="relative flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 border-b-2 text-sm @min-[600px]:flex-row @min-[600px]:gap-2 @min-[600px]:text-base"
+        :class="
+          slot === tab.index
+            ? 'border-primary-70 text-primary-80'
+            : 'border-transparent text-(--sim-muted)'
+        "
+        @click="slot = tab.index"
+      >
+        <CommonEquipmentIcon v-if="tab.equipment" :equipment="tab.equipment" width="1.35rem" />
+        <cy-icon v-else :icon="tab.icon" width="1.25rem" />
+        {{ t('character-simulator.workbench.slots.' + i) }}
+        <span v-if="slot === tab.index" class="bg-primary-70 absolute -bottom-1 size-2 rotate-45" />
+      </button>
+    </div>
+    <div v-if="slot >= 5" class="mb-3 grid grid-cols-3">
+      <button
+        v-for="n in 3"
+        :key="n"
+        class="sim-action"
+        :class="{ active: slot === 4 + n }"
+        @click="slot = 4 + n"
+      >
+        {{ t('character-simulator.workbench.avatar', { n }) }}
+      </button>
+    </div>
+    <div class="grid items-start gap-4 @min-[1150px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div>
+        <CharacterEquipmentDetails
+          v-if="currentField.equipment"
+          :equipment="currentField.equipment"
+          :is-sub="isSub"
+          compact
+          equipped
+        />
+        <div v-else class="sim-paper flex items-center justify-center gap-2 p-5 text-(--sim-muted)">
+          <cy-icon :icon="tabs[Math.min(slot, 5)].icon" />{{
+            t('character-simulator.main-tips.no-equipment-selected')
+          }}
         </div>
       </div>
-      <!-- Keep the virtual list's size out of the page's intrinsic height. -->
-      <div
-        :class="device.isMobile ? 'border-primary-10 mt-5 border-t' : 'pl-4'"
-        class="flex min-h-144 min-w-xs grow flex-col pt-4 contain-[size]"
-      >
+      <div class="min-w-0">
+        <div class="mb-2 flex items-center justify-between">
+          <h2 class="sim-title">{{ t('character-simulator.workbench.shelf') }}</h2>
+          <button
+            v-if="currentField.equipment"
+            class="sim-action text-sm"
+            @click="applyEquipment(null)"
+          >
+            <cy-icon icon="lucide:circle-minus" />{{ t('character-simulator.workbench.remove') }}
+          </button>
+        </div>
         <BrowseEquipmentsMain
-          :selected-equipment="selectedEquipment"
+          :selected-equipment="null"
           :current-field="currentField"
           allow-equip
-          class="min-h-0 grow"
-          @update:selected-equipment="selectEquipment"
-          @equip="applySelectedEquipment"
-          @equip-cancel="applySelectedEquipment(null)"
+          class="sim-paper h-[clamp(24rem,65dvh,50rem)] overflow-clip"
+          @update:selected-equipment="candidate = $event"
         >
-          <template #additional-actions>
-            <cy-button-circle
-              icon="lucide:ellipsis"
-              color="gray"
-              small
+          <template #additional-actions
+            ><button
+              class="sim-action"
+              :title="t('character-simulator.character-equipments-manage.title')"
               @click="equipmentsManageVisible = true"
-            />
-          </template>
+            >
+              <cy-icon icon="lucide:ellipsis" /></button
+          ></template>
         </BrowseEquipmentsMain>
-        <div class="text-gray-40 px-4 py-3 text-right text-sm">
-          {{ t('character-simulator.browse-equipments.double-click-to-select-tips') }}
-        </div>
         <CharacterEquipmentsManage v-model:visible="equipmentsManageVisible" />
       </div>
     </div>
+    <SimulatorPanel v-if="candidate" wide :title="slotName" @close="candidate = null">
+      <div class="grid items-start gap-5 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div>
+          <CharacterEquipmentDetails :equipment="candidate" :is-sub="isSub" compact />
+          <div class="mt-1 flex justify-end">
+            <button class="sim-action text-sm" @click="copyEquipment">
+              <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+            </button>
+            <button class="sim-action text-sm" @click="removeCandidate">
+              <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
+            </button>
+          </div>
+          <div v-if="currentField.equipment" class="mt-3 text-sm text-(--sim-muted)">
+            {{ t('character-simulator.workbench.original') }}　{{ currentField.equipment.name }}
+            <span v-if="currentField.equipment.refining"
+              >+{{ currentField.equipment.refiningText }}</span
+            >
+          </div>
+          <p v-if="losesSub" class="mt-2 text-(--sim-loss)">
+            {{ t('character-simulator.workbench.removed-sub') }}
+          </p>
+        </div>
+        <div v-if="compatible" class="min-w-0 min-[760px]:max-h-[65dvh] min-[760px]:overflow-auto">
+          <h2 class="sim-title mb-2">{{ t('character-simulator.workbench.compare') }}</h2>
+          <CharacterStatCompare
+            :before="store.characterStatCategoryResults"
+            :after="comparedStats"
+          />
+        </div>
+        <p v-else class="text-(--sim-loss)">
+          {{ t('character-simulator.workbench.incompatible') }}
+        </p>
+      </div>
+      <template #actions>
+        <button class="sim-action mr-auto shrink-0 px-1!" @click="editCandidate">
+          <cy-icon icon="lucide:pencil" />{{ t('character-simulator.workbench.edit') }}
+        </button>
+        <button class="sim-action" @click="candidate = null">{{ t('global.cancel') }}</button>
+        <button
+          v-if="candidate !== currentField.equipment"
+          class="sim-action sim-primary px-3!"
+          :disabled="!compatible"
+          @click="applyEquipment(candidate)"
+        >
+          {{ t('character-simulator.workbench.replace', { slot: slotName }) }}
+        </button>
+        <button v-else class="sim-action sim-primary" @click="applyEquipment(null)">
+          {{ t('character-simulator.workbench.remove') }}
+        </button>
+      </template>
+    </SimulatorPanel>
   </div>
 </template>

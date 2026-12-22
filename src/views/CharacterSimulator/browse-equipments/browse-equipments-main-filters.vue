@@ -45,7 +45,9 @@ const baseFilteredEquipments = computed(() => {
     return allEquipments.value
   }
   return allEquipments.value.filter(equipment => {
-    const typeMatched = selectedEquipmentTypes.value.includes(equipment.type)
+    const typeMatched =
+      selectedEquipmentTypes.value.length === 0 ||
+      selectedEquipmentTypes.value.includes(equipment.type)
     if (!typeMatched) {
       return false
     }
@@ -75,7 +77,11 @@ watch(
 
 <template>
   <div class="flex w-full items-center">
-    <CommonSearchInput v-model="serachText" class="mr-2 grow" />
+    <CommonSearchInput
+      v-model="serachText"
+      :placeholder="t('character-simulator.append-equipments.search-equipment-placeholder')"
+      class="mr-2 min-w-0 grow"
+    />
     <BrowseEquipmentTypeFilter
       v-model="selectedEquipmentTypes"
       :current-field="currentField"
@@ -102,7 +108,7 @@ watch(
             {{ label.text }}
           </CardRow>
         </CardRows>
-        <div class="flex justify-end px-4 pb-2 pt-1">
+        <div class="flex justify-end px-4 pt-1 pb-2">
           <span
             class="text-primary-50 cursor-pointer text-sm"
             @click="labelFilter.selectedLabels.value = []"

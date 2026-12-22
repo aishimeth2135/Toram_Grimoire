@@ -1,108 +1,140 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
-import { watch } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { SkillBuild } from '@/lib/Character/SkillBuild'
-import { Skill, SkillTree } from '@/lib/Skill/Skill'
+import { type SkillBuild } from '@/lib/Character/SkillBuild'
+import { type Skill, type SkillTree } from '@/lib/Skill/Skill'
 
-import CardRows from '@/components/card/card-rows.vue'
 import SkillTreeDiagram from '@/views/Character/SkillQuery/skill-tree-diagram.vue'
 
-import CommonEditModeButton from '../../common/common-edit-mode-button.vue'
+import SimulatorPanel from '../../common/simulator-panel.vue'
+import CharacterSkillBottomMenu from '../character-skill-bottom-menu.vue'
 import CharacterSkillPreviewItem from './character-skill-preivew-item.vue'
 
-import { useSkillTreeLevelOptions } from './setup'
+import { SkillLevelMode, useSkillTreeLevelOptions } from './setup'
 
 interface Props {
   skillBuild: SkillBuild
   skillTree: SkillTree
-  defaultEditing?: boolean
 }
 interface Emits {
   (evt: 'inspect', skill: Skill): void
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  defaultEditing: false,
-})
+const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 const { t } = useI18n()
-
-const isEditing = ref(props.defaultEditing)
-
-watch(
-  () => props.defaultEditing,
-  value => {
-    isEditing.value = value
-  }
+const { skillLevelIncreaseMode, skillLevelIncreaseSign, skillLevelIncreaseStep } =
+  useSkillTreeLevelOptions()
+const star = computed(() => skillLevelIncreaseMode.value === SkillLevelMode.StarGem)
+const view = ref<'full' | 'zoom' | 'list'>('full')
+const modes = ['full', 'zoom', 'list'] as const
+const selected = shallowRef<Skill | null>(null)
+const pending = shallowRef<{ skill: Skill; level: number } | null>(null)
+const affected = computed<ReturnType<SkillBuild['checkLevelEffectedSkills']>>(() =>
+  pending.value
+    ? props.skillBuild.checkLevelEffectedSkills(pending.value.skill, pending.value.level)
+    : []
 )
-
-interface SkillLevelData {
-  skill: Skill
-  level: number
-}
-
-const displayedSkills = computed(() => {
-  const skillBuild = props.skillBuild
-  const skillTree = props.skillTree
-
-  const skillLevels: SkillLevelData[] = []
-  skillTree.skills.forEach(skill => {
-    if (skillBuild.hasSkill(skill)) {
-      const level = skillBuild.getSkillLevel(skill)
-      if (level > 0) {
-        skillLevels.push({
-          skill,
-          level,
-        })
-      }
-    }
-  })
-  return skillLevels
-})
-
-const { updateSkillLevel } = useSkillTreeLevelOptions()
 
 const getSkillLevel = (skill: Skill) => {
   const { level, starGemLevel } = props.skillBuild.getSkillState(skill)
   return { level, starGemLevel }
 }
 
-const handleSkillClick = (skill: Skill) => {
-  updateSkillLevel(props.skillBuild, skill)
+const adjust = (skill: Skill, amount?: number) => {
+  selected.value = skill
+  const build = props.skillBuild
+  const { level, starGemLevel } = getSkillLevel(skill)
+  const step = skillLevelIncreaseSign.value * skillLevelIncreaseStep.value
+  if (star.value) {
+    build.increaseStarGemLevel(skill, amount === undefined ? step : amount - starGemLevel)
+    return
+  }
+
+  const next = Math.max(0, Math.min(10, amount ?? level + step))
+  if (next === level) {
+    return
+  }
+
+  if (build.checkLevelEffectedSkills(skill, next).length) {
+    pending.value = { skill, level: next }
+  } else {
+    build.setSkillLevel(skill, next)
+  }
+}
+
+const confirm = () => {
+  if (!pending.value) {
+    return
+  }
+
+  props.skillBuild.setSkillLevel(pending.value.skill, pending.value.level, affected.value)
+  pending.value = null
 }
 </script>
 
 <template>
   <div>
-    <div class="text-primary-40 flex items-center px-3 py-0.5 text-sm">
-      {{ skillTree.name }}
-      <CommonEditModeButton v-model:is-editing="isEditing" class="ml-auto" />
+    <div class="mb-2 grid grid-cols-3">
+      <button
+        v-for="mode in modes"
+        :key="mode"
+        class="sim-action"
+        :class="{ active: view === mode }"
+        @click="view = mode"
+      >
+        {{ t('character-simulator.workbench.' + mode) }}
+      </button>
     </div>
-    <template v-if="!isEditing">
-      <CardRows v-if="displayedSkills.length > 0">
-        <CharacterSkillPreviewItem
-          v-for="{ skill, level } in displayedSkills"
-          :key="skill.skillId"
-          :skill="skill"
-          :skill-level="level"
-          :skill-build="skillBuild"
-          @inspect="emit('inspect', $event)"
-        />
-      </CardRows>
-      <div v-else class="text-gray-40 px-3 pb-4 pt-1 text-sm">
-        {{ t('character-simulator.skill-build.skill-tree-empty-tips') }}
+    <CharacterSkillBottomMenu class="sticky top-14 z-5 mb-2" />
+    <div v-if="view !== 'list'" class="overflow-x-auto rounded-xl bg-(--sim-paper) py-2">
+      <SkillTreeDiagram
+        :class="view === 'full' ? 'h-auto w-full' : 'max-w-none'"
+        :skill-tree="skillTree"
+        :get-skill-level="getSkillLevel"
+        :current-skill="selected"
+        @skill-click="adjust"
+      />
+    </div>
+    <CharacterSkillPreviewItem
+      v-for="skill in view === 'list' ? skillTree.skills : selected ? [selected] : []"
+      :key="skill.skillId"
+      :skill="skill"
+      :skill-build="skillBuild"
+      :star="star"
+      @adjust="adjust(skill, $event)"
+      @inspect="emit('inspect', skill)"
+    />
+    <SimulatorPanel
+      v-if="pending"
+      :title="t('character-simulator.skill-build.effected-skills-title')"
+      @close="pending = null"
+    >
+      <p class="text-sm text-(--sim-muted)">
+        {{ t('character-simulator.skill-build.apply-skill-level-tips.0') }}
+      </p>
+      <div
+        v-for="item in [
+          {
+            skill: pending.skill,
+            currentLevel: getSkillLevel(pending.skill).level,
+            newLevel: pending.level,
+          },
+          ...affected,
+        ]"
+        :key="item.skill.skillId"
+        class="flex min-h-11 items-center justify-between border-b border-(--sim-line)"
+      >
+        {{ item.skill.name
+        }}<span class="text-primary-80 shrink-0"
+          >Lv. {{ item.currentLevel }} → {{ item.newLevel }}</span
+        >
       </div>
-    </template>
-    <template v-else>
-      <div class="w-full overflow-x-auto">
-        <SkillTreeDiagram
-          :skill-tree="skillTree"
-          :get-skill-level="getSkillLevel"
-          @skill-click="handleSkillClick"
-        />
-      </div>
-    </template>
+      <template #actions>
+        <button class="sim-action" @click="pending = null">{{ t('global.cancel') }}</button>
+        <button class="sim-action sim-primary" @click="confirm">{{ t('global.confirm') }}</button>
+      </template>
+    </SimulatorPanel>
   </div>
 </template>
