@@ -1,23 +1,12 @@
 import { type Raw, markRaw, reactive } from 'vue'
 
-import Grimoire from '@/shared/Grimoire'
 import { defineViewState } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 
 import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
-import { getSelectableStatTypes, getSelectableStats } from '@/lib/Character/Stat'
 
+import { createStatOptions } from '../../common/setup'
 import { type SearchModeHandler, type StatOption, findStat } from '../setup'
-
-function createStatOptions(): StatOption[] {
-  const stats: StatOption[] = []
-  getSelectableStats(Grimoire.Character.statList).forEach(stat => {
-    getSelectableStatTypes(stat).forEach(type => {
-      stats.push({ id: stat.getStatId(type), origin: stat, text: stat.title(type), type })
-    })
-  })
-  return stats
-}
 
 export const useStatSearchMode = defineViewState(ViewNames.ItemQuery, () => {
   const state: {

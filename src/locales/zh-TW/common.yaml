@@ -60,7 +60,7 @@ Equipment:
     mini_boss: 地圖BOSS
     quest: 任務
     smith: 鐵匠鋪
-    synthesist: 合成師
+    synthesist: 合成所
     unknown: 未知
     other: 其它
     box: 箱子道具
@@ -83,3 +83,17 @@ export-build:
 tips:
   view-unknown-error-tips: 發生未知的錯誤，請點擊下方的按鈕嘗試還原介面。
   search-no-result: 努力尋找後發現沒有東西。
+item-query:
+  filter: 篩選
+  reset-conditions: 重設查詢條件
+  preview-stat: 能力預覽
+  expand-all: 全部展開
+  collapse-all: 全部收合
+  recipe:
+    title: 製作配方
+    no-data: 尚無資料
+    item_level: 道具等級
+    item_difficulty: 難易度
+    potential: 潛力值
+    set: 單次產量
+    cost: 眾神幣

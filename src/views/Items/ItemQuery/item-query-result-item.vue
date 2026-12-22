@@ -10,7 +10,7 @@ import { type BagItemObtain, getObtainTypeKey } from '@/lib/Items/BagItem'
 
 import ShowStat from '@/components/common/show-stat.vue'
 
-import ItemQueryObtains from './item-query-obtains.vue'
+import QueryObtains from '../common/query-obtains.vue'
 
 import { useDyeSearchMode } from './modes/dye'
 import { useStatSearchMode } from './modes/stat'
@@ -190,7 +190,10 @@ const showBasic = computed(
               {{ t('item-query.equipment-detail.content-titles.production')
               }}<span class="sim-rule" />
             </h3>
-            <ItemQueryObtains :obtains="smithObtains" />
+            <QueryObtains
+              :smith-label="t('item-query.equipment-detail.production-equipment')"
+              :obtains="smithObtains"
+            />
           </section>
           <section>
             <h3 class="sim-title mb-2">
@@ -241,8 +244,9 @@ const showBasic = computed(
         <h3 v-if="detailVisible" class="sim-title mb-1">
           {{ t('item-query.equipment-detail.content-titles.obtains') }}<span class="sim-rule" />
         </h3>
-        <ItemQueryObtains
+        <QueryObtains
           v-if="visibleObtains.length"
+          :smith-label="t('item-query.equipment-detail.production-equipment')"
           :obtains="visibleObtains"
           :class="{ 'ml-2 border-l-2 border-(--sim-rule) pl-3': !detailVisible }"
         />

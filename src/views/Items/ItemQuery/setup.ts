@@ -5,21 +5,18 @@ import { ViewNames } from '@/shared/consts/view'
 import { toInt } from '@/shared/utils/number'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
-import { StatBase, StatRestriction, StatTypes } from '@/lib/Character/Stat'
+import type { StatRestriction } from '@/lib/Character/Stat'
 import type { BagItemObtain } from '@/lib/Items/BagItem'
+
+import type { StatOption } from '../common/setup'
+
+export type { StatOption }
 
 export type SearchMode = 'normal' | 'stat' | 'item-level' | 'dye'
 export type DisplayMode = 'default' | 'current-mode'
 export type SortOption = 'default' | 'atk' | 'def' | 'stability' | 'name' | 'id'
 export type SortOrder = 'down' | 'up'
 export type NormalSearchTarget = 'name' | 'material' | 'obtain-name' | 'map'
-
-export interface StatOption {
-  id: string
-  origin: StatBase
-  text: string
-  type: StatTypes
-}
 
 export interface CommonOption<V = unknown> {
   value: V

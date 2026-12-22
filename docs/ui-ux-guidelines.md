@@ -124,7 +124,8 @@
 
 **建議**先沿用頁面既有入口和資料流，移植閱讀順序與狀態表達。只有真的需要反覆切換多個工作區，才考慮角色模擬的常駐導覽。天空背景、裝備金框和八項側欄均屬頁面選擇。
 
-- **[裝備查詢](../src/views/Items/ItemQuery/index.vue)** 將[模式、搜尋、排序與篩選](../src/views/Items/ItemQuery/item-query-search.vue)放在底部，方便單手操作。條件即時生效，展開選單後仍能看到結果件數。[結果列](../src/views/Items/ItemQuery/item-query-result-item.vue)可展開詳情。驗收時取消「名稱」後輸入裝備名，清除文字應保留搜尋範圍。重置篩選後捲到末列，確認能換頁並回到清單開頭。
+- **[裝備查詢](../src/views/Items/ItemQuery/index.vue)、[鍛晶查詢](../src/views/Items/CrystalQuery/index.vue)與[消耗品查詢](../src/views/Items/ConsumableQuery/index.vue)** 共用[查詢清單與分頁](../src/views/Items/common/query-page.vue)和[單列底部工具列](../src/views/Items/common/query-toolbar.vue)。模式選單向上展開，篩選即時更新件數。驗收時切換類型、輸入名稱再清除文字，確認篩選仍保留。捲到末列換頁後應回到清單開頭。
+- **[鍛晶與消耗品的類型篩選](../src/views/Items/common/category-query.vue)** 共用單項能力查詢、能力預覽及整頁展開。鍛晶另比對強化關係，裝備保留[多項能力與染色查詢](../src/views/Items/ItemQuery/item-query-search.vue)。以「魔像鑄工」確認能查到關聯鍛晶，以「回復劑」確認能對照回復量、製作方式及配方。
 - **[獨立傷害計算](../src/views/DamageCalculation/index.vue)** 的主線是「改參數 → 看結果 → 比較」。窄版保留可展開的結果摘要，詳情與比較按需開啟。寬版若能完整顯示輸入與單位，再把結果移到側欄。以相同參數切換結果模式，核對數值與比較對象。
 
 ## 共用元件的邊界
@@ -142,7 +143,7 @@
 ### 如何讓新舊頁面並存
 
 1. **確認差異。** 例如裝備庫搜尋有清除按鈕，角色能力搜尋有自己的篩選邏輯。共用輸入框、搜尋圖示與清除操作，查哪些欄位、何時重設交給頁面決定。
-2. **限制樣式範圍。** 角色模擬的 `.sim-theme` 與裝備查詢的 `.paper-theme` 共用 [paper.css](../src/assets/css/component/paper.css) 的 `--sim-*` 變數、紙面、章節、按鈕、分頁籤與搜尋框。其他頁面可在需要的區域套用 `.paper-theme`。共用元件在沒有主題祖先時也要有完整預設值。不要從其他頁面匯入整份 `simulator.css`，也不要把其中針對全站選單、`.sim-book` 或清單內部節點的覆寫搬到全域。
+2. **限制樣式範圍。** 角色模擬的 `.sim-theme` 與裝備、鍛晶、消耗品查詢的 `.paper-theme` 共用 [paper.css](../src/assets/css/component/paper.css) 的 `--sim-*` 變數、紙面、章節、按鈕、分頁籤與搜尋框。其他頁面可在需要的區域套用 `.paper-theme`。共用元件在沒有主題祖先時也要有完整預設值。不要從其他頁面匯入整份 `simulator.css`，也不要把其中針對全站選單、`.sim-book` 或清單內部節點的覆寫搬到全域。
 3. **核對兩種環境。** 同一元件分別放在一般頁面與浮層，確認移到另一個掛載點後，日夜色、字型、選取和關閉行為仍正確。共用版本能涵蓋原本的使用情境後，再移除頁面內重複的覆寫。
 
 ## 驗收與維護

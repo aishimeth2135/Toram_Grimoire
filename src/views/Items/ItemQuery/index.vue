@@ -8,9 +8,9 @@ import { ViewNames } from '@/shared/consts/view'
 
 import { CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
 
-import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
+import QueryPage from '../common/query-page.vue'
 
-import ItemQueryResult from './item-query-result.vue'
+import ItemQueryResultItem from './item-query-result-item.vue'
 import ItemQuerySearch from './item-query-search.vue'
 
 import { toggleAll, useItemFilters } from './filters'
@@ -100,71 +100,47 @@ function resetConditions() {
   }
 }
 
+const needsStat = computed(
+  () => state.currentMode === 'stat' && !statMode.state.currentStats.length
+)
+
+const emptyText = computed(() => {
+  if (needsStat.value) {
+    return t('item-query.options-stat.select-stat.title')
+  }
+
+  return state.currentMode === 'dye' && !dyeMode.state.parts.length
+    ? t('item-query.select-dye')
+    : t('item-query.no-result-tips')
+})
+
 registViewStatesCleaning(ViewNames.ItemQuery)
 </script>
 
 <template>
-  <AppLayoutMain class="paper-theme item-query">
-    <div class="mx-auto flex w-full min-w-0 grow flex-col px-2 pt-3 sm:px-3">
-      <ItemQueryResult v-if="searchResult.length" :equipments="searchResult" />
-      <div
-        v-else
-        class="flex grow flex-col items-center justify-center gap-3 py-10 text-(--sim-muted)"
-      >
-        <template v-if="state.currentMode === 'stat' && !statMode.state.currentStats.length">
-          <cy-icon icon="lucide:scroll-text" width="2rem" class="text-(--sim-gold)" />
-          {{ t('item-query.options-stat.select-stat.title') }}
-        </template>
-        <template v-else>
-          <cy-icon icon="lucide:search-x" width="2rem" class="text-(--sim-gold)" />
-          {{
-            state.currentMode === 'dye' && !dyeMode.state.parts.length
-              ? t('item-query.select-dye')
-              : t('item-query.no-result-tips')
-          }}
-          <button class="sim-action bg-(--sim-paper)" @click="resetConditions">
-            <cy-icon icon="lucide:rotate-ccw" />{{ t('item-query.reset-conditions') }}
-          </button>
-        </template>
-      </div>
+  <QueryPage
+    :title="t('app.page-title.item-query')"
+    :items="searchResult"
+    :count-text="t('item-query.results', { count: searchResult.length })"
+    :empty-text="emptyText"
+    :needs-stat="needsStat"
+    @reset="resetConditions"
+  >
+    <template #header>
+      <span class="flex items-center gap-1 text-sm text-(--sim-muted)">
+        {{ t(`item-query.sort-options.options.${sortState.currentSelected}`) }}
+        <cy-icon
+          :icon="sortState.currentOrder === 'down' ? 'lucide:arrow-down' : 'lucide:arrow-up'"
+          small
+          class="text-primary-80"
+        />
+      </span>
+    </template>
+    <template #default="{ items }">
+      <ItemQueryResultItem v-for="eq in items" :key="eq.origin!.id" :equipment="eq" />
+    </template>
+    <template #toolbar>
       <ItemQuerySearch :count="searchResult.length" />
-    </div>
-  </AppLayoutMain>
+    </template>
+  </QueryPage>
 </template>
-
-<style src="@/assets/css/component/paper.css"></style>
-
-<style>
-.item-query {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--app-blue-10) 56%, transparent),
-      transparent 22rem
-    ),
-    linear-gradient(200deg, var(--app-primary-10), transparent 26rem), var(--sim-haze);
-  font-variant-numeric: tabular-nums;
-}
-
-.item-query .app-layout-main--container {
-  padding-bottom: 0;
-}
-
-.item-query :is(.sim-action, .sim-search) > svg {
-  color: inherit;
-}
-
-.item-query input::placeholder {
-  color: var(--sim-muted);
-}
-
-@media (width >= 880px) and (width < 1376px) {
-  #app-root .app-left-menu--wrapper.wrapper-pinned ~ .item-query {
-    padding-left: var(--app-side-menu-width);
-  }
-
-  #app-root .item-query .app-layout-main--container {
-    max-width: 100%;
-  }
-}
-</style>

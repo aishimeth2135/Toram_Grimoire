@@ -3,13 +3,16 @@ import { useI18n } from 'vue-i18n'
 
 import { type BagItemObtain, getObtainTypeKey } from '@/lib/Items/BagItem'
 
-import ItemQueryDyeDisplay from './item-query-dye-display.vue'
+import ItemQueryDyeDisplay from '../ItemQuery/item-query-dye-display.vue'
 
 interface Props {
   obtains: BagItemObtain[]
+  typeLabel?: (item: BagItemObtain) => string
+  smithLabel?: string
+  showContext?: boolean
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), { showContext: false })
 
 const { t } = useI18n()
 
@@ -24,6 +27,10 @@ const icons: Record<string, string> = {
   box: 'mdi:treasure-chest',
   exchange: 'lucide:shopping-bag',
   ex_skill: 'lucide:diamond',
+  synthesist: 'lucide:flask-conical',
+  raid: 'lucide:swords',
+  trade: 'lucide:hand-coins',
+  world_drop: 'lucide:globe',
 }
 </script>
 
@@ -36,14 +43,22 @@ const icons: Record<string, string> = {
     >
       <span class="text-primary-80 inline-flex items-center gap-1 text-sm">
         <cy-icon
-          :icon="icons[data.type ?? 'unknown'] ?? icons.unknown"
+          :icon="data.type ? (icons[data.type] ?? icons.unknown) : 'lucide:package'"
           class="text-primary-80"
           small
         />
-        {{ t(getObtainTypeKey(data.type)) }}
+        {{ typeLabel?.(data) ?? t(getObtainTypeKey(data.type)) }}
       </span>
-      <span>{{
-        data.type === 'smith' ? t('item-query.equipment-detail.production-equipment') : data.name
+      <span v-if="data.type === 'smith' && smithLabel">{{ smithLabel }}</span>
+      <span v-else-if="data.name || data.nameSuffix"
+        >{{ data.name }}
+        <span v-if="data.nameSuffix" class="text-sm text-(--sim-muted)">{{
+          data.nameSuffix
+        }}</span></span
+      >
+      <span v-if="showContext && data.npc">{{ data.npc }}</span>
+      <span v-if="showContext && data.event" class="text-sm text-(--sim-muted)">{{
+        data.event
       }}</span>
       <ItemQueryDyeDisplay v-if="data.dye" :dye="data.dye" />
       <span v-if="data.map" class="inline-flex items-center gap-1 text-sm text-(--sim-muted)">
