@@ -1,99 +1,19 @@
-<template>
-  <AppLayoutMain>
-    <div v-if="searchResult.length > 0" class="py-4">
-      <ItemQueryResult class="min-h-[70vh]" :equipments="searchResult" />
-    </div>
-    <cy-default-tips v-else icon="lucide:ghost" style="min-height: 30rem">
-      {{ t('item-query.no-result-tips') }}
-    </cy-default-tips>
-    <AppLayoutBottom>
-      <template #main-custom>
-        <ItemQuerySearch />
-      </template>
-      <template #main-content>
-        <AppLayoutBottomContent
-          v-if="state.currentMode === 'normal' && normalMode.state.optionsVisible"
-          class="px-3.5 py-2.5"
-        >
-          <div class="text-primary-30 mb-1 text-sm">
-            {{ t('item-query.options-normal.title') }}
-          </div>
-          <div>
-            <cy-button-check
-              v-for="item in normalMode.state.targets"
-              :key="item.value"
-              v-model:selected="item.selected"
-            >
-              {{ t(targetKeys[item.value]) }}
-            </cy-button-check>
-          </div>
-        </AppLayoutBottomContent>
-      </template>
-      <template #side-buttons>
-        <cy-button-circle
-          v-if="state.currentMode === 'stat' || state.currentMode === 'item-level'"
-          icon="lucide:arrow-down-up"
-          color="orange"
-          @click="state.displayMode = state.displayMode === 'default' ? 'current-mode' : 'default'"
-        />
-        <cy-button-circle
-          icon="lucide:list-ordered"
-          color="blue"
-          :selected="sortOptionsVisible"
-          float
-          toggle
-          @click="toggleOptionContents(false).and(toggleSortOptionsVisible)"
-        />
-        <cy-button-circle
-          icon="lucide:funnel"
-          color="bright"
-          :selected="conditionOptionsVisible"
-          float
-          toggle
-          @click="toggleOptionContents(false).and(toggleConditionOptionsVisible)"
-        />
-      </template>
-      <template #side-contents>
-        <AppLayoutBottomContent v-show="conditionOptionsVisible">
-          <ItemQueryFilterMenu :equipments="equipments" @filter="validEquipments = $event" />
-        </AppLayoutBottomContent>
-        <AppLayoutBottomContent v-show="sortOptionsVisible" class="px-3.5 py-2.5">
-          <div class="text-primary-30 text-sm">
-            {{ t('item-query.sort-options.title') }}
-          </div>
-          <cy-button-radio-group v-model:value="sortState.currentSelected" :options="sortOptions" />
-          <div class="text-primary-30 mt-2 text-sm">
-            {{ t('item-query.sort-options.order.title') }}
-          </div>
-          <cy-button-radio-group
-            v-model:value="sortState.currentOrder"
-            :options="sortOrderOptions"
-          />
-        </AppLayoutBottomContent>
-      </template>
-    </AppLayoutBottom>
-  </AppLayoutMain>
-</template>
-
 <script lang="ts" setup>
-import { computed, shallowRef } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Grimoire from '@/shared/Grimoire'
-import { registViewStatesCleaning, useToggle, useToggleGroup } from '@/shared/composables/State'
+import { registViewStatesCleaning } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
-import { toInt } from '@/shared/utils/number'
 
 import { CharacterEquipment, EquipmentKinds } from '@/lib/Character/CharacterEquipment'
 
-import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
-import ItemQueryFilterMenu from './item-query-filter-menu.vue'
 import ItemQueryResult from './item-query-result.vue'
 import ItemQuerySearch from './item-query-search.vue'
 
+import { toggleAll, useItemFilters } from './filters'
 import { useDyeSearchMode } from './modes/dye'
 import { useItemLevelSearchMode } from './modes/item-level'
 import { useNormalSearchMode } from './modes/normal'
@@ -102,31 +22,9 @@ import {
   type SearchMode,
   type SearchModeHandler,
   type SortOption,
-  type SortOrder,
-  type NormalSearchTarget,
+  compareId,
   useItemQueryState,
 } from './setup'
-
-const sortKeys = {
-  default: 'item-query.sort-options.options.default',
-  atk: 'item-query.sort-options.options.atk',
-  def: 'item-query.sort-options.options.def',
-  stability: 'item-query.sort-options.options.stability',
-  name: 'item-query.sort-options.options.name',
-  id: 'item-query.sort-options.options.id',
-} as const satisfies { [K in SortOption]: `item-query.sort-options.options.${K}` }
-
-const orderKeys = {
-  up: 'item-query.sort-options.order.up',
-  down: 'item-query.sort-options.order.down',
-} as const satisfies { [K in SortOrder]: `item-query.sort-options.order.${K}` }
-
-const targetKeys = {
-  'name': 'item-query.options-normal.name',
-  'material': 'item-query.options-normal.material',
-  'obtain-name': 'item-query.options-normal.obtain-name',
-  'map': 'item-query.options-normal.map',
-} as const satisfies { [K in NormalSearchTarget]: `item-query.options-normal.${K}` }
 
 defineOptions({ name: 'ItemQuery' })
 
@@ -134,7 +32,7 @@ type SortHandler = (item1: CharacterEquipment, item2: CharacterEquipment) => num
 const equipments = Grimoire.Items.equipments.map(equipment =>
   CharacterEquipment.fromOriginEquipment(equipment)
 )
-const { state, sortState, conditionOptionsVisible, sortOptionsVisible } = useItemQueryState()
+const { state, sortState } = useItemQueryState()
 const normalMode = useNormalSearchMode()
 const statMode = useStatSearchMode()
 const itemLevelMode = useItemLevelSearchMode()
@@ -147,34 +45,16 @@ const modes = {
 } satisfies Record<SearchMode, SearchModeHandler<unknown>>
 const { t } = useI18n()
 
-const toggleConditionOptionsVisible = useToggle(conditionOptionsVisible)
-const toggleSortOptionsVisible = useToggle(sortOptionsVisible)
-const toggleOptionContents = useToggleGroup([
-  toggleConditionOptionsVisible,
-  toggleSortOptionsVisible,
-])
-const sortOrderOptions = (['down', 'up'] as const).map(id => ({
-  value: id,
-  text: t(orderKeys[id]),
-}))
-
-const sortOptions = (['default', 'atk', 'def', 'stability', 'name', 'id'] as const).map(id => ({
-  value: id,
-  text: t(sortKeys[id]),
-}))
+const filters = useItemFilters()
 
 const currentMode = computed<SearchModeHandler<unknown>>(() => modes[state.currentMode])
 
-const validEquipments = shallowRef<CharacterEquipment[]>(equipments.slice())
-const searchResult = computed(() => {
+const validEquipments = computed<CharacterEquipment[]>(() => filters.filter(equipments))
+const searchResult = computed<CharacterEquipment[]>(() => {
   const result = currentMode.value.search(validEquipments.value).slice()
   result.sort(getSortHandler(sortState.currentSelected))
   return sortState.currentOrder === 'down' ? result.reverse() : result
 })
-
-function compareId(item1: CharacterEquipment, item2: CharacterEquipment) {
-  return (toInt(item1.origin!.id) ?? -1) - (toInt(item2.origin!.id) ?? -1)
-}
 
 function getSortHandler(option: SortOption): SortHandler {
   if (option === 'default') {
@@ -198,5 +78,93 @@ function getSortHandler(option: SortOption): SortHandler {
   return option === 'name' ? (item1, item2) => item1.name.localeCompare(item2.name) : compareId
 }
 
+function resetConditions() {
+  filters.reset()
+  switch (state.currentMode) {
+    case 'normal':
+      normalMode.state.searchText = ''
+      toggleAll(normalMode.state.targets, true)
+      break
+    case 'stat':
+      statMode.state.currentStats = []
+      statMode.state.statSearchText = ''
+      break
+    case 'item-level':
+      itemLevelMode.state.min = 0
+      itemLevelMode.state.max = 500
+      break
+    case 'dye':
+      dyeMode.state.parts = ['A', 'B', 'C']
+      dyeMode.selectColor(0)
+      break
+  }
+}
+
 registViewStatesCleaning(ViewNames.ItemQuery)
 </script>
+
+<template>
+  <AppLayoutMain class="paper-theme item-query">
+    <div class="mx-auto flex w-full min-w-0 grow flex-col px-2 pt-3 sm:px-3">
+      <ItemQueryResult v-if="searchResult.length" :equipments="searchResult" />
+      <div
+        v-else
+        class="flex grow flex-col items-center justify-center gap-3 py-10 text-(--sim-muted)"
+      >
+        <template v-if="state.currentMode === 'stat' && !statMode.state.currentStats.length">
+          <cy-icon icon="lucide:scroll-text" width="2rem" class="text-(--sim-gold)" />
+          {{ t('item-query.options-stat.select-stat.title') }}
+        </template>
+        <template v-else>
+          <cy-icon icon="lucide:search-x" width="2rem" class="text-(--sim-gold)" />
+          {{
+            state.currentMode === 'dye' && !dyeMode.state.parts.length
+              ? t('item-query.select-dye')
+              : t('item-query.no-result-tips')
+          }}
+          <button class="sim-action bg-(--sim-paper)" @click="resetConditions">
+            <cy-icon icon="lucide:rotate-ccw" />{{ t('item-query.reset-conditions') }}
+          </button>
+        </template>
+      </div>
+      <ItemQuerySearch :count="searchResult.length" />
+    </div>
+  </AppLayoutMain>
+</template>
+
+<style src="@/assets/css/component/paper.css"></style>
+
+<style>
+.item-query {
+  background:
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--app-blue-10) 56%, transparent),
+      transparent 22rem
+    ),
+    linear-gradient(200deg, var(--app-primary-10), transparent 26rem), var(--sim-haze);
+  font-variant-numeric: tabular-nums;
+}
+
+.item-query .app-layout-main--container {
+  padding-bottom: 0;
+}
+
+.item-query :is(.sim-action, .sim-search) > svg {
+  color: inherit;
+}
+
+.item-query input::placeholder {
+  color: var(--sim-muted);
+}
+
+@media (width >= 880px) and (width < 1376px) {
+  #app-root .app-left-menu--wrapper.wrapper-pinned ~ .item-query {
+    padding-left: var(--app-side-menu-width);
+  }
+
+  #app-root .item-query .app-layout-main--container {
+    max-width: 100%;
+  }
+}
+</style>

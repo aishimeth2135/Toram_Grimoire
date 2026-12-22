@@ -1,4 +1,4 @@
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
 
 import { defineViewState } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
@@ -107,13 +107,5 @@ export const useItemQueryState = defineViewState(ViewNames.ItemQuery, () => {
     currentSelected: 'default' as SortOption,
     currentOrder: 'down' as SortOrder,
   })
-  const conditionOptionsVisible = ref(false)
-  const sortOptionsVisible = ref(false)
-
-  return {
-    state,
-    sortState,
-    conditionOptionsVisible,
-    sortOptionsVisible,
-  }
+  return { state, sortState }
 })
