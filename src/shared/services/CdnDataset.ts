@@ -327,6 +327,9 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
         }
       }
     }
+    if (memory && hasConflict(memory.manifest, index.active)) {
+      memory = undefined
+    }
     for (const manifest of [index.active, index.previous]) {
       if (
         !manifest ||
@@ -334,6 +337,10 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
         hasConflict(manifest, selected?.manifest)
       ) {
         continue
+      }
+      // A failed write should not downgrade a verified model to an older cached revision.
+      if (memory && memory.manifest.revision > manifest.revision) {
+        break
       }
       const snapshot = await loadSnapshot(manifest, context, cache, true).catch(() => undefined)
       if (snapshot) {
@@ -344,8 +351,8 @@ export function createCdnDataset<Manifest extends { revision: number }, Context,
         }
       }
     }
-    if (memory && remote && !hasConflict(remote, index.active)) {
-      return { ...memory, stale: (index.active?.revision ?? 0) > remote.revision }
+    if (memory) {
+      return { ...memory, stale: (index.active?.revision ?? 0) > memory.manifest.revision }
     }
     throw modelError ?? new Error(`No verified dataset is available: ${datasetUrl().href}`)
   }
