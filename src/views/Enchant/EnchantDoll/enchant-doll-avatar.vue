@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
 
-import dollImage from '@/assets/images/enchant-doll.png'
+import dollImage from './images/enchant-doll.webp'
 
 interface Props {
   large?: boolean
@@ -27,11 +27,27 @@ const { t } = useI18n()
       class="group-hover:ring-primary-40 border-paper bg-paper ring-rule relative block size-full overflow-hidden rounded-full border-2 ring-2 transition-colors"
     >
       <img
+        v-if="large"
         :src="dollImage"
         :alt="t('app.page-title.enchant-doll')"
-        class="absolute h-auto max-w-none"
-        :class="large ? 'top-0 -left-[16%] w-[125%]' : '-top-[4%] -left-[38%] w-[160%]'"
+        class="size-full"
       />
+      <!-- media 跟隨 sm 斷點，扣掉兩側各 2px 邊框後以 36px 或 44px 原尺寸顯示。 -->
+      <picture v-else>
+        <source
+          media="(min-width: 30rem)"
+          srcset="
+            ./images/avatar-44.webp  1x,
+            ./images/avatar-88.webp  2x,
+            ./images/avatar-132.webp 3x
+          "
+        />
+        <img
+          src="./images/avatar-36.webp"
+          srcset="./images/avatar-72.webp 2x, ./images/avatar-108.webp 3x"
+          :alt="t('app.page-title.enchant-doll')"
+        />
+      </picture>
     </span>
     <span
       v-if="large"
