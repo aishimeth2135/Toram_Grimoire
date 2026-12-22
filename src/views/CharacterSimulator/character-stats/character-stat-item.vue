@@ -1,118 +1,127 @@
 <template>
-  <div>
-    <div
-      class="flex min-h-10 cursor-pointer flex-wrap items-center justify-between border-b border-(--sim-line) p-1"
+  <div
+    class="border-(--sim-line)"
+    :class="detailVisible ? 'mb-1 overflow-hidden rounded-xl border bg-(--sim-paper)' : 'border-b'"
+  >
+    <button
+      type="button"
+      class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 p-2 text-left tabular-nums"
+      :class="{ 'bg-primary-5 text-primary-80': detailVisible }"
       @click="detailVisible = !detailVisible"
     >
-      <template v-if="!statResult.origin.isBoolStat">
-        <div class="min-w-8">
-          {{ statResult.name }}
-        </div>
-        <span
-          v-if="
-            (statResult.origin.min !== null && statResult.originalValue < statResult.origin.min) ||
-            (statResult.origin.max !== null && statResult.originalValue > statResult.origin.max)
-          "
-          class="text-red-60 ml-2 underline"
-        >
-          {{ statResult.displayValue }}
-        </span>
-        <span v-else class="text-primary-60 ml-2">
-          {{ statResult.displayValue }}
-        </span>
-      </template>
-      <span v-else class="text-primary-60">
-        {{ statResult.name }}
-      </span>
-      <div
-        v-if="showPreviewValues"
-        class="flex w-full flex-wrap items-center space-x-2 text-sm text-(--sim-muted)"
-      >
-        <div v-for="data in showStatDetailDatas.datas" :key="data.id">
-          {{ data.title.value }}
-        </div>
-      </div>
-    </div>
-    <div v-if="detailVisible" class="border-primary-10 mt-2 mb-4 border">
-      <div
-        class="border-primary-10 text-primary-50 flex flex-wrap items-center border-b px-3 py-1 text-sm"
-      >
-        <cy-icon icon="lucide:tag" class="text-primary-20 mr-2" />
-        {{ numberToFixed(statResult.originalValue, 4) }}
-        <div
-          v-if="statResult.origin.min || statResult.origin.max"
-          class="ml-auto flex items-center space-x-2.5"
-        >
-          <div v-if="statResult.origin.min" class="flex items-center">
-            <cy-icon icon="lucide:arrow-down" small class="mr-1" />
-            {{ statResult.origin.min }}
-          </div>
-          <div v-if="statResult.origin.max" class="flex items-center">
-            <cy-icon icon="lucide:arrow-up" small class="mr-1" />
-            {{ statResult.origin.max }}
-          </div>
-        </div>
-      </div>
-      <div
-        v-if="statDetailCaption"
-        class="stat-detail-caption border-primary-10 border-b px-3 py-2 text-sm text-gray-50"
-        v-html="statDetailCaption"
+      <span class="min-w-0 flex-1 wrap-anywhere">{{ statResult.name }}</span>
+      <cy-icon
+        v-if="statResult.origin.isBoolStat"
+        icon="lucide:check"
+        class="shrink-0 text-(--sim-positive)"
       />
-      <div
-        v-if="showStatDetailDatas.conditionalBase"
-        class="gap-icon text-primary-90 inline-flex items-center"
+      <span
+        v-else
+        class="shrink-0 whitespace-nowrap"
+        :class="limited ? 'text-(--sim-loss) underline underline-offset-4' : 'text-primary-80'"
       >
-        <cy-icon icon="lucide:sword" class="text-primary-30" />
-        <span>
-          <CharacterStatDetailEquipments
-            :equipment-texts="showStatDetailDatas.conditionalBase.title.equipments"
-          />
-          <span v-if="showStatDetailDatas.conditionalBase.title.caption" class="ml-2">
-            {{ showStatDetailDatas.conditionalBase.title.caption }}
-          </span>
+        {{ statResult.displayValue }}
+      </span>
+      <cy-icon
+        :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
+        class="shrink-0 text-(--sim-muted)"
+        small
+      />
+      <span
+        v-if="showPreviewValues"
+        class="flex w-full flex-wrap gap-x-2 text-sm text-(--sim-muted)"
+      >
+        <span v-for="data in showStatDetailDatas.datas" :key="data.id" class="whitespace-nowrap">
+          {{ data.title.value }}
         </span>
-      </div>
-      <div class="max-w-full space-y-2 overflow-x-auto p-3 text-sm">
-        <div v-for="data in showStatDetailDatas.datas" :key="data.id">
-          <div class="text-primary-70 mr-2 flex items-center gap-2">
-            <cy-icon icon="lucide:tag" class="text-primary-20" />
-            {{ data.title.text }}
-            <span v-if="data.title.value !== null" class="text-primary-50">
-              {{ data.title.value }}
-            </span>
-          </div>
-          <div v-if="data.lines.length !== 0" class="mt-1.5 space-y-0.5 pb-1 pl-1">
-            <div v-for="line in data.lines" :key="'line-' + line.iid" class="flex gap-2">
-              <cy-icon icon="lucide:plus" small class="icon-first-line" />
-              <div class="flex flex-wrap items-center">
-                <template v-if="typeof line.title === 'string'">
-                  <span class="mr-2">
-                    {{ line.title }}
-                  </span>
-                  <span class="text-primary-50">{{ line.value }}</span>
-                </template>
-                <template v-else>
-                  <CharacterStatDetailEquipments
-                    v-if="line.title.equipments.length !== 0"
-                    :equipment-texts="line.title.equipments"
-                    class="mr-2"
-                  />
-                  <div class="flex items-center">
-                    <span v-if="line.title.caption" class="mr-2">
-                      {{ line.title.caption }}
-                    </span>
-                    <span class="text-primary-50">{{ line.value }}</span>
-                  </div>
-                </template>
-              </div>
-            </div>
-          </div>
-          <CharacterStatRecordedDetails
-            v-if="data.statRecorded"
-            class="mt-1.5"
-            :stat="data.statRecorded"
-          />
+      </span>
+    </button>
+    <div v-if="detailVisible" class="px-3 text-sm tabular-nums">
+      <div class="space-y-2 py-3">
+        <div v-if="!statResult.origin.isBoolStat" class="flex items-baseline justify-between gap-2">
+          <span class="text-(--sim-muted)">{{
+            t('character-simulator.character-stat-detail.original-value')
+          }}</span>
+          <span class="whitespace-nowrap">{{
+            statResult.origin.getDisplayValue(numberToFixed(statResult.originalValue, 4), true)
+          }}</span>
         </div>
+        <div
+          v-if="min !== null || max !== null"
+          class="flex flex-wrap justify-between gap-x-3 gap-y-1 text-(--sim-muted)"
+        >
+          <span
+            v-if="min !== null"
+            class="flex gap-1"
+            :class="{ 'text-(--sim-loss)': statResult.originalValue < min }"
+          >
+            {{ t('character-simulator.character-stat-detail.minimum') }}
+            <span class="whitespace-nowrap">{{
+              statResult.origin.getDisplayValue(min, true)
+            }}</span>
+          </span>
+          <span
+            v-if="max !== null"
+            class="ml-auto flex gap-1"
+            :class="{ 'text-(--sim-loss)': statResult.originalValue > max }"
+          >
+            {{ t('character-simulator.character-stat-detail.maximum') }}
+            <span class="whitespace-nowrap">{{
+              statResult.origin.getDisplayValue(max, true)
+            }}</span>
+          </span>
+        </div>
+        <div
+          v-if="statDetailCaption"
+          class="leading-relaxed text-(--sim-muted)"
+          v-html="statDetailCaption"
+        />
+        <div v-if="showStatDetailDatas.conditionalBase" class="flex items-start gap-2">
+          <cy-icon icon="lucide:sword" class="icon-first-line shrink-0 text-(--sim-muted)" />
+          <div class="min-w-0">
+            <CharacterStatDetailEquipments
+              v-if="showStatDetailDatas.conditionalBase.title.equipments.length"
+              :equipment-texts="showStatDetailDatas.conditionalBase.title.equipments"
+            />
+            {{ showStatDetailDatas.conditionalBase.title.caption }}
+          </div>
+        </div>
+      </div>
+      <div
+        v-for="data in showStatDetailDatas.datas"
+        :key="data.id"
+        class="space-y-2 border-t border-(--sim-line) py-2.5"
+      >
+        <div class="text-primary-80 flex items-baseline justify-between gap-2">
+          <span class="min-w-0">{{ data.title.text }}</span>
+          <span v-if="data.title.value !== null" class="whitespace-nowrap">{{
+            data.title.value
+          }}</span>
+        </div>
+        <div v-if="data.lines.length" class="space-y-1.5">
+          <div
+            v-for="line in data.lines"
+            :key="line.iid"
+            class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2"
+          >
+            <span v-if="typeof line.title === 'string'" class="text-(--sim-muted)">{{
+              line.title
+            }}</span>
+            <template v-else>
+              <CharacterStatDetailEquipments
+                v-if="line.title.equipments.length"
+                :equipment-texts="line.title.equipments"
+                :class="{ 'col-span-2': line.title.caption }"
+              />
+              <span v-if="line.title.caption">{{ line.title.caption }}</span>
+            </template>
+            <span class="col-start-2 whitespace-nowrap">{{ line.value }}</span>
+          </div>
+        </div>
+        <CharacterStatRecordedDetails
+          v-if="data.statRecorded?.sources.length"
+          :stat="data.statRecorded"
+        />
       </div>
     </div>
   </div>
@@ -200,6 +209,17 @@ const statResult = computed(() => props.characterStatResult)
 const { t } = useI18n()
 
 const detailVisible = ref(false)
+
+const min = computed(() => statResult.value.origin.min)
+const max = computed(() => statResult.value.origin.max)
+
+const limited = computed(() => {
+  const { originalValue } = statResult.value
+  return (
+    (min.value !== null && originalValue < min.value) ||
+    (max.value !== null && originalValue > max.value)
+  )
+})
 
 interface DetailLineTitle {
   equipments: TextWithId[]

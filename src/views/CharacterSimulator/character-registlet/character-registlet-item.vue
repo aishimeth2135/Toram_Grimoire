@@ -1,51 +1,65 @@
-<template>
-  <CardRow class="relative py-2 pr-4 pl-2" :class="item.enabled ? 'opacity-100' : 'opacity-60'">
-    <cy-button-icon
-      icon="lucide:trash"
-      color="gray"
-      class="absolute top-3.5 right-3"
-      @click="item.remove()"
-    />
-    <div class="flex flex-wrap items-center">
-      <div class="mr-auto flex min-h-11 min-w-0 items-center pr-7">
-        <cy-button-check
-          v-model:selected="
-            // eslint-disable-next-line vue/no-mutating-props
-            item.enabled
-          "
-        />
-        <div class="text-primary-80 ml-1">{{ item.base.name }}</div>
-      </div>
-      <div v-if="item.enabled" class="mr-6 ml-auto flex items-center">
-        <span class="text-primary-30">Lv.</span>
-        <cy-input-counter
-          v-model:value="
-            // eslint-disable-next-line vue/no-mutating-props
-            item.level
-          "
-          inline
-          class="flex!"
-        />
-      </div>
-    </div>
-    <div v-if="detailVisible" class="text-gray-60 pt-1 pr-2 pl-10">
-      <RegistletCaption :registlet-item="item.base" />
-    </div>
-  </CardRow>
-</template>
-
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
 import type { RegistletItem } from '@/lib/Character/RegistletBuild'
 
-import CardRow from '@/components/card/card-row.vue'
 import RegistletCaption from '@/components/common/registlet-caption.vue'
+
+import SimulatorChoice from '../common/simulator-choice.vue'
+import SimulatorNumberField from '../common/simulator-number-field.vue'
 
 interface Props {
   item: RegistletItem
-  detailVisible?: boolean
+  detailVisible: boolean
 }
 
-withDefaults(defineProps<Props>(), {
-  detailVisible: false,
-})
+defineProps<Props>()
+
+const { t } = useI18n()
 </script>
+
+<template>
+  <div class="@container border-b border-(--sim-line) py-1 last:border-0">
+    <div class="flex flex-wrap gap-x-2" :class="detailVisible ? 'items-start' : 'items-center'">
+      <div class="min-w-0 flex-1">
+        <SimulatorChoice
+          class="w-full"
+          align-first-line
+          :selected="item.enabled"
+          @click="
+            // eslint-disable-next-line vue/no-mutating-props
+            item.enabled = !item.enabled
+          "
+        >
+          <span class="min-w-0 text-balance">{{ item.base.name }}</span>
+        </SimulatorChoice>
+        <h4 v-if="detailVisible" class="hidden pl-9 text-sm text-(--sim-muted) @md:block">
+          {{ t('character-simulator.registlet-build.detail') }}
+        </h4>
+      </div>
+      <SimulatorNumberField
+        v-if="item.enabled"
+        v-model:value="
+          // eslint-disable-next-line vue/no-mutating-props
+          item.level
+        "
+        :title="t('character-simulator.workbench.level')"
+        :range="[0, item.base.maxLevel]"
+        class="order-last w-full border-0! pl-9 @md:order-0 @md:w-auto @md:py-0 @md:pl-0"
+      />
+      <button
+        type="button"
+        class="sim-action w-11 shrink-0 text-(--sim-muted)!"
+        :title="t('global.remove')"
+        @click="item.remove()"
+      >
+        <cy-icon icon="lucide:trash-2" />
+      </button>
+    </div>
+    <RegistletCaption
+      v-if="detailVisible"
+      :registlet-item="item.base"
+      class="pt-1 pr-2 pb-2 pl-9 text-sm"
+    />
+  </div>
+</template>

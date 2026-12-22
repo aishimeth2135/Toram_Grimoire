@@ -4,102 +4,103 @@ import { useI18n } from 'vue-i18n'
 
 import {
   equipmentCategoryKeys,
-  CharacterEquipment,
-  EquipmentCrystal,
+  type CharacterEquipment,
+  type CharacterEquipmentTrait,
+  type EquipmentCrystal,
 } from '@/lib/Character/CharacterEquipment'
-import type { CharacterEquipmentTrait } from '@/lib/Character/CharacterEquipment'
-import { StatRecorded, StatValueSourceTypes } from '@/lib/Character/Stat'
-import { BagConsumable } from '@/lib/Items/BagItem'
-import { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
-import { SkillBranch, SkillBranchNames } from '@/lib/Skill/Skill'
+import { type StatRecorded, type StatValueSource, StatValueSourceTypes } from '@/lib/Character/Stat'
+import type { BagConsumable } from '@/lib/Items/BagItem'
+import type { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
+import { type SkillBranch, SkillBranchNames } from '@/lib/Skill/Skill'
 
 interface Props {
   stat: StatRecorded
+}
+
+interface DisplayedSource {
+  category: string
+  name: string
+  value: string
 }
 
 const props = defineProps<Props>()
 
 const { t } = useI18n()
 
-const SOURCE_DISPLAY_ORDER: (StatValueSourceTypes | null)[] = [
+const sourceOrder: StatValueSourceTypes[] = [
   StatValueSourceTypes.Equipment,
   StatValueSourceTypes.Crystal,
   StatValueSourceTypes.Trait,
   StatValueSourceTypes.Skill,
   StatValueSourceTypes.Food,
   StatValueSourceTypes.Consumable,
+  StatValueSourceTypes.Registlet,
 ]
 
-// If `indexOf()` returns `-1`, sort `-1` to the end
-const SOURCE_DISPLAY_ORDER_REVERSED = SOURCE_DISPLAY_ORDER.reverse()
+const describeSource = ({ type, src }: StatValueSource) => {
+  switch (type) {
+    case StatValueSourceTypes.Equipment: {
+      const equipment = src as CharacterEquipment
+      return { category: t(equipmentCategoryKeys[equipment.type]), name: equipment.name }
+    }
+    case StatValueSourceTypes.Crystal:
+      return {
+        category: t('character-simulator.character-stat-detail.crystal'),
+        name: (src as EquipmentCrystal).name,
+      }
+    case StatValueSourceTypes.Trait:
+      return {
+        category: t('character-simulator.character-stat-detail.trait'),
+        name: (src as CharacterEquipmentTrait).base.name,
+      }
+    case StatValueSourceTypes.Skill: {
+      const branch = src as SkillBranch
+      const category =
+        branch.name === SkillBranchNames.Passive
+          ? t('character-simulator.skill-build.passive-skills')
+          : t('character-simulator.skill-build.active-skills')
+      return { category, name: branch.parent.parent.name }
+    }
+    case StatValueSourceTypes.Food:
+      return { category: t('character-simulator.character-stat-detail.food'), name: '' }
+    case StatValueSourceTypes.Consumable:
+      return {
+        category: t('character-simulator.consumable-build.consumable'),
+        name: (src as BagConsumable).name,
+      }
+    case StatValueSourceTypes.Registlet:
+      return { category: t('common.Registlet.title'), name: (src as RegistletItemBase).name }
+    default:
+      return { category: t('character-simulator.character-stat-detail.additional-value'), name: '' }
+  }
+}
 
-const displayedSources = computed(() => {
-  return props.stat.sources.slice().sort((item1, item2) => {
-    const order1 = SOURCE_DISPLAY_ORDER_REVERSED.indexOf(item1.type)
-    const order2 = SOURCE_DISPLAY_ORDER_REVERSED.indexOf(item2.type)
-    return order2 - order1
-  })
+const displayedSources = computed<DisplayedSource[]>(() => {
+  const order = (source: StatValueSource) =>
+    source.type === null ? sourceOrder.length : sourceOrder.indexOf(source.type)
+
+  return props.stat.sources
+    .slice()
+    .sort((first, second) => order(first) - order(second))
+    .map(source => ({
+      ...describeSource(source),
+      value: props.stat.showValue(source.value),
+    }))
 })
 </script>
 
 <template>
-  <div class="space-y-1 pr-3 pl-1 text-sm">
-    <div v-for="(src, idx) in displayedSources" :key="idx" class="flex items-center gap-2">
-      <cy-icon icon="lucide:plus" small />
-      <template v-if="src.type === StatValueSourceTypes.Skill">
-        <div
-          v-if="(src.src as SkillBranch).name === SkillBranchNames.Passive"
-          class="text-primary-30"
-        >
-          {{ t('character-simulator.skill-build.passive-skills') }}
-        </div>
-        <div v-else class="text-primary-30">
-          {{ t('character-simulator.skill-build.active-skills') }}
-        </div>
-        <div>
-          {{ (src.src as SkillBranch).parent.parent.name }}
-        </div>
-      </template>
-      <template v-else-if="src.type === StatValueSourceTypes.Equipment">
-        <div class="text-orange-30">
-          {{ t(equipmentCategoryKeys[(src.src as CharacterEquipment).type]) }}
-        </div>
-        <div>
-          {{ (src.src as CharacterEquipment).name }}
-        </div>
-      </template>
-      <template v-else-if="src.type === StatValueSourceTypes.Crystal">
-        <div class="text-cyan-40">
-          {{ t('character-simulator.character-stat-detail.crystal') }}
-        </div>
-        <div>
-          {{ (src.src as EquipmentCrystal).name }}
-        </div>
-      </template>
-      <div v-else-if="src.type === StatValueSourceTypes.Food" class="text-emerald-30">
-        {{ t('character-simulator.character-stat-detail.food') }}
+  <div class="space-y-1.5">
+    <div
+      v-for="(source, idx) in displayedSources"
+      :key="idx"
+      class="flex items-baseline justify-between gap-2"
+    >
+      <div class="min-w-0 wrap-anywhere">
+        <span class="text-(--sim-muted)">{{ source.category }}</span>
+        <span v-if="source.name" class="ml-1.5">{{ source.name }}</span>
       </div>
-      <template v-else-if="src.type === StatValueSourceTypes.Registlet">
-        <div class="text-emerald-40">
-          {{ t('common.Registlet.title') }}
-        </div>
-        <div>{{ (src.src as RegistletItemBase).name }}</div>
-      </template>
-      <template v-else-if="src.type === StatValueSourceTypes.Consumable">
-        <div class="text-orange-30">
-          {{ t('character-simulator.consumable-build.consumable') }}
-        </div>
-        <div>{{ (src.src as BagConsumable).name }}</div>
-      </template>
-      <template v-else-if="src.type === StatValueSourceTypes.Trait">
-        <div class="text-blue-40">
-          {{ t('character-simulator.character-stat-detail.trait') }}
-        </div>
-        <div>{{ (src.src as CharacterEquipmentTrait).base.name }}</div>
-      </template>
-      <div class="text-primary-50">
-        {{ stat.showValue(src.value) }}
-      </div>
+      <span class="shrink-0 whitespace-nowrap tabular-nums">{{ source.value }}</span>
     </div>
   </div>
 </template>

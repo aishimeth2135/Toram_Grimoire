@@ -243,6 +243,9 @@ enemy-elements:
 character-stat-detail:
   show-detail-preview: 顯示簡化版數值
   toggle-detail-visibility-caption: 點擊任意能力可查看其數值細節。
+  original-value: 原始值
+  minimum: 下限
+  maximum: 上限
   base-value: 基礎值
   init-value: 初始值
   additional-value: 額外加成
@@ -299,7 +302,9 @@ registlet-build:
   registlet-settings: 托環設定
   registlet-list: 托環一覽
   show-detail: 顯示詳細資訊
-  default-tips: 這裡空空如也0.0，請至「托環一覽」新增項目。
+  detail: 詳細資訊
+  search: 搜尋托環名稱
+  default-tips: 這份配置還沒有托環。
   main-tips-1: 目前還是測試版，部分技能的資料可能尚未補齊而導致該托環沒有效果。發現有哪些托環漏掉時可以反應給開發團隊。
   main-tips-2: 目前僅支援與數值相關的托環，例如：角色能力加成、技能倍率、技能傷害次數等。部分條件較複雜的托環可能尚未支援。
 consumable-build:
@@ -309,7 +314,9 @@ consumable-build:
   consumable-build: 消耗品配置
   consumable-settings: 消耗品設定
   consumable-list: 消耗品一覽
-  default-tips: 這裡空空如也0.0，請至「消耗品一覽」新增項目。
+  search: 搜尋消耗品名稱
+  selection-tips: 每類只能啟用一項，再點一次可取消。
+  default-tips: 這份配置還沒有消耗品。
 combo:
   tags:
     consecutive: 連擊
@@ -391,4 +398,6 @@ workbench:
   settings: 配置設定
   on: 已啟用
   added: 已加入
+  effects-disabled: 已停用全部效果，仍可編輯配置。
+  catalog-tips: 勾選加入配置，取消勾選即移除。
   search: 搜尋

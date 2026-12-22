@@ -84,7 +84,7 @@ class RegistletBuild implements CharacterBindingBuild {
 
   clone(): RegistletBuild {
     const newBuild = RegistletBuild.create(this.name + ' *')
-    newBuild.items = this.items.map(item => item.clone())
+    this.items.forEach(item => newBuild._appendItem(item.clone(newBuild)))
     newBuild.missingItems.push(...this.missingItems.map(item => ({ ...item })))
     return newBuild
   }
@@ -161,8 +161,8 @@ class RegistletItem {
     }
   }
 
-  clone(): RegistletItem {
-    const newItem = RegistletItem.create(this.build, this.base)
+  clone(build: RegistletBuild = this.build): RegistletItem {
+    const newItem = RegistletItem.create(build, this.base)
     newItem.level = this.level
     newItem.enabled = this.enabled
     return newItem
