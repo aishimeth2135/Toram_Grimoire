@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { VNodeChild } from 'vue'
+
 interface Props {
   title: string
   range?: [number | null, number | null]
@@ -6,7 +8,13 @@ interface Props {
   unit?: string
 }
 
+interface Slots {
+  title?(): VNodeChild
+}
+
 defineProps<Props>()
+defineSlots<Slots>()
+
 const value = defineModel<number>('value', { required: true })
 </script>
 
@@ -15,7 +23,7 @@ const value = defineModel<number>('value', { required: true })
     class="flex items-center justify-between gap-2 border-b border-(--sim-line) py-1 last:border-0"
   >
     <div class="min-w-0 text-balance">
-      {{ title }}
+      <slot name="title">{{ title }}</slot>
       <div
         v-if="range && (range[0] !== null || range[1] !== null)"
         class="text-sm text-(--sim-muted) tabular-nums"

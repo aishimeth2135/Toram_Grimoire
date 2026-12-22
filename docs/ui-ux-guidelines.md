@@ -130,7 +130,7 @@
 - **[名詞清單](../src/views/GlossaryQuery/index.vue)** 搜尋名稱、分類和正文。整頁展開只開啟主條目，[相關名詞](../src/views/GlossaryQuery/glossary-tag-item.vue)可逐筆展開。搜尋「總傷害與最終傷害」，展開再收合「雷吉斯托環」後，主條目與搜尋字應保留。
 - **[主線任務計算](../src/views/Quest/main-quest-calc.vue)** 在窄版底部、寬版右欄顯示同一份結果。切換開始／結束章節決定下一次選取的端點，跳至章節只移動清單。以 Lv.200、50%、兩輪，起訖都選 9.9，勾選「深入中心」後確認總經驗量由 75,000,000 降為 50,000,000，章節分布仍為 100%。
 - **[色彩煉成](../src/views/Items/ChromaticTransSimulator/chromatic-trans-main.vue)** 在頁首切換五個步驟，滑過寶石或移入焦點只更新當步預覽，選用後才重算最終結果。內容區達 820px 時，預覽與結果常駐右欄。較窄時結果留在底部，預覽可展開。[彩階表](../src/views/Items/ChromaticTransSimulator/chromatic-trans-color-table.vue)依自身可用寬度排列，未滿 420px 時用 5 欄 16 列，達 420px 改用 16 欄 5 列。依序選擇藍寶石、藍寶石、鑽石、珍珠、黑曜石，確認鑽石鎖定彩階 46 號後仍可加入灰階，切換版面前後的最終顏色池皆為 2、3、4、5、46 號。
-- **[獨立傷害計算](../src/views/DamageCalculation/index.vue)** 的主線是「改參數 → 看結果 → 比較」。窄版保留可展開的結果摘要，詳情與比較按需開啟。寬版若能完整顯示輸入與單位，再把結果移到側欄。以相同參數切換結果模式，核對數值與比較對象。
+- **[獨立傷害計算](../src/views/DamageCalculation/index.vue)** 的[公式卡](../src/views/DamageCalculation/damage-calculation-formula.vue)讓運算符號和參數一起換行。點「技能倍率」會標記並捲至[編輯區](../src/views/DamageCalculation/damage-calculation-item.vue)，改成 150% 後，公式卡也應顯示 150%。直接編輯「慣性加成」時，兩處標記應移到「慣性」。公式卡放不下時可用「回到公式」查看選取項目。內容區達 900px 時結果常駐右欄，較窄時從底部摘要展開。另以預設配置設定 ATK 1000、暴擊率 0%、穩定率 80%、慣性加成與連擊倍率各 100%，切換基本與暴擊時公式，期望值都應為 900。複製配置並將 ATK 改成 1100，回到原配置，勾選複本。切換三種結果模式後，[配置比較](../src/views/DamageCalculation/damage-calculation-compare.vue)仍應保留複本，顯示期望值 990、增加 90（10%）。
 
 ### 附魔模擬與附魔布偶
 
