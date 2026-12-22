@@ -1,55 +1,55 @@
 <template>
-  <cy-modal :visible="visible" footer @close="$emit('close')">
-    <template #title>
-      <div v-if="once" class="gap-icon text-blue-60 inline-flex items-center">
-        <cy-icon icon="lucide:list" class="text-blue-60" />
-        {{ t('enchant-simulator.step.select-one-stat-item') }}
-      </div>
-      <div v-else class="gap-icon text-orange-60 inline-flex items-center">
-        <cy-icon icon="lucide:list" class="text-orange-60" />
-        {{ t('enchant-simulator.step.select-multiple-stat-items') }}
-      </div>
-    </template>
-    <div v-for="category in validCategorys" :key="category.origin.id" class="relative mb-2 p-1">
-      <div
-        v-if="category.origin.weaponOnly && !isWeapon"
-        class="z-1 absolute left-0 top-0 size-full cursor-not-allowed bg-white opacity-50"
+  <SimulatorPanel
+    v-if="visible"
+    :title="
+      once
+        ? t('enchant-simulator.step.select-one-stat-item')
+        : t('enchant-simulator.step.select-multiple-stat-items')
+    "
+    @close="emit('close')"
+  >
+    <div class="sticky -top-4 z-10 -mt-4 bg-(--sim-paper) py-3">
+      <SimulatorSearch
+        v-model="query"
+        class="enchant-stat-search"
+        :placeholder="t('enchant-simulator.select-item.search')"
       />
-      <div class="gap-icon text-fuchsia-60 inline-flex w-full items-center text-sm">
-        <cy-icon small class="text-primary-30" />
-        {{ t(categoryKeys[category.origin.id]) }}
-      </div>
-      <div>
-        <cy-button-check
+    </div>
+    <section v-for="category in filteredCategories" :key="category.origin.id" class="mb-3">
+      <h3 class="sim-title">{{ t(categoryKeys[category.origin.id]) }}<span class="sim-rule" /></h3>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-x-2">
+        <SimulatorChoice
           v-for="item in category.items"
           :key="item.id"
-          :selected="
-            selectedItems.some(_item => item.origin === _item.origin && item.type === _item.type)
-          "
-          :disabled="
-            disabledItems.some(_item => item.origin === _item.origin && item.type === _item.type)
-          "
+          :selected="includesItem(selectedItems, item)"
+          :disabled="(category.origin.weaponOnly && !isWeapon) || includesItem(disabledItems, item)"
           @click="itemClick(item)"
         >
-          <span>
-            {{ item.origin.statBase.title(item.type) }}
-          </span>
-          <span class="text-primary-30 ml-2 text-sm">
-            {{ item.origin.getPotential(item.type, tmpEquipment) + 'pt' }}
-          </span>
-        </cy-button-check>
+          {{ item.origin.statBase.title(item.type) }}
+          <span class="ml-auto text-sm whitespace-nowrap text-(--sim-muted) tabular-nums"
+            >{{ item.origin.getPotential(item.type, tmpEquipment) }} pt</span
+          >
+        </SimulatorChoice>
       </div>
+    </section>
+    <div v-if="!filteredCategories.length" class="py-4 text-center text-(--sim-muted)">
+      <p>{{ t('enchant-simulator.select-item.no-match') }}</p>
+      <button class="sim-action" @click="query = ''">{{ t('global.clear') }}</button>
     </div>
-    <template #footer-actions>
-      <cy-button-toggle
+    <template #actions>
+      <SimulatorChoice
         v-if="!forPositive"
-        v-model:selected="showNegativeSuggestedList"
         class="mr-auto"
+        :selected="showNegativeSuggestedList"
+        @click="showNegativeSuggestedList = !showNegativeSuggestedList"
       >
         {{ t('enchant-simulator.select-item.show-negative-suggested-list') }}
-      </cy-button-toggle>
+      </SimulatorChoice>
+      <button class="sim-action sim-primary shrink-0" @click="emit('close')">
+        {{ t('global.close') }}
+      </button>
     </template>
-  </cy-modal>
+  </SimulatorPanel>
 </template>
 
 <script lang="ts" setup>
@@ -60,6 +60,10 @@ import Grimoire from '@/shared/Grimoire'
 
 import { type StatNormalTypes, StatTypes } from '@/lib/Character/Stat'
 import { EnchantCategory, EnchantEquipment, EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
+
+import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import SimulatorPanel from '@/views/CharacterSimulator/common/simulator-panel.vue'
+import SimulatorSearch from '@/views/CharacterSimulator/common/simulator-search.vue'
 
 import type { EnchantStatOptionBase } from './setup'
 
@@ -171,10 +175,32 @@ const validCategorys = computed(() => {
   return resultCategorys
 })
 
+const query = ref('')
+
+const includesItem = (items: EnchantStatOptionBase[], item: EnchantStatOption) =>
+  items.some(other => item.origin === other.origin && item.type === other.type)
+
+const filteredCategories = computed<EnchantStatCategoryOption[]>(() => {
+  const term = query.value.trim().toLowerCase()
+  if (!term) {
+    return validCategorys.value
+  }
+
+  return validCategorys.value
+    .map(category => ({
+      origin: category.origin,
+      items: category.items.filter(item =>
+        item.origin.statBase.title(item.type).toLowerCase().includes(term)
+      ),
+    }))
+    .filter(category => category.items.length)
+})
+
 watch(
   () => props.visible,
   newValue => {
     if (newValue) {
+      query.value = ''
       showNegativeSuggestedList.value = props.defaultNegative
     }
   }

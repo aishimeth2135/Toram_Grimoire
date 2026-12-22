@@ -46,7 +46,7 @@ export const useEnchantStore = defineStore('view-enchant', () => {
 
   const appendBuild = (build: EnchantBuild) => {
     enchantBuilds.value.push(build)
-    currentBuildIndex.value += 1
+    currentBuildIndex.value = enchantBuilds.value.length - 1
   }
 
   const removeBuild = (build: EnchantBuild) => {

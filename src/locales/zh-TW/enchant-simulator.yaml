@@ -1,4 +1,8 @@
 build: 配置
+manage-build: 管理配置
+build-name: 配置名稱
+remaining-potential: 剩餘潛力
+empty-steps: 先新增步驟，再選擇要附上的能力。
 base-options: 基本設定
 advanced-options: 進階設定
 common-options: 共通設定
@@ -33,6 +37,14 @@ material-anvil-skill-level-desc: 指除了「自身的鐵砧」外，其他減�
 experts-customization-2-skill: 大師級強化技術II
 experts-customization-2-skill-desc: 僅用於實際成功率的計算。
 step:
+  delete: 刪除步驟
+  select-one: 選單項
+  select-multiple: 選多項
+  auto-fill: 正屬全上
+  disabled: 已停用
+  enable: 啟用步驟
+  disable: 停用步驟
+  each-hint: 分次附只計算第一項能力。
   insert-step-before: 向前插入步驟
   step-move-up: 上移一格
   step-move-down: 下移一格
@@ -43,6 +55,8 @@ step:
   button-caption-title: 關於按鈕
   step-type-each-title: 分次附、每次附
 select-item:
+  search: 搜尋能力名稱
+  no-match: 沒有符合條件的能力。
   show-negative-suggested-list: 顯示建議退潛
 category:
   attributes: 強化能力數值
@@ -57,6 +71,8 @@ category:
   special: 特殊強化
   element-awakening: 屬性覺醒
 result:
+  details: 能力與素材耗量
+  empty: 啟用步驟並選擇能力後，就能查看成功率和素材耗量。
   enchant-step-normal: 附
   enchant-step-each: 分次附、每次附{stat}、直到{target}
   stats: 最終結果

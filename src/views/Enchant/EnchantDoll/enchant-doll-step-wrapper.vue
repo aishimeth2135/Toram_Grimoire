@@ -35,21 +35,21 @@ const { t } = useI18n()
           class="text-primary-70 mb-1.5 flex items-center gap-1 text-sm"
         >
           {{ t('app.page-title.enchant-doll') }}
-          <cy-icon small icon="lucide:sparkles" class="text-orange-50" />
+          <cy-icon small icon="lucide:sparkles" class="text-(--sim-gold)" />
         </div>
-        <div class="bg-violet-5 w-fit rounded-2xl rounded-tl-sm px-4 py-3 leading-relaxed">
+        <div class="sim-paper w-fit rounded-tl-sm! px-4 py-3 leading-relaxed">
           <p
             v-if="stepId === StepIds.Equipment && currentStep === stepId"
-            class="text-gray-70 mb-1.5 text-balance"
+            class="mb-1.5 text-balance text-(--sim-muted)"
           >
             {{ t('enchant-doll.top-caption.0') }}
           </p>
-          <p class="text-violet-70 text-balance" :class="{ 'text-lg': currentStep === stepId }">
+          <p class="text-balance" :class="{ 'text-primary-80 text-lg': currentStep === stepId }">
             {{ question }}
           </p>
           <p
             v-if="caption && currentStep === stepId"
-            class="text-gray-60 mt-1 text-sm leading-relaxed text-balance"
+            class="mt-1 text-sm leading-relaxed text-balance text-(--sim-muted)"
           >
             {{ caption }}
           </p>
@@ -59,7 +59,7 @@ const { t } = useI18n()
     <div v-if="currentStep > stepId" class="flex items-center justify-end gap-2 pl-5">
       <button
         type="button"
-        class="group bg-primary-10 text-primary-90 hover:bg-primary-20 flex cursor-pointer items-center gap-3 rounded-2xl rounded-tr-sm px-4 py-2.5 text-left transition-colors"
+        class="group bg-primary-10 text-primary-90 hover:bg-primary-20 flex min-h-11 min-w-0 cursor-pointer items-center gap-3 rounded-2xl rounded-tr-sm px-4 py-2.5 text-left transition-colors"
         :title="t('enchant-doll.back-to-step')"
         @click="backToStep(stepId)"
       >
@@ -69,18 +69,18 @@ const { t } = useI18n()
     </div>
     <div
       v-else-if="sendLabel"
-      class="border-primary-20 ml-auto w-full max-w-lg rounded-2xl rounded-tr-sm border bg-white p-3 sm:p-5"
+      class="sim-paper ml-auto w-full max-w-lg rounded-tr-sm! border-(--sim-rule)! p-3 sm:p-4"
     >
       <slot />
-      <div class="border-primary-10 mt-4 flex justify-end border-t pt-3">
+      <div class="mt-3 flex justify-end border-t border-(--sim-line) pt-3">
         <button
           type="button"
-          class="bg-primary-70 hover:bg-primary-80 flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+          class="sim-action sim-primary"
           :disabled="nextStepDisabled"
           @click="nextStep"
         >
           {{ sendLabel }}
-          <cy-icon icon="lucide:send-horizontal" class="text-white" />
+          <cy-icon icon="lucide:send-horizontal" class="text-[#fff]" />
         </button>
       </div>
     </div>

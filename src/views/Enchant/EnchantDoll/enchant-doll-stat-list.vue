@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { inject } from 'vue'
 
+import { useI18n } from 'vue-i18n'
 import type { EnchantStat } from '@/lib/Enchant/Enchant'
 
 import { EnchantDollInjectionKey } from './injection-keys'
@@ -18,11 +19,12 @@ withDefaults(defineProps<Props>(), {
 })
 const emit = defineEmits<Emits>()
 
+const { t } = useI18n()
 const { autoNegativeStats } = inject(EnchantDollInjectionKey)!
 </script>
 
 <template>
-  <div v-if="stats.length" class="divide-primary-10 divide-y">
+  <div v-if="stats.length" class="divide-y divide-(--sim-line)">
     <div
       v-for="stat in stats"
       :key="stat.statId"
@@ -30,25 +32,29 @@ const { autoNegativeStats } = inject(EnchantDollInjectionKey)!
     >
       <span
         class="inline-flex items-center gap-2"
-        :class="negative ? 'text-orange-70' : 'text-primary-80'"
+        :class="negative ? 'text-(--sim-loss)' : 'text-(--sim-positive)'"
       >
         <cy-icon
           v-if="autoNegativeStats.includes(stat)"
           icon="lucide:sparkles"
           small
-          class="text-violet-50"
+          class="text-(--sim-gold)"
         />
         {{ stat.showAmount() }}
       </span>
       <div v-if="!autoNegativeStats.includes(stat)" class="ml-auto flex items-center">
         <cy-input-counter
           v-model:value="stat.value"
+          class="enchant-counter"
+          input-width="3.25rem"
           inline
           max-button
           min-button
           :range="negative ? [stat.limit.min, -1] : [1, stat.limit.max]"
         />
-        <cy-button-icon icon="lucide:circle-x" color="gray" @click="emit('remove', stat)" />
+        <button class="sim-action w-11" :title="t('global.remove')" @click="emit('remove', stat)">
+          <cy-icon icon="lucide:x" />
+        </button>
       </div>
     </div>
   </div>

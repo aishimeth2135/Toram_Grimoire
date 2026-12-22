@@ -5,6 +5,9 @@ import { useI18n } from 'vue-i18n'
 import { EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
 import { AutoFindNegaitveStatsTypes, EnchantDollBaseTypes } from '@/lib/Enchant/EnchantDoll'
 
+import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+
 import EnchantDollStatList from './enchant-doll-stat-list.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 
@@ -78,58 +81,64 @@ const reply = computed(() => {
     :send-label="t('enchant-doll.calculate')"
   >
     <div class="flex flex-wrap justify-center gap-2">
-      <cy-button-check v-model:selected="negativeStatsState.auto">
+      <SimulatorChoice
+        :selected="negativeStatsState.auto"
+        @click="negativeStatsState.auto = !negativeStatsState.auto"
+      >
         {{ t('enchant-doll.select-negatives.auto-select') }}
-      </cy-button-check>
-      <cy-button-action
+      </SimulatorChoice>
+      <button
         v-if="!negativeStatsState.auto || autoNegativeStats.length < doll.numNegativeStats"
-        icon="lucide:circle-plus"
+        class="sim-action"
         @click="openSelectItem(SelectItemModes.Negative)"
       >
-        {{ t('enchant-doll.select-item') }}
-      </cy-button-action>
+        <cy-icon icon="lucide:circle-plus" />{{ t('enchant-doll.select-item') }}
+      </button>
     </div>
-    <div v-if="negativeStatsState.auto" class="bg-violet-5 mt-3 space-y-3 rounded-xl p-3">
-      <cy-button-toggle
+    <div v-if="negativeStatsState.auto" class="mt-3 space-y-3 rounded-xl bg-(--sim-haze) p-3">
+      <SimulatorChoice
         v-if="isWeapon"
-        v-model:selected="doll.config.containsNaturalMpRegenConstant"
+        :selected="doll.config.containsNaturalMpRegenConstant"
+        @click="
+          doll.config.containsNaturalMpRegenConstant = !doll.config.containsNaturalMpRegenConstant
+        "
       >
         {{ t('enchant-doll.select-negatives.contains-natural-mp-regen-constant') }}
-      </cy-button-toggle>
+      </SimulatorChoice>
       <div v-else>
-        <p class="text-violet-80 mb-1 text-sm">
+        <p class="mb-1 text-sm text-(--sim-muted)">
           {{ t('enchant-doll.select-negatives.select-config.base-type.title') }}
         </p>
-        <cy-button-radio-group
-          v-model:value="doll.config.baseType"
-          :options="
-            dollConfigOptions.baseType.map(value => ({
-              value,
-              text: t(baseTypeKeys[value]),
-            }))
-          "
-        />
+        <div class="flex flex-wrap">
+          <SimulatorRadio
+            v-for="value in dollConfigOptions.baseType"
+            :key="value"
+            :selected="doll.config.baseType === value"
+            @click="doll.config.baseType = value"
+            >{{ t(baseTypeKeys[value]) }}</SimulatorRadio
+          >
+        </div>
       </div>
       <div>
-        <p class="text-violet-80 mb-1 text-sm">
+        <p class="mb-1 text-sm text-(--sim-muted)">
           {{ t('enchant-doll.select-negatives.select-config.auto-find-negatives.title') }}
         </p>
-        <cy-button-radio-group
-          v-model:value="doll.config.autoFindNegaitveStatsType"
-          :options="
-            dollConfigOptions.autoFindNegaitveStatsType.map(value => ({
-              value,
-              text: t(autoFindKeys[value]),
-            }))
-          "
-        />
+        <div class="flex flex-wrap">
+          <SimulatorRadio
+            v-for="value in dollConfigOptions.autoFindNegaitveStatsType"
+            :key="value"
+            :selected="doll.config.autoFindNegaitveStatsType === value"
+            @click="doll.config.autoFindNegaitveStatsType = value"
+            >{{ t(autoFindKeys[value]) }}</SimulatorRadio
+          >
+        </div>
       </div>
-      <p v-if="negativeStats.length < doll.numNegativeStats" class="text-orange-70 text-sm">
+      <p v-if="negativeStats.length < doll.numNegativeStats" class="text-sm text-(--sim-loss)">
         {{ t('enchant-doll.select-negatives.stats-from-auto-not-enough.0') }}
       </p>
     </div>
     <EnchantDollStatList :stats="negativeStats" negative @remove="removeNegativeStat" />
-    <div class="mt-3 space-y-1 text-sm text-gray-50">
+    <div class="mt-3 space-y-1 text-sm text-(--sim-muted)">
       <p v-if="equipmentState.autoFindPotentialMinimum">
         {{ t('enchant-doll.tips.performance.auto-find-original-potential-minimum') }}
       </p>

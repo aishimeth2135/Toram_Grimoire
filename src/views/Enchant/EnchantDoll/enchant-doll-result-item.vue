@@ -1,24 +1,24 @@
 <template>
   <div>
-    <div
-      class="hover:bg-primary-5 flex cursor-pointer items-center py-1.5 pl-1 pr-3 duration-200"
-      @click="unfold = !unfold"
-    >
-      <CyButtonRadioGroupItem :value="value" />
-      <div class="gap-icon text-blue-60 ml-4 inline-flex items-center">
-        <cy-icon icon="lucide:star" class="text-blue-30" />
-        {{ getSuccessRateDisplay(result) }}
-      </div>
-      <div class="text-blue-fuchsia-60 gap-icon ml-4 inline-flex items-center">
-        <cy-icon icon="lucide:hash" class="text-blue-fuchsia-30" />
-        {{ result.operationStepsQuantity }}
-      </div>
-      <cy-icon
-        :icon="unfold ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
-        class="ml-auto"
-      />
+    <div class="flex items-center gap-1 py-1">
+      <SimulatorRadio class="grow" :selected="selected" @click="emit('select')">
+        <span class="flex flex-wrap gap-x-3 text-sm tabular-nums">
+          <span>{{ t('enchant-simulator.success-rate') }} {{ getSuccessRateDisplay(result) }}</span>
+          <span class="text-(--sim-muted)"
+            >{{ t('enchant-simulator.result.operation-steps-quantity') }}
+            {{ result.operationStepsQuantity }}</span
+          >
+        </span>
+      </SimulatorRadio>
+      <button
+        class="sim-action w-11 shrink-0"
+        :title="unfold ? t('global.collapse') : t('global.expand')"
+        @click="unfold = !unfold"
+      >
+        <cy-icon :icon="unfold ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+      </button>
     </div>
-    <div v-if="unfold" class="border-primary-30 mx-3 mb-4 mt-0.5 rounded-sm border-2 p-3">
+    <div v-if="unfold" class="mb-3 rounded-xl border border-(--sim-line) p-2 sm:p-3">
       <EnchantResult :equipment="result" />
     </div>
   </div>
@@ -29,7 +29,8 @@ import { ref } from 'vue'
 
 import { EnchantEquipment } from '@/lib/Enchant/Enchant'
 
-import CyButtonRadioGroupItem from '@/components/cyteria/cy-button/cy-button-radio-group-item.vue'
+import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+import { useI18n } from 'vue-i18n'
 
 import EnchantResult from '../EnchantSimulator/enchant-result.vue'
 
@@ -37,10 +38,17 @@ import { getSuccessRateDisplay } from '../EnchantSimulator/utils'
 
 interface Props {
   result: EnchantEquipment
-  value: number
+  selected: boolean
+}
+
+interface Emits {
+  (event: 'select'): void
 }
 
 defineProps<Props>()
+const emit = defineEmits<Emits>()
+
+const { t } = useI18n()
 
 const unfold = ref(false)
 </script>

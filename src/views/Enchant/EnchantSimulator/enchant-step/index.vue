@@ -1,153 +1,112 @@
 <!-- this component is splitted to handle EnchantStep -->
 <template>
-  <div
-    class="flex h-full flex-col border bg-white px-2 pt-1"
-    style="min-height: 12.5rem"
-    :class="{ [mainBorderColor]: true, 'opacity-50': step.hidden }"
-  >
-    <div class="flex items-center border-b py-0.5 pl-2" :class="[mainBorderColor]">
-      <div
-        class="gap-icon inline-flex items-center text-sm"
-        :class="{
-          'text-blue-60': step.isLastStep,
-          'text-gray-60': step.afterLastStep,
-          'text-fuchsia-70': !step.isLastStep && !step.afterLastStep,
-        }"
+  <section class="sim-paper px-3 py-2 sm:px-4" :class="{ 'border-(--sim-rule)!': step.isLastStep }">
+    <header class="flex flex-wrap items-center gap-1">
+      <h3 class="sim-title" :class="{ 'text-(--sim-loss)!': !step.hidden && step.afterLastStep }">
+        {{ t('enchant-simulator.enchant-step') }} {{ step.index + 1 }}
+        <span v-if="step.hidden" class="text-sm">{{ t('enchant-simulator.step.disabled') }}</span>
+        <span v-else-if="step.isLastStep" class="text-primary-80 text-sm">{{
+          t('enchant-simulator.last-step')
+        }}</span>
+        <span v-else-if="step.afterLastStep" class="text-sm">{{
+          t('enchant-simulator.invalid-step')
+        }}</span>
+        <span class="sim-rule" />
+      </h3>
+      <button
+        class="sim-action w-11"
+        :title="
+          step.hidden ? t('enchant-simulator.step.enable') : t('enchant-simulator.step.disable')
+        "
+        @click="toggleHidden"
       >
-        <cy-icon icon="lucide:book-text" small />
-        {{ stepTitle }}
-      </div>
-      <div class="ml-auto mr-1 inline-flex items-center">
-        <cy-popover class="flex">
-          <template #default="{ shown }">
-            <cy-button-icon icon="lucide:text-align-start" class="p-0" :selected="shown" />
-          </template>
-          <template #popper="{ hide }">
-            <div @click="hide">
-              <cy-list-item @click="insertStepBefore">
-                <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="lucide:rows-2-plus-top" class="text-primary-30" />
-                  {{ t('enchant-simulator.step.insert-step-before') }}
-                </div>
-              </cy-list-item>
-              <cy-list-item v-if="step.index !== 0" @click="swapStep(-1)">
-                <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="lucide:chevron-up" class="text-primary-30" />
-                  {{ t('enchant-simulator.step.step-move-up') }}
-                </div>
-              </cy-list-item>
-              <cy-list-item v-if="!step.isLastStep" @click="swapStep(1)">
-                <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="lucide:chevron-down" class="text-primary-30" />
-                  {{ t('enchant-simulator.step.step-move-down') }}
-                </div>
-              </cy-list-item>
-            </div>
-          </template>
-        </cy-popover>
-        <cy-button-icon
-          :icon="step.hidden ? 'lucide:square-off' : 'lucide:square'"
-          class="p-0"
-          :class="step.hidden ? 'text-orange-60' : 'text-red-30'"
-          @click="step.hidden = !step.hidden /* eslint-disable-line vue/no-mutating-props */"
-        />
-        <cy-button-icon icon="lucide:circle-x" class="text-gray-60 p-0" @click="step.remove()" />
-      </div>
-    </div>
-    <div class="p-1">
-      <template v-if="step.stats.length !== 0">
-        <EnchantStepStatView
-          v-for="(stat, idx) in step.stats"
-          :key="stat.statId"
-          :stat="stat"
-          :class="idx !== 0 ? 'border-primary-30 border-t' : ''"
-        />
-      </template>
-      <div v-else-if="step.index === 0" class="px-2 pb-2 pt-3">
-        <div>
-          <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-            <cy-icon small class="text-primary-30" />
-            {{ t('enchant-simulator.step.button-caption-title') }}
-          </div>
-        </div>
-        <div class="pl-2">
-          <div>
-            <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:circle-plus" small class="text-blue-60" />
-              {{ t('enchant-simulator.step.select-one-stat-item') }}
-            </div>
-          </div>
-          <div>
-            <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:circle-plus" small class="text-orange-60" />
-              {{ t('enchant-simulator.step.select-multiple-stat-items') }}
-            </div>
-          </div>
-          <div>
-            <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:navigation" small class="text-cyan-60" />
-              {{ t('enchant-simulator.step.step-type-each') }}
-            </div>
-          </div>
-          <div>
-            <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:star" small class="text-orange-60" />
-              {{ t('enchant-simulator.step.auto-fill-positive-stat') }}
-            </div>
-          </div>
-        </div>
-      </div>
-      <cy-default-tips v-else icon="lucide:leaf">
-        {{ t('enchant-simulator.tips.step-empty') }}
-      </cy-default-tips>
-    </div>
-    <div class="border-fuchsia-60 mt-auto border-t pt-0.5">
-      <cy-transition>
-        <div v-if="isTypeEach" class="border-primary-30 border-b py-0.5">
-          <cy-input-counter
-            v-model:value="step.step /* eslint-disable-line vue/no-mutating-props */"
-            inline
-            color="cyan"
+        <cy-icon :icon="step.hidden ? 'lucide:eye-off' : 'lucide:eye'" />
+      </button>
+      <cy-popover class="flex">
+        <template #default="{ shown }">
+          <button class="sim-action w-11" :class="{ active: shown }" :title="t('global.menu')">
+            <cy-icon icon="lucide:ellipsis" />
+          </button>
+        </template>
+        <template #popper="{ hide }">
+          <div
+            class="paper-theme flex flex-col bg-(--sim-paper) p-1 [&>button]:justify-start"
+            @click="hide"
           >
-            <template #title>
-              <div class="gap-icon text-primary-90 inline-flex items-center">
-                <cy-icon icon="lucide:navigation" class="text-cyan-60" />
-                {{ t('enchant-simulator.step.step-type-each-title') }}
-              </div>
-            </template>
-          </cy-input-counter>
-        </div>
-      </cy-transition>
-      <div class="flex items-center py-0.5">
-        <cy-button-icon
-          icon="lucide:circle-plus"
-          class="text-blue-60"
-          @click="openSelectItem('step', step, true)"
-        />
-        <cy-button-icon
-          icon="lucide:circle-plus"
-          class="text-orange-60"
-          @click="openSelectItem('step', step)"
-        />
-        <cy-button-icon
-          :icon="typeIcon"
-          color="emerald"
-          :selected="isTypeEach"
-          @click="toggleStepType"
-        />
-        <cy-button-icon
-          v-if="step.belongEquipment.stats(step.index - 1).length >= 6"
-          icon="lucide:star"
-          class="text-orange-60"
-          @click="step.autoFill()"
-        />
-        <div class="gap-icon text-fuchsia-60 ml-auto mr-2 inline-flex items-center">
-          <cy-icon icon="lucide:sparkles" class="text-primary-30" />
-          {{ step.remainingPotential }}
-        </div>
+            <button class="sim-action" @click="insertStepBefore">
+              <cy-icon icon="lucide:rows-2-plus-top" />{{
+                t('enchant-simulator.step.insert-step-before')
+              }}
+            </button>
+            <button v-if="step.index > 0" class="sim-action" @click="swapStep(-1)">
+              <cy-icon icon="lucide:arrow-up" />{{ t('enchant-simulator.step.step-move-up') }}
+            </button>
+            <button
+              v-if="!step.isLastStep && step.index < step.belongEquipment.allSteps.length - 1"
+              class="sim-action"
+              @click="swapStep(1)"
+            >
+              <cy-icon icon="lucide:arrow-down" />{{ t('enchant-simulator.step.step-move-down') }}
+            </button>
+            <button class="sim-action text-(--sim-loss)!" @click="step.remove()">
+              <cy-icon icon="lucide:trash-2" />{{ t('enchant-simulator.step.delete') }}
+            </button>
+          </div>
+        </template>
+      </cy-popover>
+    </header>
+    <div class="divide-y divide-(--sim-line)">
+      <EnchantStepStatView v-for="stat in step.stats" :key="stat.statId" :stat="stat" />
+      <p v-if="!step.stats.length" class="py-2 text-sm text-(--sim-muted)">
+        {{ t('enchant-simulator.tips.step-empty') }}
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-1 border-t border-(--sim-line) pt-1">
+      <button
+        class="sim-action"
+        :title="t('enchant-simulator.step.select-one-stat-item')"
+        @click="openSelectItem('step', step, true)"
+      >
+        <cy-icon icon="lucide:circle-plus" />{{ t('enchant-simulator.step.select-one') }}
+      </button>
+      <button
+        class="sim-action"
+        :title="t('enchant-simulator.step.select-multiple-stat-items')"
+        @click="openSelectItem('step', step)"
+      >
+        <cy-icon icon="lucide:list-plus" />{{ t('enchant-simulator.step.select-multiple') }}
+      </button>
+      <button
+        v-if="step.belongEquipment.stats(step.index - 1).length >= 6"
+        class="sim-action"
+        :title="t('enchant-simulator.step.auto-fill-positive-stat')"
+        @click="step.autoFill()"
+      >
+        <cy-icon icon="lucide:wand-sparkles" />{{ t('enchant-simulator.step.auto-fill') }}
+      </button>
+      <SimulatorChoice :selected="isTypeEach" @click="toggleStepType">{{
+        t('enchant-simulator.step.step-type-each')
+      }}</SimulatorChoice>
+      <div class="ml-auto flex items-center gap-2 py-2 text-sm text-(--sim-muted)">
+        {{ t('enchant-simulator.remaining-potential') }}
+        <span
+          class="text-base whitespace-nowrap tabular-nums"
+          :class="step.remainingPotential < 0 ? 'text-(--sim-loss)' : 'text-(--sim-ink)'"
+          >{{ step.remainingPotential }} pt</span
+        >
       </div>
     </div>
-  </div>
+    <div v-if="isTypeEach" class="border-t border-(--sim-line)">
+      <SimulatorNumberField
+        :value="step.step"
+        :title="t('enchant-simulator.step.step-type-each-title')"
+        @update:value="setStepSize"
+      />
+      <p v-if="step.stats.length > 1" class="py-2 text-sm text-(--sim-loss)">
+        {{ t('enchant-simulator.step.each-hint') }}
+      </p>
+    </div>
+  </section>
 </template>
 
 <script lang="ts" setup>
@@ -155,6 +114,9 @@ import { computed, inject, toRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { EnchantStep, EnchantStepTypes } from '@/lib/Enchant/Enchant'
+
+import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
 
 import EnchantStepStatView from './enchant-step-stat.vue'
 
@@ -175,30 +137,15 @@ const { t } = useI18n()
 
 const { openSelectItem } = inject(EnchantSimulatorInjectionKey)!
 
-const typeIcon = computed(() =>
-  step.value.type === EnchantStepTypes.Normal ? 'lucide:navigation-off' : 'lucide:navigation'
-)
-
 const isTypeEach = computed(() => step.value.type === EnchantStepTypes.Each)
 
-const mainBorderColor = computed(() => {
-  if (step.value.isLastStep) {
-    return 'border-blue-60'
-  }
-  if (step.value.afterLastStep) {
-    return 'border-gray-60'
-  }
-  return 'border-fuchsia-60'
-})
-const stepTitle = computed(() => {
-  if (step.value.isLastStep) {
-    return t('enchant-simulator.last-step')
-  }
-  if (step.value.afterLastStep) {
-    return t('enchant-simulator.invalid-step')
-  }
-  return t('enchant-simulator.enchant-step') + ' ' + (step.value.index + 1).toString()
-})
+const toggleHidden = () => {
+  step.value.hidden = !step.value.hidden
+}
+
+const setStepSize = (value: number) => {
+  step.value.step = value
+}
 
 const toggleStepType = () => {
   step.value.type =

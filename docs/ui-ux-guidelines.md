@@ -131,6 +131,19 @@
 - **[主線任務計算](../src/views/Quest/main-quest-calc.vue)** 在窄版底部、寬版右欄顯示同一份結果。切換開始／結束章節決定下一次選取的端點，跳至章節只移動清單。以 Lv.200、50%、兩輪，起訖都選 9.9，勾選「深入中心」後確認總經驗量由 75,000,000 降為 50,000,000，章節分布仍為 100%。
 - **[獨立傷害計算](../src/views/DamageCalculation/index.vue)** 的主線是「改參數 → 看結果 → 比較」。窄版保留可展開的結果摘要，詳情與比較按需開啟。寬版若能完整顯示輸入與單位，再把結果移到側欄。以相同參數切換結果模式，核對數值與比較對象。
 
+### 附魔模擬與附魔布偶
+
+兩頁共用[能力選擇器](../src/views/Enchant/EnchantSimulator/enchant-select-item.vue)、[角色與鍛造設定](../src/views/Enchant/EnchantSimulator/enchant-common-setting.vue)和[附魔結果](../src/views/Enchant/EnchantSimulator/enchant-result.vue)。結果放在哪裡，取決於玩家要反覆調整步驟，還是依序回答問題。
+
+- **[附魔模擬](../src/views/Enchant/EnchantSimulator/index.vue)** 把目前配置、裝備類型和初始潛力放在步驟上方，改名、複製、匯入、匯出與刪除收進管理選單。每個[步驟](../src/views/Enchant/EnchantSimulator/enchant-step/index.vue)就近顯示剩餘潛力。內容區達 860px 時，結果常駐右欄，較窄時在底部顯示單項成功率，展開可看完整結果。切換「潛力消耗／素材消耗」只改變各能力旁的資訊，步驟與成功率應保持不變。
+- **[附魔布偶](../src/views/Enchant/EnchantDoll/index.vue)** 保留單欄[對話佈局](../src/views/Enchant/EnchantDoll/enchant-doll-step-wrapper.vue)。布偶靠左提問，玩家靠右回答，送出後捲到下一題。點先前的回答可回到該題。結果接在對話末尾，方便對照前面的選擇。[候選結果](../src/views/Enchant/EnchantDoll/enchant-doll-result-item.vue)的箭頭只展開明細，單選才切換要匯出的配置。
+
+**跨頁驗收**
+
+1. 在模擬器準備至少兩筆配置，切到第一筆。到布偶選主手武器、初始潛力 90 pt，輸入簡寫 `A14D3CD8%CD20C23`，讓布偶自動選取退潛。
+2. 若有多組結果，先展開第二組，確認第一組仍是目前選項，再選取第二組並[匯出](../src/views/Enchant/EnchantDoll/enchant-doll-step-result.vue)。
+3. 移至模擬器後應[選中新配置](../src/stores/views/enchant/index.ts)。比對每步剩餘潛力、六種素材耗量、單項成功率與期望成功率。遇到分次附時，另核對實際操作次數，清單一列可能包含多次操作。
+
 ## 共用元件的邊界
 
 先看[全域註冊](../src/app/registGlobalComponents.ts)、[既有互動規格](./reka-ui-migration.md)與實際呼叫端。只差外觀時，優先沿用元件與事件。多頁需要相同表現時，將穩定的色彩用途、尺寸或狀態移到共用層。頁面保留資料選擇、遊戲規則、路由與提交時機。

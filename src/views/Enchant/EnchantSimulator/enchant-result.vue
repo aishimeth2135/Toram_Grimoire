@@ -1,147 +1,94 @@
 <template>
-  <div v-if="enchantResult.length !== 0">
-    <div class="flex items-start">
-      <cy-button-icon
-        icon="lucide:star"
-        :class="{ '[&_path]:fill-current': resultStatsVisible }"
-        class="text-orange-60 shrink-0"
-        :selected="resultStatsVisible"
-        @click="toggleResultStatsVisible"
-      />
-      <cy-transition>
-        <div v-if="resultStatsVisible" class="mb-2">
-          <div>
-            <span
-              v-for="item in enchantResultStats"
-              :key="item.stat.statId"
-              :class="
-                item.negative
-                  ? ['text-orange-60', 'border-orange-60']
-                  : ['text-primary-60', 'border-primary-60']
-              "
-              class="stat-scope"
-            >
-              {{ item.text }}
-            </span>
-          </div>
-          <div class="mt-2">
-            <span
-              v-for="item in enchantResultMaterials"
-              :key="item.title"
-              class="stat-scope border-blue-30 text-blue-30 text-sm"
-            >
-              <span class="text-primary-90">{{ item.title }}</span>
-              <span class="text-blue-60 ml-2">{{ item.value }}</span>
-            </span>
-          </div>
-        </div>
-      </cy-transition>
-      <cy-button-icon icon="lucide:copy" class="ml-auto shrink-0" @click="copyEnchantResultText" />
+  <div v-if="enchantResult.length" class="space-y-3 tabular-nums">
+    <div class="flex items-center gap-2">
+      <h2 class="sim-title">{{ t('enchant-simulator.result.stats') }}<span class="sim-rule" /></h2>
+      <button class="sim-action" @click="copyEnchantResultText">
+        <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+      </button>
     </div>
-    <div class="my-1 flex items-center">
-      <div class="gap-icon text-primary-30 inline-flex items-center">
-        <cy-icon icon="lucide:hash" class="text-primary-30" />
-        {{ t('enchant-simulator.result.operation-steps-quantity') }}
-      </div>
-      <span class="text-violet-60 ml-3">
-        {{ equipment.operationStepsQuantity }}
-      </span>
-    </div>
-    <div v-for="(item, idx) in enchantResult" :key="item.iid" class="flex items-start">
-      <div class="text-primary-30 my-1 mr-3 w-6 shrink-0 text-right">{{ idx + 1 }}.</div>
-      <template v-if="item.type === 'normal'">
-        <span class="my-1 mr-2 shrink-0">{{ item.parts[0] }}</span>
-        <div class="flex flex-wrap items-center">
-          <span
-            v-for="part in item.parts.slice(1) as EnchantResultPart[]"
-            :key="part.text"
-            class="stat-scope"
-            :class="
-              part.negative
-                ? ['text-orange-60', 'border-orange-60']
-                : ['text-primary-60', 'border-primary-60']
-            "
-          >
-            {{ part.text }}
-          </span>
-          <div class="gap-icon text-blue-60 ml-2 inline-flex items-center text-sm">
-            <cy-icon icon="lucide:sparkles" small class="text-blue-60" />
-            {{ item.remainingPotential }}
-          </div>
+    <div class="flex items-center gap-1 rounded-xl bg-(--sim-haze) px-3 py-2">
+      <dl class="grid grow grid-cols-2 gap-2">
+        <div>
+          <dt class="text-sm text-(--sim-muted)">{{ t('enchant-simulator.success-rate') }}</dt>
+          <dd class="text-lg whitespace-nowrap">{{ successRate }}</dd>
         </div>
-      </template>
-      <div v-else>
-        <template v-for="part in item.parts">
-          <span
-            v-if="typeof part !== 'string'"
-            :key="part.text"
-            class="stat-scope"
-            :class="
-              part.negative
-                ? ['text-orange-60', 'border-orange-60']
-                : ['text-primary-60', 'border-primary-60']
-            "
-          >
-            {{ part.text }}
-          </span>
-          <span v-else :key="part" class="my-1 mr-2">
-            {{ part }}
-          </span>
-        </template>
-        <div class="gap-icon text-blue-60 my-1 ml-2 inline-flex items-center text-sm">
-          <cy-icon icon="lucide:sparkles" small class="text-blue-60" />
-          {{ item.remainingPotential }}
-        </div>
-      </div>
-    </div>
-    <div class="mt-4 flex cursor-pointer items-center px-2">
-      <div class="ml-auto flex flex-wrap items-center justify-items-end">
-        <div class="mr-4 inline-flex items-center">
-          <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="lucide:star" class="text-blue-60" />
-            {{ t('enchant-simulator.success-rate') }}
-          </div>
-          <span class="text-blue-60 ml-2">
-            {{ successRate }}
-          </span>
-        </div>
-        <div class="inline-flex items-center">
-          <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="lucide:star" class="text-primary-60" />
+        <div>
+          <dt class="text-sm text-(--sim-muted)">
             {{ t('enchant-simulator.expected-success-rate') }}
-          </div>
-          <span class="text-primary-60 ml-2">
-            {{ expectedSuccessRate }}
+          </dt>
+          <dd class="text-primary-80 text-lg whitespace-nowrap">{{ expectedSuccessRate }}</dd>
+        </div>
+      </dl>
+      <button
+        class="sim-action w-11 shrink-0"
+        :class="{ active: showRates }"
+        :title="t('enchant-simulator.result.success-rate-detail.title')"
+        @click="showRates = !showRates"
+      >
+        <cy-icon icon="lucide:info" />
+      </button>
+    </div>
+    <div v-if="showRates" class="space-y-2 text-sm leading-relaxed text-(--sim-muted)">
+      <p v-for="text in successRateDetailCaptions" :key="text" v-html="text" />
+    </div>
+    <button class="sim-action w-full justify-between!" @click="toggleResultStatsVisible">
+      {{ t('enchant-simulator.result.details') }}
+      <cy-icon :icon="resultStatsVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+    </button>
+    <div v-if="resultStatsVisible" class="space-y-3">
+      <div class="flex flex-wrap gap-x-4 gap-y-1">
+        <span
+          v-for="item in enchantResultStats"
+          :key="item.stat.statId"
+          :class="item.negative ? 'text-(--sim-loss)' : 'text-(--sim-positive)'"
+          >{{ item.text }}</span
+        >
+      </div>
+      <dl
+        class="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-x-4 gap-y-1 border-t border-(--sim-line) pt-2 text-sm"
+      >
+        <div
+          v-for="item in enchantResultMaterials"
+          :key="item.title"
+          class="flex items-center justify-between gap-1"
+        >
+          <dt class="text-(--sim-muted)">{{ item.title }}</dt>
+          <dd>{{ item.value }}</dd>
+        </div>
+      </dl>
+    </div>
+    <h3 class="sim-title">
+      {{ t('enchant-simulator.result.operation-steps-quantity') }}
+      {{ equipment.operationStepsQuantity }}<span class="sim-rule" />
+    </h3>
+    <ol class="divide-y divide-(--sim-line)">
+      <li v-for="(item, idx) in enchantResult" :key="item.iid" class="flex items-start gap-2 py-2">
+        <span class="shrink-0 whitespace-nowrap text-(--sim-gold)">{{ idx + 1 }}.</span>
+        <div class="flex min-w-0 grow flex-wrap items-baseline gap-x-2 gap-y-1">
+          <template v-for="(part, index) in item.parts" :key="index">
+            <span v-if="typeof part === 'string'">{{ part }}</span>
+            <span v-else :class="{ 'text-(--sim-loss)': part.negative }">{{ part.text }}</span>
+          </template>
+          <span
+            class="ml-auto inline-flex items-center gap-1 text-sm whitespace-nowrap text-(--sim-muted)"
+            :title="t('enchant-simulator.remaining-potential')"
+          >
+            <cy-icon icon="lucide:sparkles" small />{{ item.remainingPotential }} pt
           </span>
         </div>
-      </div>
-      <cy-popover placement="top-end" class="ml-3 flex">
-        <template #default="{ shown }">
-          <cy-button-icon icon="lucide:info" :selected="shown" />
-        </template>
-        <template #popper>
-          <div class="space-y-2 p-3">
-            <div v-for="text in successRateDetailCaptions" :key="text" class="flex items-start">
-              <cy-icon icon="lucide:navigation" class="mr-2" />
-              <span v-html="text"></span>
-            </div>
-          </div>
-        </template>
-      </cy-popover>
-    </div>
+      </li>
+    </ol>
   </div>
-  <div v-else class="flex w-full justify-center">
-    <cy-default-tips icon="lucide:ghost">
-      {{ t('enchant-simulator.tips.invalid-enchant-result') }}
-    </cy-default-tips>
+  <div v-else class="space-y-3 py-3 text-(--sim-muted)">
+    <h2 class="sim-title">{{ t('enchant-simulator.result.stats') }}<span class="sim-rule" /></h2>
+    <p class="text-sm">{{ t('enchant-simulator.result.empty') }}</p>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { enchantEquipmentKeys } from '../translationKeys'
 import { storeToRefs } from 'pinia'
-import { computed, toRefs } from 'vue'
-import { ref } from 'vue'
+import { computed, ref, toRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useEnchantStore } from '@/stores/views/enchant'
@@ -173,6 +120,7 @@ const store = useEnchantStore()
 const { config } = storeToRefs(store)
 const notify = useNotify()
 
+const showRates = ref(false)
 const resultStatsVisible = ref(true)
 const toggleResultStatsVisible = useToggle(resultStatsVisible)
 
@@ -235,7 +183,6 @@ const enchantResult = computed(() => {
       text,
       parts,
       remainingPotential,
-      type: step.type === EnchantStepTypes.Each ? 'each' : 'normal',
     }
   })
   return result
@@ -327,28 +274,3 @@ const copyEnchantResultText = () => {
   notify(t('enchant-simulator.tips.copy-result-text-success'))
 }
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.stat-scope {
-  display: inline-block;
-  position: relative;
-  margin-block: --spacing(1);
-  margin-right: --spacing(3);
-  border-bottom-width: 1px;
-  padding-inline: --spacing(2);
-
-  &::before {
-    display: inline-block;
-    position: absolute;
-    right: --spacing(-1);
-    bottom: --spacing(-1);
-    border-radius: calc(infinity * 1px);
-    background-color: currentcolor;
-    width: --spacing(2);
-    height: --spacing(2);
-    content: '';
-  }
-}
-</style>

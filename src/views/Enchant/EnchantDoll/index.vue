@@ -1,5 +1,5 @@
 <template>
-  <AppLayoutMain class="pb-6">
+  <AppLayoutMain class="paper-theme enchant-page pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
     <div
       class="mx-auto w-full max-w-2xl px-3 sm:px-5"
       :class="currentStep === StepIds.Equipment ? 'pt-10 sm:pt-20' : 'pt-5 sm:pt-8'"
@@ -11,9 +11,10 @@
         <EnchantDollStepResult v-if="currentStep === StepIds.Result" />
       </div>
       <div v-if="currentStep !== StepIds.Equipment" class="mt-4 flex justify-end">
-        <cy-button-plain color="gray" icon="lucide:rotate-ccw" @click="reset">
+        <button class="sim-action" @click="reset">
+          <cy-icon icon="lucide:rotate-ccw" />
           {{ t('global.reset') }}
-        </cy-button-plain>
+        </button>
       </div>
     </div>
     <EnchantSelectItem
@@ -24,7 +25,7 @@
       :selected-items="selectedItems"
       :disabled-items="disabledItems"
       @select-item="selectItem"
-      @close="toggleSelectItemVisible"
+      @close="toggleSelectItemVisible(false)"
     />
   </AppLayoutMain>
 </template>

@@ -29,6 +29,7 @@ export default {
       path: '',
       component: EnchantSimulatorView,
       meta: {
+        wideLayout: true,
         title: PAGE_TITLE_KEYS[AppRouteNames.EnchantSimulator],
       },
     },
@@ -37,6 +38,7 @@ export default {
       path: 'doll',
       component: EnchantDollView,
       meta: {
+        wideLayout: true,
         title: PAGE_TITLE_KEYS[AppRouteNames.EnchantDoll],
       },
     },

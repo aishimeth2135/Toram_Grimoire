@@ -8,7 +8,7 @@ export-result:
   build-default-name: 自動配置
   redirect-to-enchant-simulator: 移至附魔模擬器
 top-caption:
-  - 嗨，我是附魔布偶 0.0 告訴我想附的能力，我來幫你排步驟！
+  - 嗨，我是附魔布偶 0.0 告訴我想附的能力，我來計算步驟～
 equipment:
   select-type:
     title: 這次想附哪一種裝備呢？

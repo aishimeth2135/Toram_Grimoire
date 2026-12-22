@@ -1,19 +1,164 @@
 <template>
-  <AppLayoutMain v-if="currentBuild">
-    <div class="steps-content-container">
-      <div class="steps-content">
-        <div v-for="step in currentEquipment.allSteps" :key="step.index" class="step-container">
-          <EnchantStepView :step="step" />
+  <AppLayoutMain class="paper-theme enchant-page">
+    <div v-if="currentBuild" class="@container mx-auto w-full max-w-6xl grow px-2 pt-3 sm:px-4">
+      <div
+        class="flex min-h-full flex-col gap-3 @min-[860px]:grid @min-[860px]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] @min-[860px]:items-start @min-[860px]:gap-4"
+      >
+        <div class="min-w-0 space-y-3 pb-3">
+          <section class="sim-paper p-3 sm:p-4">
+            <div class="flex items-center gap-1">
+              <SimulatorSelect
+                class="flex-1"
+                icon="lucide:layers"
+                by="id"
+                :items="buildOptions"
+                :model-value="buildOptions[enchantBuilds.indexOf(currentBuild)] ?? null"
+                menu-class="min-w-[min(24rem,100vw-24px)]"
+                @update:model-value="$event && store.setCurrentBuild($event.id)"
+              />
+              <button
+                class="sim-action"
+                :title="t('enchant-simulator.append-build')"
+                @click="createBuild"
+              >
+                <cy-icon icon="lucide:plus" /><span class="hidden @min-[540px]:inline">{{
+                  t('enchant-simulator.append-build')
+                }}</span>
+              </button>
+              <button
+                class="sim-action"
+                :class="{ active: manageVisible }"
+                :title="t('enchant-simulator.manage-build')"
+                @click="manageVisible = !manageVisible"
+              >
+                <cy-icon icon="lucide:ellipsis" />
+              </button>
+            </div>
+            <div v-if="manageVisible" class="mt-3 space-y-2 border-y border-(--sim-line) py-3">
+              <label class="sim-search focus-within:border-primary-50!">
+                <cy-icon icon="lucide:pencil" />
+                <input
+                  v-model="currentBuild.name"
+                  maxlength="64"
+                  :placeholder="t('enchant-simulator.build-name')"
+                  class="bg-transparent! text-(--sim-ink)"
+                />
+              </label>
+              <div class="flex flex-wrap items-center">
+                <button class="sim-action" @click="copyBuild">
+                  <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+                </button>
+                <button class="sim-action" @click="exportBuild">
+                  <cy-icon icon="lucide:upload" />{{ t('global.export') }}
+                </button>
+                <button class="sim-action" @click="importBuild">
+                  <cy-icon icon="lucide:download" />{{ t('global.import') }}
+                </button>
+                <button class="sim-action ml-auto text-(--sim-loss)!" @click="removeBuild">
+                  <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
+                </button>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center">
+              <SimulatorRadio
+                v-for="option in equipmentTypeOptions"
+                :key="option.value"
+                :selected="currentEquipmentType === option.value"
+                @click="currentEquipmentType = option.value"
+              >
+                {{ option.text }}
+              </SimulatorRadio>
+            </div>
+            <SimulatorNumberField
+              v-model:value="currentEquipment.originalPotential"
+              :title="t('enchant-simulator.equipment-original-potential')"
+              unit="pt"
+            />
+            <button
+              class="sim-action w-full justify-start!"
+              @click="extraOptionsVisible = !extraOptionsVisible"
+            >
+              <cy-icon icon="lucide:sliders-horizontal" />{{
+                t('enchant-simulator.advanced-options')
+              }}
+              <cy-icon
+                class="ml-auto"
+                :icon="extraOptionsVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
+              />
+            </button>
+            <div v-if="extraOptionsVisible">
+              <SimulatorNumberField
+                v-model:value="currentEquipment.basePotential"
+                :title="t('enchant-simulator.equipment-base-potential')"
+                unit="pt"
+              />
+              <EnchantCommonSetting class="mt-3" />
+            </div>
+          </section>
+          <div class="flex flex-wrap items-center gap-2 px-1">
+            <h2 class="sim-title">
+              {{ t('enchant-simulator.enchant-step') }}<span class="sim-rule" />
+            </h2>
+            <div class="sim-tabs flex" :title="t('enchant-simulator.stat-display-mode.title')">
+              <button
+                v-for="(label, index) in [
+                  t('enchant-simulator.stat-display-mode.potential-cost'),
+                  t('enchant-simulator.stat-display-mode.material-point'),
+                ]"
+                :key="index"
+                class="sim-action px-3!"
+                :class="{ active: state.statDisplayMode === index }"
+                @click="state.statDisplayMode = index"
+              >
+                {{ label }}
+              </button>
+            </div>
+          </div>
+          <EnchantStepView
+            v-for="step in currentEquipment.allSteps"
+            :key="step.index"
+            :step="step"
+          />
+          <div
+            class="sim-paper flex flex-col items-center gap-3 p-3"
+            :class="{ 'py-8': !currentEquipment.allSteps.length }"
+          >
+            <p v-if="!currentEquipment.allSteps.length" class="text-center text-(--sim-muted)">
+              {{ t('enchant-simulator.empty-steps') }}
+            </p>
+            <button class="sim-action sim-primary" @click="appendStep">
+              <cy-icon icon="lucide:plus" />{{ t('enchant-simulator.append-enchant-step') }}
+            </button>
+          </div>
         </div>
-        <div
-          class="step-container border-primary-30 hover:border-primary-50 flex h-48 cursor-pointer items-center justify-center border duration-200"
-          @click="appendStep"
+        <aside
+          class="sticky bottom-0 z-10 mt-auto min-w-0 pb-[calc(8px+env(safe-area-inset-bottom))] @min-[860px]:top-3 @min-[860px]:bottom-auto @min-[860px]:mt-0"
         >
-          <cy-icon icon="lucide:circle-plus" width="3.5rem" />
-        </div>
+          <div class="sim-paper overflow-hidden">
+            <button
+              class="sim-action w-full flex-wrap justify-between! @min-[860px]:hidden!"
+              @click="resultVisible = !resultVisible"
+            >
+              <span class="flex items-center gap-2"
+                ><cy-icon icon="lucide:scroll-text" />{{
+                  resultVisible ? t('global.collapse') : t('enchant-simulator.result.stats')
+                }}</span
+              >
+              <span v-if="currentEquipment.validSteps.length" class="text-sm text-(--sim-muted)"
+                >{{ t('enchant-simulator.success-rate') }}
+                <span class="text-base text-(--sim-ink) tabular-nums">{{ successRate }}</span></span
+              >
+              <cy-icon :icon="resultVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'" />
+            </button>
+            <div
+              class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[860px]:block @min-[860px]:max-h-[calc(100dvh-6rem)] @min-[860px]:p-4"
+              :class="{ hidden: !resultVisible }"
+            >
+              <EnchantResult :equipment="currentEquipment" />
+            </div>
+          </div>
+        </aside>
       </div>
-    </div>
-    <div>
       <EnchantSelectItem
         :visible="selectItemVisible"
         :once="selectItemTarget.once"
@@ -23,149 +168,11 @@
         @select-item="selectItem"
       />
     </div>
-    <AppLayoutBottom>
-      <template #default>
-        <div class="flex items-center justify-end px-1 py-0.5">
-          <div class="gap-icon text-primary-90 mr-3 inline-flex items-center">
-            <cy-icon icon="lucide:star" class="text-primary-30" />
-            {{ t('enchant-simulator.success-rate') }}
-          </div>
-          <span class="text-primary-60">
-            {{ successRate }}
-          </span>
-        </div>
-      </template>
-      <template #main-end>
-        <cy-button-circle
-          icon="lucide:list"
-          color="blue"
-          float
-          toggle
-          :selected="resultVisible"
-          @click="toggleBottomContents(false).and(toggleResultVisible)"
-        />
-      </template>
-      <template #side-buttons>
-        <cy-button-circle
-          icon="lucide:settings"
-          color="bright"
-          float
-          toggle
-          :selected="topVisible"
-          @click="toggleBottomContents(false).and(toggleTopVisible)"
-        />
-      </template>
-      <template #side-contents>
-        <AppLayoutBottomContent v-if="resultVisible" class="p-3">
-          <EnchantResult :equipment="currentEquipment" />
-        </AppLayoutBottomContent>
-        <AppLayoutBottomContent v-else-if="topVisible" class="p-3">
-          <div class="flex items-center">
-            <cy-title-input v-model:value="currentBuild.name" icon="lucide:layers" class="w-full" />
-            <cy-options
-              :value="store.currentBuild"
-              :options="
-                buildDatas.map(item => ({
-                  id: item.id,
-                  value: item.origin,
-                }))
-              "
-              addable
-              @update:value="store.setCurrentBuild($event)"
-              @add-item="createBuild"
-            >
-              <template #title>
-                <cy-button-circle icon="lucide:layers" small />
-              </template>
-              <template #item="{ value }">
-                <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="lucide:layers" class="text-primary-30" />
-                  {{ value.name }}
-                </div>
-              </template>
-            </cy-options>
-          </div>
-          <div class="flex flex-wrap items-center">
-            <div class="mx-2">
-              <cy-button-action icon="lucide:copy" @click="copyBuild">
-                {{ t('global.copy') }}
-              </cy-button-action>
-              <cy-button-action icon="lucide:upload" color="cyan" @click="exportBuild">
-                {{ t('global.export') }}
-              </cy-button-action>
-              <cy-button-action icon="lucide:download" color="cyan" @click="importBuild">
-                {{ t('global.import') }}
-              </cy-button-action>
-              <cy-button-action icon="lucide:trash" color="secondary" @click="removeBuild">
-                {{ t('global.delete') }}
-              </cy-button-action>
-            </div>
-          </div>
-          <div class="mt-4 px-2">
-            <div class="text-sm text-gray-50">
-              {{ t('enchant-simulator.base-options') }}
-            </div>
-            <div class="mr-2 flex flex-wrap items-center py-2">
-              <cy-input-counter
-                v-model:value="currentEquipment.originalPotential"
-                :title="t('enchant-simulator.equipment-original-potential')"
-              />
-              <cy-button-icon
-                icon="lucide:hammer"
-                class="my-2 ml-2"
-                color="blue"
-                :selected="extraOptionsVisible"
-                @click="toggleExtraOptionsVisible"
-              />
-            </div>
-          </div>
-          <cy-transition>
-            <div v-if="extraOptionsVisible" class="mt-2 pl-2">
-              <div class="text-sm text-gray-50">
-                {{ t('enchant-simulator.advanced-options') }}
-              </div>
-              <div class="py-2">
-                <cy-input-counter
-                  v-model:value="currentEquipment.basePotential"
-                  :title="t('enchant-simulator.equipment-base-potential')"
-                />
-              </div>
-              <EnchantCommonSetting class="mt-2" />
-            </div>
-          </cy-transition>
-          <div class="px-2">
-            <div class="mt-3 text-sm text-gray-50">
-              {{ t('enchant-simulator.equipment-type') }}
-            </div>
-            <cy-button-radio-group
-              v-model:value="currentEquipmentType"
-              :options="equipmentTypeOptions"
-              class="py-0.5"
-            />
-            <div class="mt-3 text-sm text-gray-50">
-              {{ t('enchant-simulator.stat-display-mode.title') }}
-            </div>
-            <cy-button-radio-group
-              v-model:value="state.statDisplayMode"
-              :options="[
-                { value: 0, text: t('enchant-simulator.stat-display-mode.potential-cost') },
-                { value: 1, text: t('enchant-simulator.stat-display-mode.material-point') },
-              ]"
-              class="py-0.5"
-            />
-          </div>
-        </AppLayoutBottomContent>
-      </template>
-    </AppLayoutBottom>
-  </AppLayoutMain>
-  <AppLayoutMain v-else class="p-4">
-    <div class="mb-3 text-center">
-      {{ t('common.tips.view-unknown-error-tips') }}
-    </div>
-    <div class="flex w-full justify-center">
-      <cy-button-action @click="createBuild">
+    <div v-else class="p-4 text-center">
+      <p class="mb-3">{{ t('common.tips.view-unknown-error-tips') }}</p>
+      <button class="sim-action sim-primary" @click="createBuild">
         {{ t('enchant-simulator.append-build') }}
-      </cy-button-action>
+      </button>
     </div>
   </AppLayoutMain>
 </template>
@@ -195,8 +202,9 @@ import { useConfirm } from '@/shared/composables/Confirm'
 import { useExportBuild } from '@/shared/composables/ExportBuild'
 import { useNotify } from '@/shared/composables/Notify'
 
-import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
+import SimulatorSelect from '@/views/CharacterSimulator/common/simulator-select.vue'
+import SimulatorRadio from '@/views/CharacterSimulator/common/simulator-radio.vue'
+import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
 import EnchantResult from './enchant-result.vue'
@@ -206,25 +214,14 @@ import EnchantStepView from './enchant-step/index.vue'
 import { EnchantSimulatorInjectionKey } from './injection-keys'
 import { type EnchantStatOptionBase } from './setup'
 import EnchantCommonSetting from './enchant-common-setting.vue'
-import { useToggle, useToggleGroup } from '@/shared/composables/State'
+import { useToggle } from '@/shared/composables/State'
 
 const selectItemVisible = ref(false)
 const toggleSelectItemVisible = useToggle(selectItemVisible)
 
-const topVisible = ref(false)
-const toggleTopVisible = useToggle(topVisible)
-
+const manageVisible = ref(false)
 const extraOptionsVisible = ref(false)
-const toggleExtraOptionsVisible = useToggle(extraOptionsVisible)
-
 const resultVisible = ref(false)
-const toggleResultVisible = useToggle(resultVisible)
-
-const toggleBottomContents = useToggleGroup([
-  toggleTopVisible,
-  toggleExtraOptionsVisible,
-  toggleResultVisible,
-])
 
 const store = useEnchantStore()
 const { t } = useI18n()
@@ -252,7 +249,6 @@ const selectItemTarget = reactive({
   type: 'step'
   once: boolean
 }
-const buildCount = ref(0)
 
 const equipmentTypeOptions = [
   {
@@ -280,9 +276,9 @@ useAutoSave({
   loadFirst: () => store.init(),
 })
 
-const buildDatas = computed(() => {
+const buildOptions = computed<{ id: number; name: string }[]>(() => {
   return enchantBuilds.value.map((build, idx) => ({
-    origin: build,
+    name: build.name || t('enchant-simulator.build') + ' ' + (idx + 1),
     id: idx,
   }))
 })
@@ -322,10 +318,14 @@ const isWeapon = computed(() => {
 })
 
 const createBuild = () => {
-  const name = t('enchant-simulator.build') + ' ' + (buildCount.value + 1).toString()
-  const build = EnchantBuild.create(name)
-  store.appendBuild(build)
-  buildCount.value += 1
+  const prefix = t('enchant-simulator.build') + ' '
+  const names = new Set(buildOptions.value.map(item => item.name))
+  let index = 1
+  while (names.has(prefix + index)) {
+    index += 1
+  }
+
+  store.appendBuild(EnchantBuild.create(prefix + index))
 }
 
 const removeBuild = async () => {
@@ -385,7 +385,7 @@ const selectItem = (item: EnchantStatOptionBase) => {
     const pot = stat.itemBase.getPotential(stat.type, eq)
     stat.value =
       pot > stat.originalPotential
-        ? min - Math.min(eq.stat(stat.itemBase, stat.type, eq.lastStep!.index).value, 0)
+        ? min - Math.min(eq.stat(stat.itemBase, stat.type, eq.lastStep?.index).value, 0)
         : 0
   }
 }
@@ -401,32 +401,3 @@ provide(EnchantSimulatorInjectionKey, {
   rootState: state,
 })
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-div.steps-content-container {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding-block: --spacing(4);
-
-  & > .steps-content {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: flex-start;
-    width: calc(46rem + 5px);
-
-    @media screen and (max-width: 50rem) {
-      width: 100%;
-    }
-
-    & > .step-container {
-      margin: --spacing(1.5);
-      width: 22rem;
-      max-width: 100%;
-    }
-  }
-}
-</style>

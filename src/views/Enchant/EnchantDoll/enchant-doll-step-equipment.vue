@@ -9,6 +9,9 @@ import { useEnchantStore } from '@/stores/views/enchant'
 import { CHARACTER_MAX_LEVEL } from '@/lib/Character/Character'
 import { type EnchantEquipment, EnchantEquipmentTypes } from '@/lib/Enchant/Enchant'
 
+import SimulatorNumberField from '@/views/CharacterSimulator/common/simulator-number-field.vue'
+import SimulatorChoice from '@/views/CharacterSimulator/common/simulator-choice.vue'
+
 import EnchantCommonSetting from '../EnchantSimulator/enchant-common-setting.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 
@@ -85,7 +88,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
         v-for="item in equipmentTypeOptions"
         :key="item.label"
         type="button"
-        class="border-primary-20 hover:border-primary-40 hover:bg-primary-5 text-primary-90 flex cursor-pointer items-center gap-3 rounded-2xl rounded-tr-sm border bg-white p-3 text-left transition sm:flex-col sm:justify-center sm:py-5 sm:text-center sm:hover:-translate-y-1"
+        class="sim-paper hover:border-primary-40! hover:bg-primary-5! flex min-h-11 cursor-pointer items-center gap-3 rounded-tr-sm! p-3 text-left transition sm:flex-col sm:justify-center sm:py-5 sm:text-center sm:hover:-translate-y-1"
         @click="chooseEquipment(item)"
       >
         <span
@@ -99,21 +102,15 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
       </button>
     </div>
     <div class="ml-auto flex max-w-xl flex-col items-end gap-2">
-      <cy-button-plain
-        v-model:selected="setConfig"
-        icon="lucide:sliders-horizontal"
-        :end-icon="setConfig ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        color="gray"
-      >
+      <button class="sim-action" :class="{ active: setConfig }" @click="setConfig = !setConfig">
+        <cy-icon icon="lucide:sliders-horizontal" />
         {{ t('enchant-doll.equipment.set-config.title') }}
-      </cy-button-plain>
-      <p v-if="config.characterLevel < CHARACTER_MAX_LEVEL" class="text-sm text-gray-50">
+        <cy-icon :icon="setConfig ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+      </button>
+      <p v-if="config.characterLevel < CHARACTER_MAX_LEVEL" class="text-sm text-(--sim-loss)">
         {{ t('enchant-doll.equipment.set-config.character-level-tips') }}
       </p>
-      <EnchantCommonSetting
-        v-if="setConfig"
-        class="border-primary-20 w-full rounded-2xl border bg-white p-3 sm:p-5"
-      />
+      <EnchantCommonSetting v-if="setConfig" class="sim-paper w-full rounded-tr-sm! p-3 sm:p-5" />
     </div>
   </EnchantDollStepWrapper>
   <EnchantDollStepWrapper
@@ -131,15 +128,20 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
     :send-label="t('enchant-doll.send')"
   >
     <div class="flex flex-col items-center gap-3">
-      <cy-input-counter
+      <SimulatorNumberField
         v-if="!equipmentState.autoFindPotentialMinimum"
         v-model:value="currentEquipment.originalPotential"
+        class="w-full"
+        unit="pt"
         :range="[1, 200]"
         :title="t('enchant-simulator.equipment-original-potential')"
       />
-      <cy-button-check v-model:selected="equipmentState.autoFindPotentialMinimum">
+      <SimulatorChoice
+        :selected="equipmentState.autoFindPotentialMinimum"
+        @click="equipmentState.autoFindPotentialMinimum = !equipmentState.autoFindPotentialMinimum"
+      >
         {{ t('enchant-doll.equipment.original-potential.auto-find-minimum') }}
-      </cy-button-check>
+      </SimulatorChoice>
     </div>
   </EnchantDollStepWrapper>
 </template>
