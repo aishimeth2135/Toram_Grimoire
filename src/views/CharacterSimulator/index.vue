@@ -138,7 +138,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
 </script>
 
 <template>
-  <AppLayoutMain class="paper-theme sim-theme sim-background">
+  <AppLayoutMain class="paper-theme sim-theme bg-haze">
     <div ref="book" class="sim-book grow" :class="{ 'sim-wide': wide }">
       <header class="sim-header paper-surface rounded-[3px]! shadow-none!">
         <button class="paper-action min-w-0" @click="panel = 'players'">

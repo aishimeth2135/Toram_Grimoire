@@ -76,7 +76,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
   >
     <div class="border-rule/60 flex items-start gap-3 border-b pb-2">
       <div
-        class="border-rule from-paper to-rule/40 inset-ring-paper relative mt-1 grid size-15 shrink-0 place-items-center rounded-full border bg-radial from-40% inset-ring-3"
+        class="border-rule bg-paper relative mt-1 grid size-15 shrink-0 place-items-center rounded-full border"
       >
         <EquipmentIcon :equipment="equipment" width="2.25rem" /><span
           class="bg-gold absolute -bottom-1 size-2 rotate-45"

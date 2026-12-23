@@ -1,25 +1,3 @@
-.sim-background {
-  background:
-    linear-gradient(
-      var(--app-haze) 0,
-      color-mix(in srgb, var(--app-haze) 42%, transparent) 150px,
-      var(--app-haze) 480px
-    ),
-    url('./sky.webp') 53% 0 / auto 480px no-repeat var(--app-haze);
-}
-
-@media (width >= 880px) {
-  .sim-background {
-    background:
-      linear-gradient(transparent, var(--app-haze) 480px),
-      url('./sky.webp') 50% 0 / 100% auto no-repeat var(--app-haze);
-  }
-}
-
-.theme--night-mode .sim-background {
-  background-blend-mode: normal, multiply;
-}
-
 .sim-nav button.active {
   background: var(--app-primary-10);
   color: var(--app-primary-80);
@@ -254,11 +232,6 @@
     inset 0 0 0 5px #ebd6b496;
   border-color: color-mix(in srgb, var(--app-gold) 60%, var(--app-paper));
   border-radius: 19px 7px;
-  background-image: radial-gradient(
-    circle at top left,
-    color-mix(in srgb, var(--app-primary-10) 68%, transparent),
-    transparent 40%
-  );
 }
 
 .sim-equipment::before,
