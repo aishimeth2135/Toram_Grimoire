@@ -47,7 +47,7 @@
 @container home (width >= 560px) and (aspect-ratio >= 1.15) {
   .home-title {
     top: 19.8cqh;
-    left: 38.5cqh;
+    left: 42cqh;
     color: #fff9ee;
     font-size: 6.25cqh;
     line-height: 1.32;
