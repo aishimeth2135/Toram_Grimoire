@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import type { VNodeChild } from 'vue'
+import { type VNodeChild, computed } from 'vue'
+
+type NumberRange = [number | null, number | null]
 
 interface Props {
   title: string
-  range?: [number | null, number | null]
+  range?: NumberRange
+  displayRange?: NumberRange
   step?: number
   unit?: string
 }
@@ -12,10 +15,12 @@ interface Slots {
   title?(): VNodeChild
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 defineSlots<Slots>()
 
 const value = defineModel<number>('value', { required: true })
+
+const visibleRange = computed<NumberRange | undefined>(() => props.displayRange ?? props.range)
 </script>
 
 <template>
@@ -25,12 +30,12 @@ const value = defineModel<number>('value', { required: true })
     <div class="min-w-0 grow basis-16 text-balance">
       <slot name="title">{{ title }}</slot>
       <div
-        v-if="range && (range[0] !== null || range[1] !== null)"
+        v-if="visibleRange && (visibleRange[0] !== null || visibleRange[1] !== null)"
         class="text-muted text-sm tabular-nums"
       >
-        <template v-if="range[0] === null">≤ {{ range[1] }}</template>
-        <template v-else-if="range[1] === null">≥ {{ range[0] }}</template>
-        <template v-else>{{ range[0] }} – {{ range[1] }}</template
+        <template v-if="visibleRange[0] === null">≤ {{ visibleRange[1] }}</template>
+        <template v-else-if="visibleRange[1] === null">≥ {{ visibleRange[0] }}</template>
+        <template v-else>{{ visibleRange[0] }} – {{ visibleRange[1] }}</template
         >{{ unit }}
       </div>
     </div>

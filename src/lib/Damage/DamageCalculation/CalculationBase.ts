@@ -494,6 +494,10 @@ class CalcItemBase {
     return this._max === null ? 99999 : this._max
   }
 
+  get definedRange(): [number | null, number | null] {
+    return [this._min, this._max]
+  }
+
   get belongCalculationBase() {
     return this._parent
   }

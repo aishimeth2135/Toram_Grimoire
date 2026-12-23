@@ -104,6 +104,7 @@ const getContainerItems = (container: CalcItemContainer) => {
               v-model:value="item.value"
               :title="t(damageItemTitleKeys[item.base.id])"
               :range="[item.base.min, item.base.max]"
+              :display-range="item.base.definedRange"
               :step="item.base.step"
               :unit="item.base.unit"
               class="min-h-14 border-0 @max-[18rem]/fields:flex-col @max-[18rem]/fields:items-stretch @max-[18rem]/fields:gap-1 @max-[18rem]/fields:[&>div:last-child]:self-end"
