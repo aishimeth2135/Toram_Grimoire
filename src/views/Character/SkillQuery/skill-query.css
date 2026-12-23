@@ -1,12 +1,16 @@
 .sq-background {
-  background:
-    linear-gradient(
-      175deg,
-      color-mix(in srgb, var(--app-blue-10) 42%, transparent),
-      transparent 22rem
-    ),
-    linear-gradient(205deg, var(--app-primary-10), transparent 26rem),
-    color-mix(in srgb, var(--app-paper) 60%, var(--app-primary-5));
+  background: var(--app-primary-5);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    background:
+      linear-gradient(
+        175deg,
+        color-mix(in srgb, var(--app-blue-10) 42%, transparent),
+        transparent 22rem
+      ),
+      linear-gradient(205deg, var(--app-primary-10), transparent 26rem),
+      color-mix(in srgb, var(--app-paper) 60%, var(--app-primary-5));
+  }
 }
 
 .skill-query {
@@ -235,6 +239,21 @@
     gap: 4px;
     padding: calc(4px + env(safe-area-inset-top)) 8px 4px 56px;
     min-height: 52px;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 414px) {
+    .sq-menu > button {
+      padding-inline: 3px;
+      font-size: 14px;
+    }
+
+    .sq-menu > button :is(img, svg),
+    .sq-categories .cy-tab > svg,
+    .sq-tree .paper-action > svg {
+      display: none;
+    }
   }
 }
 

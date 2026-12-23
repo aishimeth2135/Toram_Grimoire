@@ -66,9 +66,16 @@ defineSlots<Slots>()
   /* 桌緣依滿版插畫計算，避免入口內的 cqw 改以紙箋寬度為準。 */
   --home-cover: calc(100vw * 826 / 1536);
   --home-space: calc(100cqh - var(--home-cover));
+  --home-gutter: clamp(6px, 3cqw, 24px);
   --home-gap: clamp(8px, var(--home-space) / 8 - 32px, 16px);
   /* 首屏為兩張紙箋的標題、邊框與內距各留 52px，另留最多 16px 卡距及 16px 上下空間。 */
   --home-link-height: clamp(54px, (var(--home-space) - 136px) / 3, 76px);
+
+  /* 首頁容器佔滿視窗，舊版 Safari 可直接用視窗尺寸計算直式版面。 */
+  @supports not (width: 1cqw) {
+    --home-space: calc(100dvh - var(--home-cover));
+    --home-gutter: clamp(6px, 3vw, 24px);
+  }
 
   &::before,
   &::after {
@@ -97,7 +104,7 @@ defineSlots<Slots>()
 
 .home-content {
   padding: calc(var(--home-cover) + clamp(5px, var(--home-space) * 0.08 - 27px, 24px))
-    clamp(6px, 3cqw, 24px) max(10px, env(safe-area-inset-bottom));
+    var(--home-gutter) max(10px, env(safe-area-inset-bottom));
 }
 
 .home-directory {

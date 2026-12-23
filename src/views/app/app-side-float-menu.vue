@@ -14,7 +14,7 @@ const visible = defineModel<boolean>('visible', { required: true })
 const { t } = useI18n()
 const trigger = useTemplateRef('trigger')
 const closeButton = useTemplateRef('closeButton')
-const mobileViewport = window.matchMedia('(width < 880px)')
+const mobileViewport = window.matchMedia('not all and (min-width: 880px)')
 
 const closeMenu = () => {
   visible.value = false

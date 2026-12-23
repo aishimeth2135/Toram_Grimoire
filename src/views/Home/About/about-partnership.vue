@@ -51,7 +51,7 @@ onMounted(async () => {
       v-if="group?.splashUrl"
       :src="group.splashUrl"
       alt=""
-      class="h-[clamp(96px,30cqw,160px)] w-full object-cover @min-[540px]:h-28 @min-[540px]:w-1/3"
+      class="no-container:h-28 h-[clamp(96px,30cqw,160px)] w-full object-cover @min-[540px]:h-28 @min-[540px]:w-1/3"
       @error="group.splashUrl = ''"
     />
     <div class="flex grow items-center gap-3 p-3 @min-[440px]:px-5">

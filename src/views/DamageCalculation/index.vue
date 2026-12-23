@@ -290,7 +290,7 @@ const { t } = useI18n()
       >
         <section
           ref="editorList"
-          class="paper-surface min-w-0 px-2 pb-3 sm:px-3 @max-[900px]:mb-3 @max-[900px]:[--editor-bottom:var(--result-height)]"
+          class="paper-surface no-container:mb-3 no-container:[--editor-bottom:var(--result-height)] min-w-0 px-2 pb-3 sm:px-3 @max-[900px]:mb-3 @max-[900px]:[--editor-bottom:var(--result-height)]"
           :class="
             pinFormula
               ? '[--editor-offset:calc(var(--formula-offset)+8px)]'
@@ -335,7 +335,7 @@ const { t } = useI18n()
           class="sticky bottom-0 z-10 mt-auto min-w-0 @min-[900px]:top-[calc(var(--formula-offset)+4px)] @min-[900px]:bottom-auto @min-[900px]:mt-0"
         >
           <div
-            class="paper-surface overflow-hidden @max-[900px]:rounded-b-none! @max-[900px]:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))]"
+            class="paper-surface no-container:rounded-b-none! no-container:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))] overflow-hidden @max-[900px]:rounded-b-none! @max-[900px]:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))]"
           >
             <button
               class="paper-action w-full px-3! py-1 @min-[900px]:hidden!"

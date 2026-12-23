@@ -43,7 +43,11 @@ const { t } = useI18n()
 }
 
 h2 {
-  color: color-mix(in srgb, var(--home-heading) 38%, var(--app-muted));
+  color: var(--app-muted);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    color: color-mix(in srgb, var(--home-heading) 38%, var(--app-muted));
+  }
 }
 
 @container home (width >= 560px) and (aspect-ratio >= 1.15) {
@@ -60,6 +64,10 @@ h2 {
   font-size: clamp(0.875rem, 4.68cqw, 1em);
   line-height: 1.4;
   text-align: center;
+
+  @supports not (width: 1cqw) {
+    font-size: clamp(0.875rem, 4.4vw, 1em);
+  }
 
   .grid-cols-3 &:not(:nth-child(3n + 1))::before,
   .grid-cols-2 &:nth-child(even)::before {

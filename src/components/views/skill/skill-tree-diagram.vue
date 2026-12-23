@@ -263,8 +263,12 @@ const drawOtherDatas = computed<DrawSkillTreeData[]>(() =>
   & .skill-circle:hover:not(.disabled, .lock) + .skill-label .skill-name,
   & .skill-name:hover,
   & .selected .skill-name {
-    background-color: color-mix(in srgb, var(--app-primary-10) 92%, transparent);
+    background-color: var(--app-primary-10);
     color: var(--app-primary-90);
+
+    @supports (color: color-mix(in srgb, red, blue)) {
+      background-color: color-mix(in srgb, var(--app-primary-10) 92%, transparent);
+    }
   }
 
   & .skill-icon-pattern-bg {

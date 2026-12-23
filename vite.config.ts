@@ -98,6 +98,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     build: {
+      cssTarget: ['chrome61', 'safari15.4', 'ios15.4'],
       assetsInlineLimit: 8192,
       chunkSizeWarningLimit: 900,
     },

@@ -14,6 +14,11 @@
   font-size: 6.38cqw;
   line-height: 1.6;
   text-shadow: var(--home-title-shadow);
+
+  @supports not (width: 1cqw) {
+    top: 22.5vw;
+    font-size: 6.38vw;
+  }
 }
 
 .home-game,

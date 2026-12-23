@@ -28,7 +28,7 @@ const { t } = useI18n()
 <template>
   <PaperRadio
     :selected="selected"
-    class="@max-[380px]:gap-1 @max-[380px]:px-1"
+    class="no-container:max-sm:gap-1 no-container:max-sm:px-1 @max-[380px]:gap-1 @max-[380px]:px-1"
     :class="{ 'bg-primary-10': selected }"
     @click="emit('select')"
     @mouseenter="emit('preview')"

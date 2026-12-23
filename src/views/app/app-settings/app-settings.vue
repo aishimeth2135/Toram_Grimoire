@@ -274,9 +274,13 @@ const appFontOptions = [
   }
 
   .settings-description {
-    color: color-mix(in srgb, var(--app-ink) 60%, var(--app-muted));
+    color: var(--app-ink);
     font-size: 0.9375rem;
     line-height: 1.5;
+
+    @supports (color: color-mix(in srgb, red, blue)) {
+      color: color-mix(in srgb, var(--app-ink) 60%, var(--app-muted));
+    }
   }
 }
 </style>

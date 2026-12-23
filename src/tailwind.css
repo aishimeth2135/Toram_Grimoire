@@ -3,6 +3,9 @@
 @source "../src";
 @source "./index.html";
 
+@custom-variant no-container (@supports not (width: 1cqw));
+@custom-variant no-color-mix (@supports not (color: color-mix(in lab, red, red)));
+
 @theme {
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;

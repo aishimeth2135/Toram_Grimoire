@@ -14,7 +14,12 @@
 
 .paper-surface {
   box-shadow: var(--app-paper-shadow);
-  background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .paper-surface {
+    background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
+  }
 }
 
 .paper-title {

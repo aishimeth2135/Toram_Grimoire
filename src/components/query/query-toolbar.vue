@@ -91,7 +91,11 @@ onBeforeRouteLeave(() => {
       '--visible-height': availableHeight + 'px',
     }"
   >
-    <div v-if="panelTitle" class="fixed inset-0 bg-black/15" @click="emit('close')" />
+    <div
+      v-if="panelTitle"
+      class="no-color-mix:opacity-15 fixed inset-0 bg-black/15"
+      @click="emit('close')"
+    />
     <div class="paper-surface relative p-1.5 shadow-lg!">
       <section
         v-if="panelTitle"

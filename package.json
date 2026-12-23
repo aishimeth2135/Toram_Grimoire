@@ -84,8 +84,8 @@
   "browserslist": [
     "> 0.3%",
     "last 8 versions",
-    "ios_saf >= 11",
-    "Safari >= 11",
+    "ios_saf >= 15.4",
+    "Safari >= 15.4",
     "not ie <= 11",
     "not dead"
   ],

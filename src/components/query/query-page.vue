@@ -91,14 +91,18 @@ const pageChanged = async () => {
 
 <style>
 .item-query {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--app-blue-10) 56%, transparent),
-      transparent 22rem
-    ),
-    linear-gradient(200deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
+  background: var(--app-haze);
   font-variant-numeric: tabular-nums;
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    background:
+      linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--app-blue-10) 56%, transparent),
+        transparent 22rem
+      ),
+      linear-gradient(200deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
+  }
 }
 
 .item-query .app-layout-main--container {

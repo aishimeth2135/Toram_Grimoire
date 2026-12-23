@@ -88,7 +88,7 @@ const sponsors: SponsorGroup[] = [
 <template>
   <CourtyardLayout fixed-background>
     <CourtyardPaper class="w-full max-w-216 justify-self-center text-base">
-      <div class="px-[clamp(20px,6cqw,60px)] pt-6 pb-4">
+      <div class="no-container:px-5 px-[clamp(20px,6cqw,60px)] pt-6 pb-4">
         <header class="grid grid-cols-[1fr_auto_1fr] items-center text-sm">
           <router-link
             class="paper-action min-w-11 justify-self-start"
@@ -99,7 +99,7 @@ const sponsors: SponsorGroup[] = [
             <span class="hidden @min-[380px]:inline">{{ t('app.page-title.home') }}</span>
           </router-link>
           <h2
-            class="text-[clamp(1.3rem,5cqw,1.75rem)] font-normal tracking-[0.12em] text-(--home-heading)"
+            class="no-container:text-xl text-[clamp(1.3rem,5cqw,1.75rem)] font-normal tracking-[0.12em] text-(--home-heading)"
           >
             {{ t('app.home.about') }}
           </h2>

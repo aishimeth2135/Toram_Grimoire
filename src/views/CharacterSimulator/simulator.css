@@ -54,9 +54,13 @@
 }
 
 .sim-tools .paper-action {
-  border: 1px solid color-mix(in srgb, var(--app-line), var(--app-primary-30) 30%);
+  border: 1px solid var(--app-line);
   border-radius: 12px 6px;
   background: var(--app-paper);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    border-color: color-mix(in srgb, var(--app-line), var(--app-primary-30) 30%);
+  }
 }
 
 .sim-tools .paper-action:hover {
@@ -135,6 +139,10 @@
   gap: 16px;
   padding: 12px;
   max-width: none;
+
+  @supports not (width: 1cqw) {
+    grid-template-columns: 150px minmax(0, 1fr) 270px;
+  }
 }
 
 .sim-wide .sim-nav {
@@ -230,8 +238,12 @@
     var(--app-paper-shadow),
     inset 0 0 0 4px var(--app-paper),
     inset 0 0 0 5px #ebd6b496;
-  border-color: color-mix(in srgb, var(--app-gold) 60%, var(--app-paper));
+  border-color: var(--app-rule);
   border-radius: 19px 7px;
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    border-color: color-mix(in srgb, var(--app-gold) 60%, var(--app-paper));
+  }
 }
 
 .sim-equipment::before,

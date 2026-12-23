@@ -24,14 +24,19 @@ defineSlots<Slots>()
 
 <style scoped>
 .home-note {
-  --home-rule: color-mix(in srgb, var(--app-rule) 72%, transparent);
-  border-color: color-mix(in srgb, var(--app-paper) 32%, var(--app-rule));
-  background-image: linear-gradient(
-    128deg,
-    color-mix(in srgb, var(--home-note-tint) 60%, transparent),
-    transparent 30% 72%,
-    color-mix(in srgb, var(--home-note-tint) 55%, transparent)
-  );
+  --home-rule: var(--app-rule);
+  border-color: var(--app-rule);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    --home-rule: color-mix(in srgb, var(--app-rule) 72%, transparent);
+    border-color: color-mix(in srgb, var(--app-paper) 32%, var(--app-rule));
+    background-image: linear-gradient(
+      128deg,
+      color-mix(in srgb, var(--home-note-tint) 60%, transparent),
+      transparent 30% 72%,
+      color-mix(in srgb, var(--home-note-tint) 55%, transparent)
+    );
+  }
 
   &::before {
     position: absolute;

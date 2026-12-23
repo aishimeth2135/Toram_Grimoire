@@ -117,7 +117,7 @@ const importSaveData = () => {
         <button
           v-if="deleteCounter === 10"
           type="button"
-          class="text-loss hover:bg-loss/10 flex min-h-11 items-center gap-2 rounded-xl border border-current px-3"
+          class="text-loss hover:bg-loss/10 no-color-mix:hover:bg-adjust flex min-h-11 items-center gap-2 rounded-xl border border-current px-3"
           @click="deleteSavedData"
         >
           <cy-icon icon="lucide:trash-2" />

@@ -47,8 +47,10 @@ if (storageAvailable) {
 </template>
 
 <style scoped>
-footer.paper-surface {
-  border-color: color-mix(in srgb, var(--app-paper) 60%, var(--app-line));
+@supports (color: color-mix(in srgb, red, blue)) {
+  footer.paper-surface {
+    border-color: color-mix(in srgb, var(--app-paper) 60%, var(--app-line));
+  }
 }
 
 footer.paper-surface,

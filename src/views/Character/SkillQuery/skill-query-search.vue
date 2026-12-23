@@ -2,7 +2,7 @@
   <Teleport to="#app-modals">
     <div
       v-if="visible"
-      class="paper-theme paper-overlay fixed inset-0 z-100 flex items-start justify-center bg-black/40 px-2 pt-[max(1rem,env(safe-area-inset-top))] tabular-nums sm:pt-[9dvh]"
+      class="paper-theme paper-overlay no-color-mix:bg-scrim fixed inset-0 z-100 flex items-start justify-center bg-black/40 px-2 pt-[max(1rem,env(safe-area-inset-top))] tabular-nums sm:pt-[9dvh]"
       @click.self="emit('close')"
       @keydown.esc.stop="emit('close')"
     >

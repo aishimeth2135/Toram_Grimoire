@@ -84,7 +84,7 @@ const openSettings = () => {
 </script>
 
 <template>
-  <div class="flex min-h-0 flex-col">
+  <div class="flex min-h-0 flex-col" :class="{ 'menu-collapsed': collapsed }">
     <PaperCorner class="menu-corner top-[9px] right-[10px] w-10 -scale-x-100" />
     <PaperCorner class="menu-corner right-[10px] bottom-[9px] w-10 rotate-180" />
     <nav class="min-h-0 grow overflow-y-auto overscroll-contain py-1 pr-3 pl-[6px]">
@@ -143,6 +143,28 @@ const openSettings = () => {
 </template>
 
 <style>
+@supports not (container-type: inline-size) {
+  .menu-collapsed {
+    .menu-corner,
+    .app-side-menu-group-links,
+    .app-router-link > :not(:first-child),
+    .app-night-mode span {
+      display: none;
+    }
+
+    .app-router-link,
+    .app-night-mode {
+      padding-right: 12px;
+      width: 44px;
+    }
+
+    .app-router-link.selected::after {
+      top: 8px;
+      right: 7px;
+    }
+  }
+}
+
 .app-menu-paper {
   background: var(--app-paper);
 
