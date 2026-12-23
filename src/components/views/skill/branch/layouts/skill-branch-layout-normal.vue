@@ -1,6 +1,6 @@
 <template>
-  <div class="skill-branch-layout-normal">
-    <div class="paper-frame pb-2">
+  <div class="skill-branch-layout-normal paper-frame">
+    <div class="pb-2">
       <div
         class="border-line bg-haze flex min-h-11 items-center gap-2 rounded-t-[13px] border-b px-3 py-1.5 pr-12"
       >
@@ -22,14 +22,19 @@
       </div>
       <div v-if="subContentDatas.length" class="flex items-start gap-2 px-2 pt-2 sm:gap-3 sm:px-3">
         <IconCircle icon="lucide:info" />
-        <div class="flex min-w-0 flex-1 flex-wrap gap-x-3 gap-y-1 py-1.5 text-sm">
+        <div class="flex min-w-0 flex-1 flex-wrap gap-x-5 gap-y-1.5 overflow-x-clip py-1.5 text-sm">
           <div
             v-for="contentData in subContentDatas"
             :key="contentData.key"
-            class="inline-flex max-w-full items-center gap-1"
+            class="before:bg-muted/30 relative flex max-w-full items-start gap-1 before:absolute before:top-0.75 before:-left-2.5 before:h-3.5 before:w-px"
             :class="contentData.colorClass"
           >
-            <cy-icon small :icon="contentData.icon" class="text-inherit" />
+            <cy-icon
+              small
+              :icon="contentData.icon"
+              class="mt-0.75"
+              :class="contentData.type === 'normal' ? 'text-muted' : 'text-inherit'"
+            />
             <slot :name="`sub-content(${contentData.key})`">
               <span v-if="typeof contentData.title === 'string'">{{ contentData.title }}</span>
               <SkillBranchPropValue v-else :result="contentData.title" />
@@ -80,21 +85,21 @@
         />
       </div>
     </div>
-    <template v-if="extraColumns.length > 0 || hasExtraSlot">
-      <div class="border-rule ml-6 h-3 border-l sm:ml-7" />
-      <div class="divide-line paper-frame divide-y px-2 sm:px-3">
-        <slot name="extra-columns-start" />
-        <SkillBranchExtraColumn
-          v-for="suffixData in extraColumns"
-          :key="suffixData.id"
-          :icon="suffixData.icon"
-          :title="suffixData.title"
-          :result="suffixData.result"
-          :self-buff-results="suffixData.selfBuffResults"
-          :stat-containers="suffixData.statContainers"
-        />
-      </div>
-    </template>
+    <div
+      v-if="extraColumns.length > 0 || hasExtraSlot"
+      class="border-line divide-line divide-y border-t px-2 sm:px-3"
+    >
+      <slot name="extra-columns-start" />
+      <SkillBranchExtraColumn
+        v-for="suffixData in extraColumns"
+        :key="suffixData.id"
+        :icon="suffixData.icon"
+        :title="suffixData.title"
+        :result="suffixData.result"
+        :self-buff-results="suffixData.selfBuffResults"
+        :stat-containers="suffixData.statContainers"
+      />
+    </div>
   </div>
 </template>
 
