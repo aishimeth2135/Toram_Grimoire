@@ -5,9 +5,9 @@
       'items-start px-2 py-1': !branchItem.isGroup && !branchItem.propBoolean('is_mark'),
       'text-muted text-sm': isTips,
       'border-gold bg-haze rounded-r-xl border-l-2 p-3': branchItem.propBoolean('is_mark'),
-      'text-primary-80 hover:bg-primary-10 border-line min-h-11 cursor-pointer items-center rounded-xl border px-3 py-2':
+      'text-primary-ink hover:bg-primary-surface border-line min-h-11 cursor-pointer items-center rounded-xl border px-3 py-2':
         branchItem.isGroup,
-      'bg-primary-5 border-primary-30': branchItem.isGroup && branchItem.groupState.expanded,
+      'bg-primary-tint border-primary-line': branchItem.isGroup && branchItem.groupState.expanded,
     }"
     @click="rootClicked"
   >

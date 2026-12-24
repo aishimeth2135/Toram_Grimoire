@@ -26,11 +26,11 @@ const RenderCaptionValue = () => {
     if (part instanceof ResultContainer) {
       const mainNode = h(
         'span',
-        { class: 'cy--text-separate text-primary-80' },
+        { class: 'cy--text-separate text-primary-ink' },
         props.handleValue(part.value)
       )
       if (part.displayOptions.unit) {
-        return h('span', { class: 'text-primary-80' }, [mainNode, part.displayOptions.unit])
+        return h('span', { class: 'text-primary-ink' }, [mainNode, part.displayOptions.unit])
       }
       return mainNode
     }

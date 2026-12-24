@@ -40,7 +40,7 @@
       >
         <div class="flex flex-wrap justify-center">
           <AppInitializeLogo :status="InitializeStatus.ViewLoading" />
-          <div class="text-primary-30 mt-4 w-full text-center text-xl">Initializing...</div>
+          <div class="text-primary-muted mt-4 w-full text-center text-xl">Initializing...</div>
         </div>
       </div>
     </div>

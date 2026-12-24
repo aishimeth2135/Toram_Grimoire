@@ -71,7 +71,7 @@ function renderContainerContent(
   const registletNode =
     registletResult && registletResult !== '0'
       ? h('span', {
-          class: 'text-emerald-70 ml-0.5',
+          class: 'text-emerald-ink ml-0.5',
           innerHTML: registletResult.startsWith('-') ? registletResult : `+${registletResult}`,
         })
       : null
@@ -84,7 +84,7 @@ function renderContainerContent(
       ? h('span', { class: 'cy--text-separate' }, [valueNode, registletNode])
       : valueNode
   const sign = getContainerStatSign(container, originalFormula)
-  const statSign = sign ? h('span', { class: 'text-primary-80' }, sign) : null
+  const statSign = sign ? h('span', { class: 'text-primary-ink' }, sign) : null
   return h('span', { class: classNames }, [statSign, mainNode, unit])
 }
 
@@ -164,12 +164,12 @@ export function renderTextParts(parts: SkillBranchTextResultPartValue[]) {
         const childs = renderTextParts(part.parts)
         const classNames = ['cy--text-separate']
         if (part.unit) {
-          return h('span', { class: 'text-primary-80' }, [
+          return h('span', { class: 'text-primary-ink' }, [
             h('span', { class: classNames }, childs),
             part.unit,
           ])
         }
-        classNames.push('text-primary-80')
+        classNames.push('text-primary-ink')
         return h('span', { class: classNames }, childs)
       }
 
@@ -188,7 +188,7 @@ export function renderTextParts(parts: SkillBranchTextResultPartValue[]) {
           return h(SkillBranchPopover, { branchName: part.value })
         }
         if (part.subType === 'mark') {
-          return h('span', { class: 'text-primary-80' }, part.value)
+          return h('span', { class: 'text-primary-ink' }, part.value)
         }
       }
       return h('span', part.value)

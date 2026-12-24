@@ -32,7 +32,7 @@ const { t } = useI18n()
       <div class="min-w-0">
         <div
           v-if="stepId === StepIds.Equipment"
-          class="text-primary-70 mb-1.5 flex items-center gap-1 text-sm"
+          class="text-primary-mark mb-1.5 flex items-center gap-1 text-sm"
         >
           {{ t('app.page-title.enchant-doll') }}
           <cy-icon small icon="lucide:sparkles" class="text-gold" />
@@ -44,7 +44,7 @@ const { t } = useI18n()
           >
             {{ t('enchant-doll.top-caption.0') }}
           </p>
-          <p class="text-balance" :class="{ 'text-primary-80 text-lg': currentStep === stepId }">
+          <p class="text-balance" :class="{ 'text-primary-ink text-lg': currentStep === stepId }">
             {{ question }}
           </p>
           <p
@@ -59,12 +59,16 @@ const { t } = useI18n()
     <div v-if="currentStep > stepId" class="flex items-center justify-end gap-2 pl-5">
       <button
         type="button"
-        class="group bg-primary-10 text-primary-90 hover:bg-primary-20 flex min-h-11 min-w-0 cursor-pointer items-center gap-3 rounded-2xl rounded-tr-sm px-4 py-2.5 text-left transition-colors"
+        class="group bg-primary-surface text-primary-strong hover:bg-primary-surface-hover flex min-h-11 min-w-0 cursor-pointer items-center gap-3 rounded-2xl rounded-tr-sm px-4 py-2.5 text-left transition-colors"
         :title="t('enchant-doll.back-to-step')"
         @click="backToStep(stepId)"
       >
         <span class="leading-relaxed">{{ reply }}</span>
-        <cy-icon icon="lucide:pencil" small class="text-primary-60 group-hover:text-primary-80" />
+        <cy-icon
+          icon="lucide:pencil"
+          small
+          class="text-primary-highlight group-hover:text-primary-ink"
+        />
       </button>
     </div>
     <div

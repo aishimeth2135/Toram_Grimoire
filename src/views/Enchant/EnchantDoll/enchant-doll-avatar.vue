@@ -24,7 +24,7 @@ const { t } = useI18n()
     popper-content-class="flex justify-center"
   >
     <span
-      class="group-hover:ring-primary-40 border-paper bg-paper ring-rule relative block size-full overflow-hidden rounded-full border-2 ring-2 transition-colors"
+      class="group-hover:ring-primary-hint border-paper bg-paper ring-rule relative block size-full overflow-hidden rounded-full border-2 ring-2 transition-colors"
     >
       <img
         v-if="large"
@@ -51,9 +51,9 @@ const { t } = useI18n()
     </span>
     <span
       v-if="large"
-      class="bg-primary-10 border-paper absolute right-0 bottom-0 grid size-6 place-items-center rounded-full border-2 sm:size-8"
+      class="bg-primary-surface border-paper absolute right-0 bottom-0 grid size-6 place-items-center rounded-full border-2 sm:size-8"
     >
-      <cy-icon icon="lucide:zoom-in" small class="text-primary-70" />
+      <cy-icon icon="lucide:zoom-in" small class="text-primary-mark" />
     </span>
     <template #popper="{ hide }">
       <button type="button" class="cursor-zoom-out" @click="hide">

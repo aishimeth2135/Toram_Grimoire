@@ -7,7 +7,7 @@
           <div class="flex items-center">
             <cy-icon
               icon="lucide:circle-small"
-              class="text-blue-70 mr-1 [&>circle]:fill-current"
+              class="text-blue-ink mr-1 [&>circle]:fill-current"
               small
             />
             {{ t('skill-query.branch.skill-area.point: character') }}
@@ -15,7 +15,7 @@
           <div class="flex items-center">
             <cy-icon
               icon="lucide:circle-small"
-              class="text-orange-70 mr-1 [&>circle]:fill-current"
+              class="text-orange-ink mr-1 [&>circle]:fill-current"
               small
             />
             {{ t('skill-query.branch.skill-area.point: target') }}

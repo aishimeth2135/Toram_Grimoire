@@ -53,7 +53,7 @@ const { t } = useI18n()
       <cy-icon
         v-else
         :icon="selectedEquipment === equipment ? 'lucide:check' : 'lucide:chevron-right'"
-        class="text-primary-70"
+        class="text-primary-mark"
       />
     </button>
     <template v-if="selectedEquipment === equipment">

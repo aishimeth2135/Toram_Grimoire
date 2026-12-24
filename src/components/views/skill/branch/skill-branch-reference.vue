@@ -8,7 +8,7 @@
     <a
       target="_blank"
       :href="container.get('url')"
-      class="text-primary-80 underline underline-offset-4"
+      class="text-primary-ink underline underline-offset-4"
     >
       {{ container.get('url_text') }}
     </a>

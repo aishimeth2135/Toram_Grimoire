@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import { getEquipmentLabelColorClasses } from '../common/equipment-label-colors'
+import { getEquipmentLabelColorClass } from '../common/equipment-label-colors'
 
 interface Props {
   equipment: CharacterEquipment
@@ -22,7 +22,7 @@ defineProps<Props>()
     >
       <span
         class="size-2.5 shrink-0 rounded-sm"
-        :class="getEquipmentLabelColorClasses(label.color).background"
+        :class="getEquipmentLabelColorClass(label.color)"
       />
       {{ label.text }}
     </span>

@@ -41,13 +41,13 @@ const edit = () => {
     <div class="flex items-center gap-1">
       <button
         type="button"
-        class="hover:bg-primary-5 flex min-h-14 min-w-0 grow cursor-pointer items-center gap-3 rounded-xl p-2 text-left"
+        class="hover:bg-primary-tint flex min-h-14 min-w-0 grow cursor-pointer items-center gap-3 rounded-xl p-2 text-left"
         @click="expanded = !expanded"
       >
         <span
-          class="text-primary-80 bg-primary-5 grid size-9 shrink-0 place-items-center rounded-xl"
+          class="text-primary-ink bg-primary-tint grid size-9 shrink-0 place-items-center rounded-xl"
         >
-          <cy-icon :icon="icon" width="1.25rem" class="text-primary-80" />
+          <cy-icon :icon="icon" width="1.25rem" class="text-primary-ink" />
         </span>
         <span class="grid min-w-0 grow items-center gap-x-3 @min-[30rem]:grid-cols-[7rem_1fr]">
           <span class="text-muted text-sm">{{ label }}</span>
@@ -59,7 +59,7 @@ const edit = () => {
         </span>
         <cy-icon
           :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-          class="text-primary-80 shrink-0"
+          class="text-primary-ink shrink-0"
         />
       </button>
       <button type="button" class="paper-action shrink-0 text-sm" @click="edit">

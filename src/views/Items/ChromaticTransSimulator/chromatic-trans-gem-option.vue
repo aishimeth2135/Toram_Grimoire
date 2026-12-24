@@ -29,7 +29,7 @@ const { t } = useI18n()
   <PaperRadio
     :selected="selected"
     class="no-container:max-sm:gap-1 no-container:max-sm:px-1 @max-[380px]:gap-1 @max-[380px]:px-1"
-    :class="{ 'bg-primary-10': selected }"
+    :class="{ 'bg-primary-selected': selected }"
     @click="emit('select')"
     @mouseenter="emit('preview')"
     @mouseleave="emit('leave')"
@@ -37,6 +37,8 @@ const { t } = useI18n()
     @blur="emit('leave')"
   >
     <ChromaticTransSwatch :color="color" class="h-7 w-8" />
-    <span class="text-balance" :class="{ 'text-primary-80': selected }">{{ t(gemKeys[gem]) }}</span>
+    <span class="text-balance" :class="{ 'text-primary-ink': selected }">{{
+      t(gemKeys[gem])
+    }}</span>
   </PaperRadio>
 </template>

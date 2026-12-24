@@ -51,9 +51,12 @@ const rates = computed<ChapterRate[]>(() =>
         </div>
         <div class="flex items-center gap-2">
           <div class="bg-tabs h-2 grow overflow-hidden rounded-full">
-            <div class="bg-primary-60 h-full rounded-full" :style="{ width: chapter.rate + '%' }" />
+            <div
+              class="bg-primary-highlight h-full rounded-full"
+              :style="{ width: chapter.rate + '%' }"
+            />
           </div>
-          <span class="text-primary-80 min-w-13 text-right text-sm">{{ chapter.rate }}%</span>
+          <span class="text-primary-ink min-w-13 text-right text-sm">{{ chapter.rate }}%</span>
         </div>
       </div>
     </div>

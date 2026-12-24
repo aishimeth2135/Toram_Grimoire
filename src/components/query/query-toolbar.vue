@@ -138,7 +138,7 @@ onBeforeRouteLeave(() => {
               @click="emit('close')"
             >
               <span class="hidden sm:inline-flex"
-                ><cy-icon :icon="currentMode.icon" class="text-primary-80"
+                ><cy-icon :icon="currentMode.icon" class="text-primary-ink"
               /></span>
               {{ currentMode.text }}
               <cy-icon icon="lucide:chevron-up" small :class="{ 'rotate-180': shown }" />
@@ -153,12 +153,12 @@ onBeforeRouteLeave(() => {
               :class="{ active: currentMode.id === mode.id }"
               @click="selectMode(mode.id, hide)"
             >
-              <cy-icon :icon="mode.icon" class="text-primary-80" />
+              <cy-icon :icon="mode.icon" class="text-primary-ink" />
               {{ mode.text }}
               <cy-icon
                 v-if="currentMode.id === mode.id"
                 icon="lucide:check"
-                class="text-primary-80 ml-auto"
+                class="text-primary-ink ml-auto"
               />
             </button>
           </template>

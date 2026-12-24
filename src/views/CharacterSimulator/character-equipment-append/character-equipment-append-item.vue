@@ -34,10 +34,10 @@ const { t } = useI18n()
   <div class="border-line border-b last:border-0">
     <div class="flex items-center gap-1 px-2 py-1">
       <button
-        class="hover:bg-primary-5 flex min-h-12 min-w-0 grow cursor-pointer items-center gap-2 rounded-lg px-2 text-left"
+        class="hover:bg-primary-tint flex min-h-12 min-w-0 grow cursor-pointer items-center gap-2 rounded-lg px-2 text-left"
         @click="emit('submit', equipment)"
       >
-        <cy-icon icon="lucide:plus" class="text-primary-70" />
+        <cy-icon icon="lucide:plus" class="text-primary-mark" />
         <cy-icon
           :icon="equipment.unknownCategory ? 'lucide:star' : equipmentImage"
           width="1.4rem"

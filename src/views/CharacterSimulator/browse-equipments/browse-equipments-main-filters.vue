@@ -9,7 +9,7 @@ import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
 import PaperSearch from '@/components/ui/form/paper-search.vue'
 import BrowseEquipmentTypeFilter from './browse-equipment-type-filter.vue'
 
-import { getEquipmentLabelColorClasses } from '../common/equipment-label-colors'
+import { getEquipmentLabelColorClass } from '../common/equipment-label-colors'
 
 interface Props {
   fieldTypes: EquipmentTypes[]
@@ -65,7 +65,7 @@ const toggleLabel = (label: CharacterBuildLabel) => {
         >
           <span
             class="size-3 shrink-0 rounded-sm"
-            :class="getEquipmentLabelColorClasses(label.color).background"
+            :class="getEquipmentLabelColorClass(label.color)"
           />
           {{ label.text }}
         </PaperChoice>

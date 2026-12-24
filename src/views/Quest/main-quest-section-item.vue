@@ -21,13 +21,13 @@ const { t } = useI18n()
 <template>
   <button
     type="button"
-    class="hover:enabled:bg-primary-5 disabled:text-muted flex min-h-11 w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left disabled:cursor-default sm:px-4"
+    class="hover:enabled:bg-primary-tint disabled:text-muted flex min-h-11 w-full cursor-pointer items-baseline gap-2 px-3 py-2 text-left disabled:cursor-default sm:px-4"
     :class="{
-      'shadow-[inset_3px_0_var(--app-primary-50)]': inRange,
-      'bg-primary-10 text-primary-80': isStart || isEnd,
+      'shadow-range-edge': inRange,
+      'bg-primary-selected text-primary-ink': isStart || isEnd,
     }"
   >
-    <span class="min-w-9 shrink-0 text-sm" :class="inRange ? 'text-primary-80' : 'text-muted'">
+    <span class="min-w-9 shrink-0 text-sm" :class="inRange ? 'text-primary-ink' : 'text-muted'">
       {{ section.chapterId }}.{{ section.sectionId }}
     </span>
     <span class="min-w-0 flex-1">
@@ -39,7 +39,7 @@ const { t } = useI18n()
       </span>
       <span
         v-if="isStart || isEnd"
-        class="text-primary-80 flex flex-wrap items-center gap-x-2 text-sm"
+        class="text-primary-ink flex flex-wrap items-center gap-x-2 text-sm"
       >
         <cy-icon icon="lucide:flag" small />
         <span v-if="isStart">{{ t('main-quest-calc.start-section') }}</span>

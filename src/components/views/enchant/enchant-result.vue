@@ -18,7 +18,7 @@
           <dt class="text-muted text-sm">
             {{ t('enchant-simulator.expected-success-rate') }}
           </dt>
-          <dd class="text-primary-80 text-lg whitespace-nowrap">{{ expectedSuccessRate }}</dd>
+          <dd class="text-primary-ink text-lg whitespace-nowrap">{{ expectedSuccessRate }}</dd>
         </div>
       </dl>
       <button

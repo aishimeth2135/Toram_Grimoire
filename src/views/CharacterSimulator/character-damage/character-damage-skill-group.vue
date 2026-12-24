@@ -33,7 +33,7 @@ const expanded = ref(selectedCount.value > 0)
   <section>
     <button
       type="button"
-      class="hover:text-primary-80 flex min-h-11 w-full cursor-pointer items-center gap-2 text-left"
+      class="hover:text-primary-ink flex min-h-11 w-full cursor-pointer items-center gap-2 text-left"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >
@@ -46,7 +46,7 @@ const expanded = ref(selectedCount.value > 0)
         {{ selectedCount }} / {{ skillResultsStates.length }}
       </span>
       <cy-icon
-        class="text-primary-80"
+        class="text-primary-ink"
         :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
       />
     </button>

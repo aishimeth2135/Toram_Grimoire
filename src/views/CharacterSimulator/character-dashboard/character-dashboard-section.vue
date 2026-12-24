@@ -28,7 +28,7 @@ const expanded = ref(props.defaultExpanded)
   >
     <button
       type="button"
-      class="hover:bg-primary-5 flex min-h-12 w-full cursor-pointer items-center gap-2 px-4 py-2 text-left"
+      class="hover:bg-primary-tint flex min-h-12 w-full cursor-pointer items-center gap-2 px-4 py-2 text-left"
       :class="{ 'border-line border-b': expanded }"
       @click="expanded = !expanded"
     >
@@ -36,13 +36,13 @@ const expanded = ref(props.defaultExpanded)
         >{{ title }}<span class="paper-rule"
       /></span>
       <span v-else class="flex min-w-0 grow items-center gap-2"
-        ><cy-icon icon="lucide:table" class="text-primary-70 shrink-0" />{{ title }}</span
+        ><cy-icon icon="lucide:table" class="text-primary-mark shrink-0" />{{ title }}</span
       >
-      <span class="text-primary-80 flex shrink-0 items-center gap-1 text-sm">
+      <span class="text-primary-ink flex shrink-0 items-center gap-1 text-sm">
         {{ expanded ? t('global.collapse') : t('global.expand') }}
         <cy-icon
           :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-          class="text-primary-80"
+          class="text-primary-ink"
         />
       </span>
     </button>

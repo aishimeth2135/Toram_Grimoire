@@ -11,10 +11,7 @@ import { CharacterBuildLabel } from '@/lib/Character/Character'
 
 import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
-import {
-  equipmentLabelColors,
-  getEquipmentLabelColorClasses,
-} from '../common/equipment-label-colors'
+import { equipmentLabelColors, getEquipmentLabelColorClass } from '../common/equipment-label-colors'
 
 interface Props {
   selectedLabels: CharacterBuildLabel[]
@@ -94,21 +91,18 @@ const closeEditingLabel = () => {
               :title="t('character-simulator.browse-equipments.change-color')"
               @click="toggleCurrentEditedLabel(label)"
             >
-              <span
-                class="size-4 rounded-sm"
-                :class="getEquipmentLabelColorClasses(label.color).background"
-              />
+              <span class="size-4 rounded-sm" :class="getEquipmentLabelColorClass(label.color)" />
             </button>
             <input
               v-model="label.text"
-              class="focus:border-primary-50 border-line bg-paper! h-11 min-w-0 grow rounded-xl border px-2"
+              class="focus:border-primary-focus border-line bg-paper! h-11 min-w-0 grow rounded-xl border px-2"
             />
             <span
               class="drag-handle text-muted grid size-11 shrink-0 cursor-move touch-none place-items-center"
               ><cy-icon icon="lucide:grip-vertical"
             /></span>
           </div>
-          <div v-if="currentEditedLabel === label" class="bg-primary-5 rounded-xl p-1">
+          <div v-if="currentEditedLabel === label" class="bg-primary-tint rounded-xl p-1">
             <div class="flex flex-wrap">
               <button
                 v-for="color in equipmentLabelColors"
@@ -117,10 +111,7 @@ const closeEditingLabel = () => {
                 :class="{ active: label.color === color }"
                 @click="((label.color = color), closeEditingLabel())"
               >
-                <span
-                  class="size-4 rounded-sm"
-                  :class="getEquipmentLabelColorClasses(color).background"
-                />
+                <span class="size-4 rounded-sm" :class="getEquipmentLabelColorClass(color)" />
               </button>
             </div>
             <button class="paper-action text-loss! text-sm" @click="removeLabel(label)">

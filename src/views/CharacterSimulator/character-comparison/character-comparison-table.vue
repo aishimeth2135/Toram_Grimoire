@@ -51,11 +51,11 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
               v-for="(column, index) in columns"
               :key="column.character.id"
               scope="col"
-              :class="index === 0 ? 'bg-primary-10 text-primary-80' : 'text-muted'"
+              :class="index === 0 ? 'bg-primary-selected text-primary-ink' : 'text-muted'"
               class="min-w-22 p-2 text-sm font-normal"
               :style="{ width: 100 / (columns.length + 1) + '%' }"
             >
-              <cy-icon v-if="index === 0" icon="lucide:check" class="text-primary-80" />
+              <cy-icon v-if="index === 0" icon="lucide:check" class="text-primary-ink" />
               {{ column.character.name }}
             </th>
           </tr>
@@ -71,7 +71,7 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
             <td
               v-for="(column, index) in columns"
               :key="column.character.id"
-              :class="{ 'bg-primary-5 text-primary-80': index === 0 }"
+              :class="{ 'bg-primary-tint text-primary-ink': index === 0 }"
               class="border-line border-t p-2 whitespace-nowrap"
             >
               {{ displayValue(column, stat.id) }}

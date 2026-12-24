@@ -9,7 +9,6 @@ export interface RouteLinkData {
 interface RouteLinkGroup {
   id: 'main' | 'search' | 'other'
   icon: string
-  color: 'fuchsia' | 'emerald' | 'gray'
   links: RouteLinkData[]
 }
 
@@ -17,7 +16,6 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'main',
     icon: 'lucide:star',
-    color: 'fuchsia',
     links: [
       {
         icon: '@potum',
@@ -36,7 +34,6 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'search',
     icon: 'lucide:search',
-    color: 'emerald',
     links: [
       {
         icon: 'lucide:book-open',
@@ -67,7 +64,6 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'other',
     icon: 'lucide:ellipsis',
-    color: 'gray',
     links: [
       {
         icon: 'lucide:palette',
@@ -88,9 +84,3 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
     ],
   },
 ]
-
-export const ROUTE_LINK_GROUP_ICON_CLASSES = {
-  fuchsia: 'text-fuchsia-30',
-  emerald: 'text-emerald-30',
-  gray: 'text-gray-30',
-} satisfies Record<RouteLinkGroup['color'], string>

@@ -41,7 +41,7 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
     <template #default="{ shown }">
       <slot name="title" :shown="shown">
         <div
-          class="hover:border-primary-30 border-line bg-paper flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3"
+          class="hover:border-primary-line border-line bg-paper flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3"
         >
           <slot v-if="value !== undefined && value !== null" name="item" :value="value" />
           <div v-else class="flex w-full justify-center py-0.5">
@@ -57,15 +57,15 @@ const selectedId = computed(() => props.options.find(item => item.value === prop
             <ListboxItem
               v-for="item in options"
               :key="item.id"
-              class="data-highlighted:bg-primary-5 flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-1 outline-none"
-              :class="{ 'bg-primary-10 text-primary-80': selectedId === item.id }"
+              class="data-highlighted:bg-primary-tint flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-3 py-1 outline-none"
+              :class="{ 'bg-primary-selected text-primary-ink': selectedId === item.id }"
               :value="item.id"
               @select.prevent="(emit('update:value', item.value), hide())"
             >
               <slot :id="item.id" name="item" :value="item.value" />
               <cy-icon
                 v-if="selectedId === item.id"
-                class="text-primary-80 ml-auto"
+                class="text-primary-ink ml-auto"
                 icon="lucide:check"
               />
             </ListboxItem>

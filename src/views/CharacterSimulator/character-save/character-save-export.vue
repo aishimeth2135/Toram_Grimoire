@@ -256,7 +256,7 @@ watch(
           {{ t('character-simulator.save-load-control.file-name') }}
           <input
             v-model="exportFileName"
-            class="focus:border-primary-50 border-line bg-paper text-ink min-h-11 min-w-0 flex-1 rounded-xl border px-2 text-base"
+            class="focus:border-primary-focus border-line bg-paper text-ink min-h-11 min-w-0 flex-1 rounded-xl border px-2 text-base"
           />
         </label>
         <div class="flex flex-wrap items-center gap-1">

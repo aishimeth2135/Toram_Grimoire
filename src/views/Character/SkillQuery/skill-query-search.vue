@@ -41,15 +41,15 @@
           <button
             v-for="(skill, idx) in searchResult"
             :key="skill.skillId"
-            class="hover:bg-primary-5 border-line flex w-full cursor-pointer items-center justify-between gap-2 border-b p-3 text-left last:border-0"
-            :class="{ 'bg-primary-10 text-primary-80': selectedSearchResultIdx === idx }"
+            class="hover:bg-primary-tint border-line flex w-full cursor-pointer items-center justify-between gap-2 border-b p-3 text-left last:border-0"
+            :class="{ 'bg-primary-selected text-primary-ink': selectedSearchResultIdx === idx }"
             @click="selectResult(idx)"
           >
             <SkillTitle :skill="skill" />
             <cy-icon
               v-if="selectedSearchResultIdx === idx"
               icon="lucide:corner-down-left"
-              class="text-primary-80"
+              class="text-primary-ink"
             />
           </button>
         </div>

@@ -29,21 +29,21 @@ const { config } = storeToRefs(store)
 const equipmentTypeOptions = [
   {
     icon: 'lucide:sword',
-    color: 'bg-primary-10 text-primary-60',
+    color: 'bg-primary-surface text-primary-highlight',
     label: 'main-weapon',
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: false,
   },
   {
     icon: 'lucide:shirt',
-    color: 'bg-blue-10 text-blue-60',
+    color: 'bg-blue-tint text-blue-accent',
     label: 'body-armor',
     type: EnchantEquipmentTypes.BodyArmor,
     isOriginalElement: false,
   },
   {
     icon: 'lucide:flame',
-    color: 'bg-orange-10 text-orange-70',
+    color: 'bg-orange-tint text-orange-ink',
     label: 'main-weapon_original-element',
     type: EnchantEquipmentTypes.MainWeapon,
     isOriginalElement: true,
@@ -88,7 +88,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
         v-for="item in equipmentTypeOptions"
         :key="item.label"
         type="button"
-        class="paper-surface hover:border-primary-40! hover:bg-primary-5! flex min-h-11 cursor-pointer items-center gap-3 rounded-tr-sm! p-3 text-left transition sm:flex-col sm:justify-center sm:py-5 sm:text-center sm:hover:-translate-y-1"
+        class="paper-surface hover:border-primary-hint! hover:bg-primary-tint! flex min-h-11 cursor-pointer items-center gap-3 rounded-tr-sm! p-3 text-left transition sm:flex-col sm:justify-center sm:py-5 sm:text-center sm:hover:-translate-y-1"
         @click="chooseEquipment(item)"
       >
         <span
@@ -98,7 +98,7 @@ const chooseEquipment = (item: (typeof equipmentTypeOptions)[number]) => {
           <cy-icon class="text-inherit" :icon="item.icon" width="1.5rem" />
         </span>
         <span>{{ t(enchantEquipmentKeys[item.label]) }}</span>
-        <cy-icon icon="lucide:chevron-right" class="text-primary-40 ml-auto sm:hidden" />
+        <cy-icon icon="lucide:chevron-right" class="text-primary-hint ml-auto sm:hidden" />
       </button>
     </div>
     <div class="ml-auto flex max-w-xl flex-col items-end gap-2">

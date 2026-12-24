@@ -42,20 +42,20 @@ const RenderParts = (parts: TextResultContainerPartValue[]): (VNode | string)[] 
       return h('br')
     }
     if (part.type === TextResultContainerPartTypes.Separate) {
-      return h('span', { class: 'cy--text-separate text-primary-80' }, RenderParts(part.parts))
+      return h('span', { class: 'cy--text-separate text-primary-ink' }, RenderParts(part.parts))
     } else if (part.type === TextResultContainerPartTypes.GlossaryTag) {
       return h(
         'span',
         {
-          class: 'text-orange-80',
+          class: 'text-orange-ink',
         },
         part.metadata.get('display-name') ?? part.value
       )
     } else if (part.type === TextResultContainerPartTypes.Other) {
       if (part.subType === 'mark') {
-        return h('span', { class: 'text-primary-80' }, part.value)
+        return h('span', { class: 'text-primary-ink' }, part.value)
       } else if (part.subType === 'underline') {
-        return h('span', { class: 'text-primary-80 underline' }, part.value)
+        return h('span', { class: 'text-primary-ink underline' }, part.value)
       }
     }
     return part.value

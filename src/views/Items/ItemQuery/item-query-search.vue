@@ -248,7 +248,7 @@ function resetFilters() {
           :key="color"
           :color="color"
           class="h-11 rounded-lg"
-          :class="{ 'ring-primary-60 ring-2 ring-offset-1': dyeMode.state.color === color }"
+          :class="{ 'ring-primary-highlight ring-2 ring-offset-1': dyeMode.state.color === color }"
           @click="selectColor(color)"
         />
       </div>
@@ -282,7 +282,7 @@ function resetFilters() {
         max="500"
         inputmode="numeric"
         placeholder="0"
-        class="focus:border-primary-50 border-line h-11 min-w-0 flex-1 rounded-xl border text-center"
+        class="focus:border-primary-focus border-line h-11 min-w-0 flex-1 rounded-xl border text-center"
       />
       <cy-icon icon="lucide:minus" small class="text-muted" />
       <input
@@ -292,7 +292,7 @@ function resetFilters() {
         max="500"
         inputmode="numeric"
         placeholder="500"
-        class="focus:border-primary-50 border-line h-11 min-w-0 flex-1 rounded-xl border text-center"
+        class="focus:border-primary-focus border-line h-11 min-w-0 flex-1 rounded-xl border text-center"
       />
     </div>
     <div v-else class="flex min-w-0 flex-1 items-center gap-0.5 sm:gap-1">
@@ -315,7 +315,7 @@ function resetFilters() {
         v-for="part in dyeParts"
         :key="part"
         class="paper-action relative max-w-11 min-w-0 flex-1 border px-0! sm:w-11 sm:flex-none"
-        :class="dyeMode.state.parts.includes(part) ? 'active border-primary-50' : 'border-line'"
+        :class="dyeMode.state.parts.includes(part) ? 'active border-primary-accent' : 'border-line'"
         @click="dyeMode.togglePart(part)"
       >
         {{ part }}

@@ -1,7 +1,7 @@
 <template>
   <cy-list-item :selected="selected" :pure="disabled">
     <div class="flex w-full items-center" :class="{ 'opacity-50': disabled }">
-      <EquipmentTitle :equipment="equipment" :class="{ 'text-primary-80': current }" />
+      <EquipmentTitle :equipment="equipment" :class="{ 'text-primary-ink': current }" />
       <cy-icon v-if="current" icon="lucide:locate-fixed" class="text-positive ml-auto" />
       <slot name="title-end" />
     </div>

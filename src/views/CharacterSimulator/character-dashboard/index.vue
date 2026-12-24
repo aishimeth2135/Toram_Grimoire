@@ -52,7 +52,7 @@ const equipped = computed<EquippedSlot[]>(() =>
       <div class="flex items-center gap-2">
         <h2 class="paper-title min-w-0">
           <span class="text-ink text-lg">{{ character.name }}</span>
-          <span class="text-primary-80 shrink-0 text-sm tabular-nums"
+          <span class="text-primary-ink shrink-0 text-sm tabular-nums"
             >Lv. {{ character.level }}</span
           >
           <span class="paper-rule" />
@@ -72,7 +72,7 @@ const equipped = computed<EquippedSlot[]>(() =>
         <dl class="flex flex-wrap gap-x-4 gap-y-1">
           <div v-for="stat in validBaseStats" :key="stat.name" class="flex items-baseline gap-2">
             <dt class="text-muted text-sm">{{ stat.name }}</dt>
-            <dd class="text-primary-80 text-lg tabular-nums">{{ stat.value }}</dd>
+            <dd class="text-primary-ink text-lg tabular-nums">{{ stat.value }}</dd>
           </div>
         </dl>
       </div>

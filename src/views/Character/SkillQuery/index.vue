@@ -8,7 +8,7 @@
             @click="toggleSearchVisible"
           >
             <cy-icon v-if="currentSkill" :icon="getSkillIconPath(currentSkill)" width="1.875rem" />
-            <cy-icon v-else icon="lucide:book-open" class="text-primary-70" width="1.375rem" />
+            <cy-icon v-else icon="lucide:book-open" class="text-primary-mark" width="1.375rem" />
             <span class="truncate text-lg">{{
               currentSkill?.name ?? t('app.page-title.skill-query')
             }}</span>
@@ -18,7 +18,7 @@
             :title="t('skill-query.search-tips')"
             @click="toggleSearchVisible"
           >
-            <cy-icon icon="lucide:search" class="text-primary-80" />
+            <cy-icon icon="lucide:search" class="text-primary-ink" />
             <span class="hidden sm:inline">{{ t('skill-query.search-tips') }}</span>
           </button>
           <button
@@ -127,7 +127,7 @@
                 <button
                   v-for="skill in currentSkillTree.skills"
                   :key="skill.skillId"
-                  class="hover:bg-primary-5 hover:text-primary-80 border-line flex min-h-12 cursor-pointer items-center gap-2 border-b px-1 py-1.5 text-left"
+                  class="hover:bg-primary-tint hover:text-primary-ink border-line flex min-h-12 cursor-pointer items-center gap-2 border-b px-1 py-1.5 text-left"
                   @click="selectCurrentSkill(skill)"
                 >
                   <cy-icon :icon="getSkillIconPath(skill)" width="1.75rem" />

@@ -1,20 +1,20 @@
 <template>
   <div class="flex items-center space-x-5 px-1 py-3">
     <div v-if="cellMap.has('latest_update')" class="flex items-center space-x-2">
-      <div class="gap-icon text-primary-30 inline-flex items-center">
-        <cy-icon icon="lucide:clock" class="text-primary-30" />
+      <div class="gap-icon text-primary-muted inline-flex items-center">
+        <cy-icon icon="lucide:clock" class="text-primary-muted" />
         {{ t('book-template.page-sections.detail.latest-update') }}
       </div>
-      <div class="text-primary-60">
+      <div class="text-primary-highlight">
         {{ cellMap.get('latest_update') }}
       </div>
     </div>
     <div v-if="cellMap.has('author')" class="flex items-center space-x-2">
-      <div class="gap-icon text-primary-30 inline-flex items-center">
-        <cy-icon icon="lucide:book-open" class="text-primary-30" />
+      <div class="gap-icon text-primary-muted inline-flex items-center">
+        <cy-icon icon="lucide:book-open" class="text-primary-muted" />
         {{ t('book-template.page-sections.detail.author') }}
       </div>
-      <div class="text-primary-60">
+      <div class="text-primary-highlight">
         {{ cellMap.get('author') }}
       </div>
     </div>

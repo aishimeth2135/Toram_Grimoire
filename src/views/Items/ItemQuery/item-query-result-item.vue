@@ -80,11 +80,11 @@ const showBasic = computed(
 </script>
 
 <template>
-  <article class="last:rounded-b-[14px]" :class="{ 'bg-primary-5/50': detailVisible }">
+  <article class="last:rounded-b-[14px]" :class="{ 'bg-primary-tint/50': detailVisible }">
     <button
       type="button"
-      class="hover:bg-primary-5 flex min-h-14 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left sm:gap-3 sm:px-4"
-      :class="{ 'bg-primary-5 shadow-[inset_3px_0_var(--app-primary-60)]': detailVisible }"
+      class="hover:bg-primary-tint flex min-h-14 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left sm:gap-3 sm:px-4"
+      :class="{ 'bg-primary-tint shadow-expanded-edge': detailVisible }"
       @click="toggleDetailVisible"
     >
       <cy-icon
@@ -108,14 +108,14 @@ const showBasic = computed(
         <div v-if="showBasic" class="flex flex-wrap items-center justify-end gap-x-2">
           <template v-if="equipment.is(EquipmentKinds.Weapon)">
             <span class="text-muted whitespace-nowrap">
-              ATK<span class="text-primary-80 ml-2 text-base">{{ equipment.basicValue }}</span>
+              ATK<span class="text-primary-ink ml-2 text-base">{{ equipment.basicValue }}</span>
             </span>
-            <span class="text-blue-70 w-10 leading-6 whitespace-nowrap">
+            <span class="text-blue-ink w-10 leading-6 whitespace-nowrap">
               {{ equipment.stability }}%
             </span>
           </template>
           <span v-else-if="equipment.is(EquipmentKinds.Armor)" class="text-muted whitespace-nowrap">
-            DEF<span class="text-primary-80 ml-2 text-base">{{ equipment.basicValue }}</span>
+            DEF<span class="text-primary-ink ml-2 text-base">{{ equipment.basicValue }}</span>
           </span>
         </div>
         <template v-else-if="previewStats">
@@ -129,12 +129,12 @@ const showBasic = computed(
         </template>
         <span v-else-if="state.currentMode === 'item-level' && recipe" class="text-muted">
           {{ t('item-query.equipment-detail.recipe.item-level') }}
-          <span class="text-primary-80 text-base">{{ recipe.item_level }}</span>
+          <span class="text-primary-ink text-base">{{ recipe.item_level }}</span>
         </span>
       </div>
       <cy-icon
         :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        :class="detailVisible ? 'text-primary-80' : 'text-muted'"
+        :class="detailVisible ? 'text-primary-ink' : 'text-muted'"
       />
     </button>
     <div v-if="detailVisible || state.currentMode === 'dye'" class="px-3 pb-3 sm:px-4">
@@ -153,15 +153,15 @@ const showBasic = computed(
             <span>{{ originEquipment.unknownCategory || equipment.typeText }}</span>
             <template v-if="equipment.is(EquipmentKinds.Weapon)">
               <span>
-                ATK<span class="text-primary-80">{{ equipment.basicValue }}</span>
+                ATK<span class="text-primary-ink">{{ equipment.basicValue }}</span>
               </span>
               <span>
                 {{ t('item-query.equipment-detail.stability') }}
-                <span class="text-blue-70">{{ equipment.stability }}%</span>
+                <span class="text-blue-ink">{{ equipment.stability }}%</span>
               </span>
             </template>
             <span v-else-if="equipment.is(EquipmentKinds.Armor)"
-              >DEF <span class="text-primary-80">{{ equipment.basicValue }}</span></span
+              >DEF <span class="text-primary-ink">{{ equipment.basicValue }}</span></span
             >
           </div>
           <div v-if="equipment.stats.length" class="mt-2 flex flex-wrap gap-y-1">
@@ -204,22 +204,22 @@ const showBasic = computed(
               >
                 <span
                   >{{ t('item-query.equipment-detail.recipe.item-level') }}
-                  <span class="text-primary-80">{{ recipe.item_level || '?' }}</span></span
+                  <span class="text-primary-ink">{{ recipe.item_level || '?' }}</span></span
                 >
                 <span
                   >{{ t('item-query.equipment-detail.recipe.item-difficulty') }}
-                  <span class="text-primary-80">{{ recipe.item_difficulty || '?' }}</span></span
+                  <span class="text-primary-ink">{{ recipe.item_difficulty || '?' }}</span></span
                 >
                 <span
                   >{{ t('item-query.equipment-detail.recipe.base-potential') }}
-                  <span class="text-primary-80">{{ recipe.potential || '?' }}</span></span
+                  <span class="text-primary-ink">{{ recipe.potential || '?' }}</span></span
                 >
               </div>
               <div v-if="recipe.cost" class="flex items-center gap-2">
                 <cy-icon icon="lucide:coins" class="text-gold" />{{
                   t('item-query.equipment-detail.recipe.spina')
                 }}
-                <span class="text-primary-80 ml-auto whitespace-nowrap">{{ recipe.cost }}s</span>
+                <span class="text-primary-ink ml-auto whitespace-nowrap">{{ recipe.cost }}s</span>
               </div>
               <div
                 v-for="material in recipe.materials"
@@ -227,7 +227,7 @@ const showBasic = computed(
                 class="flex items-center gap-2"
               >
                 <cy-icon icon="lucide:box" class="text-muted" />{{ material.name }}
-                <span class="text-primary-80 ml-auto whitespace-nowrap"
+                <span class="text-primary-ink ml-auto whitespace-nowrap"
                   >×{{ material.quantity }}</span
                 >
               </div>

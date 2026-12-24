@@ -89,7 +89,7 @@ const addFoodBuild = () => {
       <div
         class="bg-paper sticky top-14 z-5 flex items-center justify-between rounded-xl px-2 py-1"
       >
-        <span class="text-primary-80"
+        <span class="text-primary-ink"
           >{{ t('character-simulator.workbench.selection') }}
           {{ selectedBuild.selectedFoods.length }} / 5</span
         >
@@ -102,11 +102,11 @@ const addFoodBuild = () => {
       <div>
         <div class="mt-1 pl-2">
           <div class="gap-icon text-muted mr-2 inline-flex items-center text-sm">
-            <cy-icon icon="lucide:info" small class="text-primary-30" />
+            <cy-icon icon="lucide:info" small class="text-primary-muted" />
             {{ t('character-simulator.food-build.introduction.0') }}
           </div>
           <div class="gap-icon text-muted inline-flex items-center text-sm">
-            <cy-icon icon="lucide:info" small class="text-primary-30" />
+            <cy-icon icon="lucide:info" small class="text-primary-muted" />
             {{ t('character-simulator.food-build.introduction.1') }}
           </div>
         </div>

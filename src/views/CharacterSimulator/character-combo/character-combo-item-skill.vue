@@ -3,7 +3,7 @@
     <div class="flex items-start">
       <button
         type="button"
-        class="hover:bg-primary-5 flex min-h-11 min-w-0 grow items-center gap-2 rounded-xl p-1 text-left"
+        class="hover:bg-primary-tint flex min-h-11 min-w-0 grow items-center gap-2 rounded-xl p-1 text-left"
         @click="selectComboSkill(comboSkillState.comboSkill)"
       >
         <cy-icon

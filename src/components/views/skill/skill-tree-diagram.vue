@@ -95,7 +95,7 @@
       >
         <div class="flex size-full items-end justify-center">
           <span
-            class="skill-name text-primary-90 pointer-events-auto line-clamp-2 max-w-full rounded-sm bg-white/85 px-1 text-center text-sm leading-tight wrap-anywhere"
+            class="skill-name text-primary-strong pointer-events-auto line-clamp-2 max-w-full rounded-sm bg-white/85 px-1 text-center text-sm leading-tight wrap-anywhere"
             :title="label.innerText"
             :class="{ 'cursor-pointer': selectByName }"
             @click="selectByName && emit('skill-click', skill)"

@@ -69,7 +69,7 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
           <span class="text-muted text-sm">{{ characterStartPercentage }}%</span></span
         >
         <cy-icon icon="lucide:arrow-right" class="text-gold" />
-        <span class="text-primary-80 text-xl whitespace-nowrap @min-[848px]:text-2xl"
+        <span class="text-primary-ink text-xl whitespace-nowrap @min-[848px]:text-2xl"
           >Lv.{{ levelDiff.level }} <span class="text-base">{{ levelDiff.percentage }}%</span></span
         >
       </div>
@@ -78,7 +78,8 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
       >
         {{ t('main-quest-calc.exp-sum-title') }}
         <span class="ml-auto"
-          ><span class="text-primary-80 text-base">{{ numberWithCommas(totalExp) }}</span> EXP</span
+          ><span class="text-primary-ink text-base">{{ numberWithCommas(totalExp) }}</span>
+          EXP</span
         >
       </div>
       <div v-if="diaryRounds > 1" class="text-muted text-right text-sm">

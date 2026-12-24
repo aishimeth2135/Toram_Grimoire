@@ -11,7 +11,7 @@ defineProps<Props>()
     <cy-transition>
       <div v-if="loading" class="bg-paper grid h-full min-h-60 place-items-center rounded-[14px]">
         <cy-icon
-          class="text-primary-70 motion-safe:animate-spin"
+          class="text-primary-mark motion-safe:animate-spin"
           icon="lucide:loader-circle"
           width="2rem"
         />

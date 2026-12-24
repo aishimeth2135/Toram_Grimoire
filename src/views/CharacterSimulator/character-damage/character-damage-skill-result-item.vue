@@ -116,7 +116,7 @@ const selectedBuffCount = computed(() => {
       </div>
       <div
         class="ml-auto flex flex-wrap items-center justify-end gap-1 tabular-nums"
-        :class="enabled && valid ? 'text-primary-80' : 'text-muted'"
+        :class="enabled && valid ? 'text-primary-ink' : 'text-muted'"
       >
         <span v-if="!enabled" class="text-sm">{{
           t('character-simulator.character-damage.excluded')
@@ -191,7 +191,7 @@ const selectedBuffCount = computed(() => {
                 extra.get('condition')
               }}</span>
               {{ t('skill-query.branch.dual-element-title') }}
-              <span class="text-primary-80">{{ extra.get('dual_element') }}</span>
+              <span class="text-primary-ink">{{ extra.get('dual_element') }}</span>
             </div>
           </div>
         </PaperChoice>

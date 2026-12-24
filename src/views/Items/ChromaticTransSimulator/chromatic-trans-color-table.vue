@@ -44,7 +44,7 @@ const chromaticColors = getChromaticColors()
         <template v-if="preview.pool.length">
           <div class="text-muted flex flex-wrap items-center gap-x-2 text-sm">
             {{ t('chromatic-trans-simulator.pool') }}
-            <span class="text-primary-80 tabular-nums">{{
+            <span class="text-primary-ink tabular-nums">{{
               t('chromatic-trans-simulator.count', { count: preview.pool.length })
             }}</span>
           </div>

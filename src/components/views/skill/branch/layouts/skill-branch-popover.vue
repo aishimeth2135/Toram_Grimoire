@@ -9,7 +9,7 @@
       { 'w-80 max-w-full': currentBranchItem.isA(SkillBranchNames.Stack) },
     ]"
   >
-    <span class="text-cyan-70 cursor-pointer underline underline-offset-4">
+    <span class="text-cyan-ink cursor-pointer underline underline-offset-4">
       {{ currentBranchItem.prop('name') }}
     </span>
     <template #popper>
@@ -22,7 +22,7 @@
       />
     </template>
   </cy-popover>
-  <span v-else class="text-red-70">
+  <span v-else class="text-loss">
     {{ branchName }}
   </span>
 </template>

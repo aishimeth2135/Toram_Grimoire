@@ -22,7 +22,7 @@ const { t } = useI18n()
   <span class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-2 text-left">
     <span>{{ t(resultModeKeys[resultItem.id]) }}</span>
     <span
-      class="text-primary-80 ml-auto flex max-w-full flex-wrap justify-end gap-x-1 text-right text-base tabular-nums @min-[400px]:text-lg"
+      class="text-primary-ink ml-auto flex max-w-full flex-wrap justify-end gap-x-1 text-right text-base tabular-nums @min-[400px]:text-lg"
     >
       <template v-if="typeof resultItem.value === 'object'">
         <span>{{ resultItem.value.min }}</span>

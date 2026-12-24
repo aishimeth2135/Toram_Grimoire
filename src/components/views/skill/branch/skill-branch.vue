@@ -4,7 +4,7 @@
     :class="rootClass"
     class="skill-branch-wrapper"
   >
-    <div :class="{ 'border-primary-50 border-l-2 pl-2 sm:pl-3': subContentVisible }">
+    <div :class="{ 'border-primary-accent border-l-2 pl-2 sm:pl-3': subContentVisible }">
       <div class="relative">
         <div
           v-if="currentEffectEquipments && subContentVisible"

@@ -94,7 +94,7 @@ const comparedItems = computed<Difference[]>(() => {
 <template>
   <div class="px-2 pb-3">
     <div class="flex flex-wrap items-center justify-between gap-x-2 tabular-nums">
-      <span class="text-primary-80 text-lg">{{ expectedResult }}</span>
+      <span class="text-primary-ink text-lg">{{ expectedResult }}</span>
       <span :class="{ 'text-positive': difference > 0, 'text-loss': difference < 0 }">
         {{ signed(difference) }}<template v-if="differenceRate"> ({{ differenceRate }})</template>
       </span>

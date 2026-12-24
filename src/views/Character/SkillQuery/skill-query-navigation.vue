@@ -60,11 +60,11 @@ const choose = (tree: SkillTree) => {
       </cy-tab>
     </cy-tabs>
     <button class="sq-picker" @click="expanded = !expanded">
-      <cy-icon icon="lucide:network" class="text-primary-70" />
+      <cy-icon icon="lucide:network" class="text-primary-mark" />
       <span>{{ tree?.name ?? t('skill-query.skill-tree') }}</span>
       <cy-icon
         :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        class="text-primary-80 ml-auto"
+        class="text-primary-ink ml-auto"
       />
     </button>
     <div class="sq-trees" :class="{ expanded }">

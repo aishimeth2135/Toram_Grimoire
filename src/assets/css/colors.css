@@ -69,19 +69,16 @@
   --app-orange-50: #fe9a00;
   --app-orange-60: #e17100;
   --app-orange-70: #bb4d00;
-  --app-orange-80: #973c00;
   --app-emerald-10: #d0fae5;
   --app-emerald-30: #5ee9b5;
   --app-emerald-40: #00d492;
   --app-emerald-50: #00bc7d;
   --app-emerald-60: #009966;
   --app-emerald-70: #007a55;
-  --app-emerald-80: #006045;
   --app-red-30: #ffa1ad;
   --app-red-40: #ff637e;
   --app-red-50: #ff2056;
   --app-red-60: #ec003f;
-  --app-red-70: #c70036;
 }
 
 html.theme--night-mode {
@@ -144,17 +141,14 @@ html.theme--night-mode {
   --app-orange-50: #e3c36d;
   --app-orange-60: #efdfa6;
   --app-orange-70: #f6efcf;
-  --app-orange-80: #fbf7e8;
   --app-emerald-10: #124e3d;
   --app-emerald-30: #22a076;
   --app-emerald-40: #2acf98;
   --app-emerald-50: #49dcaf;
   --app-emerald-60: #bde6d7;
   --app-emerald-70: #d9f2e6;
-  --app-emerald-80: #effaf4;
   --app-red-30: #d63f67;
   --app-red-40: #e37993;
   --app-red-50: #f3c1c9;
   --app-red-60: #f8dbde;
-  --app-red-70: #fbe9ec;
 }

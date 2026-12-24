@@ -5,7 +5,7 @@
       <h3 class="paper-title" :class="{ 'text-loss!': !step.hidden && step.afterLastStep }">
         {{ t('enchant-simulator.enchant-step') }} {{ step.index + 1 }}
         <span v-if="step.hidden" class="text-sm">{{ t('enchant-simulator.step.disabled') }}</span>
-        <span v-else-if="step.isLastStep" class="text-primary-80 text-sm">{{
+        <span v-else-if="step.isLastStep" class="text-primary-ink text-sm">{{
           t('enchant-simulator.last-step')
         }}</span>
         <span v-else-if="step.afterLastStep" class="text-sm">{{

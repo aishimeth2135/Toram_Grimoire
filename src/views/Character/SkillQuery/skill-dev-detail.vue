@@ -6,7 +6,7 @@
           <SkillEquipmentButton :equipments="convertEffectEquipment(eft)" />
         </div>
         <div v-for="(bch, idx) in eft.branches" :key="idx">
-          <code class="text-violet-70">
+          <code class="text-violet-ink">
             {{
               `[${bch.overrideId === -1 ? '-' : bch.overrideId}] @${bch.name.replace(/\s/g, '_')}`
             }}
@@ -15,15 +15,15 @@
             <div>
               <div v-for="[key, value] in bch.props.entries()" :key="key">
                 <code>{{ `$${key}:` }}</code>
-                <code class="text-primary-80 ml-2">{{ value }}</code>
+                <code class="text-primary-ink ml-2">{{ value }}</code>
               </div>
             </div>
             <div>
               <div v-for="stat in bch.stats" :key="stat.valueId">
-                <code class="text-primary-70">
+                <code class="text-primary-mark">
                   {{ `${stat.baseId}${getStatTypeShorthand(stat)}:` }}
                 </code>
-                <code class="text-primary-80 ml-2">{{ stat.value }}</code>
+                <code class="text-primary-ink ml-2">{{ stat.value }}</code>
               </div>
             </div>
           </div>
@@ -35,10 +35,10 @@
           :key="historyIdx"
           class="border-line border-t border-l-2 px-3 pt-2 pb-3"
         >
-          <div class="text-blue-70">{{ history.date }}</div>
+          <div class="text-blue-ink">{{ history.date }}</div>
           <div class="mt-2">
             <div v-for="(bch, idx) in history.branches" :key="idx">
-              <code class="text-violet-70">
+              <code class="text-violet-ink">
                 {{
                   `[${bch.overrideId === -1 ? '-' : bch.overrideId}] @${bch.name.replace(/\s/g, '_')}`
                 }}
@@ -47,15 +47,15 @@
                 <div>
                   <div v-for="[key, value] in bch.props.entries()" :key="key">
                     <code>{{ `$${key}:` }}</code>
-                    <code class="text-primary-80 ml-2">{{ value }}</code>
+                    <code class="text-primary-ink ml-2">{{ value }}</code>
                   </div>
                 </div>
                 <div>
                   <div v-for="stat in bch.stats" :key="stat.valueId">
-                    <code class="text-primary-70">
+                    <code class="text-primary-mark">
                       {{ `${stat.baseId}${getStatTypeShorthand(stat)}:` }}
                     </code>
-                    <code class="text-primary-80 ml-2">{{ stat.value }}</code>
+                    <code class="text-primary-ink ml-2">{{ stat.value }}</code>
                   </div>
                 </div>
               </div>

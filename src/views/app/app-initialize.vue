@@ -30,17 +30,17 @@
                   :icon="statusIcon(item.status)"
                   :class="{
                     'loading-circle': item.status === InitItemStatus.Loading,
-                    'text-orange-60': item.status === InitItemStatus.Error,
-                    'text-blue-60': item.status !== InitItemStatus.Error,
+                    'text-orange-accent': item.status === InitItemStatus.Error,
+                    'text-blue-accent': item.status !== InitItemStatus.Error,
                   }"
                   class="icon-first-line"
                 />
-                <span class="text-primary-70 w-full">
+                <span class="text-primary-mark w-full">
                   {{ t(item.messageKey) }}
                 </span>
               </div>
               <div v-if="status === InitializeStatus.Error" class="flex flex-col text-center">
-                <div class="text-orange-60 mb-2 text-sm">
+                <div class="text-orange-accent mb-2 text-sm">
                   {{ t('app.loading-message.load-failed') }}
                 </div>
                 <button
@@ -68,7 +68,7 @@
             </template>
             <template v-else>
               <div class="flex items-center justify-center pl-1">
-                <span class="text-primary-60 mr-3 w-full">
+                <span class="text-primary-highlight mr-3 w-full">
                   {{ t('app.loading-message.init-locale') }}
                 </span>
                 <cy-icon
@@ -82,7 +82,7 @@
                   :class="{
                     'loading-circle': status === InitializeStatus.LocaleLoading,
                   }"
-                  class="text-blue-60"
+                  class="text-blue-accent"
                 />
               </div>
             </template>

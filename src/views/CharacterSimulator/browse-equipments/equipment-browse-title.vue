@@ -24,7 +24,7 @@ const { t } = useI18n()
         >{{ equipment.name }}
         <span
           v-if="equipment.supportRefining && equipment.refining > 0"
-          class="text-primary-80 whitespace-nowrap"
+          class="text-primary-ink whitespace-nowrap"
           >+{{ equipment.refiningText }}</span
         >
       </span>

@@ -41,10 +41,10 @@ const icons: Record<string, string> = {
       :key="index"
       class="flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5"
     >
-      <span class="text-primary-80 inline-flex items-center gap-1 text-sm">
+      <span class="text-primary-ink inline-flex items-center gap-1 text-sm">
         <cy-icon
           :icon="data.type ? (icons[data.type] ?? icons.unknown) : 'lucide:package'"
-          class="text-primary-80"
+          class="text-primary-ink"
           small
         />
         {{ typeLabel?.(data) ?? t(getObtainTypeKey(data.type)) }}

@@ -13,6 +13,7 @@ import {
   computeBranchValueResults,
 } from '@/lib/Skill/SkillComputing'
 import type { ResultContainerDisplayOptions } from '@/lib/common/ResultContainer'
+
 import { getStatMainKey } from '../Properties/Stat'
 
 function handleDisplayValue(
@@ -31,11 +32,11 @@ function handleHighlight(container: SkillBranchResult) {
   const className =
     isNumberString(container.value) && parseFloat(container.value) < 0
       ? originalFormula.includes('stack')
-        ? 'text-cyan-60'
+        ? 'text-cyan-accent'
         : 'text-gray'
       : originalFormula.includes('stack')
-        ? 'text-blue-60'
-        : 'text-primary-50'
+        ? 'text-blue-accent'
+        : 'text-primary-accent'
   container.mergeDisplayOptions({ classNames: [className] })
 }
 

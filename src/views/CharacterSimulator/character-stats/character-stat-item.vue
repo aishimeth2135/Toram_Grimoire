@@ -10,8 +10,8 @@
   >
     <button
       type="button"
-      class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 p-2 text-left tabular-nums"
-      :class="{ 'bg-primary-5 text-primary-80': detailVisible }"
+      class="hover:bg-primary-tint flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-2 gap-y-1 p-2 text-left tabular-nums"
+      :class="{ 'bg-primary-tint text-primary-ink': detailVisible }"
       @click="detailVisible = !detailVisible"
     >
       <span class="min-w-0 flex-1 wrap-anywhere">{{ statResult.name }}</span>
@@ -23,7 +23,7 @@
       <span
         v-else
         class="shrink-0 whitespace-nowrap"
-        :class="limited ? 'text-loss underline underline-offset-4' : 'text-primary-80'"
+        :class="limited ? 'text-loss underline underline-offset-4' : 'text-primary-ink'"
       >
         {{ statResult.displayValue }}
       </span>
@@ -90,7 +90,7 @@
         :key="data.id"
         class="border-line space-y-2 border-t py-2.5"
       >
-        <div class="text-primary-80 flex items-baseline justify-between gap-2">
+        <div class="text-primary-ink flex items-baseline justify-between gap-2">
           <span class="min-w-0">{{ data.title.text }}</span>
           <span v-if="data.title.value !== null" class="whitespace-nowrap">{{
             data.title.value

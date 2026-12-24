@@ -102,7 +102,7 @@ const higherIsBetter = new Set([
       <template v-for="(row, i) in filtered" :key="row.id">
         <div
           v-if="filtered[i - 1]?.group !== row.group"
-          class="bg-primary-5 text-primary-80 col-span-3 mt-2 rounded-lg px-2 py-1 text-left text-sm"
+          class="bg-primary-tint text-primary-ink col-span-3 mt-2 rounded-lg px-2 py-1 text-left text-sm"
         >
           {{ row.group }}
         </div>

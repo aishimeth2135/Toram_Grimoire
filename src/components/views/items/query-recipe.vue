@@ -30,13 +30,13 @@ const fields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
         <template v-for="field in fields" :key="field">
           <span v-if="recipe[field] !== undefined"
             >{{ t(`${namespace}.recipe.${field}`) }}
-            <span class="text-primary-80">{{ recipe[field] }}</span></span
+            <span class="text-primary-ink">{{ recipe[field] }}</span></span
           >
         </template>
       </div>
       <div v-if="recipe.cost !== undefined" class="flex items-center gap-2">
         <cy-icon icon="lucide:coins" class="text-gold" />{{ t(`${namespace}.recipe.cost`) }}
-        <span class="text-primary-80 ml-auto whitespace-nowrap">{{ recipe.cost }}s</span>
+        <span class="text-primary-ink ml-auto whitespace-nowrap">{{ recipe.cost }}s</span>
       </div>
       <div
         v-for="(material, index) in recipe.materials"
@@ -44,7 +44,7 @@ const fields = ['item_level', 'item_difficulty', 'potential', 'set'] as const
         class="flex items-center gap-2"
       >
         <cy-icon icon="lucide:box" class="text-muted" />{{ material.name }}
-        <span class="text-primary-80 ml-auto whitespace-nowrap">×{{ material.quantity }}</span>
+        <span class="text-primary-ink ml-auto whitespace-nowrap">×{{ material.quantity }}</span>
       </div>
     </template>
   </section>

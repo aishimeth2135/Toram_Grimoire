@@ -72,7 +72,7 @@ const invalid = computed(() => props.skillResultsState.results.length === 0)
     <div v-if="enabled && !invalid" class="pb-2">
       <div class="border-rule flex flex-wrap items-center justify-between gap-x-2 border-b p-2">
         <span class="text-muted text-sm">{{ t('character-simulator.workbench.expected') }}</span>
-        <span v-if="total !== null" class="text-primary-80 ml-auto text-2xl tabular-nums">{{
+        <span v-if="total !== null" class="text-primary-ink ml-auto text-2xl tabular-nums">{{
           total.toLocaleString()
         }}</span>
         <span v-else class="text-muted">{{

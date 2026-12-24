@@ -5,7 +5,7 @@
       <component
         :is="sub ? 'button' : 'h3'"
         class="flex min-h-11 min-w-0 grow flex-wrap items-center gap-x-2 text-left"
-        :class="{ 'text-primary-80 hover:bg-primary-5 cursor-pointer rounded-lg px-2': sub }"
+        :class="{ 'text-primary-ink hover:bg-primary-tint cursor-pointer rounded-lg px-2': sub }"
         @click="sub && (detailVisible = !detailVisible)"
       >
         <span>{{ tag.name }}</span>

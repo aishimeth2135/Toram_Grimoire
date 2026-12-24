@@ -64,11 +64,11 @@ const getContainerItems = (container: CalcItemContainer) => {
   <article
     :data-editor="term.id"
     class="min-w-0 scroll-mt-(--editor-offset) rounded-xl border-l-[3px] px-1 py-2 sm:px-3"
-    :class="selected ? 'border-primary-70 bg-primary-5' : 'border-transparent'"
+    :class="selected ? 'border-primary-mark bg-primary-tint' : 'border-transparent'"
   >
     <div v-if="showHeading" class="flex flex-wrap items-center justify-between gap-x-2 px-2 pb-1">
-      <h3 class="flex items-center gap-1" :class="{ 'text-primary-80': selected }">
-        <cy-icon v-if="selected" icon="lucide:crosshair" small class="text-primary-70!" />
+      <h3 class="flex items-center gap-1" :class="{ 'text-primary-ink': selected }">
+        <cy-icon v-if="selected" icon="lucide:crosshair" small class="text-primary-mark!" />
         {{ term.title }}
       </h3>
       <span v-if="term.container.hidden" class="text-muted text-sm">{{
@@ -79,7 +79,7 @@ const getContainerItems = (container: CalcItemContainer) => {
       }}</span>
       <span
         class="ml-auto tabular-nums"
-        :class="term.inactive ? 'text-muted' : 'text-primary-80'"
+        :class="term.inactive ? 'text-muted' : 'text-primary-ink'"
         >{{ term.value }}</span
       >
     </div>

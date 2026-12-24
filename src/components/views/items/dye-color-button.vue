@@ -20,7 +20,7 @@ const backgroundColor = computed<string>(() => {
 
 const rootClass = computed(() => {
   if (props.color === 0) {
-    return 'border-gray-60 text-gray-60'
+    return 'border-gray-accent text-gray-accent'
   }
   return props.color > 47 || (props.color >= 3 && props.color <= 6)
     ? 'border-[#fff] text-[#fff]'

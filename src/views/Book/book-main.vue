@@ -1,14 +1,14 @@
 <template>
   <AppLayoutMain class="py-6">
     <div v-if="!hasQuery">
-      <div class="border-primary-30 border-2 bg-white px-4 py-3 shadow-xs">
+      <div class="border-primary-line border-2 bg-white px-4 py-3 shadow-xs">
         <textarea
           v-model="urlText"
           class="w-full resize-none border-0 bg-transparent outline-hidden"
           :placeholder="t('book-template.csv.url-placeholder')"
         />
       </div>
-      <div class="bg-primary-5 relative mt-6 rounded-r-md px-4 py-3" style="min-height: 5rem">
+      <div class="bg-primary-tint relative mt-6 rounded-r-md px-4 py-3" style="min-height: 5rem">
         <cy-button-icon
           icon="lucide:copy"
           class="absolute top-2 right-2"

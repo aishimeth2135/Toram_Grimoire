@@ -155,7 +155,7 @@ const hasExtraSlot = computed(() => slotNotEmpty(slots['extra-columns-start']))
 
 const typeMainColorMapping = {
   normal: 'text-ink',
-  primary: 'text-primary-80',
+  primary: 'text-primary-ink',
   gray: 'text-muted',
   cyan: 'text-positive',
 }

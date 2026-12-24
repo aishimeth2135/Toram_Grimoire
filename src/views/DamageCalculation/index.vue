@@ -304,7 +304,7 @@ const { t } = useI18n()
             <h2 v-if="pinFormula || !selectedTerm" class="paper-title">
               {{ t('damage-calculation.parameters') }}<span class="paper-rule" />
             </h2>
-            <div v-else class="text-primary-80 flex min-w-0 grow flex-wrap items-center gap-x-2">
+            <div v-else class="text-primary-ink flex min-w-0 grow flex-wrap items-center gap-x-2">
               <span>{{ selectedTerm.title }}</span>
               <span class="tabular-nums">{{ selectedTerm.value }}</span>
             </div>
@@ -359,7 +359,7 @@ const { t } = useI18n()
                 v-for="mode in resultModeList"
                 :key="mode.id"
                 class="w-full"
-                :class="{ 'bg-primary-5': mode === resultMode }"
+                :class="{ 'bg-primary-tint': mode === resultMode }"
                 :selected="mode === resultMode"
                 @click="selectResultMode(mode.id)"
               >

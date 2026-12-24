@@ -37,7 +37,7 @@ const statDisplay = computed(() => {
     <div v-if="statDisplay" class="flex flex-wrap items-baseline gap-x-1">
       <div>{{ statDisplay.title }}</div>
       <div>+</div>
-      <div class="text-primary-80 tabular-nums">
+      <div class="text-primary-ink tabular-nums">
         {{ handleValue(registletItem.rows[0].value) + statDisplay.tail }}
       </div>
     </div>

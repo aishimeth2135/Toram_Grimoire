@@ -1,7 +1,11 @@
 <template>
   <button
-    class="enabled:hover:bg-primary-10 inline-flex min-h-11 max-w-full flex-wrap items-center gap-1 rounded-xl border px-2 enabled:cursor-pointer"
-    :class="selected ? 'border-primary-50 bg-primary-10 text-primary-80' : 'border-line bg-paper'"
+    class="enabled:hover:bg-primary-surface inline-flex min-h-11 max-w-full flex-wrap items-center gap-1 rounded-xl border px-2 enabled:cursor-pointer"
+    :class="
+      selected
+        ? 'border-primary-accent bg-primary-selected text-primary-ink'
+        : 'border-line bg-paper'
+    "
   >
     <cy-icon v-if="selected" icon="lucide:check" small class="text-inherit" />
     <template v-for="(iconData, idx) in iconDatas" :key="iconData.iid">

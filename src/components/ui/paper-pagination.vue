@@ -58,7 +58,7 @@ function selectInput(event: Event) {
       <cy-icon icon="lucide:chevron-left" />
     </PaginationPrev>
     <div
-      class="focus-within:border-primary-50 border-line bg-haze text-muted flex min-w-0 items-center gap-1 rounded-xl border pr-2 text-sm"
+      class="focus-within:border-primary-focus border-line bg-haze text-muted flex min-w-0 items-center gap-1 rounded-xl border pr-2 text-sm"
     >
       <input
         type="number"
@@ -67,7 +67,7 @@ function selectInput(event: Event) {
         :max="maxPage"
         :value="value"
         :disabled="maxPage < 1"
-        class="text-primary-80 h-11 w-12 rounded-xl bg-transparent! text-center text-base"
+        class="text-primary-ink h-11 w-12 rounded-xl bg-transparent! text-center text-base"
         @change="changeInput"
         @keydown.enter="($event.target as HTMLInputElement).blur()"
         @focus="selectInput"

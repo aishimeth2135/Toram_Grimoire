@@ -186,7 +186,7 @@ const submitSections = computed<SubmitSection[]>(() =>
                 <div v-for="item in items" :key="item.name" class="flex items-center gap-2">
                   <cy-icon icon="lucide:box" small class="text-gold" />
                   <span>{{ item.name }}</span>
-                  <span class="text-primary-80 ml-auto whitespace-nowrap"
+                  <span class="text-primary-ink ml-auto whitespace-nowrap"
                     >×{{ item.quantity }}</span
                   >
                 </div>

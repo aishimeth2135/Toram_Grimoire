@@ -33,15 +33,15 @@ const selected = defineModel<Item | null>({ required: true })
   <SelectRoot v-model="selected" :by="by">
     <SelectTrigger
       v-bind="$attrs"
-      class="group hover:border-primary-30 data-[state=open]:border-primary-40 border-line bg-paper flex min-h-11 min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[12px_6px] border px-3 text-left text-lg"
+      class="group hover:border-primary-line data-[state=open]:border-primary-hint border-line bg-paper flex min-h-11 min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[12px_6px] border px-3 text-left text-lg"
     >
-      <cy-icon :icon="icon" class="text-primary-70 shrink-0" />
+      <cy-icon :icon="icon" class="text-primary-mark shrink-0" />
       <span v-if="selected" class="grow truncate">
         <slot :item="selected">{{ selected.name }}</slot>
       </span>
       <cy-icon
         icon="lucide:chevron-down"
-        class="text-primary-70 shrink-0 transition-transform group-data-[state=open]:rotate-180"
+        class="text-primary-mark shrink-0 transition-transform group-data-[state=open]:rotate-180"
       />
     </SelectTrigger>
     <SelectPortal>
@@ -58,7 +58,7 @@ const selected = defineModel<Item | null>({ required: true })
             v-for="item in items"
             :key="String(item[by])"
             :value="item"
-            class="data-highlighted:bg-primary-5 data-[state=checked]:bg-primary-10 data-[state=checked]:text-primary-80 flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 outline-none"
+            class="data-highlighted:bg-primary-tint data-[state=checked]:bg-primary-selected data-[state=checked]:text-primary-ink flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 py-1 outline-none"
           >
             <SelectItemText class="min-w-0 grow">
               <slot :item="item">{{ item.name }}</slot>

@@ -114,8 +114,8 @@ const replaceStats = (combination: EquipmentStatCombination, sectionId: SectionI
           v-for="combination in currentSection.combinations"
           :key="combination.id"
           type="button"
-          class="hover:bg-primary-5 flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-3 px-4 py-2"
-          :class="currentSectionId === 'positive' ? 'text-primary-80' : 'text-loss'"
+          class="hover:bg-primary-tint flex min-h-11 w-full cursor-pointer flex-wrap items-center gap-x-3 px-4 py-2"
+          :class="currentSectionId === 'positive' ? 'text-primary-ink' : 'text-loss'"
           @click="replaceStats(combination, currentSection.id)"
         >
           <span v-for="(stat, idx) in combination.stats" :key="idx">

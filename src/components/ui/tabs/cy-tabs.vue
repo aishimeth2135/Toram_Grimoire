@@ -38,7 +38,7 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
         <slot />
         <div
           v-if="sliderStyle"
-          class="bg-primary-70 pointer-events-none absolute rounded-full ease-linear"
+          class="bg-primary-mark pointer-events-none absolute rounded-full ease-linear"
           :style="sliderStyle"
         />
       </div>

@@ -69,7 +69,7 @@
         >
           <div class="flex flex-wrap items-center py-0.5">
             <GlossaryTagPopover class="mr-2" :name="t('skill-query.branch.dual-element-title')" />
-            <div class="text-violet-70">
+            <div class="text-violet-ink">
               {{ container.get('dual_element') }}
             </div>
           </div>
@@ -82,7 +82,7 @@
         >
           <div class="flex flex-wrap items-center py-0.5">
             <GlossaryTagPopover class="mr-2" :name="t('skill-query.branch.dual-element-title')" />
-            <div class="text-violet-70">
+            <div class="text-violet-ink">
               {{ sufContainer.get('dual_element') }}
             </div>
           </div>

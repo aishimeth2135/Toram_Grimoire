@@ -36,11 +36,11 @@ const { registletQueryState: state } = useRegistletQueryState()
     <dl class="border-line text-muted flex flex-wrap gap-x-6 gap-y-2 border-t pt-2 text-sm">
       <div v-if="state.displayMode === 'obtain-level'" class="flex items-baseline gap-2">
         <dt>{{ t('registlet-query.display-mode.category') }}</dt>
-        <dd class="text-primary-80 text-base">{{ t(registletCategoryKeys[item.category.id]) }}</dd>
+        <dd class="text-primary-ink text-base">{{ t(registletCategoryKeys[item.category.id]) }}</dd>
       </div>
       <div v-else class="flex min-w-0 items-baseline gap-2">
         <dt class="shrink-0">{{ t('registlet-query.detail.obtain-levels') }}</dt>
-        <dd class="text-primary-80 flex flex-wrap gap-x-2 text-base">
+        <dd class="text-primary-ink flex flex-wrap gap-x-2 text-base">
           <span v-for="level in item.obtainLevels" :key="level" class="whitespace-nowrap">{{
             level
           }}</span>
@@ -51,11 +51,11 @@ const { registletQueryState: state } = useRegistletQueryState()
       </div>
       <div class="flex items-baseline gap-2">
         <dt>{{ t('registlet-query.detail.max-level') }}</dt>
-        <dd class="text-primary-80 text-base">{{ item.maxLevel }}</dd>
+        <dd class="text-primary-ink text-base">{{ item.maxLevel }}</dd>
       </div>
       <div class="flex items-baseline gap-2">
         <dt>{{ t('registlet-query.detail.powder-cost') }}</dt>
-        <dd class="text-primary-80 text-base whitespace-nowrap">
+        <dd class="text-primary-ink text-base whitespace-nowrap">
           {{ item.powderCost }}
           <span v-if="item.powderCostAdditional !== null" class="text-muted text-sm"
             >({{ item.powderCostAdditional }})</span

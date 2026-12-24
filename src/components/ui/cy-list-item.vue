@@ -15,9 +15,9 @@ withDefaults(defineProps<Props>(), {
     class="border-line flex min-h-11 flex-wrap items-center gap-1 border-b px-3 py-2 last:border-0"
     :class="{
       'cursor-pointer': !pure,
-      'hover:bg-primary-5': !pure && !selected,
+      'hover:bg-primary-tint': !pure && !selected,
       'text-ink': !selected,
-      'bg-primary-10 text-primary-80 shadow-[inset_3px_0_var(--app-primary-70)]': selected,
+      'bg-primary-selected text-primary-ink shadow-selected-edge': selected,
     }"
   >
     <slot />

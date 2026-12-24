@@ -20,7 +20,7 @@ defineProps<Props>()
     <span class="min-w-0 wrap-anywhere">{{ equipment.name }}</span>
     <span
       v-if="equipment.supportRefining && equipment.refining !== 0"
-      class="text-primary-80 shrink-0 tabular-nums"
+      class="text-primary-ink shrink-0 tabular-nums"
       >+{{ equipment.refining }}</span
     >
   </div>

@@ -134,7 +134,7 @@ const confirm = () => {
         class="border-line flex min-h-11 items-center justify-between border-b"
       >
         {{ item.skill.name
-        }}<span class="text-primary-80 shrink-0"
+        }}<span class="text-primary-ink shrink-0"
           >Lv. {{ item.currentLevel }} → {{ item.newLevel }}</span
         >
       </div>

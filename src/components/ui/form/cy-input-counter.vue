@@ -69,7 +69,7 @@ const selectInput = (event: MouseEvent) => {
 <template>
   <div class="flex min-w-0 shrink-0">
     <NumberFieldRoot
-      class="focus-within:border-primary-50 border-line bg-paper text-ink inline-flex max-w-full items-center rounded-xl border tabular-nums"
+      class="focus-within:border-primary-focus border-line bg-paper text-ink inline-flex max-w-full items-center rounded-xl border tabular-nums"
       :class="{ 'opacity-50': disabled, 'flex-wrap px-2': !inline }"
       :model-value="value"
       :min="min"

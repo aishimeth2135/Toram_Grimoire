@@ -97,7 +97,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
           {{ equipment.name }}
           <span
             v-if="equipment.supportRefining && equipment.refining > 0"
-            class="text-primary-80 whitespace-nowrap"
+            class="text-primary-ink whitespace-nowrap"
             >+{{ equipment.refiningText }}</span
           >
         </h1>
@@ -164,7 +164,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
       <cy-icon
         v-if="equipped"
         icon="lucide:circle-check"
-        class="text-red-60 absolute -top-3 -right-3 bg-white"
+        class="text-red-accent absolute -top-3 -right-3 bg-white"
         width="1.5rem"
       />
       <CharacterEquipmentDetailsSelection
@@ -178,7 +178,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
               {{ equipment.name }}
               <span
                 v-if="equipment.supportRefining && equipment.refining > 0"
-                class="text-primary-80 ml-2"
+                class="text-primary-ink ml-2"
               >
                 {{ `+${equipment.refiningText}` }}
               </span>
@@ -205,7 +205,7 @@ const goEdit = (mode: CharacterEquipmentEditModes) => {
               <span
                 v-if="refiningAdditionAmount > 0"
                 class="ml-1"
-                :class="!isSub ? 'text-primary-80' : 'text-emerald-70'"
+                :class="!isSub ? 'text-primary-ink' : 'text-emerald-ink'"
               >
                 +{{ refiningAdditionAmount }}
               </span>

@@ -260,7 +260,7 @@ const marked = (equipment: CharacterEquipment) => {
           />
         </section>
         <details class="paper-surface p-3">
-          <summary class="text-primary-80 cursor-pointer">
+          <summary class="text-primary-ink cursor-pointer">
             {{ t('character-simulator.character-equipments-manage.batch-sorting-title') }}
           </summary>
           <div class="my-2 grid gap-1">

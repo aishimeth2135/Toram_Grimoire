@@ -85,7 +85,7 @@ const appendShortHandStats = () => {
       </div>
       <div
         v-if="shortHandStatItems.length"
-        class="text-primary-80 flex flex-wrap justify-center gap-2 text-sm"
+        class="text-primary-ink flex flex-wrap justify-center gap-2 text-sm"
       >
         <span
           v-for="{ origin, type, value } in shortHandStatItems"

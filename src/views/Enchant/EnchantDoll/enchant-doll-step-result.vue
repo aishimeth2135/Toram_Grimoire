@@ -6,11 +6,13 @@
     :caption="t('enchant-doll.result.caption')"
   >
     <div v-if="equipmentState.autoFindPotentialMinimum" class="flex items-center justify-center">
-      <div class="gap-icon text-primary-90 mr-3 inline-flex items-center">
+      <div class="gap-icon text-primary-strong mr-3 inline-flex items-center">
         <cy-icon icon="lucide:star" class="text-gold" />
         {{ t('enchant-doll.result.current-potential-is') }}
       </div>
-      <span class="text-primary-80 tabular-nums"> {{ resultEquipment.originalPotential }} pt </span>
+      <span class="text-primary-ink tabular-nums">
+        {{ resultEquipment.originalPotential }} pt
+      </span>
     </div>
     <div
       v-if="
@@ -54,8 +56,8 @@
       </div>
     </template>
     <div class="paper-surface ml-auto max-w-lg rounded-tr-sm! p-3 sm:p-4">
-      <div class="gap-icon text-primary-70 flex items-center text-lg">
-        <cy-icon icon="lucide:save" class="text-primary-50" />
+      <div class="gap-icon text-primary-mark flex items-center text-lg">
+        <cy-icon icon="lucide:save" class="text-primary-accent" />
         {{ t('enchant-doll.export-result.title') }}
       </div>
       <p class="text-muted mt-1 text-sm">{{ t('enchant-doll.export-result.caption') }}</p>

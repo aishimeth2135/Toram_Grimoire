@@ -16,7 +16,7 @@ defineProps<Props>()
     class="text-muted"
   >
     <template #equip>
-      <span class="text-primary-80 mx-1">
+      <span class="text-primary-ink mx-1">
         <template v-for="text in equipmentTexts" :key="text.id">
           <cy-icon
             v-if="text.text === '+'"

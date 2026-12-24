@@ -6,7 +6,7 @@
     triggers="click hover"
     popper-content-class="skill-popover tabular-nums"
   >
-    <span class="text-primary-80 cursor-pointer underline underline-offset-4">
+    <span class="text-primary-ink cursor-pointer underline underline-offset-4">
       {{ currentSkill.name }}
     </span>
     <template #popper>
@@ -19,7 +19,7 @@
       </div>
     </template>
   </cy-popover>
-  <span v-else class="text-red-70">
+  <span v-else class="text-loss">
     {{ name }}
   </span>
 </template>

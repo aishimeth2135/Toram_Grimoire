@@ -15,7 +15,7 @@ withDefaults(defineProps<Props>(), {
   <TabsTrigger
     :value="value"
     :disabled="disabled"
-    class="cy-tab hover:enabled:text-primary-80 data-[state=active]:text-primary-80 text-muted min-h-11 min-w-0 cursor-pointer [text-align:inherit] disabled:cursor-default disabled:opacity-50"
+    class="cy-tab hover:enabled:text-primary-ink data-[state=active]:text-primary-ink text-muted min-h-11 min-w-0 cursor-pointer [text-align:inherit] disabled:cursor-default disabled:opacity-50"
   >
     <slot />
   </TabsTrigger>

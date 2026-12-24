@@ -33,9 +33,7 @@ const { device } = useDevice()
   >
     <div
       class="border-line border-b transition-colors"
-      :class="
-        selected ? 'bg-primary-10 shadow-[inset_3px_0_var(--app-primary-70)]' : 'hover:bg-primary-5'
-      "
+      :class="selected ? 'bg-primary-selected shadow-selected-edge' : 'hover:bg-primary-tint'"
     >
       <slot />
     </div>

@@ -30,9 +30,9 @@
     </div>
     <div v-if="damageCalcEnabled" class="mt-2">
       <div class="bg-haze flex items-center gap-2 rounded-xl px-3 py-2">
-        <cy-icon icon="lucide:sword" class="text-primary-70" />
+        <cy-icon icon="lucide:sword" class="text-primary-mark" />
         {{ t('character-simulator.combo.damage-calc.damage-sum-title') }}
-        <span class="text-primary-80 ml-auto text-lg tabular-nums">{{ expectedDamageSum }}</span>
+        <span class="text-primary-ink ml-auto text-lg tabular-nums">{{ expectedDamageSum }}</span>
       </div>
       <div class="divide-line divide-y">
         <CharacterComboItemDamageItem

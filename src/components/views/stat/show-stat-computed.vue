@@ -23,14 +23,14 @@ const displayedValue = computed(() => {
 <template>
   <span v-if="!stat.isBoolStat">
     {{ statShowData.title + '+' }}
-    <span class="cy--text-separate text-primary-80">
+    <span class="cy--text-separate text-primary-ink">
       {{ displayedValue }}
     </span>
-    <span v-if="statShowData.tail" class="text-primary-80">
+    <span v-if="statShowData.tail" class="text-primary-ink">
       {{ statShowData.tail }}
     </span>
   </span>
-  <span v-else class="text-primary-80">
+  <span v-else class="text-primary-ink">
     {{ statShowData.title }}
   </span>
 </template>

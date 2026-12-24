@@ -2,12 +2,12 @@
   <teleport to="#app-loading">
     <div
       v-show="store.active"
-      class="z-100 fixed left-0 top-0 flex size-full justify-center bg-white/60 p-4"
+      class="fixed top-0 left-0 z-100 flex size-full justify-center bg-white/60 p-4"
       @click.stop
     >
       <div class="mt-[15vh]">
         <cy-icon icon="@grimoire-cat" class="custom-icon" />
-        <div class="text-primary-80 mt-4 text-xl">
+        <div class="text-primary-ink mt-4 text-xl">
           {{ store.loadingText }}
         </div>
       </div>

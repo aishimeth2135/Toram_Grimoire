@@ -8,15 +8,15 @@
 .skill-effect-wrapper,
 .skill-popover {
   /* SkillDisplay marks numbers by sign and whether they depend on a stack. */
-  & .text-primary-50 {
+  & .text-primary-accent {
     color: var(--app-primary-80);
   }
 
-  & .text-blue-60 {
+  & .text-blue-accent {
     color: var(--app-blue-70);
   }
 
-  & .text-cyan-60 {
+  & .text-cyan-accent {
     color: var(--app-cyan-70);
   }
 
@@ -24,7 +24,7 @@
     color: var(--app-muted);
   }
 
-  & .text-orange-60 {
+  & .text-orange-accent {
     color: var(--app-orange-70);
   }
 

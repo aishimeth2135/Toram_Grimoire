@@ -89,10 +89,10 @@ function undoReset() {
           v-for="(gem, index) in selections"
           :key="index"
           type="button"
-          class="enabled:hover:bg-primary-5 flex min-h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-b-2 px-0.5 py-1 text-sm disabled:cursor-default disabled:opacity-50 @min-[680px]/page:flex-row @min-[680px]/page:gap-2 @min-[680px]/page:text-base"
+          class="enabled:hover:bg-primary-tint flex min-h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-b-2 px-0.5 py-1 text-sm disabled:cursor-default disabled:opacity-50 @min-[680px]/page:flex-row @min-[680px]/page:gap-2 @min-[680px]/page:text-base"
           :class="
             activeIndex === index
-              ? 'border-primary-70 bg-primary-10 text-primary-80'
+              ? 'border-primary-mark bg-primary-selected text-primary-ink'
               : 'text-muted border-transparent'
           "
           :disabled="!container.steps[index]"
@@ -121,7 +121,7 @@ function undoReset() {
         <div
           class="border-line bg-paper sticky top-0 z-1 mb-3 flex min-h-14 flex-wrap items-center gap-1 rounded-t-xl border-b"
         >
-          <h2 class="text-primary-80 mr-auto flex items-center gap-2">
+          <h2 class="text-primary-ink mr-auto flex items-center gap-2">
             <cy-icon icon="lucide:gem" />
             {{ t('chromatic-trans-simulator.step', { step: activeIndex + 1 }) }}
           </h2>
@@ -159,7 +159,7 @@ function undoReset() {
           <div class="flex items-center gap-2">
             <h2 class="paper-title">
               {{ t('chromatic-trans-simulator.result-title') }}
-              <span v-if="container.pool.length" class="text-primary-80 tabular-nums">{{
+              <span v-if="container.pool.length" class="text-primary-ink tabular-nums">{{
                 t('chromatic-trans-simulator.count', { count: container.pool.length })
               }}</span>
               <span class="paper-rule" />
@@ -199,7 +199,7 @@ function undoReset() {
           <h2 class="paper-title mb-3 flex-wrap">
             {{ t('chromatic-trans-simulator.preview-step', { step: activeIndex + 1 }) }}
             <span class="paper-rule" />
-            <span v-if="preview.gem" class="text-primary-80 flex items-center gap-2">
+            <span v-if="preview.gem" class="text-primary-ink flex items-center gap-2">
               <cy-icon v-if="preview.gem === step.gem" icon="lucide:check" small />
               {{ t(gemKeys[preview.gem]) }}
               <span v-if="preview.gem !== step.gem" class="text-muted text-sm">{{

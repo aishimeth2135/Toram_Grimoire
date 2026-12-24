@@ -7,7 +7,7 @@
     triggers="click hover"
     :popper-content-class="popoverClass"
   >
-    <span class="text-primary-80 cursor-pointer underline underline-offset-2">
+    <span class="text-primary-ink cursor-pointer underline underline-offset-2">
       {{ displayName ?? name }}
     </span>
     <template #popper>

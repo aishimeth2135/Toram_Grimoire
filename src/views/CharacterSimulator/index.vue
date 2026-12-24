@@ -224,8 +224,8 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
         <button
           v-for="{ character, builds } in players"
           :key="character.id"
-          class="hover:bg-primary-5 flex min-h-16 w-full cursor-pointer flex-col items-start gap-1 rounded-xl p-3 text-left wrap-anywhere"
-          :class="{ 'bg-primary-10': character === characterStore.currentCharacter }"
+          class="hover:bg-primary-tint flex min-h-16 w-full cursor-pointer flex-col items-start gap-1 rounded-xl p-3 text-left wrap-anywhere"
+          :class="{ 'bg-primary-selected': character === characterStore.currentCharacter }"
           @click="selectCharacter(character)"
         >
           <span class="flex items-center gap-2"

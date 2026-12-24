@@ -207,14 +207,14 @@ const submitSelectedEquipments = () => {
           <button
             v-for="equip in appendedEquipments"
             :key="equip.id"
-            class="hover:bg-primary-5 border-line flex min-h-11 w-full cursor-pointer items-center gap-2 border-t px-2 text-left"
+            class="hover:bg-primary-tint border-line flex min-h-11 w-full cursor-pointer items-center gap-2 border-t px-2 text-left"
             @click="toggleAppendedEquipments(equip)"
           >
             <cy-icon
               :icon="equip.origin?.unknownCategory ? 'lucide:star' : equip.getCategoryImagePath()"
             />
             <span class="min-w-0 grow wrap-anywhere">{{ equip.name }}</span>
-            <cy-icon icon="lucide:x" class="text-primary-70" />
+            <cy-icon icon="lucide:x" class="text-primary-mark" />
           </button>
           <p v-if="!appendedEquipments.length" class="text-muted px-2 pb-1 text-sm">
             {{ t('character-simulator.append-equipments.selected-equipments-default-tips') }}

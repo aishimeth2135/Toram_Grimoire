@@ -81,17 +81,17 @@ const otherObtains = computed<BagItemObtain[]>(() =>
         <template v-for="resource in healResources" :key="resource">
           <span v-if="consumable.heal[resource] !== undefined">
             {{ t(`consumable-query.heal.${resource}`) }}
-            <span class="text-primary-80 text-base">{{ consumable.heal[resource] }}</span>
+            <span class="text-primary-ink text-base">{{ consumable.heal[resource] }}</span>
           </span>
         </template>
         <template v-if="consumable.duration.time">
           <span
             >{{ t('consumable-query.duration.time') }}
-            <span class="text-primary-80 text-base">{{ consumable.duration.time }}</span></span
+            <span class="text-primary-ink text-base">{{ consumable.duration.time }}</span></span
           >
           <span v-if="consumable.duration.cycle !== undefined"
             >{{ t('consumable-query.duration.cycle') }}
-            <span class="text-primary-80 text-base">{{ consumable.duration.cycle }}</span></span
+            <span class="text-primary-ink text-base">{{ consumable.duration.cycle }}</span></span
           >
         </template>
       </div>

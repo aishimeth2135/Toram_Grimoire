@@ -66,7 +66,7 @@ const toggle = (calc: Calculation) => {
           <span class="text-muted text-sm">{{
             t('damage-calculation.result.modes.expected')
           }}</span>
-          <span class="text-primary-80 tabular-nums">{{ expectedResult }}</span>
+          <span class="text-primary-ink tabular-nums">{{ expectedResult }}</span>
         </div>
         <p class="text-muted mt-3 px-2 text-sm">
           {{ t('damage-calculation.compare.select-build') }}

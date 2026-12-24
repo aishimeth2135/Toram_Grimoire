@@ -178,7 +178,7 @@ const appFontOptions = [
   <cy-modal v-model:visible="mainStore.settingVisible" class="app-settings" width="wide">
     <template #title>
       <div class="flex w-full min-w-0 items-center gap-2">
-        <cy-icon icon="lucide:settings" class="text-primary-80" />
+        <cy-icon icon="lucide:settings" class="text-primary-ink" />
         <h2 class="text-ink text-lg">{{ t('app.settings.title') }}</h2>
         <span class="text-muted ml-auto text-sm tabular-nums">v{{ mainStore.version }}</span>
       </div>

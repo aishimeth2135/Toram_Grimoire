@@ -71,13 +71,13 @@ const RenderCaption = ({ text }: { text: string }) => {
           'span',
           {
             class: isNumberString(displayValue)
-              ? 'text-primary-80 px-0.5'
-              : 'cy--text-separate text-primary-80',
+              ? 'text-primary-ink px-0.5'
+              : 'cy--text-separate text-primary-ink',
           },
           displayValue
         )
         if (part.displayOptions.unit) {
-          return h('span', { class: 'text-primary-80' }, [mainNode, part.displayOptions.unit])
+          return h('span', { class: 'text-primary-ink' }, [mainNode, part.displayOptions.unit])
         }
         return mainNode
       } else if (part instanceof TextResultContainerPart) {
@@ -87,11 +87,11 @@ const RenderCaption = ({ text }: { text: string }) => {
         if (part.type === TextResultContainerPartTypes.Separate) {
           const mainNode = h(
             'span',
-            { class: 'cy--text-separate text-primary-80' },
+            { class: 'cy--text-separate text-primary-ink' },
             renderParts(part.parts)
           )
           return part.unit
-            ? h('span', { class: 'text-primary-80' }, [mainNode, part.unit])
+            ? h('span', { class: 'text-primary-ink' }, [mainNode, part.unit])
             : mainNode
         }
       }

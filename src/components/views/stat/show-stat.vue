@@ -10,7 +10,7 @@
       text
     }}</span>
     <span
-      :class="negativeValue ? 'text-loss' : type === 'preview' ? 'text-primary-80' : 'text-ink'"
+      :class="negativeValue ? 'text-loss' : type === 'preview' ? 'text-primary-ink' : 'text-ink'"
     >
       {{ stat.show() }}
     </span>

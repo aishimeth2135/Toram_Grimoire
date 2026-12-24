@@ -177,14 +177,19 @@ const editCandidate = () => {
         :key="tab.icon"
         class="relative flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 border-b-2 text-sm @min-[600px]:flex-row @min-[600px]:gap-2 @min-[600px]:text-base"
         :class="
-          slot === tab.index ? 'border-primary-70 text-primary-80' : 'text-muted border-transparent'
+          slot === tab.index
+            ? 'border-primary-mark text-primary-ink'
+            : 'text-muted border-transparent'
         "
         @click="slot = tab.index"
       >
         <EquipmentIcon v-if="tab.equipment" :equipment="tab.equipment" width="1.35rem" />
         <cy-icon v-else :icon="tab.icon" width="1.25rem" />
         {{ t('character-simulator.workbench.slots.' + i) }}
-        <span v-if="slot === tab.index" class="bg-primary-70 absolute -bottom-1 size-2 rotate-45" />
+        <span
+          v-if="slot === tab.index"
+          class="bg-primary-mark absolute -bottom-1 size-2 rotate-45"
+        />
       </button>
     </div>
     <div v-if="slot >= 5" class="paper-tabs mb-3 grid grid-cols-3">

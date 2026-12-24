@@ -35,7 +35,7 @@ const { t } = useI18n()
           :key="term.id"
           :data-term="term.id"
           class="paper-action flex-wrap border px-2! text-sm"
-          :class="selected === term.id ? 'active border-primary-60' : 'border-transparent'"
+          :class="selected === term.id ? 'active border-primary-highlight' : 'border-transparent'"
           @click="emit('select', term.id)"
         >
           <cy-icon v-if="term.inactive" icon="lucide:circle-off" small />
@@ -46,16 +46,16 @@ const { t } = useI18n()
     </div>
     <div class="flex flex-wrap items-center gap-x-1 gap-y-2">
       <div v-for="term in terms" :key="term.id" class="flex max-w-full min-w-0 items-center gap-1">
-        <span v-if="term.operator" class="text-primary-80 shrink-0 text-lg">{{
+        <span v-if="term.operator" class="text-primary-ink shrink-0 text-lg">{{
           term.operator
         }}</span>
         <span v-if="term.open" class="text-gold shrink-0 text-2xl">{{ term.open }}</span>
         <button
           :data-term="term.id"
-          class="hover:border-primary-40 flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center rounded-lg border px-2 py-1"
+          class="hover:border-primary-hint flex min-h-11 min-w-0 cursor-pointer flex-col items-center justify-center rounded-lg border px-2 py-1"
           :class="[
             selected === term.id
-              ? 'border-primary-70 bg-primary-10 text-primary-80 ring-primary-70 ring-1'
+              ? 'border-primary-mark bg-primary-selected text-primary-ink ring-primary-mark ring-1'
               : 'border-line bg-haze',
             { 'text-muted border-dashed': term.inactive },
           ]"
@@ -65,7 +65,7 @@ const { t } = useI18n()
             <cy-icon v-if="term.inactive" icon="lucide:circle-off" small class="text-muted!" />
             {{ term.title }}
           </span>
-          <span class="tabular-nums" :class="{ 'text-primary-80': !term.inactive }">{{
+          <span class="tabular-nums" :class="{ 'text-primary-ink': !term.inactive }">{{
             term.value
           }}</span>
         </button>

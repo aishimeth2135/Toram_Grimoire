@@ -19,7 +19,7 @@ defineSlots<Slots>()
     type="button"
     role="checkbox"
     :aria-checked="selected"
-    class="hover:enabled:bg-primary-5 text-ink flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-left wrap-anywhere disabled:cursor-default disabled:opacity-50"
+    class="hover:enabled:bg-primary-tint text-ink flex min-h-11 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-left wrap-anywhere disabled:cursor-default disabled:opacity-50"
     :class="alignFirstLine ? 'py-2.5' : 'py-1'"
   >
     <span

@@ -17,6 +17,6 @@ withDefaults(defineProps<Props>(), { active: false, marked: false })
   >
     <cy-icon :icon="icon" />
     {{ label }}
-    <span v-if="marked" class="bg-primary-60 absolute top-1 right-1 size-1.5 rounded-full" />
+    <span v-if="marked" class="bg-primary-highlight absolute top-1 right-1 size-1.5 rounded-full" />
   </button>
 </template>

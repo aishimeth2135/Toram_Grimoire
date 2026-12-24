@@ -5,7 +5,7 @@
         {{ result.container.get('name') }}
       </PaperChoice>
       <div class="ml-auto flex items-center gap-1 tabular-nums">
-        <div v-if="valid" class="text-primary-80">
+        <div v-if="valid" class="text-primary-ink">
           {{ expectedResult }}
         </div>
         <div v-else class="text-muted">
@@ -55,7 +55,7 @@
           :class="{ 'text-loss': !item.valueValid }"
           v-html="markText(t(damageItemTitleKeys[item.id]))"
         ></div>
-        <div v-if="item.valueValid" class="text-primary-80">
+        <div v-if="item.valueValid" class="text-primary-ink">
           {{ item.value + item.unit }}
         </div>
       </div>

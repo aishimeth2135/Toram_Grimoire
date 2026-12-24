@@ -132,7 +132,7 @@ registViewStatesCleaning(ViewNames.ItemQuery)
         <cy-icon
           :icon="sortState.currentOrder === 'down' ? 'lucide:arrow-down' : 'lucide:arrow-up'"
           small
-          class="text-primary-80"
+          class="text-primary-ink"
         />
       </span>
     </template>

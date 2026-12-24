@@ -21,7 +21,7 @@
                 class="flex min-w-0 grow items-center gap-2"
               >
                 <slot name="title">
-                  <cy-icon v-if="titleIcon" :icon="titleIcon" class="text-primary-80" />
+                  <cy-icon v-if="titleIcon" :icon="titleIcon" class="text-primary-ink" />
                   {{ title }}
                 </slot>
                 <slot name="title-end" />

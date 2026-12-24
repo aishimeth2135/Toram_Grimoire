@@ -49,7 +49,7 @@ const obtains = computed<BagItemObtain[]>(() =>
         <cy-icon icon="lucide:arrow-big-up" small class="text-gold" />
         {{ t('crystal-query.enhancer-prefix') }}
         <cy-icon :icon="crystal.origin.crystalBaseIconPath" small />
-        <span class="text-primary-80">{{ crystal.origin.enhancerName }}</span>
+        <span class="text-primary-ink">{{ crystal.origin.enhancerName }}</span>
       </div>
     </template>
     <div
