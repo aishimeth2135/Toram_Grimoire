@@ -77,7 +77,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
   <div>
     <div class="flex flex-wrap items-center justify-between gap-2">
       <span v-if="trees.length" class="text-muted text-sm tabular-nums"
-        >{{ t('character-simulator.workbench.level') }} {{ points.level }}　{{
+        >{{ t('skill-simulator.skill-level-point') }} {{ points.level }}　{{
           t('character-simulator.workbench.star')
         }}
         {{ points.starGemLevel }}</span
@@ -100,7 +100,8 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
         class="my-2 w-full"
       >
         <template #default="{ item: tree }">
-          {{ tree.name }}　Lv. {{ skillBuild.getSkillTreePointSum(tree).level }} ·
+          {{ tree.name }}　{{ t('skill-simulator.skill-level-point') }}
+          {{ skillBuild.getSkillTreePointSum(tree).level }} ·
           {{ t('character-simulator.workbench.star') }}
           {{ skillBuild.getSkillTreePointSum(tree).starGemLevel }}
         </template>
@@ -109,15 +110,9 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
         :key="selectedTree.skillTreeId"
         :skill-build="skillBuild"
         :skill-tree="selectedTree"
+        :is-current-skill-build="isCurrentSkillBuild"
         @inspect="inspectedSkill = $event"
       />
-      <p class="text-muted mt-2 text-sm">
-        {{
-          isCurrentSkillBuild
-            ? t('character-simulator.skill-build.skill-inspect.inspect-caption-1')
-            : t('character-simulator.skill-build.skill-inspect.select-build-to-inspect')
-        }}
-      </p>
     </template>
     <CharacterSkillInspect
       v-if="inspectedEffectItem"

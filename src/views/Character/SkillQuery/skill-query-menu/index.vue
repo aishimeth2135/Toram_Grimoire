@@ -19,7 +19,7 @@
         :icon="
           selectedEquipment[key] !== null
             ? getEquipmentImagePath(selectedEquipment[key])
-            : 'lucide:circle-dot'
+            : 'lucide:circle-dashed'
         "
       />
       {{ getEquipmentText(selectedEquipment[key]) }}
@@ -31,8 +31,7 @@
         class="paper-action w-11"
         :title="t('skill-query.switch-equipment')"
         placement="bottom-end"
-        custom
-        popper-content-class="skill-popover paper-theme paper-frame tabular-nums w-80 max-w-full p-3 shadow-md"
+        popper-content-class="skill-popover w-80 max-w-full p-3 tabular-nums"
       >
         <template #default="{ shown }">
           <cy-icon :icon="shown ? 'lucide:x' : 'lucide:layers'" width="1.125rem" />
@@ -59,8 +58,7 @@
         class="paper-action w-11"
         :title="t('skill-query.settings')"
         placement="bottom-end"
-        custom
-        popper-content-class="skill-popover paper-theme paper-frame tabular-nums w-[28rem] max-w-full px-3 pb-3 shadow-md"
+        popper-content-class="skill-popover w-[28rem] max-w-full px-3 pb-3 tabular-nums"
       >
         <template #default="{ shown }">
           <cy-icon :icon="shown ? 'lucide:x' : 'lucide:sliders-horizontal'" width="1.125rem" />

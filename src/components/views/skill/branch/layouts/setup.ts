@@ -40,18 +40,6 @@ const SkillBranchPopover = defineAsyncComponent(() => import('./skill-branch-pop
 
 const glossaryTagParseItem = getCommonTextParseItem(CommonTextParseItemIds.GlossaryTag)
 
-const hoveredFormulaElements = new Set<HTMLElement>()
-
-function setFormulaHovered(element: HTMLElement, hovered: boolean) {
-  if (hovered) {
-    hoveredFormulaElements.add(element)
-  } else {
-    hoveredFormulaElements.delete(element)
-  }
-
-  document.body?.classList.toggle('skill-formula-hover', hoveredFormulaElements.size > 0)
-}
-
 function getContainerStatSign(container: SkillBranchResult, originalFormula: boolean) {
   if (!(container instanceof SkillBranchStatResult)) {
     return ''
@@ -129,21 +117,8 @@ function _renderContainerResult(
     {
       tag: 'span',
       triggers: 'hover click',
-      custom: true,
-      popperContentClass:
-        'skill-popover paper-theme paper-frame tabular-nums skill-branch-formula-popper-content px-3 py-2 shadow-md',
-      class: 'skill-branch-formula-popover-wrapper cursor-pointer rounded-sm',
-      onMouseenter: (event: MouseEvent) => {
-        setFormulaHovered(event.currentTarget as HTMLElement, true)
-      },
-      onMouseleave: (event: MouseEvent) => {
-        setFormulaHovered(event.currentTarget as HTMLElement, false)
-      },
-      onVnodeBeforeUnmount: (vnode: VNode) => {
-        if (vnode.el instanceof HTMLElement) {
-          setFormulaHovered(vnode.el, false)
-        }
-      },
+      popperContentClass: 'skill-popover px-3 py-2 tabular-nums',
+      class: 'skill-branch-formula-popover-wrapper cursor-pointer',
     },
     {
       default: () => renderResult(container.showOriginalFormula),

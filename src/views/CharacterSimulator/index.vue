@@ -10,12 +10,15 @@ import { useResizeObserver } from '@/shared/composables/ElementObserver'
 import { registViewStatesCleaning } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 
+import type { Character } from '@/lib/Character/Character'
+
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 import { CharacterSimulatorRouteNames as Pages } from '@/router/Character/enums'
 
 import CharacterDamage from './character-damage/index.vue'
 import CharacterEquipmentDetailsFloat from './character-equipment-details/character-equipment-details-float.vue'
 import CharacterStats from './character-stats/index.vue'
+import CharacterWeaponIcons from './character-weapon-icons.vue'
 import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
 import { useCharacterSimulatorState } from './setup'
@@ -54,19 +57,19 @@ const navigate = async (name: string) => {
   }
 }
 
-const openBinding = (name: string) => {
+const openSkillBuild = () => {
   // Return to the active builds even when another configuration was being previewed.
   characterStore.setCurrentCharacter(characterStore.currentCharacter)
-  void navigate(name)
+  void navigate(Pages.Skill)
 }
 
-const selectCharacter = (character: typeof characterStore.currentCharacter) => {
+const selectCharacter = (character: Character) => {
   characterStore.setCurrentCharacter(character)
   panel.value = null
 }
 
 interface PlayerOption {
-  character: typeof characterStore.currentCharacter
+  character: Character
   builds: typeof characterStore.currentCharacterState
 }
 
@@ -150,16 +153,12 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
           <cy-icon icon="lucide:chevron-down" />
         </button>
         <template v-if="wide">
-          <button
-            v-for="link in [
-              { page: Pages.Skill, build: bindings.skillBuild, icon: 'lucide:network' },
-              { page: Pages.Food, build: bindings.foodBuild, icon: 'lucide:apple' },
-            ]"
-            :key="link.page"
-            class="paper-action max-w-52 min-w-0 text-sm"
-            @click="openBinding(link.page)"
-          >
-            <cy-icon :icon="link.icon" /><span class="truncate">{{ link.build.name }}</span>
+          <button class="paper-action" @click="navigate(Pages.Equipment)">
+            <CharacterWeaponIcons :character="characterStore.currentCharacter" />
+          </button>
+          <button class="paper-action max-w-52 min-w-0 text-sm" @click="openSkillBuild">
+            <cy-icon icon="lucide:network" />
+            <span class="truncate">{{ bindings.skillBuild.name }}</span>
           </button>
         </template>
         <div class="sim-tools ml-auto flex shrink-0 gap-1">
@@ -234,9 +233,10 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
               character.name
             }}　Lv. {{ character.level }}</span
           >
-          <span class="text-muted text-sm"
-            >{{ builds.skillBuild.name }} · {{ builds.foodBuild.name }}</span
-          >
+          <span class="text-muted flex items-center gap-2 text-sm">
+            <CharacterWeaponIcons :character="character" />
+            <span>{{ builds.skillBuild.name }}</span>
+          </span>
         </button>
         <template #actions
           ><button class="paper-action" @click="navigate(Pages.Basic)">

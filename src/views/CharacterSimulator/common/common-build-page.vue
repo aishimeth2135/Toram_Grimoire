@@ -126,7 +126,7 @@ const buildName = computed<string>({
             v-model="builds"
             item-key="id"
             handle=".build-grip"
-            class="max-h-60 overflow-y-auto"
+            class="max-h-60 overflow-y-auto pr-2"
           >
             <template #item="{ element }"
               ><div class="border-line flex min-h-11 items-center gap-2 border-b">

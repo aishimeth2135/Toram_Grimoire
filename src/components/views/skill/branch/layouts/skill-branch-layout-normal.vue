@@ -49,7 +49,10 @@
           <slot name="sub-content-extra" item-class="inline-flex items-center" />
         </div>
       </div>
-      <div v-if="actionFrameData" class="flex items-start gap-2 px-2 pt-2 sm:gap-3 sm:px-3">
+      <div
+        v-if="actionFrameData"
+        class="flex items-start gap-2 px-2 pt-2 last:pb-1.5 sm:gap-3 sm:px-3"
+      >
         <IconCircle icon="lucide:timer" />
         <div class="min-w-0 pt-1 text-sm">
           <div class="mb-1 flex flex-wrap items-center gap-x-2">

@@ -187,6 +187,7 @@ skill-build:
   stack-default-name: 技能層數
   skill-effect-default-name: 技能效果
   skill-invalid: 裝備不符。
+  matching-equipment-types: 符合的裝備類型
   skill-inspect:
     title: 技能清單
     select-build-to-inspect: 目前沒有使用此技能配置，所有技能都無法查看詳細資訊。

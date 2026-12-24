@@ -1,11 +1,11 @@
 <template>
-  <div>
+  <div class="text-ink">
     <div v-if="normalStats.length" class="flex flex-wrap gap-x-3">
-      <div v-for="container in normalStats" :key="container.stat.statId" class="text-primary-30">
+      <div v-for="container in normalStats" :key="container.stat.statId">
         <SkillBranchPropValue :result="container" :display-result="getResultDisplay(container)" />
       </div>
     </div>
-    <div v-if="captionStats.length" class="text-primary-70">
+    <div v-if="captionStats.length">
       <div v-for="container in captionStats" :key="container.stat.statId">
         <SkillBranchPropValue :result="container" />
       </div>

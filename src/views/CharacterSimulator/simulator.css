@@ -232,6 +232,11 @@
   color: var(--app-muted);
 }
 
+.sim-equipment,
+.sim-equipment-preview {
+  border-radius: 19px 7px;
+}
+
 .sim-equipment {
   position: relative;
   box-shadow:
@@ -239,7 +244,6 @@
     inset 0 0 0 4px var(--app-paper),
     inset 0 0 0 5px #ebd6b496;
   border-color: var(--app-rule);
-  border-radius: 19px 7px;
 
   @supports (color: color-mix(in srgb, red, blue)) {
     border-color: color-mix(in srgb, var(--app-gold) 60%, var(--app-paper));

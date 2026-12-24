@@ -33,7 +33,7 @@
     </div>
     <div
       v-if="container.has('@custom-base-caption') && !hideBaseCaption"
-      class="text-muted mt-1 text-sm"
+      class="border-line bg-haze text-muted mt-2 rounded-xl border px-3 py-2 text-sm"
     >
       <div class="text-ink">{{ container.get('base') }}</div>
       <SkillBranchPropValue :result="container.result('@custom-base-caption')" />

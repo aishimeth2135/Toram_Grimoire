@@ -68,8 +68,13 @@ const selectInput = () => {
   z-index: 100;
   min-width: min(15rem, var(--reka-popover-content-available-width));
   max-width: min(512px, var(--reka-popover-content-available-width));
-  max-height: var(--cy-popper-available-height);
-  overflow-y: auto;
+
+  /* 讓有陰影的那一層負責捲動，避免外層裁切陰影。 */
+  &.theme-common,
+  &:not(.theme-common) > .popper-content {
+    max-height: var(--cy-popper-available-height);
+    overflow-y: auto;
+  }
 
   &.theme-common {
     box-shadow: var(--shadow-md);

@@ -60,7 +60,7 @@ const toggleDetail = (id: string) => {
   <p class="text-muted my-2 text-sm">
     {{ t('character-simulator.workbench.catalog-tips') }}
   </p>
-  <div v-if="results.length" class="max-h-[min(60dvh,36rem)] space-y-4 overflow-y-auto">
+  <div v-if="results.length" class="max-h-[min(60dvh,36rem)] space-y-4 overflow-y-auto pr-2">
     <section v-for="group in results" :key="group.id">
       <h3 class="paper-title py-1">{{ group.name }}<span class="paper-rule" /></h3>
       <div v-for="item in group.items" :key="item.id" class="border-line border-b last:border-0">

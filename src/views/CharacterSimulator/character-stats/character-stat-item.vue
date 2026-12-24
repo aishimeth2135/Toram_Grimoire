@@ -1,7 +1,12 @@
 <template>
   <div
-    class="border-line"
-    :class="detailVisible ? 'bg-paper mb-1 overflow-hidden rounded-xl border' : 'border-b'"
+    class="border"
+    :data-expanded="detailVisible || undefined"
+    :class="
+      detailVisible
+        ? 'border-line bg-paper mb-1 overflow-hidden rounded-xl'
+        : 'border-b-line border-transparent has-[+[data-expanded]]:border-b-transparent'
+    "
   >
     <button
       type="button"
@@ -35,42 +40,38 @@
     </button>
     <div v-if="detailVisible" class="px-3 text-sm tabular-nums">
       <div class="space-y-2 py-3">
-        <div v-if="!statResult.origin.isBoolStat" class="flex items-baseline justify-between gap-2">
-          <span class="text-muted">{{
-            t('character-simulator.character-stat-detail.original-value')
-          }}</span>
-          <span class="whitespace-nowrap">{{
-            statResult.origin.getDisplayValue(numberToFixed(statResult.originalValue, 4), true)
-          }}</span>
-        </div>
-        <div
-          v-if="min !== null || max !== null"
-          class="text-muted flex flex-wrap justify-between gap-x-3 gap-y-1"
+        <dl
+          v-if="!statResult.origin.isBoolStat || min !== null || max !== null"
+          class="text-ink flex flex-wrap gap-x-5 gap-y-2"
         >
-          <span
+          <div v-if="!statResult.origin.isBoolStat">
+            <dt class="text-muted">
+              {{ t('character-simulator.character-stat-detail.original-value') }}
+            </dt>
+            <dd class="whitespace-nowrap">
+              {{
+                statResult.origin.getDisplayValue(numberToFixed(statResult.originalValue, 4), true)
+              }}
+            </dd>
+          </div>
+          <div
             v-if="min !== null"
-            class="flex gap-1"
-            :class="{ 'text-loss': statResult.originalValue < min }"
+            :class="statResult.originalValue < min ? 'text-loss' : '[&>dt]:text-muted'"
           >
-            {{ t('character-simulator.character-stat-detail.minimum') }}
-            <span class="whitespace-nowrap">{{
-              statResult.origin.getDisplayValue(min, true)
-            }}</span>
-          </span>
-          <span
+            <dt>{{ t('character-simulator.character-stat-detail.minimum') }}</dt>
+            <dd class="whitespace-nowrap">{{ statResult.origin.getDisplayValue(min, true) }}</dd>
+          </div>
+          <div
             v-if="max !== null"
-            class="ml-auto flex gap-1"
-            :class="{ 'text-loss': statResult.originalValue > max }"
+            :class="statResult.originalValue > max ? 'text-loss' : '[&>dt]:text-muted'"
           >
-            {{ t('character-simulator.character-stat-detail.maximum') }}
-            <span class="whitespace-nowrap">{{
-              statResult.origin.getDisplayValue(max, true)
-            }}</span>
-          </span>
-        </div>
+            <dt>{{ t('character-simulator.character-stat-detail.maximum') }}</dt>
+            <dd class="whitespace-nowrap">{{ statResult.origin.getDisplayValue(max, true) }}</dd>
+          </div>
+        </dl>
         <div
           v-if="statDetailCaption"
-          class="text-muted leading-relaxed"
+          class="border-line text-muted border-l-2 pl-2 leading-relaxed"
           v-html="statDetailCaption"
         />
         <div v-if="showStatDetailDatas.conditionalBase" class="flex items-start gap-2">

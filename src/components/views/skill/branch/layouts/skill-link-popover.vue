@@ -4,8 +4,7 @@
     tag="span"
     class="inline-block max-w-full px-0.5"
     triggers="click hover"
-    custom
-    popper-content-class="skill-popover paper-theme paper-frame tabular-nums shadow-md"
+    popper-content-class="skill-popover tabular-nums"
   >
     <span class="text-primary-80 cursor-pointer underline underline-offset-4">
       {{ currentSkill.name }}

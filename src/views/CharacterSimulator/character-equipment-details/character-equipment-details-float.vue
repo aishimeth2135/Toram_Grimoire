@@ -70,8 +70,8 @@ const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
     :title="t('character-simulator.equipment-basic-editor.title')"
     @close="emit('close')"
   >
-    <div class="wd-lg:flex wd-lg:max-w-none mx-auto size-full max-w-3xl gap-3">
-      <div class="wd:flex wd-lg:h-full shrink-0 gap-3 overflow-y-auto">
+    <div class="wd-lg:flex wd-lg:h-full wd-lg:max-w-none mx-auto w-full max-w-3xl gap-3">
+      <div class="wd:flex wd-lg:h-full wd-lg:pr-2 shrink-0 gap-3 overflow-y-auto">
         <CharacterEquipmentDetails
           :current-edit-mode="currentMode"
           :equipment="equipment"

@@ -206,7 +206,7 @@ const currentEquipmentRelatedCrystals = computed(() => {
       @click="showCrystalStats = !showCrystalStats"
       >{{ t('character-simulator.select-crystals.show-crystal-stats') }}</PaperChoice
     >
-    <div class="min-h-0 grow space-y-3 overflow-y-auto">
+    <div class="min-h-0 grow space-y-3 overflow-y-auto pr-2">
       <div v-for="category in currentCrystalCategorys" :key="category.id">
         <h3 class="paper-title my-2">{{ category.title }}<span class="paper-rule" /></h3>
         <CharacterEquipmentDetailsSelectCrystalOption

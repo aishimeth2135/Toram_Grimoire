@@ -267,7 +267,10 @@ const editCandidate = () => {
             {{ t('character-simulator.workbench.removed-sub') }}
           </p>
         </div>
-        <div v-if="compatible" class="min-w-0 min-[760px]:max-h-[65dvh] min-[760px]:overflow-auto">
+        <div
+          v-if="compatible"
+          class="min-w-0 min-[760px]:max-h-[65dvh] min-[760px]:overflow-auto min-[760px]:pr-2"
+        >
           <h2 class="paper-title mb-2">
             {{ t('character-simulator.workbench.compare') }}<span class="paper-rule" />
           </h2>

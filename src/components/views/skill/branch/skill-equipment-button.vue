@@ -55,7 +55,7 @@ const iconDatas = computed(() => {
         icons.push({ icon: operatorIcon })
       } else {
         if (fields.length === 1 && key === 'sub') {
-          icons.push({ icon: 'lucide:circle-dot' })
+          icons.push({ icon: 'lucide:circle-dashed' })
           icons.push({ icon: 'lucide:plus' })
         }
       }

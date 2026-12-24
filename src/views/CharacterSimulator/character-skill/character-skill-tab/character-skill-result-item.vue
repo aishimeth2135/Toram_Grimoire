@@ -2,6 +2,7 @@
   <div class="py-0.5">
     <PaperChoice
       v-if="!hideName"
+      class="disabled:text-muted disabled:opacity-100!"
       :selected="branchItemState.enabled"
       :disabled="
         container.statContainers.length === 0 && !container.has('buffs/guaranteed_critical')

@@ -2,6 +2,7 @@
   <div class="flex flex-wrap items-center gap-x-2 py-0.5">
     <PaperChoice
       v-if="toggleable"
+      class="disabled:text-muted disabled:opacity-100!"
       :selected="branchItemState.enabled"
       :disabled="container.statContainers.length === 0"
       @click="branchItemState.enabled = !branchItemState.enabled"

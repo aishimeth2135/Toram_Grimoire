@@ -78,7 +78,7 @@ const closeEditingLabel = () => {
       v-model="buildLabels"
       item-key="id"
       handle=".drag-handle"
-      class="max-h-72 overflow-y-auto"
+      class="max-h-72 overflow-y-auto pr-2"
     >
       <template #item="{ element: label }">
         <div class="border-line border-t">

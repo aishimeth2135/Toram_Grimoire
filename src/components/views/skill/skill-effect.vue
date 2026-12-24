@@ -107,7 +107,7 @@ watch(
   { immediate: true }
 )
 
-provide(GlossaryPopoverClassKey, 'skill-popover paper-theme paper-frame tabular-nums p-1 shadow-md')
+provide(GlossaryPopoverClassKey, 'skill-popover p-1 tabular-nums')
 provide(SkillEffectInjectionKey, {
   currentEffectItem: effectItem,
 })

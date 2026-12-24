@@ -73,7 +73,7 @@ const limitReached = computed(
     </div>
     <div
       :class="{ 'max-[800px]:hidden': tabIndex !== 0 }"
-      class="min-h-0 min-w-0 grow overflow-y-auto overscroll-contain min-[800px]:pr-2"
+      class="min-h-0 min-w-0 grow overflow-y-auto overscroll-contain pr-2"
     >
       <template v-if="validResultStateGroups.length">
         <p
@@ -110,7 +110,7 @@ const limitReached = computed(
     </div>
     <CharacterDamageSettings
       :class="{ 'max-[800px]:hidden': tabIndex !== 1 }"
-      class="min-[800px]:border-line min-h-0 min-w-0 grow overflow-y-auto overscroll-contain min-[800px]:border-l min-[800px]:pl-4"
+      class="min-[800px]:border-line min-h-0 min-w-0 grow overflow-y-auto overscroll-contain pr-2 min-[800px]:border-l min-[800px]:pl-4"
     />
   </div>
 </template>

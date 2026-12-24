@@ -24,7 +24,13 @@ const { device } = useDevice()
 </script>
 
 <template>
-  <cy-popover placement="right-start" triggers="hover" custom :disabled="!device.isWideLarge">
+  <cy-popover
+    placement="right-start"
+    triggers="hover"
+    custom
+    popper-content-class="paper-theme sim-theme sim-equipment-preview w-88 max-w-full shadow-md"
+    :disabled="!device.isWideLarge"
+  >
     <div
       class="border-line border-b transition-colors"
       :class="
@@ -34,14 +40,12 @@ const { device } = useDevice()
       <slot />
     </div>
     <template #popper>
-      <div class="paper-theme sim-theme pointer-events-none w-88 max-w-full">
-        <CharacterEquipmentDetails
-          :equipment="equipment"
-          :equipped="equipped"
-          compact
-          class="[--app-paper-alpha:100%]!"
-        />
-      </div>
+      <CharacterEquipmentDetails
+        :equipment="equipment"
+        :equipped="equipped"
+        compact
+        class="pointer-events-none [--app-paper-alpha:100%]!"
+      />
     </template>
   </cy-popover>
 </template>

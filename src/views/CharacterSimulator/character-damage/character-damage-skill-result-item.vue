@@ -15,6 +15,7 @@ import { type SkillBranchItemBaseChilds, getDamageSource } from '@/lib/Skill/Ski
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
 import CharacterSkillItemStats from '../character-skill/character-skill-tab/character-skill-item-stats.vue'
+import SkillDetailSection from '../character-skill/skill-detail-section.vue'
 import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterDamageBuffs from './character-damage-buffs.vue'
 
@@ -157,10 +158,11 @@ const selectedBuffCount = computed(() => {
         <cy-icon :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
       </button>
     </div>
-    <section v-show="buffsVisible" class="border-line bg-haze my-2 rounded-xl border p-2 sm:p-3">
-      <h5 class="paper-title mb-2">
-        {{ t('character-simulator.character-damage.select-buffs') }}<span class="paper-rule" />
-      </h5>
+    <SkillDetailSection
+      v-show="buffsVisible"
+      heading="h5"
+      :title="t('character-simulator.character-damage.select-buffs')"
+    >
       <template v-if="statExtraContainers.length">
         <h6 class="text-muted px-2 py-1 text-sm">
           {{ t('character-simulator.character-damage.self-optional-buffs') }}
@@ -195,14 +197,13 @@ const selectedBuffCount = computed(() => {
         </PaperChoice>
       </template>
       <CharacterDamageBuffs :result="result" />
-    </section>
-    <section
+    </SkillDetailSection>
+    <SkillDetailSection
       v-if="detailVisible"
-      class="border-line bg-haze my-2 rounded-xl border px-2 py-1 text-sm sm:px-3"
+      heading="h5"
+      :title="t('character-simulator.character-damage.breakdown')"
+      compact
     >
-      <h5 class="paper-title py-1">
-        {{ t('character-simulator.character-damage.breakdown') }}<span class="paper-rule" />
-      </h5>
       <div
         v-for="item in calculationItems"
         :key="item.id"
@@ -217,6 +218,6 @@ const selectedBuffCount = computed(() => {
           item.value + item.unit
         }}</span>
       </div>
-    </section>
+    </SkillDetailSection>
   </div>
 </template>

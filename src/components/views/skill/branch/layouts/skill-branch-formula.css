@@ -5,14 +5,6 @@
   text-underline-offset: 4px;
 }
 
-body.skill-formula-hover .skill-branch-formula-popover-wrapper {
-  background-color: --alpha(var(--app-primary-10) / 75%);
-
-  &:hover {
-    background-color: var(--app-primary-10);
-  }
-}
-
 .skill-effect-wrapper,
 .skill-popover {
   /* SkillDisplay marks numbers by sign and whether they depend on a stack. */

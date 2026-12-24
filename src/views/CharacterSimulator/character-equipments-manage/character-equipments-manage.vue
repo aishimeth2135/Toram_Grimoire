@@ -236,7 +236,7 @@ const marked = (equipment: CharacterEquipment) => {
     <div
       class="wd:h-full wd:grid-cols-[minmax(18rem,38%)_minmax(0,1fr)] wd:grid-rows-1 mx-auto grid max-w-5xl gap-3"
     >
-      <div class="wd:overflow-y-auto space-y-3">
+      <div class="wd:overflow-y-auto wd:pr-2 space-y-3">
         <section class="paper-surface p-3">
           <div class="paper-tabs grid grid-cols-3">
             <button

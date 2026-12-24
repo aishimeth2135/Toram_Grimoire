@@ -16,6 +16,7 @@ import { SkillLevelMode, useSkillTreeLevelOptions } from './setup'
 interface Props {
   skillBuild: SkillBuild
   skillTree: SkillTree
+  isCurrentSkillBuild: boolean
 }
 interface Emits {
   (evt: 'inspect', skill: Skill): void
@@ -106,6 +107,12 @@ const confirm = () => {
       @adjust="adjust(skill, $event)"
       @inspect="emit('inspect', skill)"
     />
+    <p v-if="!isCurrentSkillBuild" class="text-muted mt-2 text-sm">
+      {{ t('character-simulator.skill-build.skill-inspect.select-build-to-inspect') }}
+    </p>
+    <p v-else-if="view === 'list'" class="text-muted mt-2 text-sm">
+      {{ t('character-simulator.skill-build.skill-inspect.inspect-caption-1') }}
+    </p>
     <PaperPanel
       v-if="pending"
       :title="t('character-simulator.skill-build.effected-skills-title')"

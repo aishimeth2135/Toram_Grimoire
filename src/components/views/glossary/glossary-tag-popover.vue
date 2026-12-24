@@ -5,7 +5,6 @@
     class="inline-block px-0.5"
     :class="{ 'max-w-full': popoverClass }"
     triggers="click hover"
-    :custom="!!popoverClass"
     :popper-content-class="popoverClass"
   >
     <span class="text-primary-80 cursor-pointer underline underline-offset-2">

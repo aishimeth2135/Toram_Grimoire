@@ -1,16 +1,12 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import type { SkillResultsState } from '@/stores/views/character/setup'
 import { useCharacterSkillBuildStore } from '@/stores/views/character/skill-build'
 
-import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
-
-import PaperChoice from '@/components/ui/form/paper-choice.vue'
-import SkillEquipmentRequirements from '../skill-equipment-requirements.vue'
-import CharacterSkillItemOptionsFields from './character-skill-item-options-fields.vue'
+import SkillItemHeader from '../skill-item-header.vue'
 import CharacterSkillResultItem from './character-skill-result-item.vue'
 
 interface Props {
@@ -25,10 +21,6 @@ const props = withDefaults(defineProps<Props>(), {
 const { t } = useI18n()
 const { currentSkillBuild } = storeToRefs(useCharacterSkillBuildStore())
 
-const skillIconPath = computed(() => getSkillIconPath(props.skillResultsState.skill))
-
-const showOptions = ref(false)
-
 const skillState = computed(() =>
   currentSkillBuild.value.getSkillState(props.skillResultsState.skill)
 )
@@ -37,48 +29,20 @@ const hasMultipleEffects = computed(() => {
   const results = props.skillResultsState.results
   return results.length > 1 || (results.length === 1 && results[0].suffixContainers.length !== 0)
 })
-
-const invalid = computed(() => props.skillResultsState.results.length === 0)
 </script>
 
 <template>
   <div class="border-line border-t py-2">
-    <div class="flex items-center gap-1">
-      <PaperChoice
-        class="grow"
-        :selected="skillState.enabled"
-        @click="skillState.enabled = !skillState.enabled"
-      >
-        <cy-icon :icon="skillIconPath" width="1.5rem" class="shrink-0" />
-        <span class="min-w-0">
-          {{ skillResultsState.skill.name }}
-          <span class="text-muted ml-1 inline-block text-sm text-nowrap tabular-nums"
-            >Lv. {{ skillResultsState.skillLevel }}</span
-          >
-        </span>
-      </PaperChoice>
-      <button
-        v-if="skillResultsState.hasOptions"
-        class="paper-action w-11 shrink-0"
-        :class="{ active: showOptions }"
-        :title="t('character-simulator.character-damage.skill-settings')"
-        @click="showOptions = !showOptions"
-      >
-        <cy-icon icon="lucide:settings" />
-      </button>
-    </div>
-    <div v-if="skillResultsState.hasOptions && showOptions" class="py-2">
-      <h4 class="paper-title">
-        {{ t('character-simulator.character-damage.skill-settings') }}<span class="paper-rule" />
-      </h4>
-      <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" />
-      <div class="text-muted space-y-1 pt-2 text-sm">
-        <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}</p>
-        <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}</p>
-      </div>
-    </div>
-    <SkillEquipmentRequirements v-if="invalid" class="px-2 pt-1" :skill="skillResultsState.skill" />
-    <div v-else class="px-2 pt-1 tabular-nums" :class="{ 'opacity-60': !skillState.enabled }">
+    <SkillItemHeader
+      :skill-results-state="skillResultsState"
+      :selected="skillState.enabled"
+      @toggle="skillState.enabled = !skillState.enabled"
+    />
+    <div
+      v-if="skillResultsState.results.length"
+      class="skill-effect-wrapper text-ink px-2 pt-1 tabular-nums"
+      :class="{ 'opacity-60': !skillState.enabled }"
+    >
       <p v-if="hasMultipleEffects" class="text-muted text-sm">
         {{ t('character-simulator.skill-build.skill-multiple-effects') }}
       </p>

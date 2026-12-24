@@ -22,13 +22,11 @@ const { t } = useI18n()
   <cy-popover
     custom
     placement="bottom-end"
-    popper-content-class="paper-theme paper-frame shadow-lg"
+    popper-content-class="paper-theme paper-frame flex flex-col shadow-lg"
   >
     <template #default="{ shown }"><slot name="trigger" :shown="shown" /></template>
     <template #popper="{ hide }">
-      <div
-        class="flex max-h-[min(70dvh,var(--cy-popper-available-height))] w-[min(24rem,calc(100vw-20px))] max-w-full flex-col"
-      >
+      <div class="flex max-h-[70dvh] min-h-0 w-[min(24rem,calc(100vw-20px))] max-w-full flex-col">
         <div class="border-line flex items-center gap-2 border-b pl-3">
           <h3 class="paper-title">{{ title }}<span class="paper-rule" /></h3>
           <button type="button" class="paper-action w-11" :title="t('global.close')" @click="hide">
