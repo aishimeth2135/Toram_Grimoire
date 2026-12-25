@@ -52,7 +52,7 @@ export const useDatasStore = defineStore('app-datas', () => {
     waitLoadedTicks.value.delete(id)
   }
 
-  const ensureLoaded = async (ids: DataStoreIds[], onPrepared?: (id: DataStoreIds) => void) => {
+  const ensureLoaded = async (ids: DataStoreIds[], onLoaded?: (id: DataStoreIds) => void) => {
     interface LoadTask {
       id: DataStoreIds
       promise: Promise<void>
@@ -100,10 +100,7 @@ export const useDatasStore = defineStore('app-datas', () => {
         owned: true,
         resolve: resolve!,
         reject: reject!,
-        preparePromise: dataStoreLoaders[id]().then(init => {
-          onPrepared?.(id)
-          return init
-        }),
+        preparePromise: dataStoreLoaders[id](),
       }
     })
 
@@ -112,6 +109,7 @@ export const useDatasStore = defineStore('app-datas', () => {
         const task = tasks.find(item => item.id === id)!
         try {
           await task.promise
+          onLoaded?.(id)
           return { success: true as const }
         } catch (error) {
           return { success: false as const, error }

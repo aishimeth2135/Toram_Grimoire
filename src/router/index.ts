@@ -53,8 +53,8 @@ export default function createAppRouter() {
   const canonicalBase = canonical?.dataset.siteOrigin || canonical?.href
   const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
 
-  router.beforeEach(() => {
-    mainStore.startRouting()
+  router.beforeEach(to => {
+    mainStore.startRouting(to.meta.title)
   })
 
   router.afterEach(to => {

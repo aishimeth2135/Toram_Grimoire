@@ -22,6 +22,7 @@ export const useMainStore = defineStore('app-main', () => {
   })
   const documentTitleId = ref('')
   const routerGuiding = ref(false)
+  const destinationTitle = ref('')
 
   const serviceWorkerHasUpdate = (update: ServiceWorkerUpdateHandler) => {
     serviceWorker.update = update
@@ -76,7 +77,11 @@ export const useMainStore = defineStore('app-main', () => {
     toggleSetting: (force?: boolean) => {
       settingVisible.value = force ?? !settingVisible.value
     },
-    startRouting: () => (routerGuiding.value = true),
+    startRouting: (title = '') => {
+      destinationTitle.value = title
+      routerGuiding.value = true
+    },
+    destinationTitle: readonly(destinationTitle),
     endRouting: () => (routerGuiding.value = false),
     routerGuiding: readonly(routerGuiding),
   }

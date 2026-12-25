@@ -1,23 +1,24 @@
 loading-message:
-  Stats: 載入角色能力清單
-  CharacterStats: 載入角色模擬器資料
-  Items: 載入裝備資料
-  Crystals: 載入鍛晶資料
-  Skill: 載入技能資料
-  Glossary: 載入名詞解釋
-  Enchant: 載入附魔資料
-  DamageCalculation: 載入傷害計算器
-  Food: 載入料理資料
-  Registlet: 載入雷吉斯托環資料
-  Consumables: 載入消耗品資料
-  Quest: 載入任務資料
-  EquipmentTrait: 載入裝備特性資料
-  init: 初始化
-  bottom-tips:
-    0: 初次載入需要較長的時間，請稍候...
-    1: 若載入途中發生錯誤，請先試著重新整理網頁。
-  init-locale: 載入語言資料
-  load-failed: 載入失敗，請稍後重試。
+  Stats: 角色能力清單
+  CharacterStats: 角色模擬器資料
+  Items: 裝備資料
+  Crystals: 鍛晶資料
+  Skill: 技能資料
+  Glossary: 名詞解釋
+  Enchant: 附魔資料
+  DamageCalculation: 傷害計算器
+  Food: 料理資料
+  Registlet: 雷吉斯托環資料
+  Consumables: 消耗品資料
+  Quest: 任務資料
+  EquipmentTrait: 裝備特性資料
+  init: 正在準備魔法書
+  init-locale: 語言資料
+  preparing: 正在準備{page}
+  failed-page: '{page}載入失敗'
+  show-all: 查看全部載入項目
+  wait: 初次載入可能需要較長時間，請稍候。
+  load-failed: 以下項目未能載入，請確認網路連線後重試。
   retry: 重新載入
   retrying: 重新載入中
 home:

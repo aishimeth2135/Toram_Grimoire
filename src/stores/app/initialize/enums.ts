@@ -1,8 +1,5 @@
 export const InitializeStatus = {
   ViewLoading: 'view-loading',
-  ViewSuccess: 'view-success',
-  LocaleLoading: 'locale-loading',
-  LocaleSuccess: 'locale-success',
   BeforeFinished: 'before-finished',
   Finished: 'finished',
   Error: 'error',

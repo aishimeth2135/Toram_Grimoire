@@ -4,7 +4,10 @@ import { computed, readonly, ref } from 'vue'
 import { DataStoreIds } from '../datas'
 import { InitItemStatus, InitializeStatus } from './enums'
 
+type InitItemId = DataStoreIds | 'Locale'
+
 const loadingMessageKeys = {
+  Locale: 'app.loading-message.init-locale',
   Items: 'app.loading-message.Items',
   Crystals: 'app.loading-message.Crystals',
   Stats: 'app.loading-message.Stats',
@@ -18,11 +21,11 @@ const loadingMessageKeys = {
   Consumables: 'app.loading-message.Consumables',
   Quest: 'app.loading-message.Quest',
   EquipmentTrait: 'app.loading-message.EquipmentTrait',
-} as const satisfies { [K in DataStoreIds]: `app.loading-message.${K}` }
+} as const satisfies Record<InitItemId, `app.loading-message.${string}`>
 
 interface InitItem {
-  id: DataStoreIds
-  messageKey: (typeof loadingMessageKeys)[DataStoreIds]
+  id: InitItemId
+  messageKey: (typeof loadingMessageKeys)[InitItemId]
   status: InitItemStatus
 }
 
@@ -34,35 +37,23 @@ export const useInitializeStore = defineStore('app-initialize', () => {
   let retryHandler: (() => Promise<void>) | null = null
   const cancelHandler = ref<(() => void) | undefined>()
 
-  const startInit = (dataStoreIds: DataStoreIds[], deferred: boolean) => {
+  const startInit = (ids: InitItemId[], deferred: boolean) => {
     status.value = InitializeStatus.ViewLoading
     isDeferred.value = deferred
     retryHandler = null
     cancelHandler.value = undefined
-    initItems.value = dataStoreIds.map(id => ({
+    initItems.value = ids.map(id => ({
       id,
       messageKey: loadingMessageKeys[id],
       status: InitItemStatus.Loading,
     }))
   }
 
-  const updateInitItemStatus = (id: DataStoreIds, itemStatus: InitItemStatus) => {
+  const updateInitItemStatus = (id: InitItemId, itemStatus: InitItemStatus) => {
     const item = initItems.value.find(initItem => initItem.id === id)
     if (item) {
       item.status = itemStatus
     }
-  }
-
-  const finishInitData = () => {
-    status.value = InitializeStatus.ViewSuccess
-  }
-
-  const startInitLocale = () => {
-    status.value = InitializeStatus.LocaleLoading
-  }
-
-  const finishInitLocale = () => {
-    status.value = InitializeStatus.LocaleSuccess
   }
 
   const emitInitError = (handler: () => Promise<void>, cancel?: () => void) => {
@@ -111,9 +102,6 @@ export const useInitializeStore = defineStore('app-initialize', () => {
 
     startInit,
     updateInitItemStatus,
-    finishInitData,
-    startInitLocale,
-    finishInitLocale,
     emitInitError,
     retryInit,
     cancelInit: () => cancelHandler.value?.(),
