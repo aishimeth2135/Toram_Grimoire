@@ -31,10 +31,17 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
 </script>
 
 <template>
-  <div class="flex size-full flex-col py-2">
+  <div class="flex h-full flex-col">
     <template v-if="equipment.supportTrait">
-      <div class="mb-3 flex justify-end">
-        <EquipmentEditModeButton v-model:is-editing="isEditing" />
+      <div class="mb-1 flex shrink-0 justify-end">
+        <EquipmentEditModeButton
+          v-model:is-editing="isEditing"
+          :label="
+            equipment.trait
+              ? t('character-simulator.equipment-basic-editor.change-trait')
+              : t('character-simulator.equipment-basic-editor.select-trait')
+          "
+        />
       </div>
       <div v-if="equipment.missingTrait" class="mb-3 flex items-center gap-2 text-sm" role="status">
         <span>{{
@@ -48,7 +55,7 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
           <cy-icon icon="lucide:x" />
         </button>
       </div>
-      <template v-if="!isEditing">
+      <div v-if="!isEditing" class="min-h-0 grow overflow-y-auto">
         <div v-if="equipment.trait">
           <div class="border-line flex w-full items-center border-b py-1">
             <CharacterEquipmentTraitTitle :equipment-trait="equipment.trait" />
@@ -59,15 +66,14 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
           <div class="mt-2 pl-1.5">
             <EquipmentTraitCaption :trait-item="equipment.trait!.base" class="text-sm" />
           </div>
-          <div class="mt-6">
+          <div class="mt-4 grid gap-3 @min-[460px]:grid-cols-2">
             <PaperNumberInput
               v-model:value="equipment.trait!.level"
               :title="t('equipment-trait.trait-level')"
               :range="[1, equipment.trait!.base.maxLevel]"
             />
-          </div>
-          <div v-if="maxStack > 1" class="mt-4">
             <PaperNumberInput
+              v-if="maxStack > 1"
               v-model:value="equipment.trait!.currentStack"
               :title="t('character-simulator.select-trait.trait-stack')"
               :range="[1, maxStack]"
@@ -78,7 +84,7 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
         <div v-else-if="!equipment.missingTrait" class="text-muted py-2 text-sm">
           {{ t('character-simulator.select-trait.trait-empty-tips') }}
         </div>
-      </template>
+      </div>
       <CharacterEquipmentDetailsSelectTrait v-else :equipment="equipment" />
     </template>
     <div v-else class="text-muted text-sm">

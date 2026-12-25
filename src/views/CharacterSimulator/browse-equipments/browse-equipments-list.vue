@@ -2,13 +2,16 @@
 import { useVirtualizer } from '@tanstack/vue-virtual'
 import { computed, nextTick, onMounted, onUpdated, useTemplateRef } from 'vue'
 
+import { useCharacterStore } from '@/stores/views/character'
+
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
 import BrowseEquipmentsListItem from './browse-equipments-list-item.vue'
 
 interface Props {
   equipments: CharacterEquipment[]
-  currentEquipment: CharacterEquipment | null
+  currentEquipment?: CharacterEquipment | null
+  pickForEdit?: (equipment: CharacterEquipment) => void
   checkEquipmentValid: (equipment: CharacterEquipment) => boolean
 }
 
@@ -23,6 +26,13 @@ const emit = defineEmits<Emits>()
 const selectedEquipment = defineModel<CharacterEquipment | null>('selectedEquipment', {
   required: true,
 })
+
+const characterStore = useCharacterStore()
+
+const isEquipped = (equipment: CharacterEquipment) =>
+  props.currentEquipment === undefined
+    ? characterStore.currentCharacter.equipmentFields.some(field => field.equipment === equipment)
+    : props.currentEquipment === equipment
 
 const equipmentsContainer = useTemplateRef('equipmentsContainer')
 const equipmentsVirtualizer = useVirtualizer(
@@ -68,7 +78,8 @@ onUpdated(() => equipmentsVirtualizer.value.measureElement(null))
         <BrowseEquipmentsListItem
           v-model:selected-equipment="selectedEquipment"
           :equipment="equipments[virtualItem.index]!"
-          :equipped="currentEquipment === equipments[virtualItem.index]"
+          :equipped="isEquipped(equipments[virtualItem.index]!)"
+          :pick-for-edit="pickForEdit"
           :invalid="!checkEquipmentValid(equipments[virtualItem.index]!)"
           @copy="emit('copy')"
           @remove="emit('remove')"

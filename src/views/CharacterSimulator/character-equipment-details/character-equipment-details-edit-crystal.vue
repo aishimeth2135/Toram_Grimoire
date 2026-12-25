@@ -26,10 +26,13 @@ watch(
 </script>
 
 <template>
-  <div class="flex size-full flex-col py-2">
+  <div class="flex h-full flex-col">
     <template v-if="equipment.supportCrystal">
-      <div class="mb-3 flex justify-end">
-        <EquipmentEditModeButton v-model:is-editing="isEditing" />
+      <div class="mb-1 flex shrink-0 justify-end">
+        <EquipmentEditModeButton
+          v-model:is-editing="isEditing"
+          :label="t('character-simulator.select-crystals.title')"
+        />
       </div>
       <div v-if="equipment.missingCrystalRefs.length" class="mb-3 flex flex-col gap-1">
         <div
@@ -47,8 +50,8 @@ watch(
           />
         </div>
       </div>
-      <template v-if="!isEditing">
-        <div v-if="equipment.crystals.length > 0" class="max-w-60 space-y-5">
+      <div v-if="!isEditing" class="min-h-0 grow overflow-y-auto">
+        <div v-if="equipment.crystals.length > 0" class="grid gap-4 @min-[540px]:grid-cols-2">
           <CharacterEquipmentDetailsCrystal
             v-for="crystal in equipment.crystals"
             :key="crystal.id"
@@ -59,7 +62,7 @@ watch(
         <div v-else-if="!equipment.missingCrystalRefs.length" class="text-muted py-2 text-sm">
           {{ t('character-simulator.select-crystals.crystal-empty-tips') }}
         </div>
-      </template>
+      </div>
       <CharacterEquipmentDetailsSelectCrystal v-else :equipment="equipment" />
     </template>
     <div v-else class="text-muted text-sm">

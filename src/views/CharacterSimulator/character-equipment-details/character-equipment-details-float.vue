@@ -1,23 +1,28 @@
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
+import { computed, ref, shallowReactive, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+import { useCharacterStore } from '@/stores/views/character'
 
+import { useResizeObserver } from '@/shared/composables/ElementObserver'
+
+import { type EquipmentField, EquipmentFieldTypes } from '@/lib/Character/Character'
+import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
+
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 import PaperWorkspace from '@/components/ui/overlay/paper-workspace.vue'
-
-import BrowseEquipmentEquippedItems from '../browse-equipments/browse-equipment-equipped-items.vue'
-import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
+import EquipmentIconCircle from '@/components/views/equipment/equipment-icon-circle.vue'
 import CharacterEquipmentDetailsEditBasic from './character-equipment-details-edit-basic.vue'
 import CharacterEquipmentDetailsEditCrystal from './character-equipment-details-edit-crystal.vue'
 import CharacterEquipmentDetailsEditStat from './character-equipment-details-edit-stat.vue'
 import CharacterEquipmentDetailsEditTrait from './character-equipment-details-edit-trait.vue'
+import CharacterEquipmentDetailsPicker from './character-equipment-details-picker.vue'
 import CharacterEquipmentDetails from './character-equipment-details.vue'
 
-import { CharacterEquipmentEditModes } from './setup'
+import { CharacterEquipmentEditModes as Mode } from './setup'
 
 interface Props {
-  initMode?: CharacterEquipmentEditModes | null
+  initMode?: Mode | null
 }
 interface Emits {
   (evt: 'close'): void
@@ -26,42 +31,99 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-const equipment = defineModel<CharacterEquipment | null>('equipment', {
-  required: true,
-})
+const equipment = defineModel<CharacterEquipment | null>('equipment', { required: true })
 
 const { t } = useI18n()
+const characterStore = useCharacterStore()
 
-const currentMode = ref<CharacterEquipmentEditModes | null>(
-  props.initMode ?? CharacterEquipmentEditModes.Basic
+const field = computed<EquipmentField | undefined>(() =>
+  characterStore.currentCharacter.equipmentFields.find(item => item.equipment === equipment.value)
 )
+
+const workspace = useTemplateRef('workspace')
+const width = ref(0)
+const showSummary = computed(() => width.value >= 1140)
+const showList = computed(() => width.value >= 800)
+const detailsOpen = ref(false)
+const pickerOpen = ref(false)
+
+useResizeObserver(workspace, () => {
+  width.value = workspace.value?.clientWidth ?? 0
+  if (showSummary.value) {
+    detailsOpen.value = false
+  }
+  if (showList.value) {
+    pickerOpen.value = false
+  }
+})
+
+const tabs = [
+  {
+    mode: Mode.Basic,
+    label: 'character-simulator.equipment-basic-editor.basic',
+    editor: CharacterEquipmentDetailsEditBasic,
+  },
+  {
+    mode: Mode.Stat,
+    label: 'character-simulator.workbench.stats',
+    editor: CharacterEquipmentDetailsEditStat,
+  },
+  {
+    mode: Mode.Crystal,
+    label: 'character-simulator.equipment-basic-editor.crystal',
+    editor: CharacterEquipmentDetailsEditCrystal,
+  },
+  {
+    mode: Mode.Trait,
+    label: 'character-simulator.equipment-basic-editor.trait',
+    editor: CharacterEquipmentDetailsEditTrait,
+  },
+] as const
+
+const availableTabs = computed<(typeof tabs)[number][]>(() =>
+  tabs.filter(({ mode }) => {
+    if (mode === Mode.Crystal) {
+      return equipment.value?.supportCrystal
+    }
+    if (mode === Mode.Trait) {
+      return equipment.value?.supportTrait
+    }
+    return true
+  })
+)
+
+const currentMode = ref<Mode>(props.initMode ?? Mode.Basic)
+const visited = shallowReactive(new Set<Mode>())
 
 watch(
   () => props.initMode,
-  newValue => {
-    if (newValue !== null && newValue !== undefined) {
-      currentMode.value = newValue
+  mode => {
+    if (mode !== null && mode !== undefined) {
+      currentMode.value = mode
     }
   }
 )
 
-watch(equipment, (value, old) => {
-  if (value && !old) {
-    currentMode.value = props.initMode ?? CharacterEquipmentEditModes.Basic
+watch(equipment, (item, previous) => {
+  if (item && !previous) {
+    currentMode.value = props.initMode ?? Mode.Basic
   }
+  visited.clear()
+  pickerOpen.value = false
+  detailsOpen.value = false
 })
 
-const updateCurrentMode = (value: CharacterEquipmentEditModes | null) => {
-  currentMode.value = value
-}
-
-const BrowseMode = {
-  Equipped: 0,
-  All: 1,
-} as const
-export type BrowseMode = (typeof BrowseMode)[keyof typeof BrowseMode]
-
-const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
+// Keep visited editors mounted for this item so each owns its scroll position and search.
+watch(
+  [currentMode, availableTabs],
+  () => {
+    if (!availableTabs.value.some(tab => tab.mode === currentMode.value)) {
+      currentMode.value = Mode.Basic
+    }
+    visited.add(currentMode.value)
+  },
+  { immediate: true }
+)
 </script>
 
 <template>
@@ -70,65 +132,90 @@ const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
     :title="t('character-simulator.equipment-basic-editor.title')"
     @close="emit('close')"
   >
-    <div class="wd-lg:flex wd-lg:h-full wd-lg:max-w-none mx-auto w-full max-w-3xl gap-3">
-      <div class="wd:flex wd-lg:h-full wd-lg:pr-2 shrink-0 gap-3 overflow-y-auto">
+    <template #actions>
+      <button v-if="!showList" class="paper-action shrink-0" @click="pickerOpen = true">
+        <cy-icon icon="lucide:arrow-right-left" />{{
+          t('character-simulator.equipment-basic-editor.pick')
+        }}
+      </button>
+    </template>
+    <div ref="workspace" class="mx-auto flex h-full min-h-0 gap-4">
+      <div v-if="showSummary" class="w-[clamp(340px,27%,380px)] shrink-0 overflow-y-auto">
         <CharacterEquipmentDetails
-          :current-edit-mode="currentMode"
           :equipment="equipment"
-          @update:current-edit-mode="updateCurrentMode"
+          :equipped="!!field"
+          :is-sub="field?.type === EquipmentFieldTypes.SubWeapon"
+          editing
         />
-        <div
-          v-if="equipment"
-          class="paper-surface wd:my-0 wd:h-full wd:w-88 my-3 w-full overflow-y-auto p-3"
-        >
-          <CharacterEquipmentDetailsEditBasic
-            v-if="currentMode === CharacterEquipmentEditModes.Basic"
-            :equipment="equipment"
-          />
-          <CharacterEquipmentDetailsEditStat
-            v-if="currentMode === CharacterEquipmentEditModes.Stat"
-            :equipment="equipment"
-          />
-          <CharacterEquipmentDetailsEditCrystal
-            v-if="currentMode === CharacterEquipmentEditModes.Crystal"
-            :equipment="equipment"
-          />
-          <CharacterEquipmentDetailsEditTrait
-            v-if="currentMode === CharacterEquipmentEditModes.Trait"
-            :equipment="equipment"
-          />
-        </div>
       </div>
       <section
-        class="paper-surface wd-lg:h-full wd-lg:min-h-0 flex h-[min(80dvh,42rem)] min-h-80 min-w-0 grow flex-col overflow-hidden"
+        class="paper-surface mx-auto flex max-w-3xl min-w-0 grow flex-col overflow-hidden p-2 sm:p-3"
       >
-        <h2 class="paper-title m-3 flex-none!">
-          {{ t('character-simulator.equipment-basic-editor.select-equipment-to-edit-tips')
-          }}<span class="paper-rule" />
-        </h2>
-        <div class="paper-tabs mx-2 grid grid-cols-2">
-          <button
-            class="paper-action"
-            :class="{ active: browseMode === BrowseMode.Equipped }"
-            @click="browseMode = BrowseMode.Equipped"
-          >
-            <cy-icon icon="lucide:check" />{{ t('character-simulator.browse-equipments.equipped') }}
-          </button>
-          <button
-            class="paper-action"
-            :class="{ active: browseMode === BrowseMode.All }"
-            @click="browseMode = BrowseMode.All"
-          >
-            <cy-icon icon="lucide:list" />{{ t('global.all') }}
+        <div v-if="!showSummary" class="mb-2 flex shrink-0 items-center gap-2 px-1">
+          <EquipmentIconCircle :equipment="equipment" :equipped="!!field" />
+          <div class="min-w-0 grow">
+            <div class="flex items-center gap-1">
+              <span class="truncate">{{ equipment.name }}</span>
+              <span
+                v-if="equipment.supportRefining && equipment.refining > 0"
+                class="text-primary-ink shrink-0"
+                >+{{ equipment.refiningText }}</span
+              >
+            </div>
+            <div class="text-sm" :class="field ? 'text-positive' : 'text-muted'">
+              {{
+                field
+                  ? t('character-simulator.browse-equipments.equipped')
+                  : t('character-simulator.equipment-basic-editor.unequipped')
+              }}
+              · {{ equipment.typeText }}
+            </div>
+          </div>
+          <button class="paper-action shrink-0" @click="detailsOpen = true">
+            {{ t('character-simulator.equipment-basic-editor.details')
+            }}<cy-icon icon="lucide:chevron-down" />
           </button>
         </div>
-        <BrowseEquipmentEquippedItems
-          v-if="browseMode === BrowseMode.Equipped"
-          v-model:selected-equipment="equipment"
-          class="mt-2 min-h-0 grow overflow-y-auto"
-        />
-        <BrowseEquipmentsMain v-else v-model:selected-equipment="equipment" class="min-h-0 grow" />
+        <div class="paper-tabs flex shrink-0">
+          <button
+            v-for="tab in availableTabs"
+            :key="tab.mode"
+            class="paper-action flex-1"
+            :class="{ active: currentMode === tab.mode }"
+            @click="currentMode = tab.mode"
+          >
+            {{ t(tab.label) }}
+          </button>
+        </div>
+        <div :key="equipment.instanceId" class="@container min-h-0 grow">
+          <template v-for="tab in availableTabs" :key="tab.mode">
+            <div
+              v-if="visited.has(tab.mode)"
+              v-show="currentMode === tab.mode"
+              class="h-full overflow-y-auto overscroll-contain px-1 pt-2"
+            >
+              <component :is="tab.editor" :equipment="equipment" />
+            </div>
+          </template>
+        </div>
       </section>
+      <CharacterEquipmentDetailsPicker
+        v-model:equipment="equipment"
+        v-model:open="pickerOpen"
+        :inline="showList"
+      />
     </div>
+    <PaperPanel
+      v-if="detailsOpen"
+      :title="t('character-simulator.equipment-basic-editor.info')"
+      @close="detailsOpen = false"
+    >
+      <CharacterEquipmentDetails
+        :equipment="equipment"
+        :equipped="!!field"
+        :is-sub="field?.type === EquipmentFieldTypes.SubWeapon"
+        editing
+      />
+    </PaperPanel>
   </PaperWorkspace>
 </template>

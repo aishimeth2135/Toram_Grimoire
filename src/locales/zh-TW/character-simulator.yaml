@@ -128,6 +128,16 @@ equipment-info:
   trait-empty: 此裝備沒有裝備特性
 equipment-basic-editor:
   title: 裝備設定
+  basic: 基本
+  crystal: 鍛晶
+  trait: 特性
+  pick: 選裝備
+  details: 詳情
+  info: 裝備資訊
+  unequipped: 未裝備
+  select-trait: 選擇特性
+  change-trait: 更換特性
+  back-to-adjust: 返回調整
   select-equipment-to-edit-tips: 選擇要編輯的裝備
   clone-stats:
     caption-1: 此功能可以透過複製其他裝備的能力，來新增能力到目前的裝備上。
@@ -146,7 +156,7 @@ select-stats:
   quick-replace-positive: 快速替換正屬
   quick-replace-negative: 快速替換負屬
   quick-replace-success: 快速替換成功。
-  stat-empty-tips: 此裝備還沒有能力，切換到「選擇」即可新增。
+  stat-empty-tips: 此裝備還沒有能力，點選「選擇能力」即可新增。
 select-crystals:
   missing-crystal: '找不到鍛晶：{name}'
   title: 選擇鍛晶
@@ -162,11 +172,11 @@ select-crystals:
     - 特殊裝備
     - 通用
   equipment-type-not-support-crystal-tips: 此裝備類型不支援鍛晶。
-  crystal-empty-tips: 此裝備還沒有鍛晶，切換到「選擇」即可新增。
+  crystal-empty-tips: 此裝備還沒有鍛晶，點選「選擇鍛晶」即可新增。
 select-trait:
   trait-stack: 層數
   equipment-type-not-support-trait-tips: 此裝備類型不支援裝備特性。
-  trait-empty-tips: 此裝備還沒有裝備特性，切換到「選擇」即可新增。
+  trait-empty-tips: 此裝備還沒有裝備特性，點選「選擇特性」即可新增。
 skill-build:
   title: 技能
   passive-skills: 被動技能

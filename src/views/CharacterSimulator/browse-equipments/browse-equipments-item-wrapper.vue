@@ -41,7 +41,6 @@ const { device } = useDevice()
       <CharacterEquipmentDetails
         :equipment="equipment"
         :equipped="equipped"
-        compact
         class="pointer-events-none [--app-paper-alpha:100%]!"
       />
     </template>

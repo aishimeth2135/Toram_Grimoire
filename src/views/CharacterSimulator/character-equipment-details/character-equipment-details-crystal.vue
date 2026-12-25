@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { EquipmentCrystal } from '@/lib/Character/CharacterEquipment'
 
-import CharacterEquipmentDetailsStat from './character-equipment-details-stat.vue'
+import CharacterEquipmentDetailsStats from './character-equipment-details-stats.vue'
 
 interface Props {
   crystal: EquipmentCrystal
@@ -17,20 +17,14 @@ const emit = defineEmits<Emits>()
 <template>
   <div>
     <div class="border-line flex w-full items-center border-b py-1">
-      <div class="flex shrink-0 items-center">
+      <div class="flex min-w-0 items-center wrap-anywhere">
         <cy-icon :icon="crystal.crystalIconPath" />
         <span class="text-ink ml-1.5 text-sm">{{ crystal.name }}</span>
       </div>
-      <button class="paper-action ml-auto" @click="emit('remove', crystal)">
+      <button class="paper-action ml-auto w-11 shrink-0" @click="emit('remove', crystal)">
         <cy-icon icon="lucide:x" />
       </button>
     </div>
-    <div class="mt-1.5 pr-2 pl-3">
-      <CharacterEquipmentDetailsStat
-        v-for="(stat, index) in crystal.stats"
-        :key="index"
-        :stat="stat"
-      />
-    </div>
+    <CharacterEquipmentDetailsStats :stats="crystal.stats" class="mt-1.5 px-1 text-sm" />
   </div>
 </template>

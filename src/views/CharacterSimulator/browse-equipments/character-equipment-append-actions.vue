@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
@@ -13,13 +12,13 @@ import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
 import { useCharacterSimulatorState } from '../setup'
 import { useEquipmentsDisplayedItems } from './setup'
 
+const equipmentAppendVisible = defineModel<boolean>('appending', { default: false })
+
 const characterStore = useCharacterStore()
 
 const { t } = useI18n()
 
 const { editEquipment } = useCharacterSimulatorState()
-
-const equipmentAppendVisible = ref(false)
 
 const getEquipmentTypeImage = CharacterEquipment.getImagePath
 

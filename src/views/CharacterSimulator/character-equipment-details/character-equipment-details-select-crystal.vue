@@ -178,7 +178,7 @@ const currentEquipmentRelatedCrystals = computed(() => {
 </script>
 
 <template>
-  <div class="wd-lg:max-h-none flex max-h-[70dvh] min-h-0 grow flex-col gap-2">
+  <div class="flex min-h-64 grow flex-col gap-2">
     <div class="paper-tabs grid shrink-0 grid-cols-2">
       <button
         class="paper-action"

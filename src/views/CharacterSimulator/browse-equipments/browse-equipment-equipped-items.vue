@@ -11,6 +11,12 @@ import BrowseEquipmentsListItem from './browse-equipments-list-item.vue'
 
 import { useEquipmentActions } from './setup'
 
+interface Props {
+  pickForEdit?: (equipment: CharacterEquipment) => void
+}
+
+defineProps<Props>()
+
 const selectedEquipment = defineModel<CharacterEquipment | null>('selectedEquipment', {
   required: true,
 })
@@ -35,6 +41,7 @@ const fieldEquipments = computed<CharacterEquipment[]>(() => {
       :key="equip.instanceId"
       v-model:selected-equipment="selectedEquipment"
       :equipment="equip"
+      :pick-for-edit="pickForEdit"
       equipped
       @copy="copyEquipment"
       @remove="removeEquipment"

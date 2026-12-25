@@ -210,7 +210,6 @@ const editCandidate = () => {
           v-if="currentField.equipment"
           :equipment="currentField.equipment"
           :is-sub="isSub"
-          compact
           equipped
         />
         <div v-else class="paper-surface text-muted flex items-center justify-center gap-2 p-5">
@@ -257,7 +256,7 @@ const editCandidate = () => {
     <PaperPanel v-if="candidate" wide :title="slotName" @close="candidate = null">
       <div class="grid items-start gap-5 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <CharacterEquipmentDetails :equipment="candidate" :is-sub="isSub" compact />
+          <CharacterEquipmentDetails :equipment="candidate" :is-sub="isSub" />
           <EquipmentBrowseActions
             class="mt-1 border-none"
             @copy="copyEquipment"

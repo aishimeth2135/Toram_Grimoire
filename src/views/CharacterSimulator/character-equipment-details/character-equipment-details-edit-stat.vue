@@ -9,7 +9,6 @@ import { StatRestriction } from '@/lib/Character/Stat'
 import EquipmentEditModeButton from './equipment-edit-mode-button.vue'
 import PaperNumberInput from '@/components/ui/form/paper-number-input.vue'
 import CharacterEquipmentDetailsSelectStat from './character-equipment-details-select-stat.vue'
-import EquipmentPropInputContainer from './equipment-prop-input-container.vue'
 
 interface Props {
   equipment: CharacterEquipment
@@ -49,36 +48,44 @@ const getStatKey = (stat: StatRestriction) => stat.statId
 </script>
 
 <template>
-  <div class="flex size-full flex-col py-2">
-    <div class="mb-3 flex shrink-0 justify-end">
-      <EquipmentEditModeButton v-model:is-editing="isEditing" />
+  <div class="flex h-full flex-col">
+    <div class="mb-1 flex shrink-0 justify-end">
+      <EquipmentEditModeButton
+        v-model:is-editing="isEditing"
+        :label="t('character-simulator.select-stats.select-tab')"
+      />
     </div>
-    <div v-if="!isEditing">
+    <div v-if="!isEditing" class="min-h-0 grow overflow-y-auto">
       <Draggable
         v-if="equipment.stats.length > 0"
         v-model="
           // eslint-disable-next-line vue/no-mutating-props
           equipment.stats
         "
-        class="space-y-3 px-1"
+        class="divide-line divide-y"
         :item-key="getStatKey"
         handle=".drag-handle"
       >
         <template #item="{ element: stat }">
-          <EquipmentPropInputContainer>
-            <PaperNumberInput v-model:value="stat.value" :title="stat.title" />
-            <template #append>
-              <button
-                class="paper-action ml-auto w-11 shrink-0"
-                @click="equipment.removeStat(stat)"
-              >
-                <cy-icon icon="lucide:x" />
-              </button>
-            </template>
-            <template #end>
-              <cy-icon icon="lucide:grip-vertical" class="drag-handle shrink-0 cursor-pointer" />
-            </template>
-          </EquipmentPropInputContainer>
+          <div class="flex items-end py-1.5 @min-[328px]:items-center">
+            <PaperNumberInput
+              v-model:value="stat.value"
+              :title="stat.title"
+              class="@min-[328px]:[&_label]:text-ink min-w-0 @min-[328px]:grid @min-[328px]:grid-cols-[minmax(0,1fr)_10rem] @min-[328px]:items-center @min-[328px]:gap-1 @min-[450px]:grid-cols-[minmax(0,1fr)_12rem] @min-[328px]:[&_label]:mb-0 @min-[328px]:[&_label]:wrap-anywhere @min-[450px]:[&_label]:text-base"
+            />
+            <button
+              class="paper-action w-11 shrink-0"
+              :title="t('global.remove')"
+              @click="equipment.removeStat(stat)"
+            >
+              <cy-icon icon="lucide:x" />
+            </button>
+            <span
+              class="drag-handle text-primary-mark grid h-11 w-8 shrink-0 cursor-grab touch-none place-items-center"
+            >
+              <cy-icon icon="lucide:grip-vertical" />
+            </span>
+          </div>
         </template>
       </Draggable>
       <div v-else class="text-muted py-2 text-sm">

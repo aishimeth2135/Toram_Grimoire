@@ -101,7 +101,7 @@ const toggleStat = (option: StatOption) => {
 </script>
 
 <template>
-  <div class="wd-lg:max-h-none flex h-full max-h-[80dvh] min-h-0 flex-col gap-2">
+  <div class="flex h-full min-h-52 flex-col gap-2">
     <div v-if="supportsReplacement" class="grid shrink-0 grid-cols-2">
       <button
         v-for="tab in ['select', 'replace'] as const"

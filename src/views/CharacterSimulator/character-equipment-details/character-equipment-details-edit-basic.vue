@@ -46,28 +46,29 @@ const { t } = useI18n()
         </button>
       </div>
     </div>
-    <div v-if="equipment.is(EquipmentKinds.Weapon)" class="space-y-3">
-      <PaperNumberInput v-model:value="equipment.basicValue" title="ATK" />
+    <div class="grid gap-3 @min-[460px]:grid-cols-2">
+      <template v-if="equipment.is(EquipmentKinds.Weapon)">
+        <PaperNumberInput v-model:value="equipment.basicValue" title="ATK" />
+        <PaperNumberInput
+          v-if="equipment.supportStability"
+          v-model:value="equipment.stability"
+          :title="t('character-simulator.equipment-info.stability')"
+          unit="%"
+          range="0~100"
+        />
+      </template>
+      <template v-else-if="equipment.is(EquipmentKinds.Armor)">
+        <PaperNumberInput v-model:value="equipment.basicValue" title="DEF" range="0~9999" />
+      </template>
       <PaperNumberInput
-        v-if="equipment.supportStability"
-        v-model:value="equipment.stability"
-        :title="t('character-simulator.equipment-info.stability')"
-        unit="%"
-        range="0~100"
-      />
-    </div>
-    <div v-else-if="equipment.is(EquipmentKinds.Armor)">
-      <PaperNumberInput v-model:value="equipment.basicValue" title="DEF" range="0~9999" />
-    </div>
-    <div v-if="equipment.supportRefining">
-      <PaperNumberInput
+        v-if="equipment.supportRefining"
         v-model:value="equipment.refining"
         :title="t('character-simulator.equipment-info.refining')"
         range="0~15"
         max-button
       />
     </div>
-    <div class="w-full max-w-xs">
+    <div class="border-line border-t pt-3">
       <CharacterEquipmentDetailsEditLabel :equipment="equipment" />
     </div>
     <div class="pb-1">

@@ -22,6 +22,7 @@ import {
 
 interface Props {
   currentField?: EquipmentField | null
+  pickForEdit?: (equipment: CharacterEquipment) => void
 }
 
 interface Slots {
@@ -34,6 +35,8 @@ defineSlots<Slots>()
 const selectedEquipment = defineModel<CharacterEquipment | null>('selectedEquipment', {
   required: true,
 })
+
+const appending = defineModel<boolean>('appending', { default: false })
 
 const { t } = useI18n()
 
@@ -100,7 +103,7 @@ const checkEquipmentValid = (equipment: CharacterEquipment) => {
 <template>
   <div class="flex min-w-0 flex-col">
     <div class="flex shrink-0 flex-wrap items-center justify-between gap-x-1 px-2 pt-1">
-      <CharacterEquipmentAppendActions />
+      <CharacterEquipmentAppendActions v-model:appending="appending" />
       <slot name="additional-actions" />
     </div>
     <BrowseEquipmentsMainFilters
@@ -114,7 +117,8 @@ const checkEquipmentValid = (equipment: CharacterEquipment) => {
       v-if="filteredEquipments.length"
       v-model:selected-equipment="selectedEquipment"
       :equipments="filteredEquipments"
-      :current-equipment="currentField?.equipment ?? null"
+      :pick-for-edit="pickForEdit"
+      :current-equipment="currentField?.equipment"
       :check-equipment-valid="checkEquipmentValid"
       @copy="copyEquipment"
       @remove="removeEquipment"

@@ -1,7 +1,6 @@
 <script lang="ts" setup>
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-
-import { useDevice } from '@/shared/composables/Device'
 
 import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
@@ -14,6 +13,7 @@ interface Props {
   equipment: CharacterEquipment
   equipped?: boolean
   invalid?: boolean
+  pickForEdit?: (equipment: CharacterEquipment) => void
 }
 
 interface Emits {
@@ -29,7 +29,7 @@ const selectedEquipment = defineModel<CharacterEquipment | null>('selectedEquipm
   required: true,
 })
 
-const { device } = useDevice()
+const expanded = ref(false)
 const { t } = useI18n()
 </script>
 
@@ -39,25 +39,35 @@ const { t } = useI18n()
     :equipped="equipped"
     :selected="selectedEquipment === equipment"
   >
-    <button
-      class="flex min-h-16 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left"
-      @click="selectedEquipment = equipment"
-    >
-      <EquipmentBrowseTitle :equipment="equipment" :equipped="equipped" />
-      <span
-        v-if="invalid"
-        class="text-loss shrink-0 text-sm"
-        :title="t('character-simulator.workbench.incompatible')"
-        >{{ t('character-simulator.browse-equipments.incompatible') }}</span
+    <div class="flex items-center">
+      <button
+        class="flex min-h-16 min-w-0 grow cursor-pointer items-center gap-2 px-3 py-2 text-left"
+        @click="pickForEdit ? pickForEdit(equipment) : (selectedEquipment = equipment)"
       >
-      <cy-icon
-        v-else
-        :icon="selectedEquipment === equipment ? 'lucide:check' : 'lucide:chevron-right'"
-        class="text-primary-mark"
-      />
-    </button>
+        <EquipmentBrowseTitle :equipment="equipment" :equipped="equipped" />
+        <span
+          v-if="invalid"
+          class="text-loss shrink-0 text-sm"
+          :title="t('character-simulator.workbench.incompatible')"
+          >{{ t('character-simulator.browse-equipments.incompatible') }}</span
+        >
+        <cy-icon
+          v-else-if="!pickForEdit || selectedEquipment === equipment"
+          :icon="selectedEquipment === equipment ? 'lucide:check' : 'lucide:chevron-right'"
+          class="text-primary-mark"
+        />
+      </button>
+      <button
+        v-if="pickForEdit && equipment.stats.length"
+        class="paper-action w-11 shrink-0"
+        :class="{ active: expanded }"
+        @click="expanded = !expanded"
+      >
+        <cy-icon :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+      </button>
+    </div>
+    <BrowseEquipmentInfoSimplified v-if="pickForEdit && expanded" :equipment="equipment" />
     <template v-if="selectedEquipment === equipment">
-      <BrowseEquipmentInfoSimplified v-if="device.isMobile" :equipment="equipment" />
       <EquipmentBrowseActions @copy="emit('copy')" @remove="emit('remove')" />
     </template>
   </BrowseEquipmentsItemWrapper>

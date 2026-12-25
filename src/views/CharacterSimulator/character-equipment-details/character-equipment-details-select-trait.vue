@@ -40,7 +40,7 @@ const toggleTrait = (item: EquipmentTraitItem) => {
 </script>
 
 <template>
-  <div class="wd-lg:max-h-none flex max-h-96 min-h-0 grow flex-col gap-2">
+  <div class="flex min-h-40 grow flex-col gap-2">
     <PaperSearch v-model="searchText" class="shrink-0" :placeholder="t('global.search')" />
     <div class="min-h-0 grow overflow-y-auto">
       <CharacterEquipmentDetailsSelectTraitOption

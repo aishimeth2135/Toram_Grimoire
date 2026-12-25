@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import type { BagCrystal } from '@/lib/Items/BagItem'
 
 import PaperChoice from '@/components/ui/form/paper-choice.vue'
-import CharacterEquipmentDetailsStat from './character-equipment-details-stat.vue'
+import CharacterEquipmentDetailsStats from './character-equipment-details-stats.vue'
 
 interface Props {
   equipmentRelatedCrystals: BagCrystal[]
@@ -25,18 +25,21 @@ const optionDisabled = computed(() => {
 </script>
 
 <template>
-  <PaperChoice class="w-full" :selected="selected" :disabled="optionDisabled">
-    <span class="min-w-0">
+  <PaperChoice
+    class="w-full"
+    :align-first-line="showCrystalStats"
+    :selected="selected"
+    :disabled="optionDisabled"
+  >
+    <span class="min-w-0 grow">
       <span class="flex items-center gap-1.5"
         ><cy-icon :icon="crystal.crystalIconPath" />{{ crystal.name }}</span
       >
-      <span v-if="showCrystalStats" class="mt-1 block text-sm">
-        <CharacterEquipmentDetailsStat
-          v-for="stat in crystal.stats"
-          :key="stat.statId"
-          :stat="stat"
-        />
-      </span>
+      <CharacterEquipmentDetailsStats
+        v-if="showCrystalStats"
+        :stats="crystal.stats"
+        class="mt-1 text-sm"
+      />
     </span>
   </PaperChoice>
 </template>
