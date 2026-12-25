@@ -183,6 +183,10 @@ const appFontOptions = [
     text: t('app.settings.switch-font.base-font') + '-2',
     value: 2,
   },
+  {
+    text: t('app.settings.switch-font.kai-font'),
+    value: 3,
+  },
 ]
 </script>
 

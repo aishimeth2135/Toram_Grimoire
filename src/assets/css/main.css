@@ -46,6 +46,15 @@ html {
       sans-serif;
     --app-main-font: 'Noto Sans TC';
   }
+
+  &.app-font-3 {
+    --app-main-font: 'DFKai-SB', '標楷體';
+    font-family:
+      'Itim',
+      var(--app-main-font),
+      Microsoft JhengHei,
+      sans-serif;
+  }
 }
 
 * {

@@ -111,6 +111,7 @@ settings:
     tips-1: 切換後可能要花費數秒的時間下載字體，才能完成替換。
     default-font: 預設字體
     base-font: 基本字體
+    kai-font: 標楷體
   set-rem:
     title: 頁面大小
     caption: 數值越大，文字與介面就越大。
