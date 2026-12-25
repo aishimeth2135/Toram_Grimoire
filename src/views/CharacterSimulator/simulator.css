@@ -1,6 +1,6 @@
 .sim-nav button.active {
   background: var(--app-primary-10);
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 @supports (backdrop-filter: blur(8px)) {
@@ -267,7 +267,7 @@
 }
 
 .sim-book .sim-nav button:hover {
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 .sim-book .sim-nav button.active > svg {

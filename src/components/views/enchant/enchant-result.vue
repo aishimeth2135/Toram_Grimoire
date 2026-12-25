@@ -65,7 +65,7 @@
     </h3>
     <ol class="divide-line divide-y">
       <li v-for="(item, idx) in enchantResult" :key="item.iid" class="flex items-start gap-2 py-2">
-        <span class="text-gold shrink-0 whitespace-nowrap">{{ idx + 1 }}.</span>
+        <span class="text-gold-ink shrink-0 whitespace-nowrap">{{ idx + 1 }}.</span>
         <div class="flex min-w-0 grow flex-wrap items-baseline gap-x-2 gap-y-1">
           <template v-for="(part, index) in item.parts" :key="index">
             <span v-if="typeof part === 'string'">{{ part }}</span>

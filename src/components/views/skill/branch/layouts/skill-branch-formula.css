@@ -9,15 +9,15 @@
 .skill-popover {
   /* SkillDisplay marks numbers by sign and whether they depend on a stack. */
   & .text-primary-accent {
-    color: var(--app-primary-80);
+    color: var(--app-primary-ink);
   }
 
   & .text-blue-accent {
-    color: var(--app-blue-70);
+    color: var(--app-blue-ink);
   }
 
   & .text-cyan-accent {
-    color: var(--app-cyan-70);
+    color: var(--app-cyan-ink);
   }
 
   & .text-gray {
@@ -25,7 +25,7 @@
   }
 
   & .text-orange-accent {
-    color: var(--app-orange-70);
+    color: var(--app-orange-ink);
   }
 
   & .cy--text-separate {
@@ -51,7 +51,7 @@
       background-color: var(--app-primary-10);
 
       & > .name {
-        color: var(--app-primary-80);
+        color: var(--app-primary-ink);
       }
 
       & > .value > .param-separate {

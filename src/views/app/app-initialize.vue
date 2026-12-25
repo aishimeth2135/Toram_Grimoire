@@ -40,7 +40,7 @@
                 </span>
               </div>
               <div v-if="status === InitializeStatus.Error" class="flex flex-col text-center">
-                <div class="text-orange-accent mb-2 text-sm">
+                <div class="text-loss mb-2 text-sm">
                   {{ t('app.loading-message.load-failed') }}
                 </div>
                 <button

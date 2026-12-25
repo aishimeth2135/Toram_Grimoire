@@ -11,8 +11,10 @@
   --app-muted: #74677b;
   --app-line: #ebdfe0;
   --app-gold: #bb8b46;
+  --app-gold-ink: #905f22;
   --app-rule: #d8be9c;
   --app-tabs: #f2e7e9;
+  --app-tab-ink: #6f6276;
   --app-adjust: #f8eaee;
   --app-positive: #18746e;
   --app-loss: #ae3548;
@@ -22,6 +24,14 @@
   --app-paper-shadow: 0 3px 12px #7143560b, 0 1px 2px #55243a05;
   --app-favicon-color-main: #ffa4c5;
   --app-favicon-color-sub: #f7e4eb;
+  /* Text and interaction states can diverge from the chart and illustration scales. */
+  --app-primary-ink: var(--app-primary-80);
+  --app-violet-ink: var(--app-violet-70);
+  --app-blue-ink: var(--app-blue-70);
+  --app-cyan-ink: var(--app-cyan-70);
+  --app-orange-ink: var(--app-orange-70);
+  --app-primary-focus: #f0467e;
+  --app-primary-surface-hover: var(--app-primary-20);
   /* White and black switch with the theme. Chart series read shades 30, 40 and 60 by name. */
   --app-white: #ffffff;
   --app-black: #171717;
@@ -88,13 +98,22 @@ html.theme--night-mode {
   --app-muted: #cbbecd;
   --app-line: #514354;
   --app-gold: #d4ab71;
+  --app-gold-ink: var(--app-gold);
   --app-rule: #997954;
   --app-tabs: #453746;
+  --app-tab-ink: var(--app-muted);
   --app-adjust: #503445;
   --app-positive: #77daca;
   --app-loss: #ffa0ad;
   --app-favicon-color-main: #ffabbb;
   --app-favicon-color-sub: #efdae0;
+  --app-primary-ink: #ffc3d7;
+  --app-violet-ink: #d5b7ff;
+  --app-blue-ink: #b1d2ff;
+  --app-cyan-ink: #99dff0;
+  --app-orange-ink: #ffc48b;
+  --app-primary-focus: var(--app-primary-50);
+  --app-primary-surface-hover: #a45474;
   --app-white: #171717;
   --app-black: #ffffff;
   --app-primary-5: #502338;
@@ -117,14 +136,14 @@ html.theme--night-mode {
   --app-fuchsia-60: #f5dcf9;
   --app-violet-30: #9b6ade;
   --app-violet-40: #bba1ec;
-  --app-violet-50: #dacff6;
+  --app-violet-50: #bba9ff;
   --app-violet-60: #e7e2fa;
   --app-violet-70: #f4f2fd;
   --app-blue-10: #415290;
   --app-blue-20: #4f6abf;
   --app-blue-30: #6086da;
   --app-blue-40: #82a9e5;
-  --app-blue-50: #b1cff0;
+  --app-blue-50: #8dc2ff;
   --app-blue-60: #d3e5f7;
   --app-blue-70: #e6effb;
   --app-blue-80: #f1f6fc;
@@ -149,6 +168,6 @@ html.theme--night-mode {
   --app-emerald-70: #d9f2e6;
   --app-red-30: #d63f67;
   --app-red-40: #e37993;
-  --app-red-50: #f3c1c9;
+  --app-red-50: #ff9197;
   --app-red-60: #f8dbde;
 }

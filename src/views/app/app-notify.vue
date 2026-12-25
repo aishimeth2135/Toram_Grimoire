@@ -9,7 +9,7 @@
         >
           <span
             v-if="msg.counter > 1"
-            class="border-primary-line bg-primary-strong text-primary-muted absolute -top-4 -right-4 inline-flex size-8 items-center justify-center rounded-full border border-solid"
+            class="border-primary-line bg-primary-strong text-primary-tint absolute -top-4 -right-4 inline-flex size-8 items-center justify-center rounded-full border border-solid"
           >
             <span>{{ msg.counter }}</span>
           </span>
@@ -21,7 +21,7 @@
             <span
               v-for="action in msg.options.actions"
               :key="action.iid"
-              class="text-primary-muted hover:text-primary-muted ml-3 cursor-pointer text-right"
+              class="text-primary-tint ml-3 cursor-pointer text-right underline underline-offset-4"
               @click="messageActionClick(msg, action)"
             >
               {{ action.label }}

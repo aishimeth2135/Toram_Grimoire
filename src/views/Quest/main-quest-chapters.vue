@@ -122,7 +122,7 @@ function selectSection(section: MainQuestSection) {
         <h3
           class="bg-haze text-muted sticky top-0 z-1 flex items-baseline gap-2 px-3 py-2 text-sm sm:px-4"
         >
-          <span class="text-gold">{{ String(chapter.id).padStart(2, '0') }}</span>
+          <span class="text-gold-ink">{{ String(chapter.id).padStart(2, '0') }}</span>
           {{ chapter.name }}
         </h3>
         <div class="divide-line divide-y">

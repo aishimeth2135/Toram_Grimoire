@@ -69,13 +69,13 @@
   border-radius: 12px;
   padding: 0 10px;
   min-height: 44px;
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 .paper-action:hover:where(:not(:disabled)),
 .paper-action.active {
   background: var(--app-primary-10);
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 .paper-action.paper-action-primary {
@@ -107,19 +107,19 @@
 .paper-tabs > :is(.paper-action, .cy-tab) {
   border-radius: 8px;
   min-width: 0;
-  color: var(--app-muted);
+  color: var(--app-tab-ink);
   font-size: 15px;
 }
 
 .paper-tabs > :is(.paper-action, .cy-tab):hover:where(:not(:disabled)) {
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 .paper-tabs > .paper-action.active,
 .paper-tabs > .cy-tab[data-state='active'] {
   box-shadow: var(--app-tab-shadow);
   background: var(--app-paper);
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 @media (width < 365px) {
@@ -140,7 +140,7 @@
 }
 
 .paper-field:focus-within {
-  border-color: var(--app-primary-50);
+  border-color: var(--app-primary-focus);
 }
 
 .paper-field input {
@@ -154,10 +154,6 @@
 .paper-action > svg,
 .paper-field > svg {
   color: inherit;
-}
-
-:is(.paper-theme, .paper-field) input::placeholder {
-  color: var(--app-muted);
 }
 
 body:has(:is(#app-float-pages, #app-modals) .paper-overlay) #app-root {

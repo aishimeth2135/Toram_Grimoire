@@ -2,7 +2,12 @@
   <cy-transition>
     <div class="bg-haze mt-2 flex flex-wrap items-center gap-4 rounded-xl p-3">
       <div class="max-w-full min-w-0">
-        <SkillAreaAnimation :container="container" class="max-h-64 max-w-full" />
+        <!-- SVG animation keyframes capture the resolved theme colors on mount. -->
+        <SkillAreaAnimation
+          :key="settingStore.appNightMode ? 'night' : 'day'"
+          :container="container"
+          class="max-h-64 max-w-full"
+        />
         <div class="text-muted mt-2 flex flex-wrap justify-center gap-3 text-sm">
           <div class="flex items-center">
             <cy-icon
@@ -55,6 +60,8 @@ const ALL_DISPLAY_ATTR_KEYS = [
 import { computed, toRefs } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { useSettingStore } from '@/stores/app/setting'
+
 import { SkillComputingContainer, SkillBranchItem } from '@/lib/Skill/SkillComputing'
 import { FormulaDisplayModes } from '@/lib/Skill/SkillComputing'
 
@@ -74,6 +81,8 @@ interface Props {
 
 const props = defineProps<Props>()
 const { skillBranchItem: branchItem } = toRefs(props)
+
+const settingStore = useSettingStore()
 
 const displayContainer = computed(() => AreaHandler(props.computing, branchItem.value))
 

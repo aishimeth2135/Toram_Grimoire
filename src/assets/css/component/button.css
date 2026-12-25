@@ -1,5 +1,5 @@
 .cy-button-base {
-  --button-color-main: var(--app-primary-80);
+  --button-color-main: var(--app-primary-ink);
   display: inline-flex;
   align-items: center;
   cursor: pointer;
@@ -42,7 +42,7 @@
   }
 
   &:focus-visible {
-    outline-color: var(--app-primary-30);
+    outline-color: var(--app-primary-focus);
   }
 
   &.theme-bright {

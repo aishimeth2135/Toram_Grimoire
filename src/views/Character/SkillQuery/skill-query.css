@@ -72,7 +72,7 @@
 
 .sq-search:hover {
   border-color: var(--app-primary-30);
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 .sq-categories.cy-tabs {
@@ -113,7 +113,7 @@
 
 .sq-trees .paper-action:is(:hover, .active) {
   background: var(--app-primary-5);
-  color: var(--app-primary-80);
+  color: var(--app-primary-ink);
 }
 
 .sq-trees .paper-action.active::after {

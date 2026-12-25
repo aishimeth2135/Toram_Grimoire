@@ -56,7 +56,7 @@ const settingStore = useSettingStore()
   }
 
   &.button-selected {
-    color: var(--app-primary-80);
+    color: var(--app-primary-ink);
   }
 }
 

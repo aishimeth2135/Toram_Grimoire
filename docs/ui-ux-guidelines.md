@@ -51,18 +51,18 @@
 | 頁底、紙面                   | `--app-haze`、`--app-paper`                                            | 外層用 `bg-haze`。輸入、樹圖、選單與面板內容用實底 `bg-paper`。                                                                                                                              |
 | 內文、輔助資訊、標題         | `--app-ink`、`--app-muted`、`--app-title`                              | 名稱與值用 `text-ink`，分類、單位與說明用 `text-muted`。`text-title` 預設同輔助色，[設定](../src/views/app/app-settings/app-settings.vue)會局部覆寫。                                        |
 | 分隔、遮罩                   | `--app-line`、`--app-scrim`                                            | 淡線用 `border-line` 或 `divide-line`。面板遮罩用 `bg-scrim`，已含透明度。                                                                                                                   |
-| 一般操作、目前位置           | `--app-primary-80`、`--app-primary-10`、`--app-primary-70`             | `text-primary-ink` 配 `bg-primary-selected`。選取時用 `bg-primary-mark` 標示底線或菱形，也可搭配側線或勾號。                                                                                 |
+| 一般操作、目前位置           | `--app-primary-ink`、`--app-primary-10`、`--app-primary-70`            | `text-primary-ink` 配 `bg-primary-selected`。選取時用 `bg-primary-mark` 標示底線或菱形，也可搭配側線或勾號。                                                                                 |
 | 主要動作                     | `--app-primary-solid`、`--app-primary-solid-hover`、`--app-on-primary` | 優先用 [`.paper-action.paper-action-primary`](../src/assets/css/component/paper.css)。自訂時用 `bg-primary-solid text-on-primary enabled:hover:bg-primary-solid-hover`，日夜都保持深底白字。 |
 | 已生效、明確增益、損失或警告 | `--app-positive`、`--app-loss`                                         | `text-positive`、`text-loss` 搭配文字、勾號或正負號。數值方向不明時保留一般文字色。                                                                                                          |
-| 章節與特殊物件               | `--app-gold`、`--app-rule`                                             | `text-gold` 用於章節星芒，`border-rule` 用於淡金框。候選清單不逐列描金。                                                                                                                     |
-| 檢視與步進模式               | `--app-tabs`、`--app-adjust`                                           | `bg-tabs` 搭配選中紙面。步進模式用 `bg-adjust`，選中時用固定深底白字。                                                                                                                       |
+| 章節與特殊物件               | `--app-gold`、`--app-gold-ink`、`--app-rule`                           | `text-gold` 用於章節星芒，`text-gold-ink` 用於小字序號，`border-rule` 用於淡金框。候選清單不逐列描金。                                                                                       |
+| 檢視與步進模式               | `--app-tabs`、`--app-tab-ink`、`--app-adjust`                          | `bg-tabs` 搭配選中紙面，未選分頁文字由 `.paper-tabs` 套用 `--app-tab-ink`。步進模式用 `bg-adjust`，選中時用固定深底白字。                                                                    |
 
 ### 維護共用色
 
 - 在 [colors.css](../src/assets/css/colors.css) 的 `:root` 定義日間和固定色，只在 `html.theme--night-mode` 覆寫隨主題改變的值。`white`、`black` 與數字色階會隨主題改變。固定櫻色底上的文字和圖示用 `text-on-primary`，避免夜間變成深色。
-- 範本優先用完整的 Tailwind 類別，透明度可寫成 `border-rule/60`。需要新類別時，在 [tailwind.css](../src/tailwind.css) 的 [`@theme inline`](https://tailwindcss.com/docs/colors#referencing-other-variables) 依用途命名，例如 `--color-primary-ink: var(--app-primary-80)`。數字色階保留在底層色表。保留 `--color-*: initial`。手寫 CSS 與程式直接讀 `--app-*`。只有 CSS 或圖表使用的色階無須加入 Tailwind。
+- 範本優先用完整的 Tailwind 類別，透明度可寫成 `border-rule/60`。需要新類別時，在 [tailwind.css](../src/tailwind.css) 的 [`@theme inline`](https://tailwindcss.com/docs/colors#referencing-other-variables) 依用途命名，例如 `--color-primary-ink: var(--app-primary-ink)`。數字色階保留在底層色表。保留 `--color-*: initial`。手寫 CSS 與程式直接讀 `--app-*`。只有 CSS 或圖表使用的色階無須加入 Tailwind。
 - 淡色底用 `bg-primary-tint`，一般色塊用 `bg-primary-surface`，選取底色用 `bg-primary-selected`。外框用 `border-primary-line`，焦點用 `focus:border-primary-focus`。選取、展開、範圍的左側線分別用 `shadow-selected-edge`、`shadow-expanded-edge`、`shadow-range-edge`。
-- 其他色系以 `tint` 表示底色、`accent` 表示強調、`ink` 表示文字。裝備標籤用 `bg-label-red` 等完整類別，保留原有存檔色名。
+- 其他色系以 `tint` 表示底色、`accent` 表示強調、`ink` 表示文字。夜間文字與技能圖例共用對應的 `--app-*-ink`，圖表維持數字色階。裝備標籤用 `bg-label-red` 等完整類別，保留原有存檔色名。
 - 刪除色階前，同時檢查 CSS、[裝備標籤的完整類別表](../src/views/CharacterSimulator/common/equipment-label-colors.ts)、[技能圖片匯出](../src/lib/Character/SkillBuild/utils.ts)與[傷害圖表](../src/views/CharacterSimulator/character-dashboard/character-dashboard-damage-charts.vue)。圖表依色系組合變數名，底色讀 30，線色日間讀 60、夜間讀 40。只搜尋完整變數名會漏掉這些用法。
 - [首頁插畫配色](../src/views/Home/courtyard-layout.vue)等單一場景的色彩留在該元件。[染色資料](../src/lib/Items/Dye/DyeColors.ts)及其色票文字依實際顏色顯示，不隨日夜模式反轉。
 

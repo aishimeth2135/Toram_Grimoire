@@ -91,7 +91,7 @@ const handleClick = async (
 
   &.current-group,
   &.selected {
-    color: var(--app-primary-80);
+    color: var(--app-primary-ink);
 
     &::after {
       display: none;

@@ -63,10 +63,11 @@ const areaDatas = computed(() => {
   const activeColor = palette.getPropertyValue('--app-primary-50').trim()
 
   const padding = 1,
-    charaColor = 'var(--app-blue-70)',
-    targetColor = 'var(--app-orange-70)',
-    unitRadius = 0.3,
     moveDistanceFix = 3
+
+  const point = { r: grid(0.3), stroke: 'var(--app-paper)' }
+  const charaPoint = { ...point, fill: 'var(--app-blue-ink)' }
+  const targetPoint = { ...point, fill: 'var(--app-orange-ink)' }
 
   const skillRangeDefault = '100'
   let skillRangeOrigin: string | null = ctner.getValue('@range') || null
@@ -106,8 +107,7 @@ const areaDatas = computed(() => {
       attrs: {
         cx: grid(bx),
         cy: grid(by),
-        r: grid(unitRadius),
-        fill: charaColor,
+        ...charaPoint,
       },
     }
     const tar = {
@@ -115,8 +115,7 @@ const areaDatas = computed(() => {
       attrs: {
         cx: grid(tx),
         cy: grid(ty),
-        r: grid(unitRadius),
-        fill: targetColor,
+        ...targetPoint,
       },
     }
 
@@ -169,8 +168,7 @@ const areaDatas = computed(() => {
       attrs: {
         cx: grid(bx),
         cy: grid(by),
-        r: grid(unitRadius),
-        fill: charaColor,
+        ...charaPoint,
       },
       animations: [],
     }
@@ -179,8 +177,7 @@ const areaDatas = computed(() => {
       attrs: {
         cx: grid(tx),
         cy: grid(ty),
-        r: grid(unitRadius),
-        fill: targetColor,
+        ...targetPoint,
       },
     }
 
@@ -277,8 +274,7 @@ const areaDatas = computed(() => {
       attrs: {
         cx: grid(bx),
         cy: grid(by),
-        r: grid(unitRadius),
-        fill: charaColor,
+        ...charaPoint,
       },
     }
     const tar = {
@@ -286,8 +282,7 @@ const areaDatas = computed(() => {
       attrs: {
         cx: grid(tx),
         cy: grid(ty),
-        r: grid(unitRadius),
-        fill: targetColor,
+        ...targetPoint,
       },
     }
 
