@@ -13,7 +13,6 @@ import { AppRouteNames } from '@/router/enums'
 
 import PaperCorner from '@/components/ui/paper-corner.vue'
 
-import AppInitializeBackground from './app-initialize-background.vue'
 import AppInitializeLogo from './app-initialize-logo.vue'
 
 const { t } = useI18n()
@@ -105,8 +104,7 @@ const leaveSkillPage = () => {
       class="paper-theme pointer-events-auto fixed inset-0 z-140 flex h-dvh items-center justify-center overscroll-contain pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
     >
       <template v-if="showPanel || failed">
-        <div v-if="isDeferred" class="bg-scrim absolute inset-0" />
-        <AppInitializeBackground v-else />
+        <div class="absolute inset-0" :class="isDeferred ? 'bg-scrim' : 'app-page-background'" />
         <div
           class="paper-surface relative flex max-h-full w-full flex-col overflow-hidden"
           :class="compact ? 'max-w-sm p-4' : 'max-w-md px-5 pt-6 pb-4 sm:px-7'"

@@ -213,12 +213,6 @@ const submitSections = computed<SubmitSection[]>(() =>
 </template>
 
 <style>
-.quest-page {
-  background:
-    linear-gradient(165deg, var(--app-blue-10), transparent 22rem),
-    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
-}
-
 .quest-page .app-layout-main--container {
   padding-bottom: 0;
 }

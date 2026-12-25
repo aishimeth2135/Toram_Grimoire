@@ -14,6 +14,18 @@
   width: 100%;
 }
 
+.app-layout-container-root.paper-theme,
+.app-page-background {
+  background-color: var(--app-haze);
+
+  html:not(.theme--night-mode) & {
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--app-blue-10) 38%, transparent),
+      transparent 10rem
+    );
+  }
+}
+
 #app-root.page-has-aside .app-layout-container-root {
   padding-right: calc(
     100% - (100% - var(--app-screen-max-width)) / 2 - var(--app-side-menu-width) -

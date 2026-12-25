@@ -1,5 +1,5 @@
 <template>
-  <AppLayoutMain class="paper-theme sq-background tabular-nums">
+  <AppLayoutMain class="paper-theme skill-query-page tabular-nums">
     <div class="skill-query grow">
       <div class="sq-page">
         <header class="sq-header">

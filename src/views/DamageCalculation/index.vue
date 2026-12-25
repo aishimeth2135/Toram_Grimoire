@@ -388,12 +388,6 @@ const { t } = useI18n()
 </template>
 
 <style>
-.damage-page {
-  background:
-    linear-gradient(165deg, var(--app-blue-10), transparent 22rem),
-    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
-}
-
 .damage-page .app-layout-main--container {
   padding-bottom: 0;
 }

@@ -1,25 +1,10 @@
-.sq-background {
-  background: var(--app-primary-5);
-
-  @supports (color: color-mix(in srgb, red, blue)) {
-    background:
-      linear-gradient(
-        175deg,
-        color-mix(in srgb, var(--app-blue-10) 42%, transparent),
-        transparent 22rem
-      ),
-      linear-gradient(205deg, var(--app-primary-10), transparent 26rem),
-      color-mix(in srgb, var(--app-paper) 60%, var(--app-primary-5));
-  }
-}
-
 .skill-query {
   container: query / inline-size;
   --query-top: 68px;
 }
 
 @media (width >= 880px) {
-  #app-root .app-left-menu--wrapper.wrapper-pinned ~ .sq-background .app-layout-main--container {
+  #app-root .app-left-menu--wrapper.wrapper-pinned ~ .skill-query-page .app-layout-main--container {
     padding-left: max(
       var(--app-side-menu-minimize-width),
       var(--app-side-menu-width) - max(0px, (100% - var(--app-screen-max-width)) / 2)
