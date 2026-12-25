@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full flex-col" :inert="mobileMenuVisible">
+  <div class="flex h-full flex-col" :inert="mobileMenuVisible || blocked">
     <div
       id="app-root"
       ref="appElement"
@@ -29,12 +29,14 @@
         />
         <router-view />
         <AppSetting />
-        <AppConfirm />
-        <AppNotify />
-        <AppLoading />
       </template>
     </div>
   </div>
+  <template v-if="languageStore.i18nMessageLoaded">
+    <AppNotify v-if="!blocked" />
+    <AppConfirm v-if="!waiting" />
+    <AppLoading />
+  </template>
   <AppInitialize />
 </template>
 
@@ -42,6 +44,10 @@
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { useConfirmStore } from '@/stores/app/confirm'
+import { useInitializeStore } from '@/stores/app/initialize'
+import { InitializeStatus } from '@/stores/app/initialize/enums'
+import { useLoadingStore } from '@/stores/app/loading'
 import { useLocaleStore } from '@/stores/app/locale'
 import { useMainStore } from '@/stores/app/main'
 
@@ -119,6 +125,31 @@ onMounted(() => {
 })
 
 const languageStore = useLocaleStore()
+const initializeStore = useInitializeStore()
+const loadingStore = useLoadingStore()
+const confirmStore = useConfirmStore()
+
+const waiting = computed(
+  () => loadingStore.active || initializeStore.status !== InitializeStatus.Finished
+)
+const blocked = computed(() => waiting.value || !!confirmStore.current)
+
+// Teleported controls are outside the inert page container.
+watch(
+  blocked,
+  (active, _previous, onCleanup) => {
+    if (!active) {
+      return
+    }
+
+    const hosts = document.querySelectorAll<HTMLElement>(
+      '#app-float-pages, #app-modals, #app-popovers'
+    )
+    hosts.forEach(host => (host.inert = true))
+    onCleanup(() => hosts.forEach(host => (host.inert = false)))
+  },
+  { immediate: true }
+)
 
 const mainStore = useMainStore()
 

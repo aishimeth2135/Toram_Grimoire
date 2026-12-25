@@ -154,7 +154,7 @@ const setupCalculationStore = () => {
 
   const removeCurrentCalculation = () => {
     if (calculations.value.length === 1) {
-      notify(t('damage-calculation.tips.at-least-one-build'))
+      notify.warning(t('damage-calculation.tips.at-least-one-build'))
       return
     }
     const calculation = currentCalculation.value

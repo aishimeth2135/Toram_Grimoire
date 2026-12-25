@@ -1,4 +1,8 @@
 send: 送出回答
+loading:
+  negatives: 正在尋找退潛項目
+  potential: 正在尋找最低需求潛力
+  results: 正在計算附魔結果
 calculate: 幫我算算看
 back-to-step: 回到此步驟
 select-item: 選擇能力
@@ -60,7 +64,8 @@ tips:
   no-stat-selected: 還沒有選擇任何能力...
   stats-reached-upper-limit: 已經選擇八個能力了...
   stat-repeated: 已經有這個能力了0.0
-  reset-confirm: 確定要重置嗎？目前的設定都將被清空。
+  reset-title: 重置附魔設定
+  reset-confirm: 重置會清空這次的回答與計算結果，且無法復原。
   performance:
     auto-find-negatives: 自動選取退潛可能需要幾秒鐘。
     auto-find-original-potential-minimum: 尋找最低需求潛力可能需要幾秒鐘。

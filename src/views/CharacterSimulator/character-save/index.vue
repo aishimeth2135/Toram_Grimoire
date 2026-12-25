@@ -28,7 +28,7 @@ const exportSaveDataVisible = ref(false)
 const deleteSavedData = () => {
   store.deleteAllSavedData()
   deleteCounter.value = 0
-  notify(t('character-simulator.save-load-control.deleta-all-data-success-tips'))
+  notify.success(t('character-simulator.save-load-control.deleta-all-data-success-tips'))
 }
 
 const storageAvailable = LocalStorageService.isAvailable()
@@ -39,15 +39,15 @@ const importSaveData = () => {
       try {
         const data = JSON.parse(res) as CharacterSimulatorSaveData
         store.loadCharacterSimulatorSaveData(data)
-        notify(t('common.export-build.load-success-tips'))
+        notify.success(t('common.export-build.load-success-tips'))
       } catch (_error) {
-        notify(t('common.export-build.load-failed-tips'))
+        notify.error(t('common.export-build.load-failed-tips'))
       }
     },
-    error: () => notify(t('common.export-build.load-unknown-error-tips')),
+    error: () => notify.error(t('common.export-build.load-unknown-error-tips')),
     checkFileType: fileType => {
       if (fileType !== 'txt') {
-        notify(t('common.export-build.load-wrong-file-type-tips'))
+        notify.error(t('common.export-build.load-wrong-file-type-tips'))
         return false
       }
       return true

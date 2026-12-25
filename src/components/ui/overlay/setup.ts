@@ -1,8 +1,12 @@
 import { type Ref, onMounted, onUnmounted } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 
+import { useConfirmStore } from '@/stores/app/confirm'
+
 export function useOverlayDismiss(element: Readonly<Ref<HTMLElement | null>>, close: () => void) {
-  const isTop = () => element.value !== null && !element.value.nextElementSibling
+  const confirmStore = useConfirmStore()
+  const isTop = () =>
+    !confirmStore.current && element.value !== null && !element.value.nextElementSibling
 
   const handleKey = (event: KeyboardEvent) => {
     if (

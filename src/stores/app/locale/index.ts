@@ -145,7 +145,7 @@ export const useLocaleStore = defineStore('app-locale', () => {
     } catch (err) {
       CommonLogger.warn('updateLocaleGlobalMessages', 'Unexpected error.', err)
       const notify = useNotify()
-      notify(
+      notify.error(
         'An unexpected error occurred while initializing the locale datas, texts on the page will be displayed abnormally. Please refresh the page later to try to reinitialize.'
       )
     } finally {

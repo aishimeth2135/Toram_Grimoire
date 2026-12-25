@@ -407,6 +407,7 @@ workbench:
   remove: 卸下
   removed-sub: 副手與新主手不相容，將一併卸下。
   changed-slot: '已更新{slot}裝備。'
+  undo-unavailable: 角色或裝備狀態已變更，無法復原。
   incompatible: 目前欄位或主手與此裝備不相容。
   add-tree: 新增技能樹
   full: 全圖

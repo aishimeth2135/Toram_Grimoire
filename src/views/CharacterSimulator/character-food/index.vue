@@ -32,7 +32,7 @@ const copySelectedFoodBuild = () => {
   if (!foodStore.appendFoodBuild(selectedBuild.value.clone(), { updateIndex: false })) {
     return
   }
-  notify(t('character-simulator.food-build.copy-food-build-success-tips'))
+  notify.success(t('character-simulator.food-build.copy-food-build-success-tips'))
 }
 
 const removeSelectedFoodBuild = () => {
@@ -40,7 +40,7 @@ const removeSelectedFoodBuild = () => {
     return
   }
   if (foodBuilds.value.length <= 1) {
-    notify(t('character-simulator.build-common.at-least-one-build-tips'))
+    notify.warning(t('character-simulator.build-common.at-least-one-build-tips'))
     return
   }
   const from = selectedBuild.value
@@ -53,7 +53,7 @@ const removeSelectedFoodBuild = () => {
       if (!foodStore.appendFoodBuild(from)) {
         return false
       }
-      notify(t('character-simulator.food-build.restore-food-build-success-tips'))
+      notify.success(t('character-simulator.food-build.restore-food-build-success-tips'))
     },
   })
 }

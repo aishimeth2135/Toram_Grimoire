@@ -1,94 +1,95 @@
 import { defineStore } from 'pinia'
-import { type Ref, readonly, ref } from 'vue'
+import { computed, ref } from 'vue'
 
-import type { MessageNotifyAction, MessageNotifyOptions } from '@/shared/composables/Notify'
+import type {
+  MessageNotifyAction,
+  MessageNotifyOptions,
+  NotifyVariant,
+} from '@/shared/composables/Notify'
 
-interface NotifyMessageItem {
-  icon: string
+interface NotifyMessage extends MessageNotifyOptions {
   message: string
-  id: string | null
-  options: {
-    actions?: MessageNotifyActionWithId[]
-    onDismiss?: () => void
-  }
-  counter: number
-  removeTime: number
-  iid: number
+  undo?: boolean
+  failureMessage?: string
 }
 
-interface MessageNotifyActionWithId extends MessageNotifyAction {
+interface NotifyMessageItem extends NotifyMessage {
   iid: number
+  variant: NotifyVariant
+  counter: number
+  remaining: number
+  undoFailed: boolean
 }
+
+const durations = { info: 4000, success: 4000, warning: 6000, error: 8000 } satisfies Record<
+  NotifyVariant,
+  number
+>
 
 export const useNotifyStore = defineStore('app-notify', () => {
-  const messages: Ref<NotifyMessageItem[]> = ref([])
-  const idCounter = ref(0)
-  const timers = new Map<number, ReturnType<typeof setInterval>>()
+  const queue = ref<NotifyMessageItem[]>([])
+  const messages = computed<NotifyMessageItem[]>(() => queue.value.slice(0, 3))
+  let nextId = 0
 
-  const appendMessage = (msg: NotifyMessageItem) => {
-    messages.value.push(msg)
+  const createMessage = (options: NotifyMessage) => {
+    const existing =
+      options.id === undefined ? undefined : queue.value.find(item => item.id === options.id)
+    if (existing) {
+      existing.counter += 1
+      existing.remaining = Math.min(existing.remaining + 1000, 8000)
+      return
+    }
+
+    const variant = options.variant ?? 'info'
+    nextId += 1
+    queue.value.push({
+      ...options,
+      iid: nextId,
+      variant,
+      counter: 1,
+      remaining: options.actions?.length ? 8000 : durations[variant],
+      undoFailed: false,
+    })
   }
 
   const removeMessage = (msg: NotifyMessageItem) => {
-    const msgs = messages.value
-    const idx = msgs.indexOf(msg)
-    if (idx !== -1) {
-      msgs.splice(idx, 1)
-      clearInterval(timers.get(msg.iid))
-      timers.delete(msg.iid)
-      msg.options.onDismiss?.()
+    const index = queue.value.findIndex(item => item.iid === msg.iid)
+    if (index !== -1) {
+      queue.value.splice(index, 1)
+      msg.onDismiss?.()
     }
   }
 
-  const createMessage = ({
-    message,
-    icon = 'lucide:message-circle-more',
-    id = null,
-    actions,
-    onDismiss,
-  }: Omit<MessageNotifyOptions, 'id'> & { message: string; id?: string | null }) => {
-    const find =
-      id !== null ? messages.value.find(item => item.id !== null && item.id === id) : null
-    if (!find) {
-      const newOptions = {
-        actions: actions
-          ? (actions.map((item, iid) => ({
-              iid,
-              ...item,
-            })) as MessageNotifyActionWithId[])
-          : undefined,
-        onDismiss,
+  const runAction = (msg: NotifyMessageItem, action: MessageNotifyAction) => {
+    if (!messages.value.includes(msg)) {
+      return
+    }
+
+    if (action.onClick() === false) {
+      if (msg.undo) {
+        msg.undoFailed = true
+        msg.remaining = durations.warning
       }
-      const msg: NotifyMessageItem = {
-        icon,
-        message,
-        id,
-        options: newOptions,
-        counter: 1,
-        removeTime: 4,
-        iid: idCounter.value,
-      }
-      idCounter.value += 1
-      const timer = setInterval(() => {
-        msg.removeTime -= 1
-        if (msg.removeTime <= 0) {
+      return
+    }
+
+    if (action.dismissOnClick !== false) {
+      removeMessage(msg)
+    }
+  }
+
+  const tick = (elapsed: number) => {
+    for (const msg of messages.value) {
+      if (!msg.persistent) {
+        msg.remaining -= elapsed
+        if (msg.remaining <= 0) {
           removeMessage(msg)
         }
-      }, 1000)
-      timers.set(msg.iid, timer)
-
-      appendMessage(msg)
-    } else {
-      find.counter += 1
-      find.removeTime = Math.min(find.removeTime + 1, 8)
+      }
     }
   }
 
-  return {
-    messages: readonly(messages) as Ref<readonly NotifyMessageItem[]>,
-    createMessage,
-    removeMessage,
-  }
+  return { messages, createMessage, removeMessage, runAction, tick }
 })
 
-export type { NotifyMessageItem, MessageNotifyActionWithId }
+export type { NotifyMessageItem }

@@ -1,32 +1,52 @@
 import { defineStore } from 'pinia'
-import { readonly, ref } from 'vue'
+import { computed, ref } from 'vue'
 
 interface ConfirmItemParam {
+  title?: string
   message: string
   icon?: string
+  variant?: 'default' | 'danger'
+  confirmText?: string
   confirm?: () => void
   cancel?: () => void
 }
 
-interface ConfirmItem extends ConfirmItemParam {}
+interface ConfirmItem extends ConfirmItemParam {
+  id: number
+  resolve: (confirmed: boolean) => void
+}
 
 export const useConfirmStore = defineStore('app-confirm', () => {
   const items = ref<ConfirmItem[]>([])
+  const current = computed<ConfirmItem | undefined>(() => items.value[0])
+  let nextId = 0
 
-  const appendItem = (item: ConfirmItemParam) => {
-    item.icon = item.icon || 'lucide:circle-question-mark'
-    items.value.push(item as ConfirmItem)
+  const confirm = (item: string | ConfirmItemParam) => {
+    const params = typeof item === 'string' ? { message: item } : item
+    return new Promise<boolean>(resolve => {
+      nextId += 1
+      items.value.push({ ...params, id: nextId, resolve })
+    })
   }
 
-  const nextItem = () => {
-    items.value.shift()
+  const settle = (confirmed: boolean) => {
+    const item = items.value.shift()
+    if (!item) {
+      return
+    }
+
+    try {
+      if (confirmed) {
+        item.confirm?.()
+      } else {
+        item.cancel?.()
+      }
+    } finally {
+      item.resolve(confirmed)
+    }
   }
 
-  return {
-    confirmItems: readonly(items),
-    appendItem,
-    nextItem,
-  }
+  return { current, confirm, settle }
 })
 
 export type { ConfirmItem, ConfirmItemParam }

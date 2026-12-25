@@ -121,6 +121,7 @@ const applyEquipment = (equipment: CharacterEquipment | null) => {
   notify.undo(t('character-simulator.workbench.changed-slot', { slot: slotName.value }), {
     icon: 'lucide:arrow-right-left',
     label: t('global.recovery'),
+    failureMessage: t('character-simulator.workbench.undo-unavailable'),
     onUndo: () => {
       if (
         !store.characters.includes(character) ||

@@ -1,22 +1,33 @@
 import { defineStore } from 'pinia'
-import { readonly, ref } from 'vue'
+import { computed, ref } from 'vue'
+
+interface LoadingTask {
+  id: number
+  text?: string
+}
 
 export const useLoadingStore = defineStore('app-loading', () => {
-  const active = ref(false)
-  const loadingText = ref('Loading...')
+  const tasks = ref<LoadingTask[]>([])
+  let nextId = 0
 
-  const show = (text = 'Loading...') => {
-    active.value = true
-    loadingText.value = text
+  const active = computed(() => tasks.value.length > 0)
+  const loadingText = computed(() => tasks.value.at(-1)?.text)
+
+  const show = (text?: string) => {
+    nextId += 1
+    const id = nextId
+    tasks.value.push({ id, text })
+    return () => {
+      const index = tasks.value.findIndex(task => task.id === id)
+      if (index !== -1) {
+        tasks.value.splice(index, 1)
+      }
+    }
   }
+
   const hide = () => {
-    active.value = false
+    tasks.value.pop()
   }
 
-  return {
-    active: readonly(active),
-    loadingText: readonly(loadingText),
-    show,
-    hide,
-  }
+  return { active, loadingText, show, hide }
 })

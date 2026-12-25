@@ -48,7 +48,7 @@ const selected = computed<boolean>({
   set(value) {
     if (value) {
       if (!foodBuild.value.appendSelectedFood(foodIndex.value)) {
-        notify(t('character-simulator.food-build.selected-food-limit-reached'))
+        notify.warning(t('character-simulator.food-build.selected-food-limit-reached'))
       }
     } else {
       foodBuild.value.removeSelectedFood(foodIndex.value)

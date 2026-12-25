@@ -82,9 +82,20 @@ const notify = useNotify()
 const loading = useLoading()
 
 const swUpdate = async () => {
-  loading.show()
-  await nextTick()
-  mainStore.serviceWorker.update?.(true)
+  const update = mainStore.serviceWorker.update
+  if (!update) {
+    return
+  }
+
+  const finish = loading.show(t('app.settings.update.updating'))
+  try {
+    await nextTick()
+    await update(true)
+  } catch {
+    notify.error(t('app.settings.update.failed'))
+  } finally {
+    finish()
+  }
 }
 
 const getStorageBackupFileName = (): string => {
@@ -99,7 +110,7 @@ const getStorageBackupFileName = (): string => {
 const saveLocalStorage = () => {
   const result = LocalStorageService.getDecompressedEntries(key => !key.startsWith('iconify'))
   if (!result.success) {
-    notify(t('app.settings.storage-backup.save-failed-tips'))
+    notify.error(t('app.settings.storage-backup.save-failed-tips'))
     return
   }
 
@@ -110,7 +121,7 @@ const saveLocalStorage = () => {
     fileName: getStorageBackupFileName(),
   })
 
-  notify(t('app.settings.storage-backup.save-success-tips'))
+  notify.success(t('app.settings.storage-backup.save-success-tips'))
 }
 
 const loadLocalStorage = () => {
@@ -125,7 +136,7 @@ const loadLocalStorage = () => {
           Array.isArray(jsonData) ||
           !Object.values(jsonData).every(value => typeof value === 'string')
         ) {
-          notify(t('app.settings.storage-backup.load-failed-tips'))
+          notify.error(t('app.settings.storage-backup.load-failed-tips'))
           return
         }
 
@@ -136,18 +147,19 @@ const loadLocalStorage = () => {
         notify(
           result.success
             ? t('app.settings.storage-backup.load-success-tips')
-            : t('app.settings.storage-backup.load-failed-tips')
+            : t('app.settings.storage-backup.load-failed-tips'),
+          { variant: result.success ? 'success' : 'error' }
         )
       } catch (_error) {
-        notify(t('app.settings.storage-backup.load-failed-tips'))
+        notify.error(t('app.settings.storage-backup.load-failed-tips'))
       }
     },
     error: () => {
-      notify(t('app.settings.storage-backup.load-failed-tips'))
+      notify.error(t('app.settings.storage-backup.load-failed-tips'))
     },
     checkFileType: type => {
       if (type !== 'txt') {
-        notify(t('app.settings.storage-backup.wrong-file-type-tips'))
+        notify.error(t('app.settings.storage-backup.wrong-file-type-tips'))
         return false
       }
       return true

@@ -109,7 +109,7 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
       return
     }
 
-    notify(t('character-simulator.browse-equipments.copy-equipment-tips'), {
+    notify.success(t('character-simulator.browse-equipments.copy-equipment-tips'), {
       icon: 'lucide:copy',
       id: 'copy-equipment-tips',
     })
@@ -148,7 +148,7 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
             equipment.value = restoredEquipment
           }
 
-          notify(
+          notify.success(
             t('character-simulator.browse-equipments.removed-equipment-restore-tips', {
               name: eq.name,
             })

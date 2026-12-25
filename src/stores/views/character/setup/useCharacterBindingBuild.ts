@@ -53,7 +53,9 @@ export function useCharacterBindingBuild<Build extends CharacterBindingBuild>(
   const appendBuild = (build: Build, options: AppendBuildOptions = {}) => {
     const { updateIndex = true, source } = options
     if (source !== 'load' && buildLimit !== undefined && items.value.length >= buildLimit) {
-      notify(Grimoire.i18n.t('character-simulator.build-limit-reached', { num: buildLimit }))
+      notify.warning(
+        Grimoire.i18n.t('character-simulator.build-limit-reached', { num: buildLimit })
+      )
       return null
     }
 
@@ -70,7 +72,7 @@ export function useCharacterBindingBuild<Build extends CharacterBindingBuild>(
       return currentBuildIndex.value
     }
     if (items.value.length === 1) {
-      notify(Grimoire.i18n.t('character-simulator.build-common.at-least-one-build-tips'))
+      notify.warning(Grimoire.i18n.t('character-simulator.build-common.at-least-one-build-tips'))
       return 0
     }
 

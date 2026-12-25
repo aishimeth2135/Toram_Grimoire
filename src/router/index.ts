@@ -1,5 +1,6 @@
 import { type RouteRecordRaw, createRouter, createWebHistory } from 'vue-router'
 
+import { useConfirmStore } from '@/stores/app/confirm'
 import { useMainStore } from '@/stores/app/main'
 import { type NavItem, useNavStore } from '@/stores/app/nav'
 
@@ -48,17 +49,23 @@ export default function createAppRouter() {
   })
 
   const mainStore = useMainStore()
+  const confirmStore = useConfirmStore()
   const navStore = useNavStore()
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
   const canonicalBase = canonical?.dataset.siteOrigin || canonical?.href
   const openGraphUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
 
   router.beforeEach(to => {
+    if (confirmStore.current) {
+      confirmStore.settle(false)
+      return false
+    }
+
     mainStore.startRouting(to.meta.title)
   })
 
-  router.afterEach(to => {
-    if (to) {
+  router.afterEach((to, _from, failure) => {
+    if (!failure) {
       if (canonical && canonicalBase) {
         if (to.name === AppRouteNames.UnrecognizedPath) {
           canonical.removeAttribute('href')

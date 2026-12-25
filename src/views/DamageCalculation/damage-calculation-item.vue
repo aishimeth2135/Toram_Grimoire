@@ -46,7 +46,13 @@ const createCustomItem = (container: CalcItemContainer) => {
 
 const removeCustomItem = async (container: CalcItemContainer, item: CalcItemCustom) => {
   const name = item.name || t(damageItemTitleKeys[item.base.id])
-  if (await confirm(t('damage-calculation.remove-item', { name }))) {
+  const accepted = await confirm({
+    title: t('damage-calculation.remove-item-title'),
+    message: t('damage-calculation.remove-item', { name }),
+    confirmText: t('global.delete'),
+    variant: 'danger',
+  })
+  if (accepted) {
     container.removeCustomItem(item)
   }
 }

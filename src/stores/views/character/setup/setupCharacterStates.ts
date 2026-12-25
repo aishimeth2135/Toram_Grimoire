@@ -198,7 +198,7 @@ export function setupEquipments(currentCharacter: Ref<Character>) {
 
   const appendEquipment = (equip: CharacterEquipment, index = -1, checkLimit = true) => {
     if (checkLimit && equipments.value.length >= CHARACTER_SIMULATOR_EQUIPMENT_LIMIT) {
-      notify(
+      notify.warning(
         Grimoire.i18n.t('character-simulator.build-limit-reached', {
           num: CHARACTER_SIMULATOR_EQUIPMENT_LIMIT,
         })
@@ -215,7 +215,7 @@ export function setupEquipments(currentCharacter: Ref<Character>) {
 
   const appendEquipments = (eqs: CharacterEquipment[], index = -1, checkLimit = true) => {
     if (checkLimit && equipments.value.length + eqs.length > CHARACTER_SIMULATOR_EQUIPMENT_LIMIT) {
-      notify(
+      notify.warning(
         Grimoire.i18n.t('character-simulator.build-limit-reached', {
           num: CHARACTER_SIMULATOR_EQUIPMENT_LIMIT,
         })

@@ -46,7 +46,7 @@ const copySelectedCharacter = () => {
 
 const removeSelectedCharacter = () => {
   if (characters.value.length <= 1) {
-    notify(t('character-simulator.character-basic.at-least-one-character'))
+    notify.warning(t('character-simulator.character-basic.at-least-one-character'))
     return
   }
   const from = selectedCharacter.value
@@ -93,7 +93,7 @@ const removeSelectedCharacter = () => {
         } else {
           selectedCharacter.value = from
         }
-        notify(
+        notify.success(
           t('character-simulator.character-basic.restore-character-success', {
             name: from.name,
           })

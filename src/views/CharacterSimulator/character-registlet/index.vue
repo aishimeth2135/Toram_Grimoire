@@ -41,7 +41,7 @@ const removeSelectedBuild = () => {
     return
   }
   if (registletBuilds.value.length <= 1) {
-    notify(t('character-simulator.build-common.at-least-one-build-tips'))
+    notify.warning(t('character-simulator.build-common.at-least-one-build-tips'))
     return
   }
   const idx = registletStore.removeRegistletBuild(selectedBuild.value)

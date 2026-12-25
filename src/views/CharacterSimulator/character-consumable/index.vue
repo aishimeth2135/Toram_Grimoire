@@ -41,7 +41,7 @@ const removeSelectedConsumableBuild = () => {
     return
   }
   if (consumableBuilds.value.length <= 1) {
-    notify(t('character-simulator.build-common.at-least-one-build-tips'))
+    notify.warning(t('character-simulator.build-common.at-least-one-build-tips'))
     return
   }
   const idx = consumableStore.removeConsumableBuild(selectedBuild.value)

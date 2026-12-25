@@ -1,6 +1,8 @@
 import { useLoadingStore } from '@/stores/app/loading'
 import { useNotifyStore } from '@/stores/app/notify'
 
+type NotifyVariant = 'info' | 'success' | 'warning' | 'error'
+
 interface MessageNotifyAction {
   label: string
   onClick: () => boolean | void
@@ -10,6 +12,8 @@ interface MessageNotifyAction {
 interface MessageNotifyOptions {
   icon?: string
   id?: string
+  variant?: NotifyVariant
+  persistent?: boolean
   actions?: MessageNotifyAction[]
   onDismiss?: () => void
 }
@@ -17,46 +21,41 @@ interface MessageNotifyOptions {
 interface MessageNotifyUndoOptions extends Omit<MessageNotifyOptions, 'actions'> {
   label: string
   onUndo: () => boolean | void
+  failureMessage?: string
 }
 
-let notifyStore: ReturnType<typeof useNotifyStore>
-function MessageNotify(message: string, options: MessageNotifyOptions = {}): void {
-  if (!notifyStore) {
-    notifyStore = useNotifyStore()
-  }
-  notifyStore.createMessage({ message, ...options })
+function notify(message: string, options: MessageNotifyOptions = {}): void {
+  useNotifyStore().createMessage({ message, ...options })
 }
 
-MessageNotify.undo = (message: string, options: MessageNotifyUndoOptions): void => {
-  const { label, onUndo, ...notifyOptions } = options
-  MessageNotify(message, {
+notify.success = (message: string, options?: MessageNotifyOptions) =>
+  notify(message, { ...options, variant: 'success' })
+
+notify.warning = (message: string, options?: MessageNotifyOptions) =>
+  notify(message, { ...options, variant: 'warning' })
+
+notify.error = (message: string, options?: MessageNotifyOptions) =>
+  notify(message, { ...options, variant: 'error' })
+
+notify.undo = (message: string, options: MessageNotifyUndoOptions): void => {
+  const { label, onUndo, failureMessage, ...notifyOptions } = options
+  useNotifyStore().createMessage({
+    message,
+    variant: 'success',
     ...notifyOptions,
     actions: [{ label, onClick: onUndo }],
+    undo: true,
+    failureMessage,
   })
 }
 
-let loadingStore: ReturnType<typeof useLoadingStore>
-const LoadingHandler = {
-  show(text?: string) {
-    if (!loadingStore) {
-      loadingStore = useLoadingStore()
-    }
-    loadingStore.show(text)
-  },
-  hide() {
-    if (!loadingStore) {
-      loadingStore = useLoadingStore()
-    }
-    loadingStore.hide()
-  },
-}
-
 export function useNotify() {
-  return MessageNotify
+  return notify
 }
 
 export function useLoading() {
-  return LoadingHandler
+  const { show, hide } = useLoadingStore()
+  return { show, hide }
 }
 
-export type { MessageNotifyAction, MessageNotifyOptions, MessageNotifyUndoOptions }
+export type { MessageNotifyAction, MessageNotifyOptions, MessageNotifyUndoOptions, NotifyVariant }

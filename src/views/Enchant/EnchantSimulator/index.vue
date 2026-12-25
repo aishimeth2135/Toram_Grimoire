@@ -329,17 +329,31 @@ const createBuild = () => {
 
 const removeBuild = async () => {
   if (enchantBuilds.value.length === 1) {
-    notify(t('enchant-simulator.tips.keep-at-least-one-build'))
+    notify.warning(t('enchant-simulator.tips.keep-at-least-one-build'))
     return
   }
-  if (await confirm(t('enchant-simulator.tips.remove-build-confirm'))) {
-    store.removeBuild(currentBuild.value!)
+
+  const build = currentBuild.value
+  if (!build) {
+    return
+  }
+
+  const accepted = await confirm({
+    title: t('enchant-simulator.tips.remove-build-title'),
+    message: t('enchant-simulator.tips.remove-build-confirm', {
+      name: buildOptions.value[enchantBuilds.value.indexOf(build)].name,
+    }),
+    confirmText: t('global.remove'),
+    variant: 'danger',
+  })
+  if (accepted && currentBuild.value === build && enchantBuilds.value.length > 1) {
+    store.removeBuild(build)
   }
 }
 
 const copyBuild = () => {
   store.copyBuild(currentBuild.value!)
-  notify(t('enchant-simulator.tips.copy-build-success'))
+  notify.success(t('enchant-simulator.tips.copy-build-success'))
 }
 
 const { exportBuild, importBuild } = useExportBuild({
@@ -376,7 +390,7 @@ const selectItem = (item: EnchantStatOptionBase) => {
     }
     const stat = target.appendStat(item.origin, item.type, 0)
     if (!stat) {
-      notify(t('enchant-simulator.tips.stats-reached-upper-limit'))
+      notify.warning(t('enchant-simulator.tips.stats-reached-upper-limit'))
       return
     }
     const eq = stat.belongEquipment

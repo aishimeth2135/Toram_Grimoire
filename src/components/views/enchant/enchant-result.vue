@@ -275,6 +275,6 @@ const copyEnchantResultText = () => {
       `✩ ${t('enchant-simulator.expected-success-rate')}｜${expectedSuccessRate.value}\n\n` +
       '｜cy-grimoire.netlify.app｜'
   )
-  notify(t('enchant-simulator.tips.copy-result-text-success'))
+  notify.success(t('enchant-simulator.tips.copy-result-text-success'))
 }
 </script>

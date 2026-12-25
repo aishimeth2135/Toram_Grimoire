@@ -64,7 +64,7 @@ watch([visible, currentExportMode], async ([open, mode], _previous, onCleanup) =
 
 const copyText = () => {
   if (exportedTextContent.value && Cyteria.copyToClipboard(exportedTextContent.value.innerText)) {
-    notify(t('app.features.copy-to-clipboard-success-tips'))
+    notify.success(t('app.features.copy-to-clipboard-success-tips'))
   }
 }
 

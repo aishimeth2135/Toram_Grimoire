@@ -126,7 +126,10 @@ export const useEnchantStore = defineStore('view-enchant', () => {
       if (!hasFirstLoaded) {
         saveDisabled = true
         const notify = useNotify()
-        notify(Grimoire.i18n.t('enchant-simulator.tips.first-load-failed-tips'))
+        notify.error(Grimoire.i18n.t('enchant-simulator.tips.first-load-failed-tips'), {
+          id: 'enchant-simulator.tips.first-load-failed-tips',
+          persistent: true,
+        })
       }
     }
   }

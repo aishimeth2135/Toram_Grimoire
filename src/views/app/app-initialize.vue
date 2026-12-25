@@ -97,12 +97,12 @@ const leaveSkillPage = () => {
 
 <template>
   <Transition
-    leave-active-class="pointer-events-none motion-safe:transition-opacity motion-safe:duration-150"
+    leave-active-class="pointer-events-none! motion-safe:transition-opacity motion-safe:duration-150"
     leave-to-class="opacity-0"
   >
     <div
       v-if="visible"
-      class="paper-theme fixed inset-0 z-100 flex h-dvh items-center justify-center overscroll-contain pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
+      class="paper-theme pointer-events-auto fixed inset-0 z-140 flex h-dvh items-center justify-center overscroll-contain pt-[max(1rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]"
     >
       <template v-if="showPanel || failed">
         <div v-if="isDeferred" class="bg-scrim absolute inset-0" />
