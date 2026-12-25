@@ -49,7 +49,7 @@ const { t } = useI18n()
           </p>
           <p
             v-if="caption && currentStep === stepId"
-            class="text-muted mt-1 text-sm leading-relaxed text-balance"
+            class="text-muted mt-1 text-sm/relaxed text-balance"
           >
             {{ caption }}
           </p>

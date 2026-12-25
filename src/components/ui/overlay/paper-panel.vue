@@ -41,7 +41,7 @@ useOverlayDismiss(panel, () => emit('close'))
     >
       <section
         class="bg-paper flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-3xl shadow-xl sm:rounded-3xl"
-        :class="wide ? 'max-w-[980px]' : 'max-w-lg'"
+        :class="wide ? 'max-w-245' : 'max-w-lg'"
       >
         <div class="border-line flex shrink-0 items-center justify-between border-b px-4 py-1">
           <h2 class="paper-title">{{ title }}<span class="paper-rule" /></h2>

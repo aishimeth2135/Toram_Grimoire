@@ -79,7 +79,7 @@ const copyTable = () => {
         <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
       </button>
     </div>
-    <p class="text-muted pr-2 pb-1 pl-9 text-sm leading-relaxed">
+    <p class="text-muted pr-2 pb-1 pl-9 text-sm/relaxed">
       {{
         selectedStats.map(stat => stat.name).join(t('global.split-string')) ||
         t('character-simulator.character-comparison.no-selection')

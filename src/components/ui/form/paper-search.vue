@@ -33,7 +33,7 @@ const clear = () => {
     <button
       v-if="query"
       type="button"
-      class="paper-action -mx-2 min-h-[42px]! w-10 shrink-0"
+      class="paper-action -mx-2 min-h-10.5! w-10 shrink-0"
       :title="t('global.clear')"
       @click="clear"
     >

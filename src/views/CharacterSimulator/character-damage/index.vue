@@ -61,9 +61,9 @@ const limitReached = computed(
 
 <template>
   <div
-    class="flex h-[min(76dvh,calc(94dvh-6rem-env(safe-area-inset-bottom)))] min-w-0 flex-col min-[800px]:grid min-[800px]:grid-cols-[minmax(0,1fr)_340px] min-[800px]:grid-rows-1 min-[800px]:gap-4"
+    class="wd:grid wd:grid-cols-[minmax(0,1fr)_340px] wd:grid-rows-1 wd:gap-4 flex h-[min(76dvh,calc(94dvh-6rem-env(safe-area-inset-bottom)))] min-w-0 flex-col"
   >
-    <div class="paper-tabs mb-3 grid shrink-0 grid-cols-2 min-[800px]:hidden">
+    <div class="paper-tabs wd:hidden mb-3 grid shrink-0 grid-cols-2">
       <button class="paper-action" :class="{ active: tabIndex === 0 }" @click="tabIndex = 0">
         {{ t('damage-calculation.result.title') }}
       </button>
@@ -72,7 +72,7 @@ const limitReached = computed(
       </button>
     </div>
     <div
-      :class="{ 'max-[800px]:hidden': tabIndex !== 0 }"
+      :class="{ 'max-wd:hidden': tabIndex !== 0 }"
       class="min-h-0 min-w-0 grow overflow-y-auto overscroll-contain pr-2"
     >
       <template v-if="validResultStateGroups.length">
@@ -109,8 +109,8 @@ const limitReached = computed(
       </div>
     </div>
     <CharacterDamageSettings
-      :class="{ 'max-[800px]:hidden': tabIndex !== 1 }"
-      class="min-[800px]:border-line min-h-0 min-w-0 grow overflow-y-auto overscroll-contain pr-2 min-[800px]:border-l min-[800px]:pl-4"
+      :class="{ 'max-wd:hidden': tabIndex !== 1 }"
+      class="wd:border-line wd:border-l wd:pl-4 min-h-0 min-w-0 grow overflow-y-auto overscroll-contain pr-2"
     />
   </div>
 </template>

@@ -74,7 +74,7 @@ const { editEquipment } = useCharacterSimulatorState()
           }}
           <span v-if="editing" class="text-muted">· {{ equipment.typeText }}</span>
         </div>
-        <h1 class="my-1 text-xl leading-tight wrap-anywhere">
+        <h1 class="my-1 text-xl/tight wrap-anywhere">
           {{ equipment.name }}
           <span
             v-if="equipment.supportRefining && equipment.refining > 0"

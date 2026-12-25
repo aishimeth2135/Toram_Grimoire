@@ -17,7 +17,7 @@ const { t } = useI18n()
       <CourtyardHeading
         tag="h2"
         :title="t(`app.home.groups.${group.id}`)"
-        class="min-h-[26px] text-[0.8125rem] @min-[433px]:min-h-[27px] @min-[433px]:text-sm"
+        class="min-h-6.5 text-[0.8125rem] @min-[433px]:min-h-6.75 @min-[433px]:text-sm"
       />
       <div class="grid" :class="group.id === 'other' ? 'grid-cols-2' : 'grid-cols-3'">
         <router-link

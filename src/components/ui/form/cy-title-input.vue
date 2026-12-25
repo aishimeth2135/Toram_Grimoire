@@ -64,7 +64,7 @@ defineExpose({
     <button
       v-if="clearable && innerValue"
       type="button"
-      class="paper-action -mx-2 min-h-[42px]! w-10"
+      class="paper-action -mx-2 min-h-10.5! w-10"
       @click="clear"
     >
       <cy-icon icon="lucide:x" />

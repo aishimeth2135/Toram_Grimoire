@@ -22,10 +22,10 @@ const canHover = window.matchMedia('(hover: hover)')
     :class="{ 'wrapper-minimize': minimize, 'wrapper-pinned': pinned }"
   >
     <div class="content-container flex h-full flex-col">
-      <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-[6px]">
+      <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-1.5">
         <button
           type="button"
-          class="app-left-menu-toggle paper-action size-[44px] shrink-0"
+          class="app-left-menu-toggle paper-action size-11 shrink-0"
           :class="{ active: pinned }"
           :title="pinned ? t('app.side-menu.unpin') : t('app.side-menu.pin')"
           @click="pinned = !pinned"

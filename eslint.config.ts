@@ -5,7 +5,7 @@ import {
   vueTsConfigs,
 } from '@vue/eslint-config-typescript'
 import eslintConfigPrettier from 'eslint-config-prettier/flat'
-import eslintPluginTailwindcss from 'eslint-plugin-tailwindcss'
+import eslintPluginBetterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import pluginVue from 'eslint-plugin-vue'
 import { globalIgnores } from 'eslint/config'
 
@@ -32,19 +32,22 @@ export default defineConfigWithVueTs(
 
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
-  eslintPluginTailwindcss.configs.recommended,
   skipFormatting,
   eslintConfigPrettier,
 
   {
+    plugins: {
+      'better-tailwindcss': eslintPluginBetterTailwindcss,
+    },
     settings: {
-      tailwindcss: {
-        cssConfigPath: './src/tailwind.css',
+      'better-tailwindcss': {
+        entryPoint: './src/tailwind.css',
+        rootFontSize: 16,
       },
     },
     rules: {
-      'tailwindcss/no-custom-classname': 'off',
-      'tailwindcss/classnames-order': 'off',
+      'better-tailwindcss/enforce-canonical-classes': 'warn',
+      'better-tailwindcss/no-conflicting-classes': 'error',
 
       'curly': ['warn', 'all'],
       'no-var': 'error',

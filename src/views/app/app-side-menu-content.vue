@@ -85,9 +85,9 @@ const openSettings = () => {
 
 <template>
   <div class="flex min-h-0 flex-col" :class="{ 'menu-collapsed': collapsed }">
-    <PaperCorner class="menu-corner top-[9px] right-[10px] w-10 -scale-x-100" />
-    <PaperCorner class="menu-corner right-[10px] bottom-[9px] w-10 rotate-180" />
-    <nav class="min-h-0 grow overflow-y-auto overscroll-contain py-1 pr-3 pl-[6px]">
+    <PaperCorner class="menu-corner top-2.25 right-2.5 w-10 -scale-x-100" />
+    <PaperCorner class="menu-corner right-2.5 bottom-2.25 w-10 rotate-180" />
+    <nav class="min-h-0 grow overflow-y-auto overscroll-contain py-1 pr-3 pl-1.5">
       <AppRouterLink
         v-if="route.name !== AppRouteNames.Home"
         :data="homeRouteData"
@@ -114,7 +114,7 @@ const openSettings = () => {
         </button>
         <div
           v-if="expandedGroupId === group.id"
-          class="app-side-menu-group-links border-line my-1 ml-[22px] border-l pl-2"
+          class="app-side-menu-group-links border-line my-1 ml-5.5 border-l pl-2"
         >
           <AppRouterLink
             v-for="link in group.links"
@@ -125,7 +125,7 @@ const openSettings = () => {
         </div>
       </div>
     </nav>
-    <div class="border-line shrink-0 border-t py-2 pr-3 pl-[6px]">
+    <div class="border-line shrink-0 border-t py-2 pr-3 pl-1.5">
       <AppRouterLink :data="aboutRouteData" @navigate="emit('navigate')" />
       <AppNightModeToggle v-if="storageAvailable" />
       <button

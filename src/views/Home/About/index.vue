@@ -120,10 +120,7 @@ const sponsors: SponsorGroup[] = [
             :title="t(`app.about.${chapter}.title`)"
             class="mb-2 text-lg text-(--home-heading)"
           />
-          <p
-            v-if="chapter !== 'partnership'"
-            class="text-muted mb-4 text-center text-sm leading-relaxed"
-          >
+          <p v-if="chapter !== 'partnership'" class="text-muted mb-4 text-center text-sm/relaxed">
             {{ t(`app.about.${chapter}.sub-title`) }}
           </p>
           <template v-if="chapter === 'author' || chapter === 'team'">
@@ -137,7 +134,7 @@ const sponsors: SponsorGroup[] = [
                   <cy-icon :icon="row.icon" width="18px" class="text-(--home-icon)" />
                   {{ t(`app.about.${chapter}.${row.label}`) }}
                 </dt>
-                <dd class="flex min-w-0 flex-wrap gap-x-5 pl-[26px] @min-[440px]:pl-0">
+                <dd class="flex min-w-0 flex-wrap gap-x-5 pl-6.5 @min-[440px]:pl-0">
                   <span
                     v-for="value in row.values"
                     :key="value"
@@ -202,9 +199,7 @@ const sponsors: SponsorGroup[] = [
             <p v-for="index in 3" :key="index">{{ t(`app.about.words.contents.${index - 1}`) }}</p>
           </div>
         </section>
-        <footer
-          class="border-line text-muted mt-7 border-t pt-5 text-center text-sm leading-relaxed"
-        >
+        <footer class="border-line text-muted mt-7 border-t pt-5 text-center text-sm/relaxed">
           <i18n-t keypath="app.about.disclaimer" tag="p" scope="global">
             <template #link>
               <a

@@ -15,8 +15,8 @@ defineSlots<Slots>()
     <PaperCorner
       v-for="side in ['left', 'right']"
       :key="side"
-      class="top-2 w-[35px] opacity-86 @min-[433px]:w-[47px]"
-      :class="side === 'left' ? 'left-[9px]' : 'right-[9px] -scale-x-100'"
+      class="top-2 w-8.75 opacity-86 @min-[433px]:w-11.75"
+      :class="side === 'left' ? 'left-2.25' : 'right-2.25 -scale-x-100'"
     />
     <slot />
   </section>

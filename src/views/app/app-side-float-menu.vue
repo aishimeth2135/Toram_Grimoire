@@ -58,7 +58,7 @@ watch(
       <button
         ref="trigger"
         type="button"
-        class="paper-action size-[44px] shrink-0"
+        class="paper-action size-11 shrink-0"
         :title="t('app.side-menu.title')"
         @click="visible = true"
       >
@@ -77,11 +77,11 @@ watch(
         <aside
           class="app-mobile-drawer-panel paper-theme app-menu-paper relative flex h-full flex-col shadow-xl"
         >
-          <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-[6px]">
+          <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-1.5">
             <button
               ref="closeButton"
               type="button"
-              class="paper-action size-[44px] shrink-0"
+              class="paper-action size-11 shrink-0"
               :title="t('global.close')"
               @click="dismissMenu"
             >

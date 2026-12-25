@@ -62,7 +62,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
     "eslint": "^10.15.0",
-    "eslint-plugin-tailwindcss": "^4.4.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-vue": "~10.12.0",
     "findit2": "^2.2.3",
     "jiti": "^2.7.0",

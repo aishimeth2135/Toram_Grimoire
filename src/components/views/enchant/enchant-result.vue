@@ -30,7 +30,7 @@
         <cy-icon icon="lucide:info" />
       </button>
     </div>
-    <div v-if="showRates" class="text-muted space-y-2 text-sm leading-relaxed">
+    <div v-if="showRates" class="text-muted space-y-2 text-sm/relaxed">
       <p v-for="text in successRateDetailCaptions" :key="text" v-html="text" />
     </div>
     <button class="paper-action w-full justify-between!" @click="toggleResultStatsVisible">

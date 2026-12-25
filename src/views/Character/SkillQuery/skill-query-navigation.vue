@@ -53,7 +53,7 @@ const choose = (tree: SkillTree) => {
         v-for="item in categories"
         :key="item.id"
         :value="item.id"
-        class="flex items-center justify-center gap-1.5 p-[3px]!"
+        class="flex items-center justify-center gap-1.5 p-0.75!"
       >
         <cy-icon :icon="icons[item.id] ?? 'lucide:layers'" class="text-inherit" />
         {{ item.name }}
