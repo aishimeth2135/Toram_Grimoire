@@ -39,10 +39,10 @@ defineProps<Props>()
   h6 {
     margin-top: --spacing(6);
     margin-bottom: --spacing(4);
-    border-color: var(--color-primary-30);
+    border-color: var(--app-primary-30);
     padding-inline: --spacing(0.5);
     padding-bottom: --spacing(0.5);
-    color: var(--color-primary-70);
+    color: var(--app-primary-70);
   }
 
   p,
@@ -59,9 +59,9 @@ defineProps<Props>()
   }
 
   strong {
-    color: var(--color-primary-60);
+    color: var(--app-primary-60);
     font-weight: var(--font-weight-normal);
-    text-decoration-color: var(--color-primary-60);
+    text-decoration-color: var(--app-primary-60);
   }
 
   mark {
@@ -70,10 +70,10 @@ defineProps<Props>()
 
   blockquote {
     border-left-width: 4px;
-    border-color: var(--color-primary-30);
+    border-color: var(--app-primary-30);
     padding-inline: --spacing(4);
     padding-block: --spacing(1);
-    color: var(--color-primary-70);
+    color: var(--app-primary-70);
 
     & > *:last-child {
       margin-bottom: --spacing(0);
@@ -81,7 +81,7 @@ defineProps<Props>()
   }
 
   a {
-    color: var(--color-primary-50);
+    color: var(--app-primary-50);
     text-decoration-line: underline;
   }
 
@@ -112,7 +112,7 @@ defineProps<Props>()
       top: --spacing(1);
       left: --spacing(0);
       border-radius: calc(infinity * 1px);
-      background-color: var(--color-primary-30);
+      background-color: var(--app-primary-30);
       width: --spacing(2);
       height: --spacing(2);
       content: '';
@@ -128,7 +128,7 @@ defineProps<Props>()
     padding-left: --spacing(1.5);
 
     &::marker {
-      color: var(--color-primary-30);
+      color: var(--app-primary-30);
     }
   }
 
@@ -136,14 +136,14 @@ defineProps<Props>()
     margin-inline: --spacing(1);
     margin-block: --spacing(4);
     border-width: 0;
-    background-color: var(--color-primary-30);
+    background-color: var(--app-primary-30);
     height: 1px;
   }
 
   code {
     margin-inline: --spacing(0.5);
     box-shadow: var(--shadow-xs);
-    background-color: var(--color-primary-5);
+    background-color: var(--app-primary-5);
     padding: 0.125em 0;
     color: inherit !important;
     font-size: var(--text-sm);
@@ -159,7 +159,7 @@ defineProps<Props>()
   pre {
     margin-inline: --spacing(0.5);
     border-radius: var(--radius-md);
-    background-color: var(--color-primary-5);
+    background-color: var(--app-primary-5);
     padding-inline: --spacing(4);
     padding-block: --spacing(3);
     overflow-x: auto;
@@ -180,10 +180,10 @@ defineProps<Props>()
   table > tbody > tr {
     & > th {
       border-bottom-width: 1px;
-      border-color: var(--color-primary-30);
+      border-color: var(--app-primary-30);
       padding-inline: --spacing(3);
       padding-block: --spacing(1.5);
-      color: var(--color-primary-30);
+      color: var(--app-primary-30);
       font-weight: var(--font-weight-normal);
       font-size: var(--text-sm);
       line-height: var(--text-sm--line-height);
@@ -191,7 +191,7 @@ defineProps<Props>()
     }
     & > td {
       border-bottom-width: 1px;
-      border-color: var(--color-primary-30);
+      border-color: var(--app-primary-30);
       padding-inline: --spacing(3);
       padding-block: --spacing(1.5);
     }

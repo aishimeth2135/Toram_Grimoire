@@ -1,25 +1,38 @@
 loading-message:
-  Stats: 載入角色能力清單
-  CharacterStats: 載入角色模擬器資料
-  Items: 載入裝備資料
-  Crystals: 載入鍛晶資料
-  Skill: 載入技能資料
-  Glossary: 載入名詞解釋
-  Enchant: 載入附魔資料
-  DamageCalculation: 載入傷害計算器
-  Food: 載入料理資料
-  Registlet: 載入雷吉斯托環資料
-  Consumables: 載入消耗品資料
-  Quest: 載入任務資料
-  EquipmentTrait: 載入裝備特性資料
-  init: 初始化
-  bottom-tips:
-    0: 初次載入需要較長的時間，請稍候...
-    1: 若載入途中發生錯誤，請先試著重新整理網頁。
-  init-locale: 載入語言資料
-  load-failed: 載入失敗，請稍後重試。
+  processing: 正在處理
+  please-wait: 請稍候
+  Stats: 角色能力清單
+  CharacterStats: 角色模擬器資料
+  Items: 裝備資料
+  Crystals: 鍛晶資料
+  Skill: 技能資料
+  Glossary: 名詞解釋
+  Enchant: 附魔資料
+  DamageCalculation: 傷害計算器
+  Food: 料理資料
+  Registlet: 雷吉斯托環資料
+  Consumables: 消耗品資料
+  Quest: 任務資料
+  EquipmentTrait: 裝備特性資料
+  init: 正在準備魔法書
+  init-locale: 語言資料
+  preparing: 正在準備{page}
+  failed-page: '{page}載入失敗'
+  show-all: 查看全部載入項目
+  wait: 初次載入可能需要較長時間，請稍候。
+  load-failed: 以下項目未能載入，請確認網路連線後重試。
   retry: 重新載入
   retrying: 重新載入中
+confirm:
+  title: 確認操作
+notify:
+  undo-failed: 目前無法復原，請確認操作對象的狀態。
+home:
+  groups:
+    main: 冒險助手
+    search: 資料查詢
+    other: 其他工具
+  about: 關於本站
 skill-dataset:
   home: 返回首頁
 side-menu:
@@ -31,21 +44,21 @@ side-menu:
     search: 查詢
     other: 其他
 page-title:
-  chromatic-trans-simulator: 色彩煉成模擬
-  trait-query: 特性查詢
+  chromatic-trans-simulator: 色彩煉成
+  trait-query: 裝備特性
   base: 布偶的魔法書
   character-simulator: 角色模擬
   skill-simulator: 技能模擬
-  skill-query: 技能查詢
-  item-query: 裝備查詢
-  crystal-query: 鍛晶查詢
-  consumable-query: 消耗品查詢
-  registlet-query: 托環查詢
+  skill-query: 技能
+  item-query: 裝備
+  crystal-query: 鍛晶
+  consumable-query: 消耗品
+  registlet-query: 雷吉斯托環
   damage-calculation: 傷害計算
   enchant-simulator: 附魔模擬
   enchant-doll: 附魔布偶
   glossary-query: 名詞清單
-  main-quest-calc: 主線任務計算
+  main-quest-calc: 主線任務
   book-main: 文章模板
   book-preview: 文章模板預覽
   home: 主頁
@@ -57,6 +70,7 @@ about:
     toram-id: 托蘭ID
     grimoire-email: 魔法書專用信箱
     github-message: 有空的話，可以到這裡面幫我按一下
+    coffee: 小額贊助平台
   team:
     title: 團隊
     sub-title: 感謝整個魔法書製作團隊0.0
@@ -83,6 +97,8 @@ about:
 settings:
   title: 設定
   update:
+    updating: 正在更新魔法書
+    failed: 更新失敗，請稍後再試。
     new-version-detected: 偵測到新版本
     force-update: 立即更新
     new-version-detected-tips: 偵測到新版本，可到設定裡進行手動更新。
@@ -90,20 +106,20 @@ settings:
     title: 夜間模式
     caption: 如果喜歡黑色為主色的介面，可以切換成夜間模式。
   switch-font:
-    title: 更改字體
-    caption: 若字體顯示有問題（特定裝置會發生），或是不喜歡現在的預設字體，可以切換字體為基本字體。
+    title: 字體
+    caption: 若文字顯示異常，可以切換為基本字體。首次載入字體可能需要幾秒鐘。
     tips-1: 切換後可能要花費數秒的時間下載字體，才能完成替換。
     default-font: 預設字體
     base-font: 基本字體
   set-rem:
-    title: 調整頁面大小
-    caption: 可以手動設定頁面的距離單位，來等比例調整頁面所有元素的大小。
+    title: 頁面大小
+    caption: 數值越大，文字與介面就越大。
     rem-title: 距離單位
-    tips-1: 可調整範圍為120~200，預設值為160。
+    tips-1: 預設值為 160。
   primary-language:
-    title: 語言設定
-    caption: 這裡可以設定頁面主要顯示的語言，預設情況下會使用目前瀏覽器的語言。
-    tips-1: 設定完畢後，頁面需重新整理方得生效。
+    title: 語言
+    caption: 選擇主要語言。「自動判定」會使用瀏覽器的語言。
+    tips-1: 變更主要或次要語言後，請重新整理頁面才會生效。
     tips-2: 尚未翻譯的部分依然會顯示其他語言。
     lang-title:
       auto: 自動判定
@@ -112,15 +128,15 @@ settings:
       ja: 日本語
       zh-CN: 简体中文
   secondary-language:
-    title: 次要語言設定
-    caption: 這裡可以設定第二優先級的語言。簡單來說，若主要的語言還沒有翻譯，便會優先顯示這邊設定的語言。
+    title: 次要語言
+    caption: 主要語言缺少翻譯時，會改用次要語言。
     tips-1: 設定完畢後，頁面需重新整理方得生效。
-    tips-2: 若第二優先級語言依然沒有翻譯，則會顯示原始資料（一般而言是繁體中文）。
+    tips-2: 兩者都沒有翻譯時，會顯示原文（通常是繁體中文）。
   storage-backup:
     title: 存檔備份及還原
-    caption: 魔法書的存檔功能皆是利用瀏覽器本身的功能，將資料儲存在裝置上，因此可能因為清除瀏覽資料或更換裝置等因素導致存檔遺失。下方的按鈕提供備份或還原魔法書存檔資料的功能，也可以使用他人提供的檔案或跨瀏覽器進行資料的還原。
-    tips-1: 進行還原後，原本的資料將會被覆蓋。
-    tips-2: 讀取成功後，請直接重新整理網頁來確保系統正確初始化。
+    caption: 存檔保存在這個瀏覽器。清除瀏覽資料或更換裝置前，請先下載備份。你可以在其他瀏覽器用備份檔還原。
+    tips-1: 還原會覆蓋這個瀏覽器中的魔法書資料。
+    tips-2: 請選擇 .txt 備份檔，還原成功後立即重新整理頁面。
     save: 備份
     load: 還原
     save-success-tips: 存檔成功。

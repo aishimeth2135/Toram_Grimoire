@@ -1,19 +1,27 @@
+steps: 炼成步骤
 step: '步骤 {step}'
+required: 必选
 optional: 可选
-expand: 展开
-collapse: 收合
+clear-step: 清除此步
 reset-steps: 重置所有步骤
 base: 选择基础颜色
-shade: 淡化/变深
-grayscale: 新增灰阶(黑白色)
-grayscale-tips: 新增灰阶也附带淡化或变深。
+shade: 淡化/加深
+grayscale: 添加灰阶
+grayscale-tips-1: 添加灰阶后才可以产出黑白系列颜色。
+grayscale-tips-2: 珍珠和黑曜石也有淡化/加深效果。
 narrow: 缩小范围
 mix: 混色
 preview: 步骤预览
+preview-step: '步骤 {step} 预览'
+preview-hint: 选择宝石后，色阶表会标出这一步可能炼成的颜色。
+gray-table: 灰阶表
+pending: 尚未选用
 pool: 颜色池
+count: '{count} 色'
 empty: 请先选择基础颜色。
 result-title: 最终结果
-color-table-lock-tips: 因为使用了钻石，彩阶表已被锁定。(灰阶表不受影响)
+random: 炼成时会从这些颜色中随机抽出一色。
+color-table-lock-tips: '钻石已锁定彩阶 {color} 号，灰阶仍可变化。'
 gems:
   ruby: 红宝石
   garnet: 石榴

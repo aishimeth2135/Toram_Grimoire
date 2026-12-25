@@ -1,15 +1,23 @@
 <template>
-  <CardRow class="flex flex-wrap items-center px-1.5 py-2.5">
-    <div class="flex pl-0.5">
-      <cy-button-check v-model:selected="selected" inline style="min-width: 15rem">
-        {{ food.stat().show() }}
-      </cy-button-check>
+  <div class="border-line flex items-center justify-between border-b py-2 pl-2">
+    <button
+      type="button"
+      class="flex min-h-11 min-w-0 grow cursor-pointer items-center gap-2 text-left"
+      :class="{ 'text-positive': selected }"
+      @click="selected = !selected"
+    >
+      <cy-icon
+        :icon="selected ? 'lucide:circle-check' : 'lucide:circle'"
+        width="1.1rem"
+        class="shrink-0"
+      />
+      <span class="min-w-0 wrap-anywhere">{{ food.stat().show() }}</span>
+    </button>
+    <div class="flex shrink-0 items-center gap-1">
+      <div class="text-muted hidden text-sm sm:block">Lv.</div>
+      <PaperCounter v-model:value="level" compact :min="0" :max="10" />
     </div>
-    <div class="ml-10 flex items-center">
-      <div class="text-primary-30">Lv.</div>
-      <cy-input-counter v-model:value="level" :range="foodLevelRange" inline />
-    </div>
-  </CardRow>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -20,7 +28,7 @@ import { useNotify } from '@/shared/composables/Notify'
 
 import { Food, FoodsBuild } from '@/lib/Character/FoodBuild'
 
-import CardRow from '@/components/card/card-row.vue'
+import PaperCounter from '@/components/ui/form/paper-counter.vue'
 
 interface Props {
   foodBuild: FoodsBuild
@@ -32,8 +40,6 @@ const props = defineProps<Props>()
 const { t } = useI18n()
 const notify = useNotify()
 
-const foodLevelRange = [0, 10]
-
 const foodBuild = computed(() => props.foodBuild)
 
 const foodIndex = computed(() => foodBuild.value.foods.indexOf(props.food))
@@ -42,7 +48,7 @@ const selected = computed<boolean>({
   set(value) {
     if (value) {
       if (!foodBuild.value.appendSelectedFood(foodIndex.value)) {
-        notify(t('character-simulator.food-build.selected-food-limit-reached'))
+        notify.warning(t('character-simulator.food-build.selected-food-limit-reached'))
       }
     } else {
       foodBuild.value.removeSelectedFood(foodIndex.value)

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full flex-col" :inert="mobileMenuVisible">
+  <div class="flex h-full flex-col" :inert="mobileMenuVisible || blocked">
     <div
       id="app-root"
       ref="appElement"
@@ -29,29 +29,25 @@
         />
         <router-view />
         <AppSetting />
-        <AppInitialize />
-        <AppConfirm />
-        <AppNotify />
-        <AppLoading />
       </template>
-      <div
-        v-else
-        class="fixed top-0 left-0 z-100 flex size-full items-center justify-center bg-white"
-      >
-        <div class="flex flex-wrap justify-center">
-          <AppInitializeLogo :status="InitializeStatus.ViewLoading" />
-          <div class="text-primary-30 mt-4 w-full text-center text-xl">Initializing...</div>
-        </div>
-      </div>
     </div>
   </div>
+  <template v-if="languageStore.i18nMessageLoaded">
+    <AppNotify v-if="!blocked" />
+    <AppConfirm v-if="!waiting" />
+    <AppLoading />
+  </template>
+  <AppInitialize />
 </template>
 
 <script lang="ts" setup>
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { useConfirmStore } from '@/stores/app/confirm'
+import { useInitializeStore } from '@/stores/app/initialize'
 import { InitializeStatus } from '@/stores/app/initialize/enums'
+import { useLoadingStore } from '@/stores/app/loading'
 import { useLocaleStore } from '@/stores/app/locale'
 import { useMainStore } from '@/stores/app/main'
 
@@ -59,7 +55,6 @@ import { debounce } from '@/shared/utils/function'
 
 import { AppRouteNames } from '@/router/enums'
 import AppConfirm from '@/views/app/app-confirm.vue'
-import AppInitializeLogo from '@/views/app/app-initialize-logo.vue'
 import AppInitialize from '@/views/app/app-initialize.vue'
 import AppLoading from '@/views/app/app-loading.vue'
 import AppNotify from '@/views/app/app-notify.vue'
@@ -82,7 +77,7 @@ const { device } = useDevice()
 const { currentRoute } = useRouter()
 const showSideMenu = computed(() => {
   const { name } = currentRoute.value
-  return !!name && name !== AppRouteNames.Home
+  return !!name && name !== AppRouteNames.Home && name !== AppRouteNames.About
 })
 const mobileMenuVisible = ref(false)
 const topControlsVisible = ref(true)
@@ -130,6 +125,31 @@ onMounted(() => {
 })
 
 const languageStore = useLocaleStore()
+const initializeStore = useInitializeStore()
+const loadingStore = useLoadingStore()
+const confirmStore = useConfirmStore()
+
+const waiting = computed(
+  () => loadingStore.active || initializeStore.status !== InitializeStatus.Finished
+)
+const blocked = computed(() => waiting.value || !!confirmStore.current)
+
+// Teleported controls are outside the inert page container.
+watch(
+  blocked,
+  (active, _previous, onCleanup) => {
+    if (!active) {
+      return
+    }
+
+    const hosts = document.querySelectorAll<HTMLElement>(
+      '#app-float-pages, #app-modals, #app-popovers'
+    )
+    hosts.forEach(host => (host.inert = true))
+    onCleanup(() => hosts.forEach(host => (host.inert = false)))
+  },
+  { immediate: true }
+)
 
 const mainStore = useMainStore()
 

@@ -1,60 +1,85 @@
 @reference "@/tailwind.css";
 
-body.skill-formula-hover .skill-branch-formula-popover-wrapper {
-  background-color: --alpha(var(--color-primary-10) / 75%);
-
-  &:hover {
-    background-color: var(--color-primary-10);
-  }
+.skill-branch-formula-popover-wrapper {
+  text-decoration: underline dotted var(--app-primary-40);
+  text-underline-offset: 4px;
 }
 
-.skill-branch-wrapper,
-.skill-branch-formula-popper-content {
+.skill-effect-wrapper,
+.skill-popover {
+  /* SkillDisplay marks numbers by sign and whether they depend on a stack. */
+  & .text-primary-accent {
+    color: var(--app-primary-ink);
+  }
+
+  & .text-blue-accent {
+    color: var(--app-blue-ink);
+  }
+
+  & .text-cyan-accent {
+    color: var(--app-cyan-ink);
+  }
+
+  & .text-gray {
+    color: var(--app-muted);
+  }
+
+  & .text-orange-accent {
+    color: var(--app-orange-ink);
+  }
+
+  & .cy--text-separate {
+    border-color: var(--app-rule);
+  }
+
   & .history-compare--mark {
-    background-color: --alpha(var(--color-violet-60) / 10%);
+    border-radius: var(--radius-sm);
+    background-color: --alpha(var(--app-violet-60) / 16%);
   }
 
   & .skill-formula-function-wrapper {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     margin-inline: --spacing(0.5);
     border-radius: var(--radius-md);
     padding-right: --spacing(1);
     padding-left: --spacing(1.5);
+    max-width: 100%;
 
     &.key--floor {
-      background-color: var(--color-primary-30);
+      background-color: var(--app-primary-10);
 
       & > .name {
-        color: var(--color-primary-60);
+        color: var(--app-primary-ink);
       }
 
       & > .value > .param-separate {
-        border-color: var(--color-primary-30);
+        border-color: var(--app-primary-30);
       }
     }
 
     &.key--min {
-      background-color: --alpha(var(--color-blue-30) / 50%);
+      background-color: --alpha(var(--app-blue-20) / 65%);
 
       & > .name {
-        color: var(--color-blue-60);
+        color: var(--app-blue-80);
       }
 
       & > .value > .param-separate {
-        border-color: var(--color-blue-30);
+        border-color: var(--app-blue-30);
       }
     }
 
     &.key--max {
-      background-color: --alpha(var(--color-cyan-30) / 50%);
+      background-color: --alpha(var(--app-cyan-20) / 65%);
 
       & > .name {
-        color: var(--color-cyan-60);
+        color: var(--app-cyan-80);
       }
 
       & > .value > .param-separate {
-        border-color: var(--color-cyan-30);
+        border-color: var(--app-cyan-30);
       }
     }
 
@@ -65,11 +90,13 @@ body.skill-formula-hover .skill-branch-formula-popover-wrapper {
 
     & > .value {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       margin-right: --spacing(1);
       margin-left: --spacing(1.5);
-      background-color: --alpha(var(--color-white) / 75%);
+      background-color: --alpha(var(--app-paper) / 75%);
       padding-inline: --spacing(2);
+      min-width: 0;
       font-size: var(--text-sm);
       line-height: var(--text-sm--line-height);
 
@@ -86,12 +113,14 @@ body.skill-formula-hover .skill-branch-formula-popover-wrapper {
 
   & .skill-formula-array-wrapper {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     margin-inline: --spacing(0.5);
     border-radius: var(--radius-md);
-    background-color: var(--color-orange-30);
+    background-color: var(--app-orange-10);
     padding-right: --spacing(1);
     padding-left: --spacing(1.5);
+    max-width: 100%;
 
     & > .name {
       font-size: var(--text-sm);
@@ -101,11 +130,13 @@ body.skill-formula-hover .skill-branch-formula-popover-wrapper {
     & > .items,
     & > .index {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       margin-right: --spacing(1);
       margin-left: --spacing(1.5);
-      background-color: --alpha(var(--color-white) / 75%);
+      background-color: --alpha(var(--app-paper) / 75%);
       padding-inline: --spacing(2);
+      min-width: 0;
       font-size: var(--text-sm);
       line-height: var(--text-sm--line-height);
 
@@ -120,11 +151,11 @@ body.skill-formula-hover .skill-branch-formula-popover-wrapper {
     }
 
     & > .index {
-      background-color: --alpha(var(--color-white) / 50%);
+      background-color: --alpha(var(--app-paper) / 50%);
     }
   }
 }
 
-html.theme--night-mode .skill-branch-formula-popper-content .history-compare--mark {
+html.theme--night-mode :is(.skill-effect-wrapper, .skill-popover) .history-compare--mark {
   background-color: --alpha(var(--app-violet-60) / 30%);
 }

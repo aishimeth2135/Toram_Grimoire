@@ -8,9 +8,6 @@ import { useCharacterFoodStore } from '@/stores/views/character/food-build'
 
 import { useNotify } from '@/shared/composables/Notify'
 
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
-
 import CommonBuildPage from '../common/common-build-page.vue'
 import CharacterFoodItem from './character-food-item.vue'
 
@@ -35,7 +32,7 @@ const copySelectedFoodBuild = () => {
   if (!foodStore.appendFoodBuild(selectedBuild.value.clone(), { updateIndex: false })) {
     return
   }
-  notify(t('character-simulator.food-build.copy-food-build-success-tips'))
+  notify.success(t('character-simulator.food-build.copy-food-build-success-tips'))
 }
 
 const removeSelectedFoodBuild = () => {
@@ -43,7 +40,7 @@ const removeSelectedFoodBuild = () => {
     return
   }
   if (foodBuilds.value.length <= 1) {
-    notify(t('character-simulator.build-common.at-least-one-build-tips'))
+    notify.warning(t('character-simulator.build-common.at-least-one-build-tips'))
     return
   }
   const from = selectedBuild.value
@@ -56,7 +53,7 @@ const removeSelectedFoodBuild = () => {
       if (!foodStore.appendFoodBuild(from)) {
         return false
       }
-      notify(t('character-simulator.food-build.restore-food-build-success-tips'))
+      notify.success(t('character-simulator.food-build.restore-food-build-success-tips'))
     },
   })
 }
@@ -89,7 +86,13 @@ const addFoodBuild = () => {
     @remove-build="removeSelectedFoodBuild"
   >
     <template #header>
-      <div>
+      <div
+        class="bg-paper sticky top-14 z-5 flex items-center justify-between rounded-xl px-2 py-1"
+      >
+        <span class="text-primary-ink"
+          >{{ t('character-simulator.workbench.selection') }}
+          {{ selectedBuild.selectedFoods.length }} / 5</span
+        >
         <cy-button-toggle v-model:selected="disableAll">
           {{ t('character-simulator.food-build.disable-foods') }}
         </cy-button-toggle>
@@ -98,26 +101,24 @@ const addFoodBuild = () => {
     <template #content>
       <div>
         <div class="mt-1 pl-2">
-          <div class="gap-icon text-primary-50 mr-2 inline-flex items-center text-sm">
-            <cy-icon icon="lucide:info" small class="text-primary-30" />
+          <div class="gap-icon text-muted mr-2 inline-flex items-center text-sm">
+            <cy-icon icon="lucide:info" small class="text-primary-muted" />
             {{ t('character-simulator.food-build.introduction.0') }}
           </div>
-          <div class="gap-icon text-primary-50 inline-flex items-center text-sm">
-            <cy-icon icon="lucide:info" small class="text-primary-30" />
+          <div class="gap-icon text-muted inline-flex items-center text-sm">
+            <cy-icon icon="lucide:info" small class="text-primary-muted" />
             {{ t('character-simulator.food-build.introduction.1') }}
           </div>
         </div>
       </div>
-      <CardRowsWrapper v-if="selectedBuild" class="mt-3 max-w-xl">
-        <CardRows :class="{ 'opacity-50': disableAll }">
-          <CharacterFoodItem
-            v-for="food in selectedBuild.foods"
-            :key="food.foodBase.foodBaseId"
-            :food-build="selectedBuild"
-            :food="food"
-          />
-        </CardRows>
-      </CardRowsWrapper>
+      <div v-if="selectedBuild" class="mt-3" :class="{ 'opacity-50': disableAll }">
+        <CharacterFoodItem
+          v-for="food in selectedBuild.foods"
+          :key="food.foodBase.foodBaseId"
+          :food-build="selectedBuild"
+          :food="food"
+        />
+      </div>
     </template>
   </CommonBuildPage>
 </template>

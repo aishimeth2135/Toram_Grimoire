@@ -1,6 +1,6 @@
 <template>
   <cy-loading-content :loading="loading" class="px-1 py-3">
-    <div>
+    <div class="paper-theme paper-surface">
       <EquipmentItem v-for="equip in equipments" :key="equip.id" :equipment="equip" />
     </div>
   </cy-loading-content>
@@ -17,7 +17,7 @@ import { toInt } from '@/shared/utils/number'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import EquipmentItem from '@/components/common/equipment-item.vue'
+import EquipmentItem from '@/components/views/equipment/equipment-item.vue'
 
 import { BookPageSection } from '../setup/Book'
 

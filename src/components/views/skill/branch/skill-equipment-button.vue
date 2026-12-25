@@ -1,24 +1,23 @@
 <template>
-  <cy-button-action
-    :selected="selected"
-    :class="{
-      'py-1': iconDatas.every(iconData => iconData.icons.every(icon => !icon.text)),
-    }"
+  <button
+    class="enabled:hover:bg-primary-surface inline-flex min-h-11 max-w-full flex-wrap items-center gap-1 rounded-xl border px-2 enabled:cursor-pointer"
+    :class="
+      selected
+        ? 'border-primary-accent bg-primary-selected text-primary-ink'
+        : 'border-line bg-paper'
+    "
   >
-    <template #default>
-      <div class="flex items-center">
-        <template v-for="(iconData, idx) in iconDatas" :key="iconData.iid">
-          <cy-icon v-if="idx !== 0" icon="lucide:slash" class="text-primary-50" />
-          <template v-for="(icon, idx2) in iconData.icons" :key="icon.iid">
-            <cy-icon :icon="icon.icon" :class="{ 'ml-1': idx2 !== 0 }" />
-            <div v-if="icon.text" class="ml-0.5 text-sm leading-none">
-              {{ icon.text }}
-            </div>
-          </template>
+    <cy-icon v-if="selected" icon="lucide:check" small class="text-inherit" />
+    <template v-for="(iconData, idx) in iconDatas" :key="iconData.iid">
+      <cy-icon v-if="idx !== 0" icon="lucide:slash" class="text-inherit" small />
+      <span class="inline-flex items-center gap-1">
+        <template v-for="icon in iconData.icons" :key="icon.iid">
+          <cy-icon :icon="icon.icon" class="text-inherit" />
+          <span v-if="icon.text" class="text-sm">{{ icon.text }}</span>
         </template>
-      </div>
+      </span>
     </template>
-  </cy-button-action>
+  </button>
 </template>
 
 <script lang="ts" setup>
@@ -50,7 +49,7 @@ const iconDatas = computed(() => {
     const fields = (['main', 'sub', 'body'] as const).filter(key => equip[key] !== null)
     if (fields.length === 0) {
       icons.push({
-        icon: 'mdi:checkbox-multiple-blank-circle-outline',
+        icon: 'lucide:layers',
         text: t('skill-query.equipment.none'),
       })
     }
@@ -60,7 +59,7 @@ const iconDatas = computed(() => {
         icons.push({ icon: operatorIcon })
       } else {
         if (fields.length === 1 && key === 'sub') {
-          icons.push({ icon: 'lucide:circle-dot' })
+          icons.push({ icon: 'lucide:circle-dashed' })
           icons.push({ icon: 'lucide:plus' })
         }
       }
@@ -74,32 +73,3 @@ const iconDatas = computed(() => {
   })
 })
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.skill-equipment-button {
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-  border-bottom-width: 1px;
-  border-color: transparent;
-  padding-inline: --spacing(3);
-
-  & > :not(:last-child) {
-    margin-inline-end: --spacing(2);
-  }
-
-  &:hover {
-    border-color: var(--color-primary-30);
-  }
-
-  &.selected {
-    border-color: var(--color-primary-60);
-
-    &:hover {
-      border-color: var(--color-primary-60);
-    }
-  }
-}
-</style>

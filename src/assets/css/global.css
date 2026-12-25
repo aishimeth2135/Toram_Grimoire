@@ -1,7 +1,7 @@
 .cy--text-separate {
   display: inline;
   margin-inline: --spacing(1.5);
-  border-color: var(--color-primary-20);
+  border-color: var(--app-line);
   border-inline-width: 1px;
   padding-inline: --spacing(1.5);
 }

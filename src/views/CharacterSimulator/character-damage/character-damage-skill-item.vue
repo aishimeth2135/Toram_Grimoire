@@ -1,48 +1,11 @@
-<template>
-  <CardRow :selected="enabled">
-    <button
-      class="hover:bg-primary-5 flex w-full cursor-pointer items-center py-2.5 pl-1.5 pr-3 duration-150"
-      type="button"
-      :disabled="selectionDisabled"
-      @click="toggleEnabled"
-    >
-      <div class="flex min-w-40 shrink-0 items-center px-2">
-        <cy-icon :icon="skillIconPath" />
-        <span class="text-primary-80 ml-2.5">
-          {{ skillResultsState.skill.name }}
-        </span>
-        <div v-if="invalid" class="text-primary-30 ml-3">
-          {{ t('character-simulator.skill-build.skill-invalid') }}
-        </div>
-      </div>
-      <div v-if="skillResultsState.hasOptions && enabled" class="ml-auto inline-flex">
-        <CharacterSkillItemOptions :skill-results-state="skillResultsState" />
-      </div>
-    </button>
-    <div v-if="enabled && !invalid" class="flex flex-col gap-2 pb-4">
-      <div
-        v-for="result in skillResultsState.results"
-        :key="result.container.instanceId"
-        class="border-primary-10 border-t pl-5 pr-3 pt-2"
-      >
-        <CharacterDamageSkillResultItem :result="result" />
-      </div>
-    </div>
-  </CardRow>
-</template>
-
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 import type { SkillResultsState } from '@/stores/views/character/setup'
 
-import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
-
-import CardRow from '@/components/card/card-row.vue'
-
-import CharacterSkillItemOptions from '../character-skill/character-skill-tab/character-skill-item-options.vue'
+import SkillItemHeader from '../character-skill/skill-item-header.vue'
 import CharacterDamageSkillResultItem from './character-damage-skill-result-item.vue'
 
 interface Props {
@@ -53,6 +16,17 @@ const props = defineProps<Props>()
 
 const characterStore = useCharacterStore()
 const { t } = useI18n()
+
+const parts = useTemplateRef<InstanceType<typeof CharacterDamageSkillResultItem>[]>('parts')
+
+const total = computed<number | null>(() => {
+  const values = parts.value?.map(part => part.contribution) ?? []
+  if (values.some(value => value === null)) {
+    return null
+  }
+
+  return values.reduce<number>((sum, value) => sum + (value ?? 0), 0)
+})
 
 const enabled = computed<boolean>({
   get() {
@@ -83,7 +57,36 @@ const toggleEnabled = () => {
   }
 }
 
-const skillIconPath = computed(() => getSkillIconPath(props.skillResultsState.skill))
-
 const invalid = computed(() => props.skillResultsState.results.length === 0)
 </script>
+
+<template>
+  <div class="pt-1" :class="invalid ? 'pb-2' : 'pb-1'">
+    <SkillItemHeader
+      :skill-results-state="skillResultsState"
+      :selected="enabled"
+      :disabled="selectionDisabled"
+      :settings-disabled="!enabled"
+      @toggle="toggleEnabled"
+    />
+    <div v-if="enabled && !invalid" class="pb-2">
+      <div class="border-rule flex flex-wrap items-center justify-between gap-x-2 border-b p-2">
+        <span class="text-muted text-sm">{{ t('character-simulator.workbench.expected') }}</span>
+        <span v-if="total !== null" class="text-primary-ink ml-auto text-2xl tabular-nums">{{
+          total.toLocaleString()
+        }}</span>
+        <span v-else class="text-muted">{{
+          t('character-simulator.character-damage.no-result')
+        }}</span>
+      </div>
+      <div class="divide-line divide-y">
+        <CharacterDamageSkillResultItem
+          v-for="result in skillResultsState.results"
+          :key="result.container.instanceId"
+          ref="parts"
+          :result="result"
+        />
+      </div>
+    </div>
+  </div>
+</template>

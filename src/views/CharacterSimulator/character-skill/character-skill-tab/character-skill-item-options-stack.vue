@@ -1,29 +1,11 @@
 <template>
-  <div class="flex flex-wrap items-center p-1 pr-3">
-    <div class="mr-2 mt-0.5">
-      <cy-input-counter
-        v-model:value="stackValue"
-        :range="stackValueRange"
-        :input-width="getStackInputWidth(container)"
-        :step="stackStep"
-        :title="container.get('name')"
-      >
-        <template v-if="container.get('unit')" #unit>
-          <span class="text-primary-50">{{ container.get('unit') }}</span>
-        </template>
-      </cy-input-counter>
-    </div>
-    <div class="mt-0.5 flex items-center space-x-1 pl-2">
-      <cy-icon icon="icon-park-outline:inner-shadow-top-right" class="mr-2" />
-      <div v-if="stackValueRangeOrigin[0]" class="text-primary-50">
-        {{ stackValueRangeOrigin[0] }}
-      </div>
-      <cy-icon icon="mdi:tilde" width="0.75rem" />
-      <div v-if="stackValueRangeOrigin[1]" class="text-primary-50">
-        {{ stackValueRangeOrigin[1] }}
-      </div>
-    </div>
-  </div>
+  <PaperNumberField
+    v-model:value="stackValue"
+    :range="stackValueRange"
+    :step="stackStep"
+    :title="container.get('name')"
+    :unit="container.get('unit')"
+  />
 </template>
 
 <script lang="ts" setup>
@@ -35,7 +17,9 @@ import { useCharacterStore } from '@/stores/views/character'
 import { toInt } from '@/shared/utils/number'
 
 import { SkillBranchItem } from '@/lib/Skill/SkillComputing'
-import { DisplayDataContainer, getStackInputWidth } from '@/lib/Skill/SkillDisplay'
+import { DisplayDataContainer } from '@/lib/Skill/SkillDisplay'
+
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 
 import { setStackValue } from './utils'
 
@@ -67,7 +51,7 @@ const stackValueRangeOrigin: ComputedRef<[string, string]> = computed(() => {
   return [container.value.get('min'), container.value.get('max')]
 })
 
-const stackValueRange = computed(() => {
+const stackValueRange = computed<[number | null, number | null]>(() => {
   const max = toInt(stackValueRangeOrigin.value[1])
   const min = toInt(stackValueRangeOrigin.value[0])
   return [min, max]

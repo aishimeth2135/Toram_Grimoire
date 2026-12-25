@@ -4,13 +4,10 @@
       :computing="computing"
       :container="container"
       :extra-columns="extraSuffixBranchDatas"
+      name-icon="lucide:orbit"
       main-icon="lucide:sparkles"
     >
-      <SkillBranchPropValue
-        v-if="container.has('caption')"
-        class="inline-block pb-2 pr-1"
-        :result="container.result('caption')"
-      />
+      <SkillBranchPropValue v-if="container.has('caption')" :result="container.result('caption')" />
       <SkillBranchStats
         v-else-if="container.statContainers.length !== 0"
         :stat-containers="container.statContainers"

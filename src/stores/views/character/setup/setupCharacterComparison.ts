@@ -50,7 +50,7 @@ export function setupCharacterComparisonTables(characters: Ref<Character[]>) {
 
   const appendComparisonTable = (table?: CharacterComparisonTable) => {
     if (comparisonTables.value.length >= CHARACTER_COMPARISON_TABLE_LIMIT) {
-      notify(
+      notify.warning(
         Grimoire.i18n.t('character-simulator.build-limit-reached', {
           num: CHARACTER_COMPARISON_TABLE_LIMIT,
         })

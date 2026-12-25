@@ -1,122 +1,22 @@
-<template>
-  <div>
-    <div class="flex w-full flex-wrap items-center">
-      <cy-button-toggle v-model:selected="enabled" />
-      <div class="text-primary-80 mr-1.5">
-        {{ result.container.get('name') }}
-      </div>
-      <div class="ml-1 flex items-center gap-0.5">
-        <div v-if="valid" class="text-primary-50">
-          {{ expectedResult }}
-        </div>
-        <div v-else class="text-primary-30">
-          {{ t('character-simulator.character-damage.no-result') }}
-        </div>
-        <cy-icon v-if="frequencyVisible && result.container.has('frequency')" icon="lucide:x" />
-        <SkillBranchPropValue
-          v-if="frequencyVisible"
-          :result="result.container.result('frequency')"
-        />
-      </div>
-      <span v-if="damageSourceType === 'additional'" class="text-orange-40 ml-3 text-sm">
-        {{ t('character-simulator.character-damage.damage-source.additional') }}
-      </span>
-      <cy-button-icon icon="lucide:list-checks" class="ml-auto" @click="toggleDetailVisible" />
-    </div>
-    <div
-      v-for="bonus in damageSourceBonuses"
-      :key="bonus.id"
-      class="text-primary-50 flex items-center gap-2 pt-1 pl-5 text-sm"
-    >
-      <cy-icon icon="lucide:crosshair" />
-      <span class="text-primary-50">
-        {{ bonus.name }}
-      </span>
-      +{{ bonus.amount }}
-    </div>
-    <div v-if="statExtraContainers.length > 0" class="space-y-1 pt-2 pb-1 pl-3">
-      <div class="text-gray-40 pr-2 pl-2.5 text-sm">
-        {{ t('character-simulator.character-damage.self-optional-buffs') }}
-      </div>
-      <div
-        v-for="extraContainer in statExtraContainers"
-        :key="extraContainer.instanceId"
-        class="flex items-center"
-      >
-        <cy-button-check
-          v-model:selected="
-            characterStore.currentCharacterState.skillBuild.getSkillBranchState(
-              extraContainer.branchItem
-            ).enabled
-          "
-        />
-        <div class="flex flex-col gap-0.5 text-sm">
-          <div v-if="extraContainer.branchItem.hasProp('self_buffs')">
-            <SkillBranchPropValue
-              v-for="buff in parseSkillSelfBuffs(extraContainer.branchItem.prop('self_buffs'))"
-              :key="buff"
-              :result="extraContainer.result(`self_buffs/${buff}`)"
-            />
-          </div>
-          <CharacterSkillItemStats
-            v-if="extraContainer.statContainers.length > 0"
-            :stat-containers="extraContainer.statContainers"
-          />
-          <div v-else-if="extraContainer.has('dual_element')" class="5 flex items-center py-0">
-            <div v-if="extraContainer.has('condition')" class="text-primary-30 mr-3 text-sm">
-              {{ extraContainer.get('condition') }}
-            </div>
-            <div class="text-orange-60 mr-2">
-              {{ t('skill-query.branch.dual-element-title') }}
-            </div>
-            <div class="text-violet-60">
-              {{ extraContainer.get('dual_element') }}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <CharacterDamageBuffs :result="result" />
-    <div
-      v-if="detailVisible"
-      class="border-primary-30 mt-3 ml-5 rounded-sm border bg-white px-3 py-2 text-sm"
-    >
-      <div
-        v-for="item in calculationItems"
-        :key="item.id"
-        class="flex items-center space-x-2"
-        :class="{ 'opacity-50': item.hidden }"
-      >
-        <div
-          :class="{ 'text-orange-60': !item.valueValid }"
-          v-html="markText(t(damageItemTitleKeys[item.id]))"
-        ></div>
-        <div v-if="item.valueValid" class="text-primary-50">
-          {{ item.value + item.unit }}
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { damageItemTitleKeys } from '@/lib/Damage/DamageCalculation'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 import type { SkillResult } from '@/stores/views/character/setup'
 
-import { useToggle } from '@/shared/composables/State'
 import { markText } from '@/shared/utils/view'
 
+import { damageItemTitleKeys } from '@/lib/Damage/DamageCalculation'
 import { getDamageHit, parseSkillSelfBuffs } from '@/lib/Skill/Properties'
 import { SkillBranchNames } from '@/lib/Skill/Skill'
-import { getDamageSource } from '@/lib/Skill/SkillComputing'
+import { type SkillBranchItemBaseChilds, getDamageSource } from '@/lib/Skill/SkillComputing'
 
 import SkillBranchPropValue from '@/components/views/skill/branch/layouts/skill-branch-prop-value.vue'
 
 import CharacterSkillItemStats from '../character-skill/character-skill-tab/character-skill-item-stats.vue'
+import SkillDetailSection from '../character-skill/skill-detail-section.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import CharacterDamageBuffs from './character-damage-buffs.vue'
 
 import {
@@ -134,22 +34,13 @@ const props = defineProps<Props>()
 const characterStore = useCharacterStore()
 const { t } = useI18n()
 const detailVisible = ref(false)
-const toggleDetailVisible = useToggle(detailVisible)
+const buffsVisible = ref(false)
 
-const enabled = computed<boolean>({
-  get() {
-    return characterStore.currentCharacterState.skillBuild.getSkillBranchState(
-      props.result.container.branchItem
-    ).enabled
-  },
-  set(value) {
-    characterStore.currentCharacterState.skillBuild.getSkillBranchState(
-      props.result.container.branchItem
-    ).enabled = value
-  },
-})
+const branchState = (branch: SkillBranchItemBaseChilds) =>
+  characterStore.currentCharacterState.skillBuild.getSkillBranchState(branch)
 
-const result = computed(() => props.result)
+const result = computed<SkillResult>(() => props.result)
+const enabled = computed(() => branchState(result.value.container.branchItem).enabled)
 const damageSourceBonuses = setupDamageSourceBonuses(result)
 const damageSourceType = computed(() =>
   getDamageSource(props.result.container.branchItem)?.prop('type')
@@ -167,7 +58,28 @@ const frequencyVisible = computed(() => {
   return valid.value && branch.prop('title') === 'each' && !getDamageHit(branch)
 })
 
-const statExtraContainers = computed(() => {
+// An "each" result is per hit. DamageHit branches already include all their hits.
+// Additional sources are counted with their target, never as a second stand-alone hit.
+const contribution = computed(() => {
+  if (!enabled.value || getDamageSource(result.value.container.branchItem)) {
+    return 0
+  }
+  if (!valid.value) {
+    return null
+  }
+
+  const container = result.value.container
+  const count =
+    frequencyVisible.value && container.has('frequency') ? container.getValueSum('frequency') : 1
+  return (
+    expectedResult.value * count +
+    damageSourceBonuses.value.reduce((sum, bonus) => sum + bonus.amount, 0)
+  )
+})
+
+defineExpose({ contribution })
+
+const statExtraContainers = computed<SkillResult['suffixContainers']>(() => {
   return props.result.suffixContainers.filter(suf => {
     if (!suf.branchItem.isA(SkillBranchNames.Extra)) {
       return false
@@ -179,4 +91,133 @@ const statExtraContainers = computed(() => {
     )
   })
 })
+
+const selectedBuffCount = computed(() => {
+  const selectedIds = branchState(props.result.container.branchItem).selectedBuffIds ?? []
+  return (
+    selectedIds.length +
+    statExtraContainers.value.filter(extra => branchState(extra.branchItem).enabled).length
+  )
+})
 </script>
+
+<template>
+  <div class="py-1">
+    <div class="flex flex-wrap items-center gap-x-1 pr-1 min-[365px]:gap-x-2 min-[365px]:pr-2">
+      <cy-button-toggle
+        v-model:selected="branchState(result.container.branchItem).enabled"
+        class="min-h-11"
+      />
+      <div class="min-w-0 grow basis-20 text-balance" :class="{ 'text-muted': !enabled }">
+        {{ result.container.get('name') }}
+        <span v-if="damageSourceType === 'additional'" class="text-muted text-sm">
+          {{ t('character-simulator.character-damage.damage-source.additional') }}
+        </span>
+      </div>
+      <div
+        class="ml-auto flex flex-wrap items-center justify-end gap-1 tabular-nums"
+        :class="enabled && valid ? 'text-primary-ink' : 'text-muted'"
+      >
+        <span v-if="!enabled" class="text-sm">{{
+          t('character-simulator.character-damage.excluded')
+        }}</span>
+        <template v-if="valid">
+          {{ expectedResult.toLocaleString() }}
+          <template v-if="frequencyVisible && result.container.has('frequency')">
+            <cy-icon icon="lucide:x" small />
+            <SkillBranchPropValue :result="result.container.result('frequency')" />
+          </template>
+        </template>
+        <span v-else>{{ t('character-simulator.character-damage.no-result') }}</span>
+      </div>
+    </div>
+    <div
+      v-for="bonus in damageSourceBonuses"
+      :key="bonus.id"
+      class="text-positive flex items-center gap-2 px-2 text-sm"
+    >
+      <cy-icon icon="lucide:crosshair" />
+      <span>{{ bonus.name }}</span>
+      <span class="ml-auto shrink-0 tabular-nums">+{{ bonus.amount.toLocaleString() }}</span>
+    </div>
+    <div class="flex flex-wrap items-center justify-end gap-1 text-sm">
+      <button
+        class="paper-action"
+        :class="{ active: buffsVisible }"
+        @click="buffsVisible = !buffsVisible"
+      >
+        {{ t('character-simulator.character-damage.select-buffs') }} · {{ selectedBuffCount }}
+        <cy-icon :icon="buffsVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
+      </button>
+      <button
+        class="paper-action"
+        :class="{ active: detailVisible }"
+        @click="detailVisible = !detailVisible"
+      >
+        {{ t('character-simulator.character-damage.breakdown') }}
+        <cy-icon :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
+      </button>
+    </div>
+    <SkillDetailSection
+      v-show="buffsVisible"
+      heading="h5"
+      :title="t('character-simulator.character-damage.select-buffs')"
+    >
+      <template v-if="statExtraContainers.length">
+        <h6 class="text-muted px-2 py-1 text-sm">
+          {{ t('character-simulator.character-damage.self-optional-buffs') }}
+        </h6>
+        <PaperChoice
+          v-for="extra in statExtraContainers"
+          :key="extra.instanceId"
+          class="my-1 w-full"
+          :selected="branchState(extra.branchItem).enabled"
+          @click="branchState(extra.branchItem).enabled = !branchState(extra.branchItem).enabled"
+        >
+          <div class="min-w-0 space-y-1 text-sm">
+            <div v-if="extra.branchItem.hasProp('self_buffs')">
+              <SkillBranchPropValue
+                v-for="buff in parseSkillSelfBuffs(extra.branchItem.prop('self_buffs'))"
+                :key="buff"
+                :result="extra.result(`self_buffs/${buff}`)"
+              />
+            </div>
+            <CharacterSkillItemStats
+              v-if="extra.statContainers.length"
+              :stat-containers="extra.statContainers"
+            />
+            <div v-else-if="extra.has('dual_element')" class="flex flex-wrap items-center gap-x-2">
+              <span v-if="extra.has('condition')" class="text-muted">{{
+                extra.get('condition')
+              }}</span>
+              {{ t('skill-query.branch.dual-element-title') }}
+              <span class="text-primary-ink">{{ extra.get('dual_element') }}</span>
+            </div>
+          </div>
+        </PaperChoice>
+      </template>
+      <CharacterDamageBuffs :result="result" />
+    </SkillDetailSection>
+    <SkillDetailSection
+      v-if="detailVisible"
+      heading="h5"
+      :title="t('character-simulator.character-damage.breakdown')"
+      compact
+    >
+      <div
+        v-for="item in calculationItems"
+        :key="item.id"
+        class="border-line flex flex-wrap items-center justify-between gap-x-2 border-b py-2 last:border-0"
+        :class="{ 'text-muted': item.hidden }"
+      >
+        <span v-html="markText(t(damageItemTitleKeys[item.id]))" />
+        <span v-if="item.hidden" class="text-sm">{{
+          t('character-simulator.character-damage.excluded')
+        }}</span>
+        <span v-if="item.valueValid" class="ml-auto tabular-nums">{{
+          item.value + item.unit
+        }}</span>
+      </div>
+    </SkillDetailSection>
+  </div>
+</template>

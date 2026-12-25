@@ -1,11 +1,13 @@
 <template>
-  <div class="skill-effect-wrapper">
-    <cy-tabs v-if="tabVisible" v-model="currentTab" class="mb-4">
-      <cy-tab :value="ContentTabs.Info">
-        {{ t('skill-query.skill-info') }}
-      </cy-tab>
-      <cy-tab :value="ContentTabs.History">
-        {{ t('skill-query.historical-record') }}
+  <div class="skill-effect-wrapper paper-theme tabular-nums">
+    <cy-tabs v-if="tabVisible" v-model="currentTab" class="mb-4 w-full max-w-sm">
+      <cy-tab
+        v-for="tab in tabs"
+        :key="tab.value"
+        :value="tab.value"
+        class="grid place-items-center p-0!"
+      >
+        {{ t(tab.label) }}
       </cy-tab>
     </cy-tabs>
     <div class="skill-effect-main">
@@ -16,28 +18,19 @@
           :skill-branch-item="branchItem"
           :computing="rootComputingContainer"
         />
-        <div v-if="registletItemStates.length > 0" class="mt-5 space-y-3 px-3">
+        <div v-if="registletItemStates.length > 0" class="mt-4 space-y-3">
           <SkillRegistletInfo
             v-for="registletItemState in registletItemStates"
             :key="registletItemState.item.id"
             :registlet-item-state="registletItemState"
           />
-          <div class="px-4 py-2 text-sm">
-            <div class="gap-icon text-primary-90 mr-2 mt-0.5 inline-flex items-center">
-              <cy-icon icon="lucide:lightbulb" class="text-primary-30" />
-              <span>
-                <i18n-t
-                  tag="span"
-                  class="text-primary-50"
-                  keypath="skill-query.registlet-info-tip"
-                  scope="global"
-                >
-                  <template #link>
-                    <GlossaryTagPopover :name="t('common.Registlet.title')" />
-                  </template>
-                </i18n-t>
-              </span>
-            </div>
+          <div class="text-muted flex items-start gap-2 px-2 text-sm">
+            <cy-icon icon="lucide:lightbulb" class="icon-first-line text-gold" />
+            <i18n-t tag="span" keypath="skill-query.registlet-info-tip" scope="global">
+              <template #link>
+                <GlossaryTagPopover :name="t('common.Registlet.title')" />
+              </template>
+            </i18n-t>
           </div>
         </div>
       </div>
@@ -55,6 +48,7 @@ import { useI18n } from 'vue-i18n'
 import { SkillEffectItem } from '@/lib/Skill/SkillComputing'
 
 import GlossaryTagPopover from '@/components/views/glossary/glossary-tag-popover.vue'
+import { GlossaryPopoverClassKey } from '@/components/views/glossary/setup'
 
 import SkillRegistletInfo from './branch/layouts/skill-registlet-info.vue'
 import SkillBranch from './branch/skill-branch.vue'
@@ -90,6 +84,11 @@ const ContentTabs = {
 } as const
 export type ContentTabs = (typeof ContentTabs)[keyof typeof ContentTabs]
 
+const tabs = [
+  { value: ContentTabs.Info, label: 'skill-query.skill-info' },
+  { value: ContentTabs.History, label: 'skill-query.historical-record' },
+] as const
+
 const currentTab = ref<ContentTabs>(ContentTabs.Info)
 
 const setTab = (tab: ContentTabs) => {
@@ -108,6 +107,7 @@ watch(
   { immediate: true }
 )
 
+provide(GlossaryPopoverClassKey, 'skill-popover p-1 tabular-nums')
 provide(SkillEffectInjectionKey, {
   currentEffectItem: effectItem,
 })

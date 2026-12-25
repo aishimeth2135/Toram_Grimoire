@@ -1,56 +1,54 @@
 <template>
-  <div class="border-emerald-30 relative rounded-sm border-2 border-l-4 bg-white pt-2.5">
-    <div class="flex items-start pb-3 pl-2.5">
-      <IconCircle icon="game-icons:beveled-star" color="emerald" />
-      <div class="pl-3 pr-2 pt-1">
-        <div class="flex items-center">
-          <div class="text-emerald-60">{{ item.name }}</div>
-          <div class="text-emerald-30 ml-3 text-sm">
-            {{ t('common.Registlet.title') }}
+  <div class="paper-frame">
+    <div class="grid grid-cols-[auto_1fr_auto] items-center gap-1 px-2 py-3 sm:gap-x-3 sm:px-3">
+      <IconCircle icon="game-icons:beveled-star" :color="enabled ? 'emerald' : 'primary'" />
+      <div class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 sm:gap-x-3">
+        <span>{{ item.name }}</span>
+        <span class="text-muted text-sm">{{ t('common.Registlet.title') }}</span>
+      </div>
+      <cy-button-toggle
+        v-if="registletItemState.setEnabled"
+        v-model:selected="enabled"
+        class="relative -my-1.5 min-h-11"
+      />
+      <span v-else-if="!enabled" class="text-muted inline-flex items-center gap-1 text-sm">
+        <cy-icon icon="lucide:circle-minus" small class="text-inherit" />
+        {{ t('skill-query.registlet-disabled') }}
+      </span>
+      <cy-icon v-else icon="lucide:check" class="text-positive" />
+      <div class="col-span-2 col-start-2 flex min-w-0 flex-wrap items-center gap-y-1">
+        <template v-for="row in item.rows" :key="row.type + row.value">
+          <RegistletCaptionValue
+            v-if="row.type === 'caption'"
+            :text="row.value"
+            :handle-value="handleValue"
+          />
+          <div v-else-if="row.type === 'remark'" class="text-muted text-sm">
+            {{ row.value }}
           </div>
-        </div>
-        <div class="mt-1 flex flex-wrap items-center space-y-2" style="min-height: 2rem">
-          <template v-for="row in item.rows" :key="row.type + row.value">
-            <RegistletCaptionValue
-              v-if="row.type === 'caption'"
-              :text="row.value"
-              :handle-value="handleValue"
-            />
-            <div v-else-if="row.type === 'remark'" class="text-primary-40 text-sm">
-              {{ row.value }}
-            </div>
-          </template>
-        </div>
+        </template>
       </div>
     </div>
     <cy-transition>
-      <div v-show="registletItemState.enabled" class="border-emerald-20 border-t px-4 pb-3 pt-4">
-        <div>
-          <cy-input-counter
-            v-if="registletItemState.setLevel"
-            v-model:value="level"
-            :title="t('skill-query.registlet-level')"
-            :range="[0, registletItemState.item.maxLevel]"
-          />
-          <div v-else class="text-primary-50 text-sm">
-            {{ t('skill-query.registlet-level') }}: {{ level }}
-          </div>
-          <div class="text-primary-30 mt-3 flex items-center pl-0.5 text-sm">
-            <cy-icon icon="lucide:arrow-big-up" class="mr-1 text-inherit" small />
-            {{ t('skill-query.registlet-max-level-title') }}
-            <div class="text-primary-50 ml-2">
-              {{ registletItemState.item.maxLevel }}
-            </div>
+      <div
+        v-show="enabled"
+        class="border-line flex flex-wrap items-center gap-2 border-t p-2 sm:px-3"
+      >
+        <div class="min-w-0 flex-1 basis-24">
+          <div>{{ t('skill-query.registlet-level') }}</div>
+          <div class="text-muted text-sm">
+            {{ t('skill-query.registlet-max-level-title') }} {{ item.maxLevel }}
           </div>
         </div>
+        <cy-input-counter
+          v-if="registletItemState.setLevel"
+          v-model:value="level"
+          inline
+          :range="[0, item.maxLevel]"
+        />
+        <span v-else class="text-lg">{{ level }}</span>
       </div>
     </cy-transition>
-    <cy-button-toggle
-      v-if="registletItemState.setEnabled"
-      v-model:selected="enabled"
-      color="emerald"
-      class="absolute right-0 top-1.5"
-    />
   </div>
 </template>
 
@@ -58,7 +56,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import RegistletCaptionValue from '@/components/common/registlet-caption-value.vue'
+import RegistletCaptionValue from '@/components/views/registlet/registlet-caption-value.vue'
 
 import IconCircle from './skill-branch-layout-icon-circle.vue'
 

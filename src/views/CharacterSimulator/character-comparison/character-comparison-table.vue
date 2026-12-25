@@ -33,30 +33,29 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
 
 <template>
   <CharacterDashboardSection
-    :title="table.name"
-    title-icon="lucide:table"
+    :title="table.name || t('character-simulator.character-comparison.new-table')"
     level="secondary"
     default-expanded
   >
-    <div v-if="stats.length" class="w-full overflow-x-auto px-2 py-3">
-      <table
-        class="w-full table-fixed border-0"
-        :style="{ minWidth: `${8 * (columns.length + 1)}rem` }"
-      >
+    <div v-if="stats.length" class="overflow-x-auto">
+      <table class="w-full border-separate border-spacing-0 text-right tabular-nums">
         <thead>
           <tr>
             <th
               scope="col"
-              class="border-primary-30 text-primary-40 border-b px-3 py-1.5 text-left text-sm font-normal"
+              class="bg-paper text-muted sticky left-0 min-w-22 p-2 text-left text-sm font-normal"
             >
               {{ t('character-simulator.character-stats') }}
             </th>
             <th
-              v-for="column in columns"
+              v-for="(column, index) in columns"
               :key="column.character.id"
               scope="col"
-              class="border-primary-30 text-primary-40 truncate whitespace-nowrap border-b px-3 py-1.5 text-left text-sm font-normal"
+              :class="index === 0 ? 'bg-primary-selected text-primary-ink' : 'text-muted'"
+              class="min-w-22 p-2 text-sm font-normal"
+              :style="{ width: 100 / (columns.length + 1) + '%' }"
             >
+              <cy-icon v-if="index === 0" icon="lucide:check" class="text-primary-ink" />
               {{ column.character.name }}
             </th>
           </tr>
@@ -65,14 +64,15 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
           <tr v-for="stat in stats" :key="stat.id">
             <th
               scope="row"
-              class="border-primary-20 text-gray-70 truncate whitespace-nowrap border-b px-3 py-1.5 text-left text-sm font-normal"
+              class="border-line bg-paper sticky left-0 border-t p-2 text-left text-sm font-normal"
             >
               {{ stat.name }}
             </th>
             <td
-              v-for="column in columns"
+              v-for="(column, index) in columns"
               :key="column.character.id"
-              class="border-primary-20 text-primary-80 border-b px-3 py-1.5"
+              :class="{ 'bg-primary-tint text-primary-ink': index === 0 }"
+              class="border-line border-t p-2 whitespace-nowrap"
             >
               {{ displayValue(column, stat.id) }}
             </td>
@@ -80,8 +80,8 @@ const displayValue = (column: CharacterComparisonColumn, id: string) => {
         </tbody>
       </table>
     </div>
-    <div v-else class="text-primary-40 p-4 text-sm">
+    <p v-else class="text-muted p-4 text-sm">
       {{ t('character-simulator.character-comparison.no-stats') }}
-    </div>
+    </p>
   </CharacterDashboardSection>
 </template>

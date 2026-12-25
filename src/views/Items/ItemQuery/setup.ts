@@ -1,25 +1,22 @@
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
 
 import { defineViewState } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 import { toInt } from '@/shared/utils/number'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
-import { StatBase, StatRestriction, StatTypes } from '@/lib/Character/Stat'
+import type { StatRestriction } from '@/lib/Character/Stat'
 import type { BagItemObtain } from '@/lib/Items/BagItem'
+
+import { type StatOption, dyeConvert } from '@/components/views/items/setup'
+
+export type { StatOption }
 
 export type SearchMode = 'normal' | 'stat' | 'item-level' | 'dye'
 export type DisplayMode = 'default' | 'current-mode'
 export type SortOption = 'default' | 'atk' | 'def' | 'stability' | 'name' | 'id'
 export type SortOrder = 'down' | 'up'
 export type NormalSearchTarget = 'name' | 'material' | 'obtain-name' | 'map'
-
-export interface StatOption {
-  id: string
-  origin: StatBase
-  text: string
-  type: StatTypes
-}
 
 export interface CommonOption<V = unknown> {
   value: V
@@ -39,20 +36,6 @@ export interface SearchModeOption {
 
 export function findStat(target: StatOption, stats: StatRestriction[]) {
   return stats.find(stat => stat.baseId === target.origin.baseId && stat.type === target.type)
-}
-
-export function dyeConvert(value: string): (number | null)[] {
-  value = value.toLowerCase()
-  const categoryMapping = ['a', 'b', 'c']
-  const result: (number | null)[] = [null, null, null]
-  ;[...value.matchAll(/(a|b|c)(\d+)/g)].forEach(item => {
-    const category = item[1]
-    const num = toInt(item[2])
-    if (num !== null) {
-      result[categoryMapping.indexOf(category)] = num
-    }
-  })
-  return result
 }
 
 export function findObtainByDye(text: string, eq: CharacterEquipment): BagItemObtain[] {
@@ -107,13 +90,5 @@ export const useItemQueryState = defineViewState(ViewNames.ItemQuery, () => {
     currentSelected: 'default' as SortOption,
     currentOrder: 'down' as SortOrder,
   })
-  const conditionOptionsVisible = ref(false)
-  const sortOptionsVisible = ref(false)
-
-  return {
-    state,
-    sortState,
-    conditionOptionsVisible,
-    sortOptionsVisible,
-  }
+  return { state, sortState }
 })

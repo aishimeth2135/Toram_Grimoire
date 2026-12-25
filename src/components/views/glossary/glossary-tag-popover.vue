@@ -1,21 +1,30 @@
 <template>
-  <cy-popover v-if="currentTag" tag="span" class="inline-block px-0.5" triggers="click hover">
-    <span class="text-orange-60 cursor-pointer underline">
+  <cy-popover
+    v-if="currentTag"
+    tag="span"
+    class="inline-block px-0.5"
+    :class="{ 'max-w-full': popoverClass }"
+    triggers="click hover"
+    :popper-content-class="popoverClass"
+  >
+    <span class="text-primary-ink cursor-pointer underline underline-offset-2">
       {{ displayName ?? name }}
     </span>
     <template #popper>
       <GlossaryTagContent :tag="currentTag" />
     </template>
   </cy-popover>
-  <span v-else class="text-orange-60">
+  <span v-else class="text-muted">
     {{ displayName ?? name }}
   </span>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
 
 import Grimoire from '@/shared/Grimoire'
+
+import { GlossaryPopoverClassKey } from './setup'
 
 import GlossaryTagContent from './glossary-tag-content.vue'
 
@@ -25,6 +34,8 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+
+const popoverClass = inject(GlossaryPopoverClassKey, undefined)
 
 const currentTag = computed(() => Grimoire.Glossary.getTagByName(props.name))
 </script>

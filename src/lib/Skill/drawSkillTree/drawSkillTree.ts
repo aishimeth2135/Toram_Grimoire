@@ -54,11 +54,11 @@ function createDrawSkillTreeDefs() {
 
   defs.appendChild(lockPattern)
 
-  // background
+  // Keep the light theme gradient in both themes so skill icons stay legible in dark mode.
   const skillIconBg = CY.svg.createLinearGradient('skill-icon-bg', '.5', '0', '.5', '1', [
-    { 'offset': '0%', 'stop-color': 'var(--app-white)' },
-    { 'offset': '50%', 'stop-color': 'var(--app-primary-5)' },
-    { 'offset': '100%', 'stop-color': 'var(--app-primary-20)' },
+    { 'offset': '0%', 'stop-color': '#ffffff' },
+    { 'offset': '50%', 'stop-color': '#fff7fa' },
+    { 'offset': '100%', 'stop-color': '#ffcbdc' },
   ])
 
   defs.appendChild(skillIconBg)

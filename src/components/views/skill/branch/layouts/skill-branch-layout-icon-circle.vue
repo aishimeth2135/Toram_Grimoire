@@ -1,30 +1,19 @@
 <template>
   <div
-    class="flex shrink-0 justify-center rounded-full border bg-white p-1.5"
-    :class="colorClasses.border"
+    class="grid size-8 shrink-0 place-items-center rounded-full"
+    :class="color === 'emerald' ? 'bg-emerald-tint text-emerald-ink' : 'bg-haze text-muted'"
   >
-    <cy-icon :icon="icon" :class="colorClasses.text" />
+    <cy-icon :icon="icon" class="text-inherit" />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-
-const iconCircleColorClassMap = {
-  primary: { border: 'border-primary-30', text: 'text-primary-30' },
-  emerald: { border: 'border-emerald-30', text: 'text-emerald-30' },
-} as const
-
-type IconCircleColor = keyof typeof iconCircleColorClassMap
-
 interface Props {
   icon: string
-  color?: IconCircleColor
+  color?: 'primary' | 'emerald'
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   color: 'primary',
 })
-
-const colorClasses = computed(() => iconCircleColorClassMap[props.color])
 </script>

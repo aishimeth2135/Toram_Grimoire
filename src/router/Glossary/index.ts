@@ -1,6 +1,7 @@
 import type { RouteRecordRaw } from 'vue-router'
 
 import { DataStoreIds } from '@/stores/app/datas'
+import { LocaleViewNamespaces } from '@/stores/app/locale/enums'
 
 import { initializePage } from '@/shared/services/ViewInit'
 
@@ -16,7 +17,10 @@ export default {
   path: '/glossary',
   component: ViewWrapper,
   beforeEnter() {
-    return initializePage({ data: [DataStoreIds.Glossary] })
+    return initializePage({
+      data: [DataStoreIds.Glossary],
+      locales: [LocaleViewNamespaces.GlossaryQuery],
+    })
   },
   children: [
     {

@@ -60,7 +60,7 @@ Equipment:
     mini_boss: 地图BOSS
     quest: 任务
     smith: 铁匠铺
-    synthesist: 合成师
+    synthesist: 合成所
     unknown: 未知
     other: 其它
     box: 箱子道具
@@ -72,14 +72,28 @@ Stat:
 Registlet:
   title: 雷吉斯托环
 auto-save:
-  save-unknown-error-tips: 自动存档时发生未知的错误。
+  save-unknown-error-tips: 自动存盘时发生未知的错误。
   load-unknown-error-tips: 自动读取时发生未知的错误。
 export-build:
-  save-unknown-error-tips: 产生档案时发生未知的错误。
+  save-unknown-error-tips: 产生文件时发生未知的错误。
   load-success-tips: 读取成功。
   load-unknown-error-tips: 读取时发生未知的错误。
-  load-failed-tips: 解析档案时发生错误，档案内容的格式可能有误。
-  load-wrong-file-type-tips: 读取的档案必须为文字（.txt）档。
+  load-failed-tips: 解析文件时发生错误，文件内容的格式可能有误。
+  load-wrong-file-type-tips: 读取的文件必须为文字（.txt）档。
 tips:
-  view-unknown-error-tips: 发生未知的错误，请点击下方的按钮尝试还原介面。
+  view-unknown-error-tips: 发生未知的错误，请点击下方的按钮尝试还原界面。
   search-no-result: 努力寻找后发现没有东西。
+item-query:
+  filter: 筛选
+  reset-conditions: 重设查找条件
+  preview-stat: 能力预览
+  expand-all: 全部展开
+  collapse-all: 全部收合
+  recipe:
+    title: 制作配方
+    no-data: 尚无数据
+    item_level: 道具等级
+    item_difficulty: 难易度
+    potential: 潜力值
+    set: 单次产量
+    cost: 众神币

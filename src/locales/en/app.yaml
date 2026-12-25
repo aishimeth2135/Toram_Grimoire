@@ -19,22 +19,28 @@ loading-message:
   load-failed: Loading failed. Please try again later.
   retry: Retry
   retrying: Retrying
+home:
+  groups:
+    main: Adventure
+    search: Database
+    other: Other tools
+  about: About
 page-title:
   base: "Cy's Grimoire"
   chromatic-trans-simulator: Chromatic Trans
   character-simulator: Character Simulator
   trait-query: Trait Search
   skill-simulator: Skill Simulator
-  skill-query: Skill Info
-  item-query: Item Search
-  registlet-query: Registlet Search
-  crystal-query: Xtal Search
-  consumable-query: Consumables Search
+  skill-query: Skill
+  item-query: Item
+  registlet-query: Registlet
+  crystal-query: Xtal
+  consumable-query: Consumables
   damage-calculation: Damage Calculator
   enchant-simulator: Statting Simulator
-  enchant-doll: Statting Calculator Doll
+  enchant-doll: Statting Doll
   glossary-query: Glossary
-  main-quest-calc: Main Quest Calculator
+  main-quest-calc: Main Quest
   book-main: Book Template
   book-preview: Book Template Preview
   home: Home
@@ -98,6 +104,7 @@ about:
     toram-id: Toram ID
     grimoire-email: Grimoire Email
     github-message: If you have time, you can click here to help me
+    coffee: Support the author
   team:
     title: Team
     main: Core members

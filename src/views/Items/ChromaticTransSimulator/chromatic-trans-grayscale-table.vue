@@ -1,26 +1,32 @@
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
 import { getGrayStyleColors } from '@/lib/Items/Dye'
 
-import DyeColorButton from '@/components/common/dye-color-button.vue'
+import ChromaticTransSwatch from './chromatic-trans-swatch.vue'
 
 interface Props {
   pool: readonly number[]
 }
 
-const grayStyleColors = getGrayStyleColors()
-
 defineProps<Props>()
+
+const { t } = useI18n()
+
+const grayStyleColors = getGrayStyleColors()
 </script>
 
 <template>
-  <div class="flex w-max gap-px">
-    <DyeColorButton
-      v-for="color in grayStyleColors"
-      :key="color"
-      :color="color"
-      class="h-6 w-8 text-sm"
-      :class="{ 'opacity-20': !pool.includes(color) }"
-      :tabindex="-1"
-    />
+  <div class="text-muted flex flex-wrap items-center gap-2 text-sm">
+    {{ t('chromatic-trans-simulator.gray-table') }}
+    <div class="grid w-full max-w-42 grid-cols-5 gap-0.5">
+      <ChromaticTransSwatch
+        v-for="color in grayStyleColors"
+        :key="color"
+        :color="color"
+        class="h-6"
+        :class="{ 'opacity-25': !pool.includes(color) }"
+      />
+    </div>
   </div>
 </template>

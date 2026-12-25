@@ -20,7 +20,7 @@ import {
   handleParseText,
 } from '@/lib/common/ResultContainer'
 
-import CyPopover from '@/components/cyteria/cy-popover/cy-popover.vue'
+import CyPopover from '@/components/ui/overlay/cy-popover.vue'
 import GlossaryTagPopover from '@/components/views/glossary/glossary-tag-popover.vue'
 
 import SkillLinkPopover from './skill-link-popover.vue'
@@ -39,18 +39,6 @@ export interface NormalLayoutSubContent {
 const SkillBranchPopover = defineAsyncComponent(() => import('./skill-branch-popover.vue'))
 
 const glossaryTagParseItem = getCommonTextParseItem(CommonTextParseItemIds.GlossaryTag)
-
-const hoveredFormulaElements = new Set<HTMLElement>()
-
-function setFormulaHovered(element: HTMLElement, hovered: boolean) {
-  if (hovered) {
-    hoveredFormulaElements.add(element)
-  } else {
-    hoveredFormulaElements.delete(element)
-  }
-
-  document.body?.classList.toggle('skill-formula-hover', hoveredFormulaElements.size > 0)
-}
 
 function getContainerStatSign(container: SkillBranchResult, originalFormula: boolean) {
   if (!(container instanceof SkillBranchStatResult)) {
@@ -83,7 +71,7 @@ function renderContainerContent(
   const registletNode =
     registletResult && registletResult !== '0'
       ? h('span', {
-          class: 'text-emerald-50 ml-0.5',
+          class: 'text-emerald-ink ml-0.5',
           innerHTML: registletResult.startsWith('-') ? registletResult : `+${registletResult}`,
         })
       : null
@@ -96,7 +84,7 @@ function renderContainerContent(
       ? h('span', { class: 'cy--text-separate' }, [valueNode, registletNode])
       : valueNode
   const sign = getContainerStatSign(container, originalFormula)
-  const statSign = sign ? h('span', { class: 'text-primary-50' }, sign) : null
+  const statSign = sign ? h('span', { class: 'text-primary-ink' }, sign) : null
   return h('span', { class: classNames }, [statSign, mainNode, unit])
 }
 
@@ -129,19 +117,8 @@ function _renderContainerResult(
     {
       tag: 'span',
       triggers: 'hover click',
-      popperContentClass: 'skill-branch-formula-popper-content px-3 py-2',
-      class: 'skill-branch-formula-popover-wrapper cursor-pointer rounded-sm',
-      onMouseenter: (event: MouseEvent) => {
-        setFormulaHovered(event.currentTarget as HTMLElement, true)
-      },
-      onMouseleave: (event: MouseEvent) => {
-        setFormulaHovered(event.currentTarget as HTMLElement, false)
-      },
-      onVnodeBeforeUnmount: (vnode: VNode) => {
-        if (vnode.el instanceof HTMLElement) {
-          setFormulaHovered(vnode.el, false)
-        }
-      },
+      popperContentClass: 'skill-popover px-3 py-2 tabular-nums',
+      class: 'skill-branch-formula-popover-wrapper cursor-pointer',
     },
     {
       default: () => renderResult(container.showOriginalFormula),
@@ -187,12 +164,12 @@ export function renderTextParts(parts: SkillBranchTextResultPartValue[]) {
         const childs = renderTextParts(part.parts)
         const classNames = ['cy--text-separate']
         if (part.unit) {
-          return h('span', { class: 'text-primary-50' }, [
+          return h('span', { class: 'text-primary-ink' }, [
             h('span', { class: classNames }, childs),
             part.unit,
           ])
         }
-        classNames.push('text-primary-50')
+        classNames.push('text-primary-ink')
         return h('span', { class: classNames }, childs)
       }
 
@@ -211,7 +188,7 @@ export function renderTextParts(parts: SkillBranchTextResultPartValue[]) {
           return h(SkillBranchPopover, { branchName: part.value })
         }
         if (part.subType === 'mark') {
-          return h('span', { class: 'text-primary-50' }, part.value)
+          return h('span', { class: 'text-primary-ink' }, part.value)
         }
       }
       return h('span', part.value)

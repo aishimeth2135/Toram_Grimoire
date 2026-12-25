@@ -59,38 +59,36 @@ const removeSkillBuild = () => {
     @remove-build="removeSkillBuild"
   >
     <template #content>
-      <cy-tabs :model-value="currentDisplayedTab" @update:model-value="currentTab = $event">
-        <cy-tab :value="0" :disabled="!buildMatched">
-          {{ t('character-simulator.skill-build.active-skills') }}
-        </cy-tab>
-        <cy-tab :value="1" :disabled="!buildMatched">
-          {{ t('character-simulator.skill-build.passive-skills') }}
-        </cy-tab>
-        <cy-tab :value="2">
-          {{ t('character-simulator.skill-build.skills-preview') }}
-        </cy-tab>
-      </cy-tabs>
-      <div class="min-w-90 overflow-x-auto py-4">
+      <div v-if="buildMatched" class="paper-tabs grid grid-cols-3">
+        <button
+          v-for="tab in [
+            { id: 2, label: t('character-simulator.skill-build.skills-preview') },
+            { id: 0, label: t('character-simulator.skill-build.active-skills') },
+            { id: 1, label: t('character-simulator.skill-build.passive-skills') },
+          ]"
+          :key="tab.id"
+          class="paper-action"
+          :class="{ active: currentTab === tab.id }"
+          @click="currentTab = tab.id"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+      <div class="min-w-0 py-3">
         <CharacterSkillTab
           v-if="currentDisplayedTab !== 2"
-          :skill-build="selectedBuild"
+          :key="currentDisplayedTab"
           :type="currentDisplayedTab === 0 ? SkillTypes.Active : SkillTypes.Passive"
+          @overview="currentTab = 2"
         />
-        <CharacterSkillPreviewTab v-else :skill-build="selectedBuild" />
-      </div>
-      <div class="space-y-2">
-        <div class="gap-icon text-red-60 flex items-start text-sm">
-          <cy-icon icon="lucide:info" small class="icon-first-line text-red-40" />
-          {{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}
-        </div>
-        <div class="gap-icon text-red-60 flex items-start text-sm">
-          <cy-icon icon="lucide:info" small class="icon-first-line text-red-40" />
-          {{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}
-        </div>
+        <CharacterSkillPreviewTab v-else :key="selectedBuild.id" :skill-build="selectedBuild" />
       </div>
     </template>
   </CommonBuildPage>
-  <cy-default-tips v-else>
-    {{ t('character-simulator.skill-build.no-any-build-tips') }}
-  </cy-default-tips>
+  <section v-else class="paper-surface flex flex-wrap items-center justify-between gap-2 p-4">
+    <p class="text-muted">{{ t('character-simulator.skill-build.no-any-build-tips') }}</p>
+    <button class="paper-action paper-action-primary" @click="addSkillBuild">
+      <cy-icon icon="lucide:plus" />{{ t('global.create') }}
+    </button>
+  </section>
 </template>

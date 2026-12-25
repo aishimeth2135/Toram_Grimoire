@@ -1,32 +1,64 @@
 build: 配置
+new-build: 新增配置
+manage-build: 管理配置
+copy-build: 複製目前配置
+build-name: 配置名稱
+remove-item-title: 刪除自訂項目
+remove-item: 刪除「{name}」後無法復原。
+outside-formula: 公式外的設定
+parameters: 參數設定
+back-to-formula: 回到公式
+container-titles:
+  base: ATK/MATK
+  dual-sword: 雙劍副手
+  two-handed: 雙手合持
+  resistance: 目標抗性
+  level-difference: 等級差值
+  defense: 目標防禦
+  pierce: 貫穿
+  other-constant: 其他常數
+  critical-accuracy-stability: 爆擊/命中/穩定
+  range: 距離傷害
+  element: 屬性
+  proration: 慣性
+  combo: 連擊
+  other-multiplier: 其他倍率
+inapplicable: 此傷害類型不適用
+enable: 啟用這組參數
+disable: 停用這組參數
+enabled: 啟用
+disabled: 停用
 create-custom-item: 新增
 result:
   title: 計算結果
   modes:
     expected: 傷害期望值
     stability: 傷害區間
-    stability-with-graze: Graze時傷害區間
+    stability-with-graze: Graze 時傷害區間
   modes-caption:
     expected: 考慮暴擊率、命中率及穩定度計算出來的傷害期望值。
     stability: 呈現傷害可能打出的最大數字及最小數字。最大值為暴擊時的最大傷害，最小值為沒暴擊且穩定度為最低時的傷害。
     stability-with-graze: 與傷害區間相似，但最小值的部分也考慮Graze的情況。
 calc-mode:
   title: 介面的計算公式
-  caption: 這裡可以選擇介面呈現的計算公式。選擇的公式只會影響介面的呈現，不會影響能設定的項目及計算結果。
+  caption: 切換公式只會改變參數的排列方式，設定值與計算結果維持不變。
   modes:
     common: 基本公式
     critical: 暴擊時公式
   modes-caption:
-    common: 基本的傷害公式。適用於大部分的計算場合。
-    critical: 暴擊時的傷害公式，主要用於將「雙手合持」呈現於計算公式中，公式只單純呈現暴擊時的傷害，部分項目在公式之外。
+    common: 暴擊、命中與穩定率合併顯示為一項倍率。雙手合持可在公式外設定。
+    critical: 公式中列出雙手合持與暴擊傷害。暴擊率、命中與穩定率可在公式外設定。
 compare:
   title: 配置比較
-  caption: 這裡可以將目前的配置和其他多個配置進行比較。
+  baseline: 基準配置
+  original: 原值
+  change: 變化
+  selection: 選項
+  unchanged: 比較的參數沒有差異。
   select-build: 選擇要比較的配置
-  introduction: 請點擊上方的按鈕來選擇要比較的配置0.0
-  at-least-two-builds-tips: 要至少有兩個配置才可以使用比較功能0.0
+  at-least-two-builds-tips: 需要至少兩個配置才能比較傷害期望值。
 tips:
-  at-least-one-build: 要至少保留一個配置0.0
+  at-least-one-build: 需要保留至少一個配置。
   removed-build-success: 移除配置「{name}」成功。
 item-base-titles:
   physical: 物理傷害

@@ -4,7 +4,7 @@
       <RenderText v-if="row.type === 'caption'" :text="row.value[0]" />
       <div v-else-if="row.type === 'list'" class="pl-2">
         <div v-for="rowValue in row.value" :key="rowValue" class="relative py-0.5 pl-5">
-          <span class="bg-primary-30 absolute left-0 top-1 inline-block size-2 rounded-full" />
+          <span class="bg-rule absolute top-2 left-0 size-1.5 rotate-45" />
           <RenderText :text="rowValue" />
         </div>
       </div>
@@ -42,20 +42,20 @@ const RenderParts = (parts: TextResultContainerPartValue[]): (VNode | string)[] 
       return h('br')
     }
     if (part.type === TextResultContainerPartTypes.Separate) {
-      return h('span', { class: 'cy--text-separate text-primary-50' }, RenderParts(part.parts))
+      return h('span', { class: 'cy--text-separate text-primary-ink' }, RenderParts(part.parts))
     } else if (part.type === TextResultContainerPartTypes.GlossaryTag) {
       return h(
         'span',
         {
-          class: 'text-orange-60',
+          class: 'text-orange-ink',
         },
         part.metadata.get('display-name') ?? part.value
       )
     } else if (part.type === TextResultContainerPartTypes.Other) {
       if (part.subType === 'mark') {
-        return h('span', { class: 'text-primary-60' }, part.value)
+        return h('span', { class: 'text-primary-ink' }, part.value)
       } else if (part.subType === 'underline') {
-        return h('span', { class: 'text-primary-60 underline' }, part.value)
+        return h('span', { class: 'text-primary-ink underline' }, part.value)
       }
     }
     return part.value

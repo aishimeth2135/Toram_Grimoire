@@ -1,25 +1,24 @@
 <template>
-  <div v-if="currentCharacter" class="space-y-2">
+  <div v-if="currentCharacter" class="paper-theme space-y-3">
     <CharacterComboItem
       v-for="(combo, index) in currentCharacter.comboBuild.combos"
       :key="combo.instanceId"
       :index="index"
       :combo="combo"
     />
-    <div
-      class="flex h-24 w-full cursor-pointer items-center justify-center"
+    <button
+      type="button"
+      class="paper-action border-line bg-paper w-full border"
       @click="currentCharacter.comboBuild.appendCombo()"
     >
-      <cy-icon icon="lucide:circle-plus" width="2.5rem" />
-    </div>
-    <div class="border-primary-50 border-t pt-3">
-      <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-        {{ t('character-simulator.combo.tips.0') }}
-      </div>
-      <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-        <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-        {{ t('character-simulator.combo.tips.1') }}
+      <cy-icon icon="lucide:plus" />
+      {{ t('character-simulator.combo.add-combo') }}
+    </button>
+    <div class="text-muted flex items-start gap-2 text-sm">
+      <cy-icon icon="lucide:info" small class="icon-first-line" />
+      <div class="space-y-1">
+        <p>{{ t('character-simulator.combo.tips.0') }}</p>
+        <p>{{ t('character-simulator.combo.tips.1') }}</p>
       </div>
     </div>
   </div>

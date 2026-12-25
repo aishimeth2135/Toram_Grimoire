@@ -25,7 +25,7 @@ export function useExportBuild({ save, loaded }: ExportBuildsOptions) {
       }
       save(handleSave)
     } catch (_error) {
-      notify(t('common.export-build.save-unknown-error-tips'))
+      notify.error(t('common.export-build.save-unknown-error-tips'))
       return
     }
   }
@@ -35,15 +35,15 @@ export function useExportBuild({ save, loaded }: ExportBuildsOptions) {
       succeed: res => {
         try {
           loaded(res)
-          notify(t('common.export-build.load-success-tips'))
+          notify.success(t('common.export-build.load-success-tips'))
         } catch (_error) {
-          notify(t('common.export-build.load-failed-tips'))
+          notify.error(t('common.export-build.load-failed-tips'))
         }
       },
-      error: () => notify(t('common.export-build.load-unknown-error-tips')),
+      error: () => notify.error(t('common.export-build.load-unknown-error-tips')),
       checkFileType: fileType => {
         if (fileType !== 'txt') {
-          notify(t('common.export-build.load-wrong-file-type-tips'))
+          notify.error(t('common.export-build.load-wrong-file-type-tips'))
           return false
         }
         return true

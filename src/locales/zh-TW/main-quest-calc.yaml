@@ -13,3 +13,9 @@ character-level-diff-title: 角色等級變化
 selected-section-range-title: 選擇的章節
 exp-rate-overview-button-title: 查看章節經驗分布
 change-end-section-title: 更改結束章節
+start-section: 開始章節
+end-section: 結束章節
+jump-to-chapter: 跳至章節
+skipped: 已跳過
+no-submit-items: 所選章節不需要提交道具
+no-quests: 目前沒有可選的主線任務

@@ -13,6 +13,9 @@ crystal-category:
     - 追加鍛晶
     - 特殊鍛晶
     - 通用鍛晶
-no-results-tips: 找不到任何結果0.0
+results: '{count} 顆鍛晶'
+search-placeholder: 搜尋鍛晶或關聯鍛晶
+no-results-tips: 找不到符合條件的鍛晶
 enhancer-prefix: 可以強化
 obtain-prefix: 掉落自
+obtains: 取得方式

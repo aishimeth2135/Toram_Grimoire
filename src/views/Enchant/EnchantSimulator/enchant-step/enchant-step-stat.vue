@@ -1,41 +1,39 @@
 <!-- this component is splitted to handle EnchantStepStat -->
 <template>
-  <div class="py-1">
-    <div class="flex flex-wrap items-center py-0.5" :class="{ 'opacity-50': !stat.valid }">
-      <div
-        class="gap-icon inline-flex items-center"
-        :class="stat.value >= 0 ? 'text-primary-90' : 'text-orange-60'"
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
+    <div class="flex grow flex-wrap items-center justify-between gap-2">
+      <span
+        class="inline-flex items-center gap-1"
+        :class="{ 'text-loss': !stat.valid || stat.value < 0 }"
       >
-        <cy-icon :icon="stat.valid ? 'lucide:diamond' : 'lucide:x'" class="text-primary-30" />
+        <cy-icon v-if="!stat.valid" icon="lucide:circle-x" />
         {{ stat.showBase() }}
-      </div>
-      <div
-        v-if="rootState.statDisplayMode === 0"
-        class="gap-icon text-fuchsia-60 ml-auto mr-2 inline-flex items-center text-sm"
+      </span>
+      <span
+        class="text-muted inline-flex items-center gap-1 text-sm whitespace-nowrap tabular-nums"
       >
-        <cy-icon icon="lucide:sparkles" small class="text-primary-30" />
-        {{ potentialEffect }}
-      </div>
-      <div v-else class="ml-auto inline-flex items-center">
-        <div class="gap-icon text-primary-90 inline-flex items-center text-sm">
-          <cy-icon icon="lucide:box" small class="text-blue-30" />
-          {{ materialPoint.title }}
-        </div>
-        <span class="text-blue-60 ml-2 text-sm">
-          {{ materialPoint.value }}
-        </span>
-      </div>
+        <template v-if="rootState.statDisplayMode === 0"
+          ><cy-icon icon="lucide:sparkles" small />{{ potentialEffect }} pt</template
+        >
+        <template v-else
+          ><cy-icon icon="lucide:box" small />{{ materialPoint.title }}
+          {{ materialPoint.value }}</template
+        >
+      </span>
     </div>
-    <div class="flex items-center overflow-y-auto pb-0.5">
+    <div class="ml-auto flex items-center">
       <cy-input-counter
         v-model:value="stat.value /* eslint-disable-line vue/no-mutating-props */"
         inline
         max-button
         min-button
+        input-width="3.25rem"
         :range="[stat.limit.min, stat.limit.max]"
         :disabled="!stat.valid"
       />
-      <cy-button-icon icon="lucide:circle-x" class="text-gray-60 ml-auto" @click="stat.remove()" />
+      <button class="paper-action w-11" :title="t('global.remove')" @click="stat.remove()">
+        <cy-icon icon="lucide:x" />
+      </button>
     </div>
   </div>
 </template>
@@ -56,7 +54,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const { tm } = useI18n()
+const { t, tm } = useI18n()
 
 const { rootState } = inject(EnchantSimulatorInjectionKey)!
 

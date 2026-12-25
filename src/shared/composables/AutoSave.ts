@@ -17,14 +17,20 @@ export function useAutoSave({ save, loadFirst }: AutoSaveOptions): void {
   try {
     loadFirst()
   } catch (_error) {
-    notify(t('common.auto-save.load-unknown-error-tips'))
+    notify.error(t('common.auto-save.load-unknown-error-tips'), {
+      id: 'common.auto-save.load-unknown-error-tips',
+      persistent: true,
+    })
     return
   }
   const saveHandler = () => {
     try {
       save()
     } catch (error) {
-      notify(t('common.auto-save.save-unknown-error-tips'))
+      notify.error(t('common.auto-save.save-unknown-error-tips'), {
+        id: 'common.auto-save.save-unknown-error-tips',
+        persistent: true,
+      })
       CommonLogger.warn('saveHandler', 'Unexpected error.', error)
     }
   }

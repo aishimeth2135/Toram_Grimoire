@@ -2,6 +2,8 @@
 import { inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+
 import EnchantDollStatList from './enchant-doll-stat-list.vue'
 import EnchantDollStepWrapper from './enchant-doll-step-wrapper.vue'
 
@@ -37,45 +39,53 @@ const appendShortHandStats = () => {
     :send-label="t('enchant-doll.send')"
   >
     <EnchantDollStatList :stats="doll.positiveStats" @remove="doll.removePositiveStat($event)" />
-    <p v-if="doll.numNegativeStats === 0" class="text-orange-70 py-2 text-sm">
+    <p v-if="doll.numNegativeStats === 0" class="text-loss py-2 text-sm">
       {{ t('enchant-doll.select-positives.reserve-slot') }}
     </p>
     <div class="flex flex-wrap items-center justify-center gap-2">
-      <cy-button-action icon="lucide:circle-plus" @click="openSelectItem(SelectItemModes.Positive)">
+      <button class="paper-action" @click="openSelectItem(SelectItemModes.Positive)">
+        <cy-icon icon="lucide:circle-plus" />
         {{ t('enchant-doll.select-item') }}
-      </cy-button-action>
-      <cy-button-check v-model:selected="positiveStatsState.autoFill">
+      </button>
+      <PaperChoice
+        :selected="positiveStatsState.autoFill"
+        @click="positiveStatsState.autoFill = !positiveStatsState.autoFill"
+      >
         {{ t('enchant-doll.select-positives.auto-fill') }}
-      </cy-button-check>
+      </PaperChoice>
     </div>
     <div class="mt-2 flex justify-center">
-      <cy-button-plain
-        v-model:selected="useShorthand"
-        icon="lucide:keyboard"
-        :end-icon="useShorthand ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        color="gray"
+      <button
+        class="paper-action"
+        :class="{ active: useShorthand }"
+        @click="useShorthand = !useShorthand"
       >
-        {{ t('enchant-doll.select-positives.use-shorthand') }}
-      </cy-button-plain>
+        <cy-icon icon="lucide:keyboard" />{{ t('enchant-doll.select-positives.use-shorthand') }}
+        <cy-icon :icon="useShorthand ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+      </button>
     </div>
     <div v-if="useShorthand">
       <div class="flex items-center justify-center">
-        <cy-title-input
-          v-model:value="statsShorthand"
-          class="min-w-0 flex-1"
-          icon="lucide:case-sensitive"
-          @keyup.enter="appendShortHandStats"
-        />
-        <cy-button-circle
-          icon="lucide:check"
-          small
+        <label class="paper-field min-w-0 flex-1">
+          <cy-icon icon="lucide:case-sensitive" />
+          <input
+            v-model="statsShorthand"
+            maxlength="64"
+            placeholder="AD3CD%CDC"
+            @keyup.enter="appendShortHandStats"
+          />
+        </label>
+        <button
+          class="paper-action"
           :disabled="!shortHandStatItems.length"
           @click="appendShortHandStats"
-        />
+        >
+          <cy-icon icon="lucide:check" />{{ t('global.confirm') }}
+        </button>
       </div>
       <div
         v-if="shortHandStatItems.length"
-        class="text-primary-60 flex flex-wrap justify-center gap-2 text-sm"
+        class="text-primary-ink flex flex-wrap justify-center gap-2 text-sm"
       >
         <span
           v-for="{ origin, type, value } in shortHandStatItems"
@@ -84,7 +94,6 @@ const appendShortHandStats = () => {
           {{ origin.statBase.show(type, value) }}
         </span>
       </div>
-      <div v-else class="text-center text-sm text-gray-50">AD3CD%CDC</div>
     </div>
   </EnchantDollStepWrapper>
 </template>

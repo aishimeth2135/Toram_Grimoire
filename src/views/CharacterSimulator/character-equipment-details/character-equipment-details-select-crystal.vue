@@ -13,10 +13,8 @@ import {
 } from '@/lib/Character/CharacterEquipment'
 import { BagCrystal } from '@/lib/Items/BagItem'
 
-import CardRowsDelegation from '@/components/card/card-rows-delegation.vue'
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-
-import CommonSearchInput from '../common/common-search-input.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
 import CharacterEquipmentDetailsSelectCrystalOption from './character-equipment-details-select-crystal-option.vue'
 
 interface Props {
@@ -180,55 +178,50 @@ const currentEquipmentRelatedCrystals = computed(() => {
 </script>
 
 <template>
-  <div class="wd-lg:max-h-none flex max-h-96 min-h-0 max-w-xs grow flex-col">
-    <div class="flex justify-end pb-1">
-      <cy-button-toggle v-model:selected="showCrystalStats">
-        {{ t('character-simulator.select-crystals.show-crystal-stats') }}
-      </cy-button-toggle>
+  <div class="wd-lg:max-h-none flex max-h-[70dvh] min-h-0 grow flex-col gap-2">
+    <div class="paper-tabs grid shrink-0 grid-cols-2">
+      <button
+        class="paper-action"
+        :class="{ active: !onlyshowLastCrystal }"
+        @click="onlyshowLastCrystal = false"
+      >
+        {{ t('character-simulator.select-crystals.filter-all-crystal') }}
+      </button>
+      <button
+        class="paper-action"
+        :class="{ active: onlyshowLastCrystal }"
+        @click="onlyshowLastCrystal = true"
+      >
+        {{ t('character-simulator.select-crystals.filter-last-crystal') }}
+      </button>
     </div>
-    <CardRowsWrapper class="flex grow flex-col">
-      <div class="flex items-stretch pb-1">
-        <CommonSearchInput
-          v-model="searchText"
-          :placeholder="t('character-simulator.select-crystals.search-placeholder')"
-          is-header
-          class="grow"
+    <PaperSearch
+      v-model="searchText"
+      class="shrink-0"
+      :placeholder="t('character-simulator.select-crystals.search-placeholder')"
+    />
+    <PaperChoice
+      :selected="showCrystalStats"
+      class="shrink-0"
+      @click="showCrystalStats = !showCrystalStats"
+      >{{ t('character-simulator.select-crystals.show-crystal-stats') }}</PaperChoice
+    >
+    <div class="min-h-0 grow space-y-3 overflow-y-auto pr-2">
+      <div v-for="category in currentCrystalCategorys" :key="category.id">
+        <h3 class="paper-title my-2">{{ category.title }}<span class="paper-rule" /></h3>
+        <CharacterEquipmentDetailsSelectCrystalOption
+          v-for="option in category.crystals"
+          :key="option.id"
+          :crystal="option"
+          :equipment-related-crystals="currentEquipmentRelatedCrystals"
+          :selected="checkCrystalSelected(option)"
+          :show-crystal-stats="showCrystalStats"
+          @click="toggleCrystal(option)"
         />
-        <cy-popover
-          class="border-primary-5 flex items-center border-b border-l bg-white px-1.5"
-          placement="bottom-end"
-        >
-          <cy-button-icon icon="lucide:funnel" :selected="onlyshowLastCrystal" />
-          <template #popper>
-            <div class="flex flex-col px-2 py-1">
-              <cy-button-check
-                :selected="!onlyshowLastCrystal"
-                @update:selected="onlyshowLastCrystal = !$event"
-              >
-                {{ t('character-simulator.select-crystals.filter-all-crystal') }}
-              </cy-button-check>
-              <cy-button-check v-model:selected="onlyshowLastCrystal">
-                {{ t('character-simulator.select-crystals.filter-last-crystal') }}
-              </cy-button-check>
-            </div>
-          </template>
-        </cy-popover>
       </div>
-      <div class="grow space-y-3 overflow-y-auto py-2">
-        <div v-for="category in currentCrystalCategorys" :key="category.id">
-          <div class="text-gray-60 pb-2 pl-3 text-sm">{{ category.title }}</div>
-          <CardRowsDelegation @row-clicked="toggleCrystal">
-            <CharacterEquipmentDetailsSelectCrystalOption
-              v-for="option in category.crystals"
-              :key="option.id"
-              :crystal="option"
-              :equipment-related-crystals="currentEquipmentRelatedCrystals"
-              :selected="checkCrystalSelected(option)"
-              :show-crystal-stats="showCrystalStats"
-            />
-          </CardRowsDelegation>
-        </div>
-      </div>
-    </CardRowsWrapper>
+      <p v-if="!currentCrystalCategorys.length" class="text-muted p-3 text-sm">
+        {{ t('common.tips.search-no-result') }}
+      </p>
+    </div>
   </div>
 </template>

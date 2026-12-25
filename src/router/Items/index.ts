@@ -54,6 +54,7 @@ export default {
       component: ChromaticTransSimulatorView,
       meta: {
         title: PAGE_TITLE_KEYS[AppRouteNames.ChromaticTransSimulator],
+        wideLayout: true,
       },
       beforeEnter: createItemsViewInitGuard([LocaleViewNamespaces.ChromaticTransSimulator]),
     },

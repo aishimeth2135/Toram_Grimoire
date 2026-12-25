@@ -16,24 +16,24 @@
           keypath="skill-query.branch.damage.total-damage-caption"
           tag="div"
           scope="global"
-          class="text-primary-50 mt-3 text-sm"
+          class="text-muted mt-1 text-sm"
         >
           <template #frequency>
             <SkillBranchPropValue :result="container.result('frequency')" />
           </template>
         </i18n-t>
-        <cy-button-plain
+        <button
           v-if="hitCount > 0"
-          :selected="hitDamageVisible"
-          class="gap-icon-tight text-sm"
-          :end-icon="hitDamageVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
+          class="paper-action mt-1 text-sm"
+          :class="{ active: hitDamageVisible }"
           @click="hitDamageVisible = !hitDamageVisible"
         >
           {{ t('skill-query.branch.damage.view-hit-damage') }}
-        </cy-button-plain>
-        <div v-if="hitDamageVisible" class="mt-2 space-y-2">
-          <div v-for="(hitContainer, index) in hitContainers" :key="index">
-            <div class="text-primary-30 text-sm">
+          <cy-icon :icon="hitDamageVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'" small />
+        </button>
+        <div v-if="hitDamageVisible" class="divide-line bg-haze mt-2 divide-y rounded-xl px-2">
+          <div v-for="(hitContainer, index) in hitContainers" :key="index" class="py-2">
+            <div class="text-muted text-sm">
               {{ t('skill-query.branch.damage.hit-damage-label', { hit: index + 1 }) }}
             </div>
             <SkillDamageFormula :container="hitContainer" hide-base-caption />
@@ -67,9 +67,9 @@
           icon="lucide:circle"
           :title="t('skill-query.branch.global-suffix.extra.condition-default-value')"
         >
-          <div class="flex items-center py-0.5">
+          <div class="flex flex-wrap items-center py-0.5">
             <GlossaryTagPopover class="mr-2" :name="t('skill-query.branch.dual-element-title')" />
-            <div class="text-violet-60">
+            <div class="text-violet-ink">
               {{ container.get('dual_element') }}
             </div>
           </div>
@@ -80,9 +80,9 @@
           icon="lucide:check"
           :title="sufContainer.get('condition')"
         >
-          <div class="flex items-center py-0.5">
+          <div class="flex flex-wrap items-center py-0.5">
             <GlossaryTagPopover class="mr-2" :name="t('skill-query.branch.dual-element-title')" />
-            <div class="text-violet-60">
+            <div class="text-violet-ink">
               {{ sufContainer.get('dual_element') }}
             </div>
           </div>

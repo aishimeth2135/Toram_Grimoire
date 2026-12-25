@@ -10,7 +10,6 @@ import { type NormalSearchTarget, type SearchModeHandler, compareId, handleOptio
 export const useNormalSearchMode = defineViewState(ViewNames.ItemQuery, () => {
   const state = reactive({
     targets: handleOptions<NormalSearchTarget>(['name', 'material', 'obtain-name', 'map']),
-    optionsVisible: false,
     searchText: '',
   })
 

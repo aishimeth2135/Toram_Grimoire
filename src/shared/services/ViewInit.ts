@@ -56,16 +56,25 @@ export async function initializePage(options: PageInitOptions = {}) {
 
   const initLogger = new CommonLogger('Init')
   const run = async () => {
-    initializeStore.startInit(dataStoreIds, mode === 'deferred')
+    initializeStore.startInit(
+      localeNamespaces.length ? [...dataStoreIds, 'Locale'] : dataStoreIds,
+      mode === 'deferred'
+    )
     await nextTick()
 
     const localeResultPromise = localeStore.ensureLocaleLoaded(localeNamespaces).then(
-      () => ({ success: true as const }),
-      error => ({ success: false as const, error })
+      () => {
+        initializeStore.updateInitItemStatus('Locale', InitItemStatus.Success)
+        return true
+      },
+      error => {
+        initializeStore.updateInitItemStatus('Locale', InitItemStatus.Error)
+        CommonLogger.warn('run', 'Unexpected error.', error)
+        return false
+      }
     )
     dataStoreIds.forEach(id => {
       if (datasStore.checkLoaded(id)) {
-        initializeStore.updateInitItemStatus(id, InitItemStatus.Success)
         return
       }
       initLogger.addTitle(id).info('Loading...')
@@ -76,24 +85,15 @@ export async function initializePage(options: PageInitOptions = {}) {
     dataResults.forEach((result, index) => {
       const id = dataStoreIds[index]
       if (result.success) {
-        initializeStore.updateInitItemStatus(id, InitItemStatus.Success)
         initLogger.addTitle(id).info('Loading finished.')
       } else {
         CommonLogger.warn('run', 'Unexpected error.', result.error)
         initializeStore.updateInitItemStatus(id, InitItemStatus.Error)
       }
     })
-    initializeStore.finishInitData()
 
-    initializeStore.startInitLocale()
-    const localeResult = await localeResultPromise
-    if (!localeResult.success) {
-      CommonLogger.warn('run', 'Unexpected error.', localeResult.error)
-    } else {
-      initializeStore.finishInitLocale()
-    }
-
-    if (dataResults.some(result => !result.success) || !localeResult.success) {
+    const localeLoaded = await localeResultPromise
+    if (dataResults.some(result => !result.success) || !localeLoaded) {
       return false
     }
 

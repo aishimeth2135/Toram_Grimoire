@@ -25,6 +25,7 @@ export default defineConfigWithVueTs(
     '**/dist-ssr/**',
     '**/coverage/**',
     './built',
+    './tmp',
     './src/dev/**',
     './src/assets/css/config/**',
   ]),

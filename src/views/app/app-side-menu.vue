@@ -2,31 +2,47 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { useDevice } from '@/shared/composables/Device'
 import { usePageLayout } from '@/shared/composables/Layout'
 
 import AppSideMenuContent from './app-side-menu-content.vue'
 
 const { t } = useI18n()
+const { device } = useDevice()
 const { layout } = usePageLayout()
 const minimize = computed(() => layout.twoColumns || layout.wide)
 const pinned = ref(false)
+
+const canHover = window.matchMedia('(hover: hover)')
 </script>
 
 <template>
   <aside
-    class="app-left-menu--wrapper"
+    class="app-left-menu--wrapper paper-theme app-menu-paper"
     :class="{ 'wrapper-minimize': minimize, 'wrapper-pinned': pinned }"
   >
-    <div class="content-container flex flex-col">
-      <button
-        type="button"
-        class="app-left-menu-toggle text-primary-70 hover:bg-primary-5 flex h-14 shrink-0 cursor-pointer items-center justify-center"
-        :title="pinned ? t('app.side-menu.unpin') : t('app.side-menu.pin')"
-        @click="pinned = !pinned"
-      >
-        <cy-icon :icon="pinned ? 'lucide:panel-left-close' : 'lucide:panel-left-open'" />
-      </button>
-      <AppSideMenuContent class="grow" />
+    <div class="content-container flex h-full flex-col">
+      <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-[6px]">
+        <button
+          type="button"
+          class="app-left-menu-toggle paper-action size-[44px] shrink-0"
+          :class="{ active: pinned }"
+          :title="pinned ? t('app.side-menu.unpin') : t('app.side-menu.pin')"
+          @click="pinned = !pinned"
+        >
+          <cy-icon
+            :icon="pinned ? 'lucide:panel-left-close' : 'lucide:panel-left-open'"
+            class="text-current"
+            width="1.25rem"
+          />
+        </button>
+        <h2 class="paper-title">{{ t('app.side-menu.title') }}<span class="paper-rule" /></h2>
+      </div>
+      <AppSideMenuContent
+        class="grow"
+        :collapsed="!pinned && (minimize || !device.hasAside) && !canHover.matches"
+        @expand="pinned = true"
+      />
     </div>
   </aside>
 </template>
@@ -45,29 +61,15 @@ const pinned = ref(false)
     display: block;
     position: fixed;
     z-index: 50;
-    transition: width 300ms;
+    transition: width 200ms;
+    container: side-menu / inline-size;
     inset: 0 auto 0 0;
-    box-shadow: inset -1px 0 var(--color-primary-10);
-    background-color: var(--app-body-bg-color);
     padding-left: var(--aside-inset);
     width: calc(var(--aside-inset) + var(--aside-width));
     overflow: hidden;
 
     > .content-container {
       width: var(--app-side-menu-width);
-      height: 100%;
-    }
-
-    .app-left-menu-toggle {
-      width: var(--app-side-menu-minimize-width);
-    }
-
-    &:not(.wrapper-pinned) .app-side-menu-group-links {
-      display: none;
-    }
-
-    &:not(.wrapper-pinned) .app-router-link > :not(:first-child) {
-      visibility: hidden;
     }
 
     &.wrapper-pinned {
@@ -79,14 +81,7 @@ const pinned = ref(false)
 @media (width >= 880px) and (hover: hover) {
   .app-left-menu--wrapper:hover {
     --aside-width: var(--app-side-menu-width);
-
-    .app-side-menu-group-links {
-      display: block;
-    }
-
-    .app-router-link > :not(:first-child) {
-      visibility: visible;
-    }
+    box-shadow: var(--app-paper-shadow);
   }
 }
 
@@ -94,19 +89,47 @@ const pinned = ref(false)
   .app-left-menu--wrapper:not(.wrapper-minimize) {
     --aside-inset: calc((100% - var(--app-screen-max-width)) / 2);
     --aside-width: var(--app-side-menu-width);
-    padding-top: --spacing(6);
+    padding-top: --spacing(3);
 
     .app-left-menu-toggle {
       display: none;
     }
 
-    .app-side-menu-group-links {
-      display: block;
+    .paper-title {
+      margin-left: --spacing(3);
+    }
+  }
+}
+
+@container side-menu (width <= 56px) {
+  .content-container {
+    .paper-title,
+    .menu-corner,
+    .app-side-menu-group-links,
+    .app-router-link > :not(:first-child) {
+      display: none;
     }
 
-    .app-router-link > :not(:first-child) {
-      visibility: visible;
+    .app-router-link.current-group {
+      background: var(--app-primary-10);
+
+      &::after {
+        display: block;
+        top: 8px;
+        right: 7px;
+      }
     }
+
+    .app-router-link {
+      padding-right: 12px;
+      width: 44px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-left-menu--wrapper {
+    transition: none;
   }
 }
 </style>

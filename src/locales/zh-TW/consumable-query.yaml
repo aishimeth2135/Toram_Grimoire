@@ -6,10 +6,13 @@ modes:
   stat: 消耗品能力
 category:
   title: 消耗品類型
-no-results-tips: 找不到任何結果0.0
+results: '{count} 種消耗品'
+search-placeholder: 搜尋消耗品名稱
+no-results-tips: 找不到符合條件的消耗品
 obtain-prefix: 取得自
 content-titles:
   stats: 消耗品能力
+  production: 製作方式
   obtains: 取得方式
 no-any-stat-tips: 此消耗品沒有任何能力。
 no-any-obtain-tips: 尚無取得方式資料。
@@ -31,7 +34,7 @@ restrictions:
   sellable: 不可出售
   storable: 不可收入倉庫
 obtain-types:
-  synthesist: 合成師
+  synthesist: 合成所
   raid: 團體戰
   trade: 交易
   world-drop: 全地圖地落

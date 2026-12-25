@@ -10,10 +10,9 @@
       :main-title="container.get('condition')"
       main-icon="lucide:sparkles"
     >
-      <div class="mb-1">
+      <div class="space-y-1 py-0.5">
         <SkillBranchPropValue
           v-if="container.has('caption')"
-          class="inline-block py-0.5 pr-1"
           :result="container.result('caption')"
         />
         <SkillBranchStats
@@ -22,12 +21,10 @@
         />
         <SkillBranchPropValue
           v-if="container.has('buffs/guaranteed_critical')"
-          class="block py-0.5"
           :result="container.result('buffs/guaranteed_critical')"
         />
         <SkillBranchPropValue
           v-if="container.has('buffs/mp_cost_half')"
-          class="block py-0.5"
           :result="container.result('buffs/mp_cost_half')"
         />
       </div>

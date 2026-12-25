@@ -1,66 +1,5 @@
-<template>
-  <cy-modal :visible="visible" footer @close="emit('close')">
-    <template #title>
-      <div class="gap-icon text-primary-90 inline-flex items-center">
-        <cy-icon icon="lucide:upload" class="text-primary-30" />
-        {{ t('character-simulator.save-load-control.export-save-data-title') }}
-      </div>
-    </template>
-    <template #default>
-      <template v-for="datasItem in exportDatasDisplay" :key="datasItem.id">
-        <div class="z-1 sticky top-0 flex items-center bg-white">
-          <cy-button-check
-            :selected="datasItem.items.size === datasItem.originalItems.length"
-            color="orange"
-            @click="toggleItemAll(datasItem)"
-          >
-            {{ datasItem.title }}
-          </cy-button-check>
-          <div class="ml-auto">
-            <cy-button-icon
-              :icon="datasItem.collapse ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-              @click="toggleItemCollapse(datasItem)"
-            />
-          </div>
-        </div>
-        <div v-if="datasItem.collapse" class="pl-2">
-          <cy-list-item
-            v-for="item in datasItem.originalItems"
-            :key="item.id"
-            @click="toggleItem(datasItem, item.id)"
-          >
-            <cy-button-check :selected="datasItem.items.has(item.id)" inline>
-              {{ item.origin.name }}
-            </cy-button-check>
-          </cy-list-item>
-        </div>
-      </template>
-    </template>
-    <template #footer="{ closeModal }">
-      <div class="w-full">
-        <div>
-          <cy-title-input v-model:value="exportFileName" />
-        </div>
-        <div class="flex items-center">
-          <cy-button-check v-model:selected="allSelected">
-            {{ t('global.all') }}
-          </cy-button-check>
-          <div class="ml-auto flex items-center">
-            <cy-button-action icon="lucide:check" :disabled="submitDisabled" @click="submit">
-              {{ t('global.export') }}
-            </cy-button-action>
-            <cy-button-action icon="lucide:x" color="secondary" @click="closeModal">
-              {{ t('global.cancel') }}
-            </cy-button-action>
-          </div>
-        </div>
-      </div>
-    </template>
-  </cy-modal>
-</template>
-
 <script lang="ts" setup>
-import { type Ref, computed, reactive, ref, toRefs, watch } from 'vue'
+import { type Ref, computed, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import {
@@ -76,6 +15,9 @@ import type { CharacterComparisonTableSaveData } from '@/lib/Character/Character
 import { type FoodsBuildSaveData } from '@/lib/Character/FoodBuild'
 import { type SkillBuildSaveData } from '@/lib/Character/SkillBuild'
 
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+
 interface Props {
   visible: boolean
 }
@@ -84,7 +26,7 @@ interface Emits {
 }
 
 const props = defineProps<Props>()
-const { visible } = toRefs(props)
+
 const emit = defineEmits<Emits>()
 
 const originalData: Ref<CharacterSimulatorSaveData | null> = ref(null)
@@ -244,25 +186,99 @@ const submit = () => {
   emit('close')
 }
 
-watch(visible, newValue => {
-  if (newValue) {
-    // init
-    const handle: <T extends DataAlly>(target: ExportDataItem<T>, list: T[]) => void = (
-      target,
-      list
-    ) => {
-      const originalItems = list.map((origin, id) => ({ id, origin }))
-      target.originalItems = originalItems
-      target.items = new Set(originalItems.map(_item => _item.id))
+watch(
+  () => props.visible,
+  newValue => {
+    if (newValue) {
+      // init
+      const handle: <T extends DataAlly>(target: ExportDataItem<T>, list: T[]) => void = (
+        target,
+        list
+      ) => {
+        const originalItems = list.map((origin, id) => ({ id, origin }))
+        target.originalItems = originalItems
+        target.items = new Set(originalItems.map(_item => _item.id))
+      }
+      const datas = characterStore.createCharacterSimulatorSaveData()
+      handle(exportDataItemCharacters, datas.characters)
+      handle(exportDataItemEquipments, datas.equipments)
+      handle(exportDataItemSkillBuilds, datas.skillBuilds)
+      handle(exportDataItemFoodBuilds, datas.foodBuilds)
+      handle(exportDataItemComparisonTables, datas.comparisonTables ?? [])
+      originalData.value = datas
+      exportFileName.value = 'character-simulator-export.txt'
     }
-    const datas = characterStore.createCharacterSimulatorSaveData()
-    handle(exportDataItemCharacters, datas.characters)
-    handle(exportDataItemEquipments, datas.equipments)
-    handle(exportDataItemSkillBuilds, datas.skillBuilds)
-    handle(exportDataItemFoodBuilds, datas.foodBuilds)
-    handle(exportDataItemComparisonTables, datas.comparisonTables ?? [])
-    originalData.value = datas
-    exportFileName.value = 'character-simulator-export.txt'
   }
-})
+)
 </script>
+
+<template>
+  <PaperPanel
+    v-if="visible"
+    :title="t('character-simulator.save-load-control.export-save-data-title')"
+    @close="emit('close')"
+  >
+    <section
+      v-for="group in exportDatasDisplay"
+      :key="group.id"
+      class="border-line border-b last:border-0"
+    >
+      <div class="bg-paper sticky -top-4 z-1 flex items-center">
+        <PaperChoice
+          class="flex-1"
+          :selected="group.items.size === group.originalItems.length"
+          @click="toggleItemAll(group)"
+        >
+          {{ group.title }}
+          <span class="text-muted ml-auto shrink-0 text-sm tabular-nums"
+            >{{ group.items.size }} / {{ group.originalItems.length }}</span
+          >
+        </PaperChoice>
+        <button type="button" class="paper-action w-11 shrink-0" @click="toggleItemCollapse(group)">
+          <cy-icon :icon="group.collapse ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+        </button>
+      </div>
+      <div v-if="group.collapse" class="pl-4">
+        <PaperChoice
+          v-for="item in group.originalItems"
+          :key="item.id"
+          class="w-full"
+          :selected="group.items.has(item.id)"
+          @click="toggleItem(group, item.id)"
+        >
+          {{ item.origin.name }}
+        </PaperChoice>
+      </div>
+    </section>
+    <template #actions>
+      <div class="w-full min-w-0 space-y-2">
+        <label class="text-muted flex items-center gap-2 text-sm">
+          {{ t('character-simulator.save-load-control.file-name') }}
+          <input
+            v-model="exportFileName"
+            class="focus:border-primary-focus border-line bg-paper text-ink min-h-11 min-w-0 flex-1 rounded-xl border px-2 text-base"
+          />
+        </label>
+        <div class="flex flex-wrap items-center gap-1">
+          <PaperChoice
+            class="mr-auto"
+            :selected="allSelected"
+            @click="allSelected = !allSelected"
+            >{{ t('global.select-all') }}</PaperChoice
+          >
+          <button class="paper-action" type="button" @click="emit('close')">
+            {{ t('global.cancel') }}
+          </button>
+          <button
+            class="paper-action paper-action-primary"
+            type="button"
+            :disabled="submitDisabled"
+            @click="submit"
+          >
+            <cy-icon icon="lucide:upload" />{{ t('global.export') }}
+          </button>
+        </div>
+      </div>
+    </template>
+  </PaperPanel>
+</template>

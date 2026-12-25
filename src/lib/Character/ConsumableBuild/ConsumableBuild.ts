@@ -90,7 +90,12 @@ class ConsumableBuild implements CharacterBindingBuild {
 
   clone(): ConsumableBuild {
     const newBuild = ConsumableBuild.create(this.name + ' *')
-    this.items.forEach(consumable => newBuild.items.push(consumable))
+    this.items.forEach(item => {
+      const copy = newBuild._appendItem(item.base)
+      if (item.enabled) {
+        copy.enabled = true
+      }
+    })
     return newBuild
   }
 

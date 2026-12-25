@@ -1,87 +1,39 @@
-<template>
-  <AppLayoutMain class="py-6">
-    <RegistletQueryResult :registlet-items="currentItems" />
-    <AppLayoutBottom>
-      <template #default>
-        <div class="flex w-full items-center">
-          <cy-icon icon="lucide:search" class="shrink-0" />
-          <input
-            v-model="searchText"
-            type="text"
-            class="ml-2 inline-block w-full border-0 bg-transparent p-1"
-            :placeholder="t('global.search')"
-          />
-          <cy-button-icon
-            :class="{
-              invisible: searchText === '',
-            }"
-            class="shrink-0"
-            icon="lucide:circle-x"
-            @click="searchText = ''"
-          />
-        </div>
-      </template>
-      <template #side-buttons>
-        <cy-button-circle
-          icon="lucide:expand"
-          color="blue"
-          @click="state.itemDefaultVisible = !state.itemDefaultVisible"
-        />
-        <cy-button-circle
-          icon="lucide:list-filter"
-          color="orange"
-          @click="toggleDisplayModeMenuVisible"
-        />
-      </template>
-      <template #side-contents>
-        <AppLayoutBottomContent v-if="displayModeMenuVisible" class="px-4 py-2.5">
-          <div class="text-gray-40 text-sm">
-            {{ t('registlet-query.display-mode.title') }}
-          </div>
-          <cy-button-radio-group
-            v-model:value="state.displayMode"
-            :options="[
-              { value: 'category', text: t('registlet-query.display-mode.category') },
-              { value: 'obtain-level', text: t('registlet-query.display-mode.obtain-levels') },
-            ]"
-            class="mt-1"
-          />
-          <div class="text-gray-40 mt-4 text-sm">
-            {{ t('registlet-query.detail.obtain-levels') }}
-          </div>
-          <cy-button-radio-group
-            v-model:value="searchObtainLevel"
-            :options="searchObtainLevelOptions"
-            class="mt-1"
-          />
-        </AppLayoutBottomContent>
-      </template>
-    </AppLayoutBottom>
-  </AppLayoutMain>
-</template>
-
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Grimoire from '@/shared/Grimoire'
-import { registViewStatesCleaning, useToggle } from '@/shared/composables/State'
-import { ViewNames } from '@/shared/consts/view.ts'
-import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon.ts'
+import { registViewStatesCleaning } from '@/shared/composables/State'
+import { ViewNames } from '@/shared/consts/view'
+import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon'
 
-import { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
+import type { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 
-import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
-import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
+import QueryExpandTool from '@/components/query/query-expand-tool.vue'
+import QueryPage from '@/components/query/query-page.vue'
+import QueryTool from '@/components/query/query-tool.vue'
+import QueryToolbar from '@/components/query/query-toolbar.vue'
 
-import RegistletQueryResult from './registlet-query-result.vue'
+import RegistletQueryResultItem from './registlet-query-result-item.vue'
 
-import { useRegistletQueryState } from './setup'
+import { type DisplayMode, useRegistletQueryState } from './setup'
 
-defineOptions({
-  name: 'RegistletQuery',
-})
+defineOptions({ name: 'RegistletQuery' })
+
+const { t } = useI18n()
+
+const { registletQueryState: state } = useRegistletQueryState()
+
+const modes = computed<{ id: DisplayMode; icon: string; text: string }[]>(() => [
+  { id: 'category', icon: 'lucide:shapes', text: t('registlet-query.display-mode.category') },
+  {
+    id: 'obtain-level',
+    icon: 'lucide:layers',
+    text: t('registlet-query.display-mode.obtain-levels'),
+  },
+])
 
 const registletItems: RegistletItemBase[] = [
   ...Grimoire.Registlet.statCategory.items,
@@ -89,26 +41,13 @@ const registletItems: RegistletItemBase[] = [
   ...Grimoire.Registlet.skillCategory.items,
 ]
 
-const { t } = useI18n()
-const allObtainLevelList = Grimoire.Registlet.getAllObtainLevelList()
-const SEARCH_OBTAIN_LEVEL_NONE = 0
-const searchObtainLevelOptions = [SEARCH_OBTAIN_LEVEL_NONE, ...allObtainLevelList].map(level => ({
-  text:
-    level === SEARCH_OBTAIN_LEVEL_NONE
-      ? t('registlet-query.detail.obtain-levels-all')
-      : level.toString(),
-  value: level,
-}))
+const obtainLevels = Grimoire.Registlet.getAllObtainLevelList()
 
-const displayModeMenuVisible = ref(false)
-const toggleDisplayModeMenuVisible = useToggle(displayModeMenuVisible)
-
+const filterOpen = ref(false)
 const searchText = ref('')
-const searchObtainLevel = ref(SEARCH_OBTAIN_LEVEL_NONE)
+const searchObtainLevel = ref<number | null>(null)
 
-const { registletQueryState: state } = useRegistletQueryState()
-
-const currentModeItems = computed(() => {
+const currentModeItems = computed<RegistletItemBase[]>(() => {
   if (state.displayMode === 'obtain-level') {
     return registletItems.slice().sort((item1, item2) => {
       const lv1 = item1.obtainLevels[0]
@@ -138,16 +77,14 @@ const currentModeItems = computed(() => {
   return registletItems
 })
 
-const currentItems = computed(() => {
-  if (!searchText.value && searchObtainLevel.value === SEARCH_OBTAIN_LEVEL_NONE) {
+const currentItems = computed<RegistletItemBase[]>(() => {
+  if (!searchText.value && searchObtainLevel.value === null) {
     return currentModeItems.value
   }
+
   const text = prepareFuzzySearch(searchText.value)
   return currentModeItems.value.filter(item => {
-    if (
-      searchObtainLevel.value !== SEARCH_OBTAIN_LEVEL_NONE &&
-      !item.obtainLevels.includes(searchObtainLevel.value)
-    ) {
+    if (searchObtainLevel.value !== null && !item.obtainLevels.includes(searchObtainLevel.value)) {
       return false
     }
     if (fuzzySearch(text, item.name)) {
@@ -157,5 +94,81 @@ const currentItems = computed(() => {
   })
 })
 
+const countText = computed(() => t('registlet-query.results', { count: currentItems.value.length }))
+
+function resetConditions() {
+  searchText.value = ''
+  searchObtainLevel.value = null
+}
+
 registViewStatesCleaning(ViewNames.RegistletQuery)
 </script>
+
+<template>
+  <QueryPage
+    :title="t('app.page-title.registlet-query')"
+    :items="currentItems"
+    :count-text="countText"
+    :empty-text="t('registlet-query.no-results-tips')"
+    @reset="resetConditions"
+  >
+    <template #header>
+      <button
+        v-if="searchObtainLevel !== null"
+        type="button"
+        class="paper-action text-sm"
+        :title="t('global.clear')"
+        @click="searchObtainLevel = null"
+      >
+        {{ t('registlet-query.detail.obtain-levels') }} {{ searchObtainLevel }}
+        <cy-icon icon="lucide:x" small />
+      </button>
+    </template>
+    <template #default="{ items }">
+      <RegistletQueryResultItem v-for="item in items" :key="item.id" :item="item" />
+    </template>
+    <template #toolbar>
+      <QueryToolbar
+        :modes="modes"
+        :mode="state.displayMode"
+        :panel-title="filterOpen ? t('registlet-query.detail.obtain-levels') : ''"
+        :count-text="countText"
+        @select-mode="state.displayMode = $event"
+        @close="filterOpen = false"
+      >
+        <template #panel>
+          <PaperRadio
+            class="bg-haze w-full"
+            :selected="searchObtainLevel === null"
+            @click="searchObtainLevel = null"
+          >
+            {{ t('registlet-query.detail.obtain-levels-all') }}
+          </PaperRadio>
+          <div class="mt-1 grid grid-cols-3 sm:grid-cols-5">
+            <PaperRadio
+              v-for="level in obtainLevels"
+              :key="level"
+              :selected="searchObtainLevel === level"
+              @click="searchObtainLevel = level"
+            >
+              {{ level }}
+            </PaperRadio>
+          </div>
+        </template>
+        <PaperSearch
+          v-model="searchText"
+          class="flex-1 max-sm:gap-1! max-sm:px-2! max-[350px]:[&>svg]:hidden"
+          :placeholder="t('registlet-query.search-placeholder')"
+        />
+        <QueryExpandTool v-model="state.itemDefaultVisible" />
+        <QueryTool
+          :label="t('common.item-query.filter')"
+          icon="lucide:funnel"
+          :active="filterOpen"
+          :marked="searchObtainLevel !== null"
+          @click="filterOpen = !filterOpen"
+        />
+      </QueryToolbar>
+    </template>
+  </QueryPage>
+</template>

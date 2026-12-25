@@ -1,0 +1,275 @@
+.sim-nav button.active {
+  background: var(--app-primary-10);
+  color: var(--app-primary-ink);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .sim-theme {
+    --app-paper-alpha: 85%;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .sim-theme {
+      --app-paper-alpha: 100%;
+    }
+  }
+}
+
+.sim-adjust .paper-tabs {
+  background: var(--app-adjust);
+  padding: 2px;
+}
+
+.sim-adjust .paper-action {
+  padding: 0;
+}
+
+.sim-adjust .paper-action.active {
+  background: var(--app-primary-solid-hover);
+  color: var(--app-on-primary);
+}
+
+@container book (width >= 1150px) {
+  .sim-adjust {
+    padding: 4px;
+  }
+
+  .sim-adjust .paper-action {
+    min-height: 36px;
+  }
+}
+
+.sim-book {
+  container: book / inline-size;
+}
+
+.sim-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  gap: 8px;
+  z-index: 19;
+  padding: 6px 12px;
+}
+
+.sim-tools .paper-action {
+  border: 1px solid var(--app-line);
+  border-radius: 12px 6px;
+  background: var(--app-paper);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    border-color: color-mix(in srgb, var(--app-line), var(--app-primary-30) 30%);
+  }
+}
+
+.sim-tools .paper-action:hover {
+  background: var(--app-primary-10);
+}
+
+.sim-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--app-gold);
+  border-radius: 50%;
+  background: var(--app-primary-5);
+  width: 34px;
+  height: 34px;
+}
+
+.sim-workspace {
+  margin: auto;
+  padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+  max-width: 744px;
+}
+
+.sim-nav {
+  display: grid;
+  position: fixed;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  z-index: 21;
+  inset: auto 0 0;
+  border-radius: 18px 18px 0 0;
+  padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+}
+
+.sim-nav button {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  border-radius: 12px;
+  min-height: 56px;
+  color: var(--app-muted);
+  font-size: 14px;
+}
+
+.sim-nav button.active {
+  background: linear-gradient(var(--app-primary-10), transparent);
+}
+
+.sim-nav button.active::before {
+  position: absolute;
+  inset: -1px 15% auto;
+  border-radius: 0 0 4px 4px;
+  background: var(--app-primary-70);
+  height: 3px;
+  content: '';
+}
+
+.sim-nav button.active::after {
+  position: absolute;
+  top: -4px;
+  transform: rotate(45deg);
+  border: 1px solid var(--app-paper);
+  background: var(--app-primary-70);
+  width: 9px;
+  height: 9px;
+  content: '';
+}
+
+.sim-wide .sim-workspace {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) clamp(270px, 24cqw, 320px);
+  align-items: start;
+  gap: 16px;
+  padding: 12px;
+  max-width: none;
+
+  @supports not (width: 1cqw) {
+    grid-template-columns: 150px minmax(0, 1fr) 270px;
+  }
+}
+
+.sim-wide .sim-nav {
+  position: sticky;
+  top: 68px;
+  grid-template-columns: 1fr;
+  border-radius: 18px 6px;
+  padding: 16px 8px;
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+}
+
+.sim-wide .sim-nav button {
+  flex-direction: row;
+  justify-content: start;
+  gap: 10px;
+  border-radius: 7px;
+  padding-inline: 12px 4px;
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.sim-wide .sim-nav button.active {
+  background: linear-gradient(90deg, var(--app-primary-10), var(--app-primary-5));
+}
+
+.sim-wide .sim-nav button.active::before {
+  inset: 7px auto 7px 0;
+  border-radius: 3px;
+  width: 3px;
+  height: auto;
+}
+
+.sim-wide .sim-nav button.active::after {
+  display: none;
+}
+
+@media (width<880px) {
+  #app-root:has(.sim-book) .app-mobile-menu-space {
+    margin-bottom: calc(-49px - env(safe-area-inset-top));
+    width: 52px;
+  }
+
+  #app-root:has(.sim-book) .app-mobile-menu-bar {
+    border: none;
+    background: none;
+    padding-inline: 6px;
+  }
+
+  .sim-header {
+    gap: 0;
+    padding: calc(3px + env(safe-area-inset-top)) 8px 3px 52px;
+  }
+
+  .sim-header .paper-action {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .sim-avatar {
+    display: none;
+  }
+}
+
+@media (width<365px) {
+  .sim-header .paper-action {
+    padding-inline: 4px;
+    font-size: 14px;
+  }
+
+  .sim-header .paper-action > span:first-of-type + span {
+    font-size: 16px;
+  }
+
+  .sim-tools .paper-action > :first-child {
+    display: none;
+  }
+}
+
+.sim-theme .sim-nav button > svg,
+.sim-theme .sim-avatar > svg {
+  color: inherit;
+}
+
+.sim-theme input::placeholder {
+  opacity: 0.85;
+  color: var(--app-muted);
+}
+
+.sim-equipment,
+.sim-equipment-preview {
+  border-radius: 19px 7px;
+}
+
+.sim-equipment {
+  position: relative;
+  box-shadow:
+    var(--app-paper-shadow),
+    inset 0 0 0 4px var(--app-paper),
+    inset 0 0 0 5px #ebd6b496;
+  border-color: var(--app-rule);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    border-color: color-mix(in srgb, var(--app-gold) 60%, var(--app-paper));
+  }
+}
+
+.sim-equipment::before,
+.sim-equipment::after {
+  position: absolute;
+  transform: rotate(45deg);
+  inset: 1px 1px auto auto;
+  border: 1px solid var(--app-paper);
+  background: #d2ad73;
+  width: 6px;
+  height: 6px;
+  content: '';
+}
+
+.sim-equipment::after {
+  inset: auto auto 1px 1px;
+}
+
+.sim-book .sim-nav button:hover {
+  color: var(--app-primary-ink);
+}
+
+.sim-book .sim-nav button.active > svg {
+  color: var(--app-primary-70);
+}

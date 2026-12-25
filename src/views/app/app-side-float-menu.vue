@@ -14,7 +14,7 @@ const visible = defineModel<boolean>('visible', { required: true })
 const { t } = useI18n()
 const trigger = useTemplateRef('trigger')
 const closeButton = useTemplateRef('closeButton')
-const mobileViewport = window.matchMedia('(width < 880px)')
+const mobileViewport = window.matchMedia('not all and (min-width: 880px)')
 
 const closeMenu = () => {
   visible.value = false
@@ -48,21 +48,21 @@ watch(
 
 <template>
   <div
-    class="app-mobile-menu-space sticky z-40 shrink-0 overflow-hidden motion-safe:transition-[top]"
+    class="app-mobile-menu-space paper-theme sticky z-40 shrink-0 overflow-hidden motion-safe:transition-[top]"
     :class="{ 'bar-visible': barVisible }"
   >
     <div
-      class="app-mobile-menu-bar border-primary-10 absolute inset-0 flex items-center border-b"
+      class="app-mobile-menu-bar border-line absolute inset-0 flex items-center border-b"
       :inert="!barVisible"
     >
       <button
         ref="trigger"
         type="button"
-        class="border-primary-10 text-primary-70 hover:bg-primary-5 flex size-10 cursor-pointer items-center justify-center rounded-full border bg-white"
+        class="paper-action size-[44px] shrink-0"
         :title="t('app.side-menu.title')"
         @click="visible = true"
       >
-        <cy-icon icon="lucide:panel-left" />
+        <cy-icon icon="lucide:panel-left" class="text-current" width="1.25rem" />
       </button>
     </div>
   </div>
@@ -74,20 +74,20 @@ watch(
         @click.self="dismissMenu"
         @keydown.esc.stop="dismissMenu"
       >
-        <aside class="app-mobile-drawer-panel flex h-full flex-col">
-          <div
-            class="border-primary-10 mb-1 flex shrink-0 items-center justify-between border-b px-4 py-1"
-          >
-            <span class="text-primary-30 font-medium">{{ t('app.side-menu.title') }}</span>
+        <aside
+          class="app-mobile-drawer-panel paper-theme app-menu-paper relative flex h-full flex-col shadow-xl"
+        >
+          <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-[6px]">
             <button
               ref="closeButton"
               type="button"
-              class="text-primary-70 hover:bg-primary-5 flex size-10 cursor-pointer items-center justify-center rounded-full"
+              class="paper-action size-[44px] shrink-0"
               :title="t('global.close')"
               @click="dismissMenu"
             >
-              <cy-icon icon="lucide:x" />
+              <cy-icon icon="lucide:x" class="text-current" width="1.25rem" />
             </button>
+            <h2 class="paper-title">{{ t('app.side-menu.title') }}<span class="paper-rule" /></h2>
           </div>
           <AppSideMenuContent class="grow" @navigate="closeMenu" @open-settings="closeMenu" />
         </aside>
@@ -110,7 +110,7 @@ watch(
 }
 
 .app-mobile-menu-bar {
-  background-color: var(--app-body-bg-color);
+  background-color: var(--app-paper);
   padding: calc(env(safe-area-inset-top) + --spacing(1)) --spacing(3) --spacing(1)
     calc(env(safe-area-inset-left) + --spacing(3));
 }
@@ -120,7 +120,6 @@ watch(
 }
 
 .app-mobile-drawer-panel {
-  background-color: var(--app-body-bg-color);
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
   width: min(19rem, calc(100% - 2rem));
 }

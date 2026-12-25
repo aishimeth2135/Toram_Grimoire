@@ -1,87 +1,65 @@
-<template>
-  <div ref="rootEl" class="relative h-full">
-    <HomeBackgroud />
-    <HomeBackgroundSnow />
-    <div class="flex size-full flex-col items-center">
-      <div class="flex size-full min-h-0" style="max-width: 1024px">
-        <div class="size-full overflow-hidden">
-          <div class="ml-5 flex size-full flex-col overflow-y-auto py-5 pr-11">
-            <HomeMainSection class="my-auto" />
-            <div v-if="!device.hasAside" class="relative z-1 mt-3">
-              <div class="flex w-full items-center justify-center space-x-4 py-6">
-                <router-link v-slot="{ navigate }" :to="{ name: AppRouteNames.About }" custom>
-                  <cy-button-circle icon="lucide:star" @click="navigate" />
-                </router-link>
-                <cy-button-circle
-                  v-if="storageAvailable"
-                  icon="lucide:settings"
-                  @click="mainStore.toggleSetting(true)"
-                />
-              </div>
-              <div class="flex items-center justify-center py-6">
-                <div class="flex items-center rounded-full bg-white/50 p-5 duration-150">
-                  <HomeIconTitle :root-el="rootEl" />
-                </div>
-                <div class="ml-5">
-                  <div class="text-primary-80 text-3xl">Cy's Grimoire</div>
-                  <div class="text-primary-50 mt-0.5">布偶的魔法書</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        v-if="device.hasAside"
-        class="absolute top-4 right-4 flex flex-col items-center space-y-3"
-      >
-        <router-link v-slot="{ navigate }" :to="{ name: AppRouteNames.About }" custom>
-          <cy-button-circle icon="lucide:star" @click="navigate" />
-        </router-link>
-        <cy-button-circle
-          v-if="storageAvailable"
-          icon="lucide:settings"
-          @click="mainStore.toggleSetting(true)"
-        />
-      </div>
-      <HomeTitle v-if="device.hasAside" :root-el="rootEl" />
-    </div>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { useTemplateRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-// import { useBookmarkStore } from '@/stores/app/bookmark'
 import { useMainStore } from '@/stores/app/main'
 
-import { useDevice } from '@/shared/composables/Device'
 import { LocalStorageService } from '@/shared/services/Storage'
 
 import { AppRouteNames } from '@/router/enums'
+import AppNightModeToggle from '@/components/app-layout/app-night-mode-toggle.vue'
 
-import HomeBackgroud from './home-backgroud.vue'
-import HomeBackgroundSnow from './home-background-snow.vue'
-import HomeIconTitle from './home-icon-title.vue'
+import CourtyardLayout from '../courtyard-layout.vue'
 import HomeMainSection from './home-main-section.vue'
-import HomeTitle from './home-title.vue'
-
 import { usePreviewDetect } from './usePreviewDetect'
 
 defineOptions({
   name: 'AppHome',
 })
 
+const { t } = useI18n()
+const mainStore = useMainStore()
 const storageAvailable = LocalStorageService.isAvailable()
 
 if (storageAvailable) {
   usePreviewDetect()
 }
-
-const mainStore = useMainStore()
-const { device } = useDevice()
-
-const rootEl = useTemplateRef('rootEl')
-
-// const { bookmarks } = useBookmarkStore()
 </script>
+
+<template>
+  <CourtyardLayout>
+    <HomeMainSection />
+    <footer class="paper-surface text-muted flex items-center justify-self-center px-1.5 text-sm">
+      <router-link class="paper-action" :to="{ name: AppRouteNames.About }">
+        <cy-icon icon="lucide:star" width="1.18em" class="text-(--home-icon)" />
+        {{ t('app.home.about') }}
+      </router-link>
+      <template v-if="storageAvailable">
+        <span class="bg-rule h-[1.1em] w-px" />
+        <button type="button" class="paper-action" @click="mainStore.toggleSetting(true)">
+          <cy-icon icon="lucide:settings" width="1.18em" class="text-(--home-icon)" />
+          {{ t('app.settings.title') }}
+        </button>
+        <span class="bg-rule h-[1.1em] w-px" />
+        <AppNightModeToggle compact />
+      </template>
+    </footer>
+  </CourtyardLayout>
+</template>
+
+<style scoped>
+@supports (color: color-mix(in srgb, red, blue)) {
+  footer.paper-surface {
+    border-color: color-mix(in srgb, var(--app-paper) 60%, var(--app-line));
+  }
+}
+
+footer.paper-surface,
+.paper-action {
+  border-radius: 999px;
+}
+
+.paper-action {
+  padding-inline: 14px;
+  color: var(--app-muted);
+}
+</style>

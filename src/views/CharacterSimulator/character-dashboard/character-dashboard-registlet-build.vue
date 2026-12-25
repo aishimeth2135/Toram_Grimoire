@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import { RegistletBuild } from '@/lib/Character/RegistletBuild'
-
+import { useCharacterStore } from '@/stores/views/character'
+import type { RegistletBuild } from '@/lib/Character/RegistletBuild'
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterDashboardSideWrapper from './character-dashboard-side-wrapper.vue'
@@ -13,24 +14,37 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const displayedItems = computed(() => {
-  return props.registletBuild.items.filter(item => item.enabled && item.isStat())
-})
+const { t } = useI18n()
+const characterStore = useCharacterStore()
+const displayedItems = computed<RegistletBuild['items']>(() =>
+  props.registletBuild.items.filter(item => item.enabled && item.isStat())
+)
 </script>
 
 <template>
   <CharacterDashboardSideWrapper
-    icon="game-icons:beveled-star"
+    icon="lucide:gem"
+    :label="t('character-simulator.registlet-build.title')"
     :title="registletBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Registlet"
+    :disabled-text="
+      characterStore.setupOptions.handleRegistlet
+        ? ''
+        : t('character-simulator.character-dashboard.disabled')
+    "
+    :empty-text="
+      displayedItems.length ? '' : t('character-simulator.character-dashboard.no-registlet')
+    "
   >
-    <div class="space-y-1.5">
-      <div v-for="item in displayedItems" :key="item.base.id" class="flex items-center">
-        {{ item.base.name }}
-        <div class="text-primary-60 ml-2">
-          {{ `Lv.${item.level}` }}
-        </div>
-      </div>
-    </div>
+    <ul class="divide-line divide-y tabular-nums">
+      <li
+        v-for="item in displayedItems"
+        :key="item.base.id"
+        class="flex items-center justify-between gap-3 py-2"
+      >
+        <span>{{ item.base.name }}</span>
+        <span class="text-muted shrink-0">Lv. {{ item.level }}</span>
+      </li>
+    </ul>
   </CharacterDashboardSideWrapper>
 </template>

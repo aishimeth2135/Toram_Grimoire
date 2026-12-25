@@ -2,28 +2,24 @@
   <cy-popover
     v-if="currentSkill"
     tag="span"
-    class="inline-block px-0.5"
+    class="inline-block max-w-full px-0.5"
     triggers="click hover"
-    popper-content-class="rounded-md"
+    popper-content-class="skill-popover tabular-nums"
   >
-    <span class="text-red-60 cursor-pointer underline">
+    <span class="text-primary-ink cursor-pointer underline underline-offset-4">
       {{ currentSkill.name }}
     </span>
     <template #popper>
-      <div class="flex min-h-10 items-center px-5 py-1">
+      <div class="flex flex-wrap items-center gap-x-3 px-3 py-2">
         <SkillTitle :skill="currentSkill" />
-        <cy-button-plain
-          v-if="selectSkill"
-          icon="lucide:locate-fixed"
-          class="ml-4"
-          @click="selectSkill(currentSkill)"
-        >
+        <button v-if="selectSkill" class="paper-action" @click="selectSkill(currentSkill)">
+          <cy-icon icon="lucide:locate-fixed" />
           {{ t('skill-query.go-to-skill') }}
-        </cy-button-plain>
+        </button>
       </div>
     </template>
   </cy-popover>
-  <span v-else class="text-red-60">
+  <span v-else class="text-loss">
     {{ name }}
   </span>
 </template>

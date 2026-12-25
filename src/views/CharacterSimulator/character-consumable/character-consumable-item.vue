@@ -1,41 +1,40 @@
-<template>
-  <CardRow class="relative py-1 pr-4 pl-2" :class="item.enabled ? 'opacity-100' : 'opacity-60'">
-    <cy-button-icon
-      icon="lucide:trash"
-      color="gray"
-      class="absolute top-3.5 right-3"
-      @click="item.remove()"
-    />
-    <div class="flex flex-wrap items-center">
-      <div class="mr-auto flex items-center" style="min-width: 14rem">
-        <cy-button-check
-          v-model:selected="
-            // eslint-disable-next-line vue/no-mutating-props
-            item.enabled
-          "
-        />
-        <div class="text-primary-70 ml-1">{{ item.base.name }}</div>
-      </div>
-    </div>
-    <div v-if="detailVisible" class="px-2 pt-1 pl-10">
-      <ConsumableCaption :consumable="item.base" />
-    </div>
-  </CardRow>
-</template>
-
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
 import type { ConsumableItem } from '@/lib/Character/ConsumableBuild'
 
-import CardRow from '@/components/card/card-row.vue'
-
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 import ConsumableCaption from './consumable-caption.vue'
 
 interface Props {
   item: ConsumableItem
-  detailVisible?: boolean
+  detailVisible: boolean
 }
 
-withDefaults(defineProps<Props>(), {
-  detailVisible: false,
-})
+defineProps<Props>()
+
+const { t } = useI18n()
 </script>
+
+<template>
+  <div class="border-line border-b py-1 last:border-0">
+    <div class="flex items-start">
+      <PaperRadio
+        class="flex-1"
+        :selected="item.enabled"
+        @click="item.belongCategory.toggleItem(item.base)"
+      >
+        <span class="min-w-0">{{ item.base.name }}</span>
+      </PaperRadio>
+      <button
+        type="button"
+        class="paper-action text-muted! w-11 shrink-0"
+        :title="t('global.remove')"
+        @click="item.remove()"
+      >
+        <cy-icon icon="lucide:trash-2" />
+      </button>
+    </div>
+    <ConsumableCaption v-if="detailVisible" :consumable="item.base" class="pb-2 pl-9 text-sm" />
+  </div>
+</template>

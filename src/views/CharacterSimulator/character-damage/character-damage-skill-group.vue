@@ -1,12 +1,10 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import { useCharacterStore } from '@/stores/views/character'
 import type { SkillResultsState } from '@/stores/views/character/setup'
 
 import type { SkillTree } from '@/lib/Skill/Skill'
-
-import CardRows from '@/components/card/card-rows.vue'
 
 import CharacterDamageSkillItem from './character-damage-skill-item.vue'
 
@@ -22,34 +20,42 @@ interface Props {
 const props = defineProps<Props>()
 
 const characterStore = useCharacterStore()
-const expanded = ref(
-  props.skillResultsStates.some(state =>
-    characterStore.currentCharacterState.skillBuild?.isDamageCalculationSkillEnabled(state.skill)
-  )
+const selectedCount = computed(
+  () =>
+    props.skillResultsStates.filter(state =>
+      characterStore.currentCharacterState.skillBuild?.isDamageCalculationSkillEnabled(state.skill)
+    ).length
 )
+const expanded = ref(selectedCount.value > 0)
 </script>
 
 <template>
-  <div>
+  <section>
     <button
       type="button"
-      class="bg-primary-5/50 text-primary-60 border-primary-10 flex w-full cursor-pointer items-center border-y px-3 py-1.5 text-left text-sm"
+      class="hover:text-primary-ink flex min-h-11 w-full cursor-pointer items-center gap-2 text-left"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
     >
-      <span>{{ skillTree.name }}</span>
+      <span class="paper-title">{{ skillTree.name }}<span class="paper-rule" /></span>
+      <span
+        class="flex shrink-0 items-center gap-1 text-sm tabular-nums"
+        :class="selectedCount ? 'text-positive' : 'text-muted'"
+      >
+        <cy-icon v-if="selectedCount" icon="lucide:check" small />
+        {{ selectedCount }} / {{ skillResultsStates.length }}
+      </span>
       <cy-icon
-        small
-        class="text-primary-30 ml-auto"
+        class="text-primary-ink"
         :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
       />
     </button>
-    <CardRows v-if="expanded">
+    <div v-if="expanded" class="divide-line divide-y">
       <CharacterDamageSkillItem
-        v-for="skillResultsState in skillResultsStates"
-        :key="skillResultsState.skill.skillId"
-        :skill-results-state="skillResultsState"
+        v-for="state in skillResultsStates"
+        :key="state.skill.skillId"
+        :skill-results-state="state"
       />
-    </CardRows>
-  </div>
+    </div>
+  </section>
 </template>

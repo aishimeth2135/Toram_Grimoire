@@ -6,22 +6,107 @@ import { useDamageCalculationStore } from '@/stores/views/damage-calculation'
 import { setupCalculationExpectedResult } from '@/stores/views/damage-calculation/setup'
 
 import { useNotify } from '@/shared/composables/Notify'
+import { numberToFixed } from '@/shared/utils/number'
 
 import {
   CalcItemContainer,
   type CalcStructExpression,
+  type CalcStructItem,
   Calculation,
   CalculationContainerIds,
   CalculationItemIds,
+  isCalcStructItem,
 } from '@/lib/Damage/DamageCalculation'
 
-import { calcStructDisplay, calcStructDisplayCritical } from './consts'
+import { calcStructDisplay, calcStructDisplayCritical, containerTitleKeys } from './consts'
 
 interface CalcModeItem {
   id: 'common' | 'critical'
   calcStruct: CalcStructExpression
   outsideItems: CalculationContainerIds[]
-  maxLayer: number
+}
+
+interface FormulaOperand {
+  id: CalculationContainerIds
+  operator: '' | '+' | '×'
+  open: string
+  close: string
+}
+
+export interface FormulaTerm extends FormulaOperand {
+  title: string
+  value: string
+  container: CalcItemContainer
+  editableContainers: CalcItemContainer[]
+  inactive: boolean
+}
+
+// Keep operators and parentheses with their operand when the formula wraps.
+function formulaOperands(
+  node: CalcStructItem,
+  parentOperator: FormulaOperand['operator'] = ''
+): FormulaOperand[] {
+  if (typeof node === 'string') {
+    return [{ id: node, operator: '', open: '', close: '' }]
+  }
+
+  const operator = node.operator.startsWith('+') ? '+' : '×'
+  const children =
+    'left' in node
+      ? [node.left, node.right]
+      : node.operator === '+++'
+        ? node.list
+        : node.list.filter(isCalcStructItem)
+  const operands = children.flatMap((child, index) => {
+    const group = formulaOperands(child, operator)
+    if (index && group.length) {
+      group[0].operator = operator
+    }
+    return group
+  })
+
+  if (parentOperator === '×' && operator === '+' && operands.length) {
+    operands[0].open += '('
+    operands[operands.length - 1].close += ')'
+  }
+  return operands
+}
+
+export function setupFormula(calculation: Ref<Calculation>, mode: Ref<CalcModeItem>) {
+  const { t } = useI18n()
+  const operands = computed<FormulaOperand[]>(() => formulaOperands(mode.value.calcStruct))
+  const titles: Partial<Record<CalculationContainerIds, string>> = containerTitleKeys
+
+  const describe = (operand: FormulaOperand): FormulaTerm => {
+    const container = calculation.value.containers.get(operand.id)!
+    const { base } = container
+    const result = container.result()
+    const value = base.floorResult ? result : numberToFixed(result, 2)
+    const title = titles[operand.id]
+    // In critical mode, critical damage already has its own editor in the formula.
+    const editableContainers = base.isVirtual
+      ? base.references
+          .filter(id => !operands.value.some(term => term.id === id))
+          .map(id => calculation.value.containers.get(id)!)
+      : [container]
+
+    return {
+      ...operand,
+      title: title ? t(title) : operand.id,
+      value: String(value) + (base.isMultiplier ? '%' : ''),
+      container,
+      editableContainers,
+      inactive:
+        container.hidden || !container.enabled || !editableContainers.some(item => item.enabled),
+    }
+  }
+
+  const terms = computed<FormulaTerm[]>(() => operands.value.map(describe))
+  const outside = computed<FormulaTerm[]>(() =>
+    mode.value.outsideItems.map(id => describe({ id, operator: '', open: '', close: '' }))
+  )
+
+  return { terms, outside }
 }
 
 const setupCalcMode = () => {
@@ -30,18 +115,18 @@ const setupCalcMode = () => {
       id: 'common',
       calcStruct: calcStructDisplay,
       outsideItems: [CalculationContainerIds.BaseTwoHanded],
-      maxLayer: 4,
     },
     {
       id: 'critical',
       calcStruct: calcStructDisplayCritical,
       outsideItems: [CalculationContainerIds.Critical_Accuracy_Stability],
-      maxLayer: 6,
     },
   ]
   const currentCalcModeId = ref('common')
   const selectCalcMode = (id: string) => (currentCalcModeId.value = id)
-  const calcMode = computed(() => calcModeList.find(item => item.id === currentCalcModeId.value)!)
+  const calcMode = computed<CalcModeItem>(() =>
+    calcModeList.find(item => item.id === currentCalcModeId.value)!
+  )
 
   return {
     calcModeList,
@@ -69,7 +154,7 @@ const setupCalculationStore = () => {
 
   const removeCurrentCalculation = () => {
     if (calculations.value.length === 1) {
-      notify(t('damage-calculation.tips.at-least-one-build'))
+      notify.warning(t('damage-calculation.tips.at-least-one-build'))
       return
     }
     const calculation = currentCalculation.value
@@ -90,12 +175,12 @@ const setupCalculationStore = () => {
     store.appendCalculation(calculation)
   }
 
-  const calculationItems = computed(() => {
-    return calculations.value.map((calc, index) => ({
+  const calculationItems = computed<{ index: number; name: string }[]>(() =>
+    calculations.value.map((calc, index) => ({
       index,
-      origin: calc,
+      name: calc.name || t('damage-calculation.build') + ' ' + (index + 1),
     }))
-  })
+  )
 
   return {
     calculations,
@@ -183,11 +268,12 @@ const setupResultMode = (calculation: Ref<Calculation>) => {
       },
     ]
   })
-  const resultMode = computed(() =>
+  const resultMode = computed<ResultModeItem>(() =>
     resultModeList.value.find(item => item.id === resultModeId.value)!
   )
 
   return {
+    expectedResult,
     resultMode,
     resultModeList,
     selectResultMode,

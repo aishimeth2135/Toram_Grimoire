@@ -4,53 +4,58 @@
     :class="rootClass"
     class="skill-branch-wrapper"
   >
-    <div class="skill-branch-content" :class="{ 'sub-content-active': subContentVisible }">
+    <div :class="{ 'border-primary-accent border-l-2 pl-2 sm:pl-3': subContentVisible }">
       <div class="relative">
         <div
           v-if="currentEffectEquipments && subContentVisible"
-          class="flex items-center pb-1.5 pl-3 pt-2"
+          class="mb-2 flex min-h-11 flex-wrap items-center gap-2 pr-12"
         >
-          <div class="text-gray-40 shrink-0 pr-3 text-sm">
+          <span class="text-muted text-sm">
             {{ t('skill-query.branch.current-effect-equipments-prefix') }}
-          </div>
-          <SkillEquipmentButton :equipments="currentEffectEquipments" selected />
+          </span>
+          <SkillEquipmentButton :equipments="currentEffectEquipments" selected disabled />
         </div>
         <component :is="currentComponent" :branch-item="skillBranchItem" :computing="computing" />
-        <cy-button-circle
+        <button
           v-if="subButtonAvailable"
-          icon="lucide:squares-intersect"
-          class="toggle-sub-button"
-          small
+          class="paper-action absolute top-0 right-0 w-11"
+          :class="{ active: subContentVisible }"
+          :title="t('skill-query.branch.compared-effect-equipments-prefix')"
           @click="toggleSubContent"
-        />
+        >
+          <cy-icon
+            :icon="subContentVisible ? 'lucide:x' : 'lucide:squares-intersect'"
+            width="1.125rem"
+          />
+        </button>
       </div>
       <cy-transition>
         <div v-if="!sub && subContentVisible">
-          <div class="flex items-center pb-1.5 pl-3 pt-3">
-            <div class="text-gray-40 shrink-0 pr-3 text-sm">
+          <div class="flex flex-wrap items-center gap-2 py-2">
+            <span class="text-muted text-sm">
               {{ t('skill-query.branch.compared-effect-equipments-prefix') }}
-            </div>
-            <div class="flex flex-wrap items-center">
-              <div class="mr-2">
-                <SkillEquipmentButton
-                  v-for="(branch, idx) in otherEffectBranches"
-                  :key="branch.parent.equipmentId"
-                  :equipments="branch.parent.equipments"
-                  :selected="currentOtherEffectBranch === branch"
-                  @click="setCurrentOtherEffectBranch(idx)"
-                />
-              </div>
-            </div>
+            </span>
+            <SkillEquipmentButton
+              v-for="(branch, idx) in otherEffectBranches"
+              :key="branch.parent.equipmentId"
+              :equipments="branch.parent.equipments"
+              :selected="currentOtherEffectBranch === branch"
+              @click="setCurrentOtherEffectBranch(idx)"
+            />
           </div>
-          <div v-if="currentOtherEffectBranch">
-            <SkillBranch :skill-branch-item="currentOtherEffectBranch" :computing="computing" sub />
-          </div>
+          <SkillBranch
+            v-if="currentOtherEffectBranch"
+            :skill-branch-item="currentOtherEffectBranch"
+            :computing="computing"
+            sub
+          />
         </div>
       </cy-transition>
     </div>
-    <div v-if="skillBranchItem.groupState.isGroupEnd && !sub" class="pt-5">
-      <div class="group-end" />
-    </div>
+    <div
+      v-if="skillBranchItem.groupState.isGroupEnd && !sub"
+      class="from-rule mt-4 h-px bg-linear-to-r to-transparent"
+    />
   </div>
 </template>
 
@@ -166,13 +171,12 @@ const paddingBottomClass = computed(() => {
   if (nextBch.isA(SkillBranchNames.Proration)) {
     return 'pb-5'
   }
-  return nextNormalLayout ? 'pb-4' : 'pb-4'
+  return 'pb-4'
 })
 
 const rootClass = computed(() => {
   return {
     [paddingBottomClass.value]: true,
-    'px-2.5': !sub.value,
     'content-auto': contentAuto.value,
   }
 })
@@ -198,49 +202,3 @@ const subButtonAvailable = computed(() => {
   return NORMAL_LAYOUT_BRANCH_NAMES.some(kind => branchItem.value.isA(kind))
 })
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.toggle-sub-button {
-  position: absolute;
-  top: --spacing(0.5);
-  right: --spacing(1);
-  z-index: 5;
-}
-
-.skill-branch-content {
-  transition-duration: 200ms;
-  transition-property: border-left-width, padding-left;
-  border-left-width: 0;
-  border-color: var(--color-primary-50);
-  padding-left: --spacing(0);
-
-  &.sub-content-active {
-    border-left-width: 4px;
-    padding-bottom: --spacing(2);
-    padding-left: --spacing(3);
-  }
-}
-.group-end {
-  position: relative;
-  border-top-width: 1px;
-  border-color: var(--color-primary-50);
-
-  &::before {
-    position: absolute;
-    top: --spacing(-2);
-    right: --spacing(-2);
-    background-color: var(--color-primary-50);
-    width: --spacing(4);
-    height: --spacing(4);
-    content: '';
-  }
-}
-</style>
-
-<style>
-html.theme--night-mode .skill-effect-wrapper .history-compare--mark {
-  background-color: --alpha(var(--app-violet-60) / 30%);
-}
-</style>

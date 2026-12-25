@@ -31,6 +31,7 @@ import CharacterDashboardDamageRatioChart from './character-dashboard-damage-rat
 import CharacterDashboardSection from './character-dashboard-section.vue'
 
 import { setupSkilResultExtraStats } from '../character-damage/setup'
+import { useCharacterSimulatorState } from '../setup'
 import type { DamageChartSeries } from './character-dashboard-damage-chart-types'
 
 interface DamageResultValues {
@@ -67,16 +68,8 @@ const SAMPLE_COUNT = 6
 const RESISTANCE_MAX = 30
 const DEFENSE_RANGE = 2000
 
-const chartColorVariables = [
-  { borderColor: '--app-violet-60', backgroundColor: '--app-violet-30' },
-  { borderColor: '--app-blue-60', backgroundColor: '--app-blue-30' },
-  { borderColor: '--app-red-60', backgroundColor: '--app-red-30' },
-  { borderColor: '--app-orange-60', backgroundColor: '--app-orange-30' },
-  { borderColor: '--app-emerald-60', backgroundColor: '--app-emerald-30' },
-  { borderColor: '--app-cyan-60', backgroundColor: '--app-cyan-30' },
-  { borderColor: '--app-fuchsia-60', backgroundColor: '--app-fuchsia-30' },
-  { borderColor: '--app-primary-60', backgroundColor: '--app-primary-30' },
-]
+const chartHues = ['violet', 'blue', 'red', 'orange', 'emerald', 'cyan', 'fuchsia', 'primary']
+
 const fallbackChartColors = [
   { borderColor: '#7c3aed', backgroundColor: '#c4b4ff' },
   { borderColor: '#2563eb', backgroundColor: '#8ec5ff' },
@@ -89,6 +82,7 @@ const fallbackChartColors = [
 ]
 
 const { t } = useI18n()
+const { panel } = useCharacterSimulatorState()
 const settingStore = useSettingStore()
 const characterStore = useCharacterStore()
 const { appNightMode } = storeToRefs(settingStore)
@@ -96,16 +90,17 @@ const { appNightMode } = storeToRefs(settingStore)
 const currentTab = ref<ChartTab>(ChartTabs.Low)
 const includeResistance = ref(true)
 const damageSkillLines = shallowRef<DamageSkillLine[]>([])
-const chartColors = shallowRef(fallbackChartColors)
+const chartColors = shallowRef<typeof fallbackChartColors>(fallbackChartColors)
 
 const updateChartColors = () => {
   const styles = getComputedStyle(document.documentElement)
-  chartColors.value = chartColorVariables.map((variables, index) => ({
+  const tone = appNightMode.value ? 40 : 60
+  chartColors.value = chartHues.map((hue, index) => ({
     borderColor:
-      styles.getPropertyValue(variables.borderColor).trim() ||
+      styles.getPropertyValue(`--app-${hue}-${tone}`).trim() ||
       fallbackChartColors[index].borderColor,
     backgroundColor:
-      styles.getPropertyValue(variables.backgroundColor).trim() ||
+      styles.getPropertyValue(`--app-${hue}-30`).trim() ||
       fallbackChartColors[index].backgroundColor,
   }))
 }
@@ -324,45 +319,47 @@ onBeforeUnmount(() => {
 <template>
   <CharacterDashboardSection
     :title="t('character-simulator.character-dashboard.damage-chart.title')"
-    title-icon="lucide:chart-column"
   >
-    <template v-if="damageChartSeries.length > 0">
-      <div class="px-4 pt-3">
-        <cy-button-toggle v-model:selected="includeResistance">
+    <div v-if="damageChartSeries.length" class="space-y-3 p-3 @min-[30rem]:p-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div class="paper-tabs grid grow grid-cols-3">
+          <button
+            v-for="tab in tabs"
+            :key="tab.value"
+            type="button"
+            class="paper-action"
+            :class="{ active: currentTab === tab.value }"
+            @click="currentTab = tab.value"
+          >
+            {{ tab.text }}
+          </button>
+        </div>
+        <cy-button-toggle v-model:selected="includeResistance" class="min-h-11">
           {{ t('character-simulator.character-dashboard.damage-chart.include-resistance') }}
         </cy-button-toggle>
       </div>
-      <div class="px-4">
-        <cy-tabs v-model="currentTab">
-          <cy-tab v-for="tab in tabs" :key="tab.value" :value="tab.value">
-            {{ tab.text }}
-          </cy-tab>
-        </cy-tabs>
-      </div>
-      <div class="border-primary-10 border-t p-4">
-        <div class="gap-icon text-primary-30 mb-3 inline-flex items-start px-2 text-sm">
-          <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-          {{ damageChartTips }}
-        </div>
-        <ul class="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 px-2 text-sm">
-          <li
-            v-for="(series, index) in damageChartSeries"
-            :key="`${series.label}-${index}`"
-            class="flex items-center gap-2"
-          >
-            <span
-              class="h-1 w-6 rounded-full"
-              :style="{ backgroundColor: series.borderColor }"
-              aria-hidden="true"
-            ></span>
-            <span class="text-primary-70">{{ series.label }}</span>
-          </li>
-        </ul>
-        <div class="wd:flex-row flex flex-col gap-6">
-          <div class="wd:min-w-0 wd:flex-[3_1_0%] w-full">
-            <div class="border-primary-10 text-primary-60 mb-3 border-b px-2 pb-1 text-sm">
-              {{ t('character-simulator.character-dashboard.damage-chart.damage-title') }}
-            </div>
+      <p class="text-muted text-sm tabular-nums">{{ damageChartTips }}</p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <li
+          v-for="(series, index) in damageChartSeries"
+          :key="index"
+          class="flex items-center gap-2"
+        >
+          <span
+            class="h-1 w-5 shrink-0 rounded-full"
+            :style="{ backgroundColor: series.borderColor }"
+          />
+          {{ series.label }}
+        </li>
+      </ul>
+      <div
+        class="border-line grid gap-5 border-t pt-3 @min-[50rem]:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+      >
+        <div class="min-w-0">
+          <h3 class="mb-3">
+            {{ t('character-simulator.character-dashboard.damage-chart.damage-title') }}
+          </h3>
+          <div class="overflow-x-auto">
             <CharacterDashboardDamageChart
               :series="damageChartSeries"
               :resistance-values="chartResistanceValues"
@@ -371,17 +368,23 @@ onBeforeUnmount(() => {
               :y-axis-title="t('character-simulator.character-dashboard.damage-chart.y-axis-title')"
             />
           </div>
-          <div class="wd:min-w-0 wd:flex-[2_1_0%] w-full">
-            <div class="border-primary-10 text-primary-60 mb-3 border-b px-2 pb-1 text-sm">
-              {{ t('character-simulator.character-dashboard.damage-chart.comparison-title') }}
-            </div>
-            <CharacterDashboardDamageRatioChart :series="damageChartSeries" />
-          </div>
+        </div>
+        <div>
+          <h3>{{ t('character-simulator.character-dashboard.damage-chart.comparison-title') }}</h3>
+          <p class="text-muted mt-1 mb-3 text-sm">
+            {{ t('character-simulator.character-dashboard.damage-chart.ratio-tips') }}
+          </p>
+          <CharacterDashboardDamageRatioChart :series="damageChartSeries" />
         </div>
       </div>
-    </template>
-    <div v-else class="text-red-40 px-6 py-5 text-sm">
-      {{ t('character-simulator.character-dashboard.damage-chart.no-skill-tips') }}
+    </div>
+    <div v-else class="space-y-3 p-4 text-center">
+      <p class="text-muted text-sm">
+        {{ t('character-simulator.character-dashboard.damage-chart.no-skill-tips') }}
+      </p>
+      <button type="button" class="paper-action paper-action-primary" @click="panel = 'damage'">
+        <cy-icon icon="lucide:calculator" />{{ t('character-simulator.character-damage.title') }}
+      </button>
     </div>
   </CharacterDashboardSection>
 </template>

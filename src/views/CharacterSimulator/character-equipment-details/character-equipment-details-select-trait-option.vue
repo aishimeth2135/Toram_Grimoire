@@ -3,39 +3,39 @@ import { ref } from 'vue'
 
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
-import CardRow from '@/components/card/card-row.vue'
-import EquipmentTraitCaption from '@/components/common/equipment-trait-caption.vue'
+import EquipmentTraitCaption from '@/components/views/equipment/equipment-trait-caption.vue'
+
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
 
 interface Props {
   traitItem: EquipmentTraitItem
   selected: boolean
 }
 
+interface Emits {
+  (evt: 'select'): void
+}
+
 defineProps<Props>()
+const emit = defineEmits<Emits>()
 
 const showDetail = ref(false)
 </script>
 
 <template>
-  <CardRow class="flex cursor-pointer items-center px-4 py-2" :item="traitItem" hover>
-    <div class="w-full">
-      <div class="flex items-center">
-        <cy-icon
-          :icon="selected ? 'lucide:circle-check' : 'lucide:circle'"
-          :class="[{ 'opacity-50': !selected }, 'mr-2.5']"
-        />
+  <div class="border-line border-b">
+    <div class="flex items-center">
+      <PaperRadio class="grow" :selected="selected" @click="emit('select')">
         {{ traitItem.name }}
-        <cy-button-icon
-          :icon="showDetail ? 'lucide:circle-chevron-up' : 'lucide:circle-chevron-down'"
-          class="ml-auto"
-          @click="showDetail = !showDetail"
-        />
-      </div>
-      <EquipmentTraitCaption
-        v-if="showDetail"
-        :trait-item="traitItem"
-        class="text-gray-60 mt-1 pl-7 text-sm"
-      />
+      </PaperRadio>
+      <button class="paper-action w-11 shrink-0" @click="showDetail = !showDetail">
+        <cy-icon :icon="showDetail ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+      </button>
     </div>
-  </CardRow>
+    <EquipmentTraitCaption
+      v-if="showDetail"
+      :trait-item="traitItem"
+      class="text-muted px-2 pb-3 text-sm"
+    />
+  </div>
 </template>

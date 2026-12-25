@@ -1,51 +1,65 @@
-<template>
-  <CardRow class="relative py-2 pl-2 pr-4" :class="item.enabled ? 'opacity-100' : 'opacity-60'">
-    <cy-button-icon
-      icon="lucide:trash"
-      color="gray"
-      class="absolute right-3 top-3.5"
-      @click="item.remove()"
-    />
-    <div class="flex flex-wrap items-center">
-      <div class="mr-auto flex items-center" style="min-width: 14rem">
-        <cy-button-check
-          v-model:selected="
-            // eslint-disable-next-line vue/no-mutating-props
-            item.enabled
-          "
-        />
-        <div class="text-primary-80 ml-1">{{ item.base.name }}</div>
-      </div>
-      <div v-if="item.enabled" class="ml-10 mr-6 flex items-center">
-        <span class="text-primary-30">Lv.</span>
-        <cy-input-counter
-          v-model:value="
-            // eslint-disable-next-line vue/no-mutating-props
-            item.level
-          "
-          inline
-          class="flex!"
-        />
-      </div>
-    </div>
-    <div v-if="item.enabled && detailVisible" class="text-gray-60 pl-10 pr-2 pt-1">
-      <RegistletCaption :registlet-item="item.base" />
-    </div>
-  </CardRow>
-</template>
-
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
 import type { RegistletItem } from '@/lib/Character/RegistletBuild'
 
-import CardRow from '@/components/card/card-row.vue'
-import RegistletCaption from '@/components/common/registlet-caption.vue'
+import RegistletCaption from '@/components/views/registlet/registlet-caption.vue'
+
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
 
 interface Props {
   item: RegistletItem
-  detailVisible?: boolean
+  detailVisible: boolean
 }
 
-withDefaults(defineProps<Props>(), {
-  detailVisible: false,
-})
+defineProps<Props>()
+
+const { t } = useI18n()
 </script>
+
+<template>
+  <div class="border-line @container border-b py-1 last:border-0">
+    <div class="flex flex-wrap gap-x-2" :class="detailVisible ? 'items-start' : 'items-center'">
+      <div class="min-w-0 flex-1">
+        <PaperChoice
+          class="w-full"
+          align-first-line
+          :selected="item.enabled"
+          @click="
+            // eslint-disable-next-line vue/no-mutating-props
+            item.enabled = !item.enabled
+          "
+        >
+          <span class="min-w-0 text-balance">{{ item.base.name }}</span>
+        </PaperChoice>
+        <h4 v-if="detailVisible" class="text-muted hidden pl-9 text-sm @md:block">
+          {{ t('character-simulator.registlet-build.detail') }}
+        </h4>
+      </div>
+      <PaperNumberField
+        v-if="item.enabled"
+        v-model:value="
+          // eslint-disable-next-line vue/no-mutating-props
+          item.level
+        "
+        :title="t('character-simulator.workbench.level')"
+        :range="[0, item.base.maxLevel]"
+        class="order-last w-full border-0! pl-9 @md:order-0 @md:w-auto @md:py-0 @md:pl-0"
+      />
+      <button
+        type="button"
+        class="paper-action text-muted! w-11 shrink-0"
+        :title="t('global.remove')"
+        @click="item.remove()"
+      >
+        <cy-icon icon="lucide:trash-2" />
+      </button>
+    </div>
+    <RegistletCaption
+      v-if="detailVisible"
+      :registlet-item="item.base"
+      class="pt-1 pr-2 pb-2 pl-9 text-sm"
+    />
+  </div>
+</template>

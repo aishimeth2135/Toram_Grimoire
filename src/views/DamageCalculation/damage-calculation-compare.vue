@@ -1,99 +1,101 @@
-<template>
-  <div v-if="calculationItems.length > 0" class="w-full">
-    <div>
-      <cy-button-action
-        icon="lucide:git-compare-arrows"
-        @click="toggleSelectCalculationVisible(true)"
-      >
-        {{ t('damage-calculation.compare.select-build') }}
-      </cy-button-action>
-    </div>
-    <div v-if="comparedCalculationItems.length > 0" class="space-y-2 pt-4">
-      <DamageCalculationCompareItem
-        v-for="item in comparedCalculationItems"
-        :key="item.index"
-        :calculation="item.origin"
-      />
-    </div>
-    <div v-else class="px-2">
-      <cy-default-tips icon="@potum">
-        {{ t('damage-calculation.compare.introduction') }}
-      </cy-default-tips>
-    </div>
-    <cy-modal
-      :visible="selectCalculationVisible"
-      footer
-      @close="toggleSelectCalculationVisible(false)"
-    >
-      <template #title>
-        <div class="gap-icon text-primary-90 inline-flex items-center">
-          <cy-icon icon="lucide:git-compare-arrows" class="text-primary-30" />
-          {{ t('damage-calculation.compare.select-build') }}
-        </div>
-      </template>
-      <cy-list-item
-        v-for="item in calculationItems"
-        :key="item.index"
-        @click="toggleComparedCalculation(item.origin)"
-      >
-        <cy-button-check :selected="comparedCalculationItems.includes(item)" inline>
-          {{ item.origin.name }}
-        </cy-button-check>
-      </cy-list-item>
-    </cy-modal>
-  </div>
-  <cy-default-tips v-else icon="@potum">
-    {{ t('damage-calculation.compare.at-least-two-builds-tips') }}
-  </cy-default-tips>
-</template>
-
 <script lang="ts" setup>
-import { type Ref, computed, ref, watch } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useToggle } from '@/shared/composables/State'
+import type { Calculation } from '@/lib/Damage/DamageCalculation'
 
-import { Calculation } from '@/lib/Damage/DamageCalculation'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
 import DamageCalculationCompareItem from './damage-calculation-compare-item.vue'
 
 import { setupCalculationStoreState } from './setup'
 
-const { currentCalculation: mainCalculation, calculations } = setupCalculationStoreState()
-
-const calculationItems = computed(() => {
-  return calculations.value
-    .filter(calc => calc !== mainCalculation.value)
-    .map((calc, index) => ({
-      index,
-      origin: calc,
-    }))
-})
-
-const comparedCalculations: Ref<Calculation[]> = ref([])
-
-const toggleComparedCalculation = (calc: Calculation) => {
-  const calcs = comparedCalculations.value
-  const idx = calcs.indexOf(calc)
-  if (idx >= 0) {
-    calcs.splice(idx, 1)
-  } else {
-    calcs.push(calc)
-  }
+interface Props {
+  expectedResult: number
+  currentName: string
 }
 
-watch(calculations, newValue => {
-  comparedCalculations.value = comparedCalculations.value.filter(calc => newValue.includes(calc))
-})
+interface Emits {
+  (evt: 'copy'): void
+}
 
-const comparedCalculationItems = computed(() => {
-  return calculationItems.value.filter(calcItem =>
-    comparedCalculations.value.includes(calcItem.origin)
-  )
-})
-
-const selectCalculationVisible = ref(false)
-const toggleSelectCalculationVisible = useToggle(selectCalculationVisible)
+defineProps<Props>()
+const emit = defineEmits<Emits>()
 
 const { t } = useI18n()
+
+const { currentCalculation, calculations } = setupCalculationStoreState()
+
+const expanded = ref(false)
+
+const compared = shallowRef<Calculation[]>([])
+
+const candidates = computed<Calculation[]>(() =>
+  calculations.value.filter(calc => calc !== currentCalculation.value)
+)
+
+watch(candidates, () => {
+  compared.value = compared.value.filter(calc => calculations.value.includes(calc))
+})
+
+const toggle = (calc: Calculation) => {
+  compared.value = compared.value.includes(calc)
+    ? compared.value.filter(item => item !== calc)
+    : [...compared.value, calc]
+}
 </script>
+
+<template>
+  <section class="border-line mt-3 border-t pt-2">
+    <button
+      class="paper-action w-full justify-start!"
+      :class="{ active: expanded }"
+      @click="expanded = !expanded"
+    >
+      <cy-icon icon="lucide:git-compare-arrows" />
+      {{ t('damage-calculation.compare.title') }}
+      <cy-icon class="ml-auto" :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" />
+    </button>
+    <div v-if="expanded" class="pt-2">
+      <template v-if="candidates.length">
+        <div class="flex flex-wrap items-center justify-between gap-x-2 px-2">
+          <span class="text-muted text-sm">{{ t('damage-calculation.compare.baseline') }}</span>
+          <span>{{ currentName }}</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-x-2 px-2">
+          <span class="text-muted text-sm">{{
+            t('damage-calculation.result.modes.expected')
+          }}</span>
+          <span class="text-primary-ink tabular-nums">{{ expectedResult }}</span>
+        </div>
+        <p class="text-muted mt-3 px-2 text-sm">
+          {{ t('damage-calculation.compare.select-build') }}
+        </p>
+        <div
+          v-for="calc in candidates"
+          :key="calculations.indexOf(calc)"
+          class="border-line border-b last:border-0"
+        >
+          <PaperChoice class="w-full" :selected="compared.includes(calc)" @click="toggle(calc)">
+            {{
+              calc.name || t('damage-calculation.build') + ' ' + (calculations.indexOf(calc) + 1)
+            }}
+          </PaperChoice>
+          <DamageCalculationCompareItem
+            v-if="compared.includes(calc)"
+            :calculation="calc"
+            :baseline="expectedResult"
+          />
+        </div>
+      </template>
+      <div v-else class="text-center">
+        <p class="text-muted mb-2 text-sm">
+          {{ t('damage-calculation.compare.at-least-two-builds-tips') }}
+        </p>
+        <button class="paper-action" @click="emit('copy')">
+          <cy-icon icon="lucide:copy" />{{ t('damage-calculation.copy-build') }}
+        </button>
+      </div>
+    </div>
+  </section>
+</template>

@@ -1,19 +1,27 @@
+steps: 煉成步驟
 step: '步驟 {step}'
+required: 必選
 optional: 可選
-expand: 展開
-collapse: 收合
+clear-step: 清除此步
 reset-steps: 重置所有步驟
 base: 選擇基礎顏色
-shade: 淡化/變深
-grayscale: 新增灰階(黑白色)
-grayscale-tips: 新增灰階也附帶淡化或變深。
+shade: 淡化/加深
+grayscale: 新增灰階
+grayscale-tips-1: 新增灰階後才可以產出黑白系列顏色。
+grayscale-tips-2: 珍珠和黑曜石也有淡化/加深效果。
 narrow: 縮小範圍
 mix: 混色
 preview: 步驟預覽
+preview-step: '步驟 {step} 預覽'
+preview-hint: 選擇寶石後，色階表會標出這一步可能煉成的顏色。
+gray-table: 灰階表
+pending: 尚未選用
 pool: 顏色池
+count: '{count} 色'
 empty: 請先選擇基礎顏色。
 result-title: 最終結果
-color-table-lock-tips: 因為使用了鑽石，彩階表已被鎖定。(灰階表不受影響)
+random: 煉成時會從這些顏色中隨機抽出一色。
+color-table-lock-tips: '鑽石已鎖定彩階 {color} 號，灰階仍可變化。'
 gems:
   ruby: 紅寶石
   garnet: 石榴

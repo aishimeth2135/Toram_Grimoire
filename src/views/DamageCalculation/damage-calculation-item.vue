@@ -1,265 +1,152 @@
-<template>
-  <div
-    v-if="currentContainer"
-    class="flex items-start"
-    :style="{ marginLeft: root ? '1.8rem' : (maxLayer - layer) * 0.5 + 'rem' }"
-    :class="{ 'opacity-50': currentContainer.hidden }"
-  >
-    <div
-      class="bg-primary-10/50 text-primary-80 w-20 rounded-md p-2 text-center"
-      :class="{ 'opacity-60': !currentContainerEnabled }"
-    >
-      {{ currentContainerResult }}
-    </div>
-    <div class="space-y-4">
-      <div
-        v-for="container in editableContainers"
-        :key="container.base.id"
-        class="flex items-start"
-      >
-        <div class="flex h-10 items-center">
-          <cy-button-toggle
-            v-model:selected="container.enabled"
-            :disabled="!container.base.controls.toggle"
-          />
-        </div>
-        <div class="space-y-2" :class="{ 'opacity-60': !container.enabled && !container.hidden }">
-          <div
-            v-for="item in getContainerItems(container)"
-            :key="item.base.id"
-            class="flex items-center"
-          >
-            <cy-button-check
-              v-if="container.selectable"
-              inline
-              :selected="container.currentItem === item"
-              @click="container!.selectItem(item.base.id)"
-            />
-            <cy-input-counter
-              v-if="editedItem !== item"
-              v-model:value="item.value"
-              :range="[item.base.min, item.base.max]"
-              :step="item.base.step"
-              input-width="3rem"
-            >
-              <template #title>
-                <span
-                  v-if="!item.isCustom()"
-                  v-html="markText(t(damageItemTitleKeys[item.base.id]))"
-                ></span>
-                <template v-else>
-                  {{ (item as CalcItemCustom).name }}
-                </template>
-              </template>
-              <template #unit>
-                {{ item.base.unit }}
-              </template>
-            </cy-input-counter>
-            <cy-title-input
-              v-else-if="item instanceof CalcItemCustom"
-              v-model:value="item.name"
-              class="w-64"
-              @keyup.enter="toggleEditedItem(null)"
-            />
-            <cy-button-icon
-              v-if="item.isCustom()"
-              icon="lucide:pencil"
-              class="ml-3"
-              :selected="editedItem === item"
-              @click="toggleEditedItem(item)"
-            />
-            <cy-button-icon
-              v-if="item.isCustom()"
-              icon="lucide:circle-x"
-              class="ml-2"
-              @click="removeCustomItem(item)"
-            />
-          </div>
-          <div
-            v-if="container.customItemAddable"
-            class="border-primary-50 flex w-64 cursor-pointer items-center justify-center border bg-white p-1.5 opacity-60 duration-300 hover:opacity-100"
-            @click="createCustomItem"
-          >
-            <div class="gap-icon text-primary-50 inline-flex items-center">
-              <cy-icon icon="lucide:circle-plus" class="text-primary-30" />
-              {{ t('damage-calculation.create-custom-item') }}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    v-else
-    class="border-primary-50/70 relative px-2 py-3"
-    :class="{ 'border-l-4': !root, 'border': !root }"
-    style="margin-left: -0.2rem"
-  >
-    <div v-if="!!(typeof calcStructItem !== 'string')">
-      <template v-if="calcStructItem.operator === '+' || calcStructItem.operator === '*'">
-        <DamageCalculationItem :calc-struct-item="calcStructItem.left" :layer="layer + 1" />
-        <div>
-          <cy-icon
-            :icon="calcStructItem.operator === '+' ? 'lucide:plus' : 'lucide:x'"
-            width="2rem"
-            class="mt-1"
-            :style="{ 'margin-left': (maxLayer + 2 - layer) * 0.5 + 'rem' }"
-          />
-        </div>
-        <DamageCalculationItem :calc-struct-item="calcStructItem.right" :layer="layer + 1" />
-      </template>
-      <template v-else-if="calcStructItem.operator === '+++' || calcStructItem.operator === '***'">
-        <template
-          v-for="(structItem, idx) in handleCalcStructList(calcStructItem)"
-          :key="getCalcItemId(structItem)"
-        >
-          <div v-if="idx !== 0">
-            <cy-icon
-              :icon="calcStructItem.operator === '+++' ? 'lucide:plus' : 'lucide:x'"
-              width="2rem"
-              class="mt-1"
-              :style="{ 'margin-left': (maxLayer + 2 - layer) * 0.5 + 'rem' }"
-            />
-          </div>
-          <DamageCalculationItem :calc-struct-item="structItem" :layer="layer + 1" />
-        </template>
-      </template>
-    </div>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { storeToRefs } from 'pinia'
-import { computed, inject, ref, toRefs } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useDamageCalculationStore } from '@/stores/views/damage-calculation'
-
-import { numberToFixed } from '@/shared/utils/number'
+import { useConfirm } from '@/shared/composables/Confirm'
 import { markText } from '@/shared/utils/view'
 
 import {
-  damageItemTitleKeys,
-  CalcItem,
-  CalcItemContainer,
-  CalcItemCustom,
-  type CalcStructAction,
-  type CalcStructItem,
-  type CalcStructMultiple,
+  type CalcItemContainer,
+  type CalcItemCustom,
   ContainerTypes,
-  isCalcStructItem,
+  damageItemTitleKeys,
 } from '@/lib/Damage/DamageCalculation'
 
-import { DamageCalculationRootInjectionKey } from './injection-keys'
+import PaperNumberField from '@/components/ui/form/paper-number-field.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+
+import type { FormulaTerm } from './setup'
 
 interface Props {
-  calcStructItem: CalcStructItem
-  root?: boolean
-  layer?: number
+  term: FormulaTerm
+  selected: boolean
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  root: false,
-  layer: 0,
-})
-
-const { calcStructItem } = toRefs(props)
+const props = defineProps<Props>()
 
 const { t } = useI18n()
 
-const store = useDamageCalculationStore()
+const { confirm } = useConfirm()
 
-const { currentCalculation } = storeToRefs(store)
-
-const { currentCalcMode } = inject(DamageCalculationRootInjectionKey)!
-const maxLayer = computed(() => currentCalcMode.value.maxLayer)
-
-const currentContainer = computed(() => {
-  if (typeof calcStructItem.value === 'string') {
-    return currentCalculation.value.containers.get(calcStructItem.value) ?? null
-  }
-  return null
+const showHeading = computed(() => {
+  const { container, title } = props.term
+  return (
+    container.customItemAddable ||
+    container.items.size !== 1 ||
+    title !== t(damageItemTitleKeys[container.currentItem.base.id])
+  )
 })
 
-const editableContainers = computed(() => {
-  if (!currentContainer.value) {
-    return []
+const createCustomItem = (container: CalcItemContainer) => {
+  const item = container.createCustomItem()
+  if (item) {
+    item.name = t(damageItemTitleKeys[item.base.id])
   }
-  if (currentContainer.value.base.isVirtual) {
-    return currentContainer.value.base.references.map(reference =>
-      currentContainer.value!.belongCalculation.containers.get(reference)!
-    )
-  }
-  return [currentContainer.value]
-})
+}
 
-const currentContainerEnabled = computed(() =>
-  editableContainers.value.some(container => container.enabled)
-)
-
-const currentContainerResult = computed(() => {
-  if (currentContainer.value) {
-    const container = currentContainer.value
-    let res = container.result()
-    if (!container.base.floorResult) {
-      res = numberToFixed(res, 2)
-    }
-    return container.base.isMultiplier ? res + '%' : res
+const removeCustomItem = async (container: CalcItemContainer, item: CalcItemCustom) => {
+  const name = item.name || t(damageItemTitleKeys[item.base.id])
+  const accepted = await confirm({
+    title: t('damage-calculation.remove-item-title'),
+    message: t('damage-calculation.remove-item', { name }),
+    confirmText: t('global.delete'),
+    variant: 'danger',
+  })
+  if (accepted) {
+    container.removeCustomItem(item)
   }
-  return 0
-})
+}
 
 const getContainerItems = (container: CalcItemContainer) => {
   if (!container.selectable && container.base.type === ContainerTypes.Options) {
     return [container.currentItem]
   }
-  return [...Array.from(container.items.values()), ...container.customItems]
-}
 
-const handleCalcStructList = (structItem: CalcStructMultiple) => {
-  if (structItem.operator === '+++') {
-    return structItem.list
-  }
-  return structItem.list.filter(item => isCalcStructItem(item)) as CalcStructItem[]
-}
-
-const getCalcItemId = (structItem: CalcStructItem | CalcStructAction): string => {
-  if (!isCalcStructItem(structItem)) {
-    return structItem
-  }
-  if (typeof structItem === 'string') {
-    return structItem
-  }
-  if (structItem.operator === '+' || structItem.operator === '*') {
-    return `(${getCalcItemId(structItem.left)})${
-      structItem.operator
-    }(${getCalcItemId(structItem.right)})`
-  }
-  if (structItem.operator === '+++' || structItem.operator === '***') {
-    return structItem.list.map(item => `(${getCalcItemId(item)})`).join(structItem.operator)
-  }
-  return structItem.toString()
-}
-
-const createCustomItem = () => {
-  if (!currentContainer.value || !currentContainer.value) {
-    return
-  }
-  const newItem = currentContainer.value.createCustomItem()
-  if (newItem) {
-    newItem.name = t(damageItemTitleKeys[currentContainer.value.currentItem.base.id])
-  }
-}
-const removeCustomItem = (item: CalcItemCustom) => {
-  if (!currentContainer.value) {
-    return
-  }
-  currentContainer.value.removeCustomItem(item)
-}
-
-const editedItem = ref<CalcItem | null>(null)
-
-const toggleEditedItem = (item: CalcItem | null) => {
-  editedItem.value = editedItem.value === item ? null : item
+  return [...container.items.values(), ...container.customItems]
 }
 </script>
+
+<template>
+  <article
+    :data-editor="term.id"
+    class="min-w-0 scroll-mt-(--editor-offset) rounded-xl border-l-[3px] px-1 py-2 sm:px-3"
+    :class="selected ? 'border-primary-mark bg-primary-tint' : 'border-transparent'"
+  >
+    <div v-if="showHeading" class="flex flex-wrap items-center justify-between gap-x-2 px-2 pb-1">
+      <h3 class="flex items-center gap-1" :class="{ 'text-primary-ink': selected }">
+        <cy-icon v-if="selected" icon="lucide:crosshair" small class="text-primary-mark!" />
+        {{ term.title }}
+      </h3>
+      <span v-if="term.container.hidden" class="text-muted text-sm">{{
+        t('damage-calculation.inapplicable')
+      }}</span>
+      <span v-else-if="term.inactive" class="text-muted text-sm">{{
+        t('damage-calculation.disabled')
+      }}</span>
+      <span
+        class="ml-auto tabular-nums"
+        :class="term.inactive ? 'text-muted' : 'text-primary-ink'"
+        >{{ term.value }}</span
+      >
+    </div>
+    <div class="divide-line min-w-0 grow divide-y">
+      <div
+        v-for="container in term.editableContainers"
+        :key="container.base.id"
+        class="flex min-w-0 items-start"
+      >
+        <cy-button-toggle
+          v-model:selected="container.enabled"
+          :disabled="!container.base.controls.toggle"
+          class="mt-1.5 min-h-11 shrink-0"
+          :title="t(container.enabled ? 'damage-calculation.disable' : 'damage-calculation.enable')"
+        />
+        <div
+          class="divide-line @container/fields min-w-0 grow divide-y"
+          :class="{ 'text-muted': !container.enabled || container.hidden }"
+        >
+          <div v-for="(item, index) in getContainerItems(container)" :key="item.base.id + index">
+            <PaperNumberField
+              v-model:value="item.value"
+              :title="t(damageItemTitleKeys[item.base.id])"
+              :range="[item.base.min, item.base.max]"
+              :display-range="item.base.definedRange"
+              :step="item.base.step"
+              :unit="item.base.unit"
+              class="min-h-14 border-0 @max-[18rem]/fields:flex-col @max-[18rem]/fields:items-stretch @max-[18rem]/fields:gap-1 @max-[18rem]/fields:[&>div:last-child]:self-end"
+            >
+              <template #title>
+                <label v-if="item.isCustom()" class="paper-field">
+                  <cy-icon icon="lucide:pencil" />
+                  <input v-model="item.name" :placeholder="t(damageItemTitleKeys[item.base.id])" />
+                </label>
+                <PaperRadio
+                  v-else-if="container.selectable"
+                  class="-ml-1"
+                  :selected="container.currentItem === item"
+                  @click="container.selectItem(item.base.id)"
+                >
+                  {{ t(damageItemTitleKeys[item.base.id]) }}
+                </PaperRadio>
+                <span v-else v-html="markText(t(damageItemTitleKeys[item.base.id]))" />
+              </template>
+            </PaperNumberField>
+            <div v-if="item.isCustom()" class="flex justify-end">
+              <button class="paper-action text-loss!" @click="removeCustomItem(container, item)">
+                <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
+              </button>
+            </div>
+          </div>
+          <button
+            v-if="container.customItemAddable"
+            class="paper-action"
+            @click="createCustomItem(container)"
+          >
+            <cy-icon icon="lucide:plus" />{{ t('damage-calculation.create-custom-item') }}
+            {{ t(damageItemTitleKeys[container.currentItem.base.id]) }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </article>
+</template>

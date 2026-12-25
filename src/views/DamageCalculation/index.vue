@@ -1,232 +1,38 @@
-<template>
-  <AppLayoutMain v-if="currentCalculation">
-    <div class="scrollbar-hide max-w-full overflow-x-auto px-1 py-4">
-      <div v-if="currentCalculation" class="min-w-max">
-        <div
-          v-for="containerOption in calculationContainerOptions"
-          :key="containerOption.container.base.id"
-        >
-          <cy-button-check
-            v-for="item in containerOption.containerItems"
-            :key="item.base.id"
-            :selected="containerOption.container.currentItem === item"
-            @click="containerOption.container.selectItem(item.base.id)"
-          >
-            {{ t(damageItemTitleKeys[item.base.id]) }}
-          </cy-button-check>
-        </div>
-        <cy-hr />
-        <DamageCalculationItem :calc-struct-item="calcMode.calcStruct" root />
-        <cy-hr />
-        <DamageCalculationItem
-          v-for="outsideItem in calcMode.outsideItems"
-          :key="outsideItem"
-          :calc-struct-item="outsideItem"
-          root
-        />
-      </div>
-    </div>
-    <AppLayoutBottom>
-      <template #default>
-        <div
-          class="flex cursor-pointer items-center justify-end px-3 py-0.5"
-          @click="toggleMainContents(false).and(toggleResultDetailVisible)"
-        >
-          <cy-icon
-            :icon="resultDetailVisible ? 'lucide:circle-chevron-down' : 'lucide:circle-chevron-up'"
-            class="mr-auto"
-          />
-          <DamageCalculationResultItem :result-item="resultMode" />
-        </div>
-      </template>
-      <template #main-content>
-        <AppLayoutBottomContent v-if="resultDetailVisible" class="px-4 py-3">
-          <div>
-            <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:star" small class="text-primary-30" />
-              {{ t('damage-calculation.result.title') }}
-            </div>
-          </div>
-          <template v-for="modeItem in resultModeList" :key="modeItem.id">
-            <div
-              class="flex min-w-max cursor-pointer items-center pr-3"
-              @click="selectResultMode(modeItem.id)"
-            >
-              <cy-button-check :selected="modeItem === resultMode" />
-              <DamageCalculationResultItem :result-item="modeItem" />
-            </div>
-            <div>
-              <div class="gap-icon text-primary-30 ml-6 inline-flex items-start text-sm">
-                <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-                {{ t(resultCaptionKeys[modeItem.id]) }}
-              </div>
-            </div>
-          </template>
-        </AppLayoutBottomContent>
-      </template>
-      <template #side-buttons>
-        <cy-button-circle
-          icon="lucide:git-compare-arrows"
-          :selected="compareVisible"
-          color="cyan"
-          float
-          toggle
-          @click="toggleMainContents(false).and(toggleCompareVisible)"
-        />
-        <cy-button-circle
-          icon="lucide:calculator"
-          :selected="calcModeDetailVisible"
-          color="orange"
-          float
-          toggle
-          @click="toggleMainContents(false).and(toggleCalcModeDetailVisible)"
-        />
-        <cy-button-circle
-          icon="lucide:layers"
-          :selected="mainMenuVisible"
-          color="bright"
-          float
-          toggle
-          @click="toggleMainContents(false).and(toggleMainMenuVisible)"
-        />
-      </template>
-      <template #side-contents>
-        <AppLayoutBottomContent v-if="mainMenuVisible" class="p-3">
-          <div class="flex items-center">
-            <cy-title-input
-              v-model:value="currentCalculation.name"
-              icon="lucide:layers"
-              class="w-full"
-            />
-            <cy-options
-              :value="store.currentCalculation"
-              :options="
-                calculationItems.map(item => ({
-                  id: item.index,
-                  value: item.origin,
-                }))
-              "
-              addable
-              @update:value="store.selectCalculation($event)"
-              @add-item="store.createCalculation()"
-            >
-              <template #title>
-                <cy-button-circle icon="lucide:layers" small />
-              </template>
-              <template #item="{ value }">
-                <div class="gap-icon text-primary-90 inline-flex items-center">
-                  <cy-icon icon="lucide:layers" class="text-primary-30" />
-                  {{ value.name }}
-                </div>
-              </template>
-            </cy-options>
-          </div>
-          <div class="flex flex-wrap items-center">
-            <div class="mx-2">
-              <cy-button-action icon="lucide:copy" @click="copyCurrentCalculation">
-                {{ t('global.copy') }}
-              </cy-button-action>
-              <cy-button-action icon="lucide:upload" color="cyan" @click="exportBuild">
-                {{ t('global.export') }}
-              </cy-button-action>
-              <cy-button-action icon="lucide:download" color="cyan" @click="importBuild">
-                {{ t('global.import') }}
-              </cy-button-action>
-              <cy-button-action
-                icon="lucide:trash"
-                color="secondary"
-                @click="removeCurrentCalculation"
-              >
-                {{ t('global.delete') }}
-              </cy-button-action>
-            </div>
-          </div>
-        </AppLayoutBottomContent>
-        <AppLayoutBottomContent v-else-if="compareVisible" class="px-4 py-3">
-          <div>
-            <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:git-compare-arrows" small class="text-primary-30" />
-              {{ t('damage-calculation.compare.title') }}
-            </div>
-          </div>
-          <div class="mb-2">
-            <div class="gap-icon text-primary-50 ml-2 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:info" small class="text-primary-30" />
-              {{ t('damage-calculation.compare.caption') }}
-            </div>
-          </div>
-          <DamageCalculationCompare />
-        </AppLayoutBottomContent>
-        <AppLayoutBottomContent v-else-if="calcModeDetailVisible" class="px-4 py-3">
-          <div>
-            <div class="gap-icon text-fuchsia-60 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:star" small class="text-primary-30" />
-              {{ t('damage-calculation.calc-mode.title') }}
-            </div>
-          </div>
-          <div>
-            <div class="gap-icon text-primary-50 ml-2 inline-flex items-center text-sm">
-              <cy-icon icon="lucide:info" small class="text-primary-30" />
-              {{ t('damage-calculation.calc-mode.caption') }}
-            </div>
-          </div>
-          <template v-for="modeItem in calcModeList" :key="modeItem.id">
-            <div
-              class="flex min-w-max cursor-pointer items-center pr-3"
-              @click="selectCalcMode(modeItem.id)"
-            >
-              <cy-button-check :selected="modeItem === calcMode">
-                {{ t(calcModeKeys[modeItem.id]) }}
-              </cy-button-check>
-            </div>
-            <div>
-              <div class="gap-icon text-primary-30 ml-6 inline-flex items-start text-sm">
-                <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-                {{ t(calcCaptionKeys[modeItem.id]) }}
-              </div>
-            </div>
-          </template>
-        </AppLayoutBottomContent>
-      </template>
-    </AppLayoutBottom>
-  </AppLayoutMain>
-  <AppLayoutMain v-else>
-    <cy-default-tips icon="lucide:ghost">
-      <cy-button-action @click="store.selectCalculation(0)">
-        {{ t('global.recovery') }}
-      </cy-button-action>
-    </cy-default-tips>
-  </AppLayoutMain>
-</template>
-
 <script lang="ts" setup>
-import { computed, provide, ref } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useDamageCalculationStore } from '@/stores/views/damage-calculation'
 
 import Grimoire from '@/shared/Grimoire'
 import { useAutoSave } from '@/shared/composables/AutoSave'
+import { useViewport } from '@/shared/composables/Device'
+import { useResizeObserver } from '@/shared/composables/ElementObserver'
 import { useExportBuild } from '@/shared/composables/ExportBuild'
-import { useToggle, useToggleGroup } from '@/shared/composables/State'
 
-import { damageItemTitleKeys, parseCalculationSaveData } from '@/lib/Damage/DamageCalculation'
+import {
+  type CalculationContainerIds,
+  damageItemTitleKeys,
+  parseCalculationSaveData,
+} from '@/lib/Damage/DamageCalculation'
 
-import AppLayoutBottomContent from '@/components/app-layout/app-layout-bottom-content.vue'
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
+import PaperRadio from '@/components/ui/form/paper-radio.vue'
+import PaperSelect from '@/components/ui/form/paper-select.vue'
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
 import DamageCalculationCompare from './damage-calculation-compare.vue'
+import DamageCalculationFormula from './damage-calculation-formula.vue'
 import DamageCalculationItem from './damage-calculation-item.vue'
 import DamageCalculationResultItem from './damage-calculation-result-item.vue'
 
-import { DamageCalculationRootInjectionKey } from './injection-keys'
 import {
   type ResultModeItem,
   type CalcModeItem,
+  type FormulaTerm,
   setupCalcMode,
   setupCalculationCalcOptions,
   setupCalculationStore,
+  setupFormula,
   setupResultMode,
 } from './setup'
 
@@ -262,7 +68,7 @@ useAutoSave({
 const { calcModeList, calcMode, selectCalcMode } = setupCalcMode()
 
 const {
-  // calculations,
+  calculations,
   currentCalculation,
   calculationItems,
 
@@ -270,7 +76,8 @@ const {
   copyCurrentCalculation,
 } = setupCalculationStore()
 
-const { resultMode, resultModeList, selectResultMode } = setupResultMode(currentCalculation)
+const { expectedResult, resultMode, resultModeList, selectResultMode } =
+  setupResultMode(currentCalculation)
 
 const { calculationContainerOptions } = setupCalculationCalcOptions(currentCalculation)
 
@@ -292,29 +99,326 @@ const { exportBuild, importBuild } = useExportBuild({
   },
 })
 
-const compareVisible = ref(false)
-const toggleCompareVisible = useToggle(compareVisible)
-const resultDetailVisible = ref(false)
-const toggleResultDetailVisible = useToggle(resultDetailVisible)
-const calcModeDetailVisible = ref(false)
-const toggleCalcModeDetailVisible = useToggle(calcModeDetailVisible)
-const mainMenuVisible = ref(false)
-const toggleMainMenuVisible = useToggle(mainMenuVisible)
+const currentIndex = computed(() => calculations.value.indexOf(currentCalculation.value))
 
-const toggleMainContents = useToggleGroup([
-  toggleCompareVisible,
-  toggleResultDetailVisible,
-  toggleCalcModeDetailVisible,
-  toggleMainMenuVisible,
-])
+const manageVisible = ref(false)
+
+const formulaHelpVisible = ref(false)
+
+const resultVisible = ref(false)
+
+const { terms, outside } = setupFormula(currentCalculation, calcMode)
+const editors = computed<FormulaTerm[]>(() => [...terms.value, ...outside.value])
+const selectedId = ref<CalculationContainerIds | null>(null)
+const selectedTerm = computed<FormulaTerm | undefined>(() =>
+  editors.value.find(term => term.id === selectedId.value)
+)
+
+const formula = useTemplateRef('formula')
+const editorList = useTemplateRef('editorList')
+const resultPanel = useTemplateRef('resultPanel')
+const { viewport } = useViewport()
+const formulaHeight = ref(0)
+const resultHeight = ref(0)
+
+useResizeObserver(formula, () => {
+  formulaHeight.value = formula.value?.offsetHeight ?? 0
+})
+
+useResizeObserver(resultPanel, () => {
+  resultHeight.value = resultPanel.value?.offsetHeight ?? 0
+})
+
+const pinFormula = computed(
+  () =>
+    viewport.width >= 880 && formulaHeight.value > 0 && formulaHeight.value <= viewport.height * 0.4
+)
+
+watch(calcMode, () => {
+  if (!selectedTerm.value) {
+    selectedId.value = null
+  }
+})
+
+const selectTerm = async (id: CalculationContainerIds) => {
+  selectedId.value = id
+  resultVisible.value = false
+  await nextTick()
+  editorList.value?.querySelector(`[data-editor="${id}"]`)?.scrollIntoView({ block: 'start' })
+}
+
+const focusEditor = (event: FocusEvent, id: CalculationContainerIds) => {
+  selectedId.value = id
+  const target = event.target
+  if (target instanceof HTMLElement && target.matches(':focus-visible')) {
+    target.scrollIntoView({ block: 'nearest' })
+  }
+}
+
+const returnToFormula = () => {
+  const target = formula.value?.querySelector(`[data-term="${selectedId.value}"]`)
+  if (target) {
+    target.scrollIntoView({ block: 'center' })
+  } else {
+    formula.value?.scrollIntoView({ block: 'start' })
+  }
+}
 
 const { t } = useI18n()
-
-provide(DamageCalculationRootInjectionKey, {
-  currentExpectedResult: computed(() => {
-    const resultItem = resultModeList.value.find(item => item.id === 'expected')!.value
-    return resultItem as number
-  }),
-  currentCalcMode: calcMode,
-})
 </script>
+
+<template>
+  <AppLayoutMain class="paper-theme damage-page">
+    <div
+      v-if="currentCalculation"
+      class="@container mx-auto w-full max-w-6xl grow space-y-3 px-2 pt-3 sm:px-4"
+      :style="{
+        '--formula-offset': pinFormula ? formulaHeight + 20 + 'px' : '0px',
+        '--result-height': resultHeight + 'px',
+      }"
+    >
+      <section
+        class="paper-surface grid grid-cols-1 gap-x-4 gap-y-2 p-3 @min-[840px]:grid-cols-[minmax(0,1fr)_auto]"
+      >
+        <div class="flex min-w-0 items-center gap-1">
+          <PaperSelect
+            class="flex-1"
+            icon="lucide:layers"
+            by="index"
+            :items="calculationItems"
+            :model-value="calculationItems[currentIndex] ?? null"
+            menu-class="min-w-[min(24rem,100vw-24px)]"
+            @update:model-value="$event && store.selectCalculation($event.index)"
+          />
+          <button
+            class="paper-action min-w-11"
+            :title="t('damage-calculation.new-build')"
+            @click="store.createCalculation()"
+          >
+            <cy-icon icon="lucide:plus" />
+            <span class="hidden @min-[500px]:inline">{{ t('damage-calculation.new-build') }}</span>
+          </button>
+          <button
+            class="paper-action min-w-11"
+            :class="{ active: manageVisible }"
+            :title="t('damage-calculation.manage-build')"
+            @click="manageVisible = !manageVisible"
+          >
+            <cy-icon icon="lucide:ellipsis" />
+          </button>
+        </div>
+        <div
+          v-if="manageVisible"
+          class="border-line col-span-full space-y-2 border-y py-3 @min-[840px]:row-start-2"
+        >
+          <label class="paper-field">
+            <cy-icon icon="lucide:pencil" />
+            <input
+              v-model="currentCalculation.name"
+              :placeholder="t('damage-calculation.build-name')"
+              @keydown.enter="manageVisible = false"
+            />
+          </label>
+          <div class="flex flex-wrap items-center">
+            <button class="paper-action" @click="copyCurrentCalculation">
+              <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+            </button>
+            <button class="paper-action" @click="exportBuild">
+              <cy-icon icon="lucide:upload" />{{ t('global.export') }}
+            </button>
+            <button class="paper-action" @click="importBuild">
+              <cy-icon icon="lucide:download" />{{ t('global.import') }}
+            </button>
+            <button class="paper-action text-loss! ml-auto" @click="removeCurrentCalculation">
+              <cy-icon icon="lucide:trash-2" />{{ t('global.delete') }}
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <div
+            v-for="{ container, containerItems } in calculationContainerOptions"
+            :key="container.base.id"
+            class="flex flex-wrap"
+          >
+            <PaperRadio
+              v-for="item in containerItems"
+              :key="item.base.id"
+              :selected="container.currentItem === item"
+              @click="container.selectItem(item.base.id)"
+            >
+              {{ t(damageItemTitleKeys[item.base.id]) }}
+            </PaperRadio>
+          </div>
+          <div class="flex min-w-0 grow items-center gap-1 @min-[600px]:grow-0">
+            <div class="paper-tabs grid grow grid-cols-2">
+              <button
+                v-for="mode in calcModeList"
+                :key="mode.id"
+                class="paper-action"
+                :class="{ active: mode === calcMode }"
+                @click="selectCalcMode(mode.id)"
+              >
+                {{ t(calcModeKeys[mode.id]) }}
+              </button>
+            </div>
+            <button
+              class="paper-action min-w-11"
+              :class="{ active: formulaHelpVisible }"
+              :title="t('damage-calculation.calc-mode.title')"
+              @click="formulaHelpVisible = !formulaHelpVisible"
+            >
+              <cy-icon icon="lucide:info" />
+            </button>
+          </div>
+        </div>
+        <div v-if="formulaHelpVisible" class="text-muted col-span-full space-y-1 px-2 text-sm">
+          <p>{{ t('damage-calculation.calc-mode.caption') }}</p>
+          <p>{{ t(calcCaptionKeys[calcMode.id]) }}</p>
+        </div>
+      </section>
+      <div ref="formula" class="scroll-mt-14" :class="{ 'sticky top-2 z-10': pinFormula }">
+        <DamageCalculationFormula
+          :title="t(calcModeKeys[calcMode.id])"
+          :terms="terms"
+          :outside="outside"
+          :selected="selectedId"
+          @select="selectTerm"
+        />
+      </div>
+      <div
+        class="contents @min-[900px]:grid @min-[900px]:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] @min-[900px]:items-start @min-[900px]:gap-4"
+      >
+        <section
+          ref="editorList"
+          class="paper-surface no-container:mb-3 no-container:[--editor-bottom:var(--result-height)] min-w-0 px-2 pb-3 sm:px-3 @max-[900px]:mb-3 @max-[900px]:[--editor-bottom:var(--result-height)]"
+          :class="
+            pinFormula
+              ? '[--editor-offset:calc(var(--formula-offset)+8px)]'
+              : '[--editor-offset:calc(7rem+env(safe-area-inset-top))]'
+          "
+        >
+          <div
+            class="damage-editor-header border-line bg-paper mb-1 flex min-h-14 items-center gap-2 rounded-t-xl border-b px-1"
+            :class="{ 'sticky top-0 z-1': !pinFormula }"
+          >
+            <h2 v-if="pinFormula || !selectedTerm" class="paper-title">
+              {{ t('damage-calculation.parameters') }}<span class="paper-rule" />
+            </h2>
+            <div v-else class="text-primary-ink flex min-w-0 grow flex-wrap items-center gap-x-2">
+              <span>{{ selectedTerm.title }}</span>
+              <span class="tabular-nums">{{ selectedTerm.value }}</span>
+            </div>
+            <button
+              v-if="!pinFormula"
+              class="paper-action shrink-0 text-sm"
+              @click="returnToFormula"
+            >
+              <cy-icon icon="lucide:arrow-up" />{{ t('damage-calculation.back-to-formula') }}
+            </button>
+          </div>
+          <template v-for="(term, index) in editors" :key="term.id">
+            <h2 v-if="index === terms.length" class="paper-title my-3 px-1">
+              {{ t('damage-calculation.outside-formula') }}<span class="paper-rule" />
+            </h2>
+            <div v-else-if="index" class="bg-line mx-2 my-1 h-px" />
+            <DamageCalculationItem
+              :term="term"
+              :selected="term.id === selectedId"
+              @focusin="focusEditor($event, term.id)"
+              @click="selectedId = term.id"
+              @input="selectedId = term.id"
+            />
+          </template>
+        </section>
+        <aside
+          ref="resultPanel"
+          class="sticky bottom-0 z-10 mt-auto min-w-0 @min-[900px]:top-[calc(var(--formula-offset)+4px)] @min-[900px]:bottom-auto @min-[900px]:mt-0"
+        >
+          <div
+            class="paper-surface no-container:rounded-b-none! no-container:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))] overflow-hidden @max-[900px]:rounded-b-none! @max-[900px]:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))]"
+          >
+            <button
+              class="paper-action w-full px-3! py-1 @min-[900px]:hidden!"
+              @click="resultVisible = !resultVisible"
+            >
+              <cy-icon :icon="resultMode.icon" class="hidden! shrink-0 @min-[400px]:inline-flex!" />
+              <DamageCalculationResultItem :result-item="resultMode" />
+              <cy-icon
+                class="shrink-0"
+                :icon="resultVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'"
+              />
+            </button>
+            <div
+              class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[900px]:block @min-[900px]:max-h-[calc(100dvh-var(--formula-offset)-1.5rem)] @min-[900px]:p-4"
+              :class="{ hidden: !resultVisible }"
+            >
+              <h2 class="paper-title mb-2">
+                {{ t('damage-calculation.result.title') }}<span class="paper-rule" />
+              </h2>
+              <PaperRadio
+                v-for="mode in resultModeList"
+                :key="mode.id"
+                class="w-full"
+                :class="{ 'bg-primary-tint': mode === resultMode }"
+                :selected="mode === resultMode"
+                @click="selectResultMode(mode.id)"
+              >
+                <DamageCalculationResultItem :result-item="mode" />
+              </PaperRadio>
+              <p class="text-muted mt-2 px-2 text-sm">
+                {{ t(resultCaptionKeys[resultMode.id]) }}
+              </p>
+              <DamageCalculationCompare
+                :expected-result="expectedResult"
+                :current-name="calculationItems[currentIndex].name"
+                @copy="copyCurrentCalculation"
+              />
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div v-else class="p-4 text-center">
+      <p class="mb-3">{{ t('common.auto-save.load-unknown-error-tips') }}</p>
+      <button class="paper-action paper-action-primary" @click="store.selectCalculation(0)">
+        {{ t('global.recovery') }}
+      </button>
+    </div>
+  </AppLayoutMain>
+</template>
+
+<style>
+.damage-page {
+  background:
+    linear-gradient(165deg, var(--app-blue-10), transparent 22rem),
+    linear-gradient(205deg, var(--app-primary-10), transparent 26rem), var(--app-haze);
+}
+
+.damage-page .app-layout-main--container {
+  padding-bottom: 0;
+}
+
+body:has(#__vue-devtools-container__) .damage-page {
+  --damage-bottom-gap: 44px;
+}
+
+.damage-page [data-editor] :is(input, button) {
+  scroll-margin-block: var(--editor-offset)
+    calc(var(--editor-bottom, var(--damage-bottom-gap, 0px)) + 8px);
+}
+
+@media (width < 880px) {
+  .app-mobile-menu-space.bar-visible ~ .damage-page .damage-editor-header {
+    top: calc(3rem + 1px + env(safe-area-inset-top));
+  }
+}
+
+@media (width >= 880px) {
+  #app-root .app-left-menu--wrapper.wrapper-pinned ~ .damage-page .app-layout-main--container {
+    padding-left: max(
+      var(--app-side-menu-minimize-width),
+      var(--app-side-menu-width) - max(0px, (100% - var(--app-screen-max-width)) / 2)
+    );
+  }
+}
+</style>

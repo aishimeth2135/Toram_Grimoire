@@ -1,116 +1,3 @@
-<template>
-  <cy-modal
-    v-model:visible="mainStore.settingVisible"
-    :title="t('app.settings.title')"
-    title-icon="lucide:settings"
-    class="main--window"
-    width="wide"
-    footer
-  >
-    <template #title-end>
-      <div class="text-gray-60 ml-auto px-2.5">
-        {{ 'v' + mainStore.version }}
-      </div>
-    </template>
-    <div v-if="mainStore.serviceWorker.hasUpdate" class="flex items-center justify-center p-4">
-      <div class="text-fuchsia-60 flex items-center">
-        <cy-icon icon="lucide:sparkles" class="text-fuchsia-40 mr-2" />
-        {{ t('app.settings.update.new-version-detected') }}
-      </div>
-      <div class="pl-4">
-        <cy-button-action icon="lucide:coffee" @click="swUpdate">
-          {{ t('app.settings.update.force-update') }}
-        </cy-button-action>
-      </div>
-    </div>
-    <div class="mt-4 space-y-4">
-      <AppSettingsRow :title="t('app.settings.switch-font.title')">
-        <template #caption>
-          {{ t('app.settings.switch-font.caption') }}
-        </template>
-        <template #actions>
-          <cy-button-radio-group v-model:value="appFont" :options="appFontOptions" />
-        </template>
-      </AppSettingsRow>
-      <AppSettingsRow :title="t('app.settings.night-mode.title')">
-        <template #caption>
-          {{ t('app.settings.night-mode.caption') }}
-        </template>
-        <template #actions>
-          <cy-button-toggle v-model:selected="appNightMode">
-            {{ t('app.settings.night-mode.title') }}
-          </cy-button-toggle>
-        </template>
-      </AppSettingsRow>
-      <AppSettingsRow :title="t('app.settings.set-rem.title')">
-        <template #caption>
-          {{ t('app.settings.set-rem.caption') }}
-        </template>
-        <template #caption-sub>
-          <AppSettingsWarningText :text="t('app.settings.set-rem.tips-1')" />
-        </template>
-        <template #actions>
-          <cy-button-radio-group v-model:value="appRem" :options="appRemOptions" />
-        </template>
-      </AppSettingsRow>
-      <AppSettingsRow :title="t('app.settings.primary-language.title')">
-        <template #caption>
-          {{ t('app.settings.primary-language.caption') }}
-        </template>
-        <template #caption-sub>
-          <AppSettingsWarningText :text="t('app.settings.primary-language.tips-1')" />
-          <AppSettingsWarningText :text="t('app.settings.primary-language.tips-2')" />
-        </template>
-        <template #actions>
-          <cy-button-radio-group
-            v-model:value="primaryLanguage"
-            :options="primaryLanguageOptions.map(getLanguageOption)"
-          />
-        </template>
-        <template #extra-rows>
-          <AppSettingsRow>
-            <template #caption>
-              {{ t('app.settings.secondary-language.caption') }}
-            </template>
-            <template #caption-sub>
-              <AppSettingsWarningText :text="t('app.settings.secondary-language.tips-1')" />
-              <AppSettingsWarningText :text="t('app.settings.secondary-language.tips-2')" />
-            </template>
-            <template #actions>
-              <cy-button-radio-group
-                v-model:value="fallbackLanguage"
-                :options="fallbackLanguageOptions.map(getLanguageOption)"
-              />
-            </template>
-          </AppSettingsRow>
-        </template>
-      </AppSettingsRow>
-      <AppSettingsRow :title="t('app.settings.storage-backup.title')">
-        <template #caption>
-          {{ t('app.settings.storage-backup.caption') }}
-        </template>
-        <template #caption-sub>
-          <AppSettingsWarningText :text="t('app.settings.storage-backup.tips-1')" />
-          <AppSettingsWarningText :text="t('app.settings.storage-backup.tips-2')" />
-        </template>
-        <template #actions>
-          <cy-default-tips v-if="currentRoute.name !== AppRouteNames.Home" icon="lucide:ghost">
-            {{ t('app.settings.storage-backup.restriction-homepage') }}
-          </cy-default-tips>
-          <template v-else>
-            <cy-button-action icon="lucide:save" @click="saveLocalStorage">
-              {{ t('app.settings.storage-backup.save') }}
-            </cy-button-action>
-            <cy-button-action icon="lucide:archive-arrow-up" @click="loadLocalStorage">
-              {{ t('app.settings.storage-backup.load') }}
-            </cy-button-action>
-          </template>
-        </template>
-      </AppSettingsRow>
-    </div>
-  </cy-modal>
-</template>
-
 <script lang="ts" setup>
 import { type AppLocale } from '@/shared/services/Locale'
 import { storeToRefs } from 'pinia'
@@ -195,9 +82,20 @@ const notify = useNotify()
 const loading = useLoading()
 
 const swUpdate = async () => {
-  loading.show()
-  await nextTick()
-  mainStore.serviceWorker.update?.(true)
+  const update = mainStore.serviceWorker.update
+  if (!update) {
+    return
+  }
+
+  const finish = loading.show(t('app.settings.update.updating'))
+  try {
+    await nextTick()
+    await update(true)
+  } catch {
+    notify.error(t('app.settings.update.failed'))
+  } finally {
+    finish()
+  }
 }
 
 const getStorageBackupFileName = (): string => {
@@ -212,7 +110,7 @@ const getStorageBackupFileName = (): string => {
 const saveLocalStorage = () => {
   const result = LocalStorageService.getDecompressedEntries(key => !key.startsWith('iconify'))
   if (!result.success) {
-    notify(t('app.settings.storage-backup.save-failed-tips'))
+    notify.error(t('app.settings.storage-backup.save-failed-tips'))
     return
   }
 
@@ -223,7 +121,7 @@ const saveLocalStorage = () => {
     fileName: getStorageBackupFileName(),
   })
 
-  notify(t('app.settings.storage-backup.save-success-tips'))
+  notify.success(t('app.settings.storage-backup.save-success-tips'))
 }
 
 const loadLocalStorage = () => {
@@ -238,7 +136,7 @@ const loadLocalStorage = () => {
           Array.isArray(jsonData) ||
           !Object.values(jsonData).every(value => typeof value === 'string')
         ) {
-          notify(t('app.settings.storage-backup.load-failed-tips'))
+          notify.error(t('app.settings.storage-backup.load-failed-tips'))
           return
         }
 
@@ -249,18 +147,19 @@ const loadLocalStorage = () => {
         notify(
           result.success
             ? t('app.settings.storage-backup.load-success-tips')
-            : t('app.settings.storage-backup.load-failed-tips')
+            : t('app.settings.storage-backup.load-failed-tips'),
+          { variant: result.success ? 'success' : 'error' }
         )
       } catch (_error) {
-        notify(t('app.settings.storage-backup.load-failed-tips'))
+        notify.error(t('app.settings.storage-backup.load-failed-tips'))
       }
     },
     error: () => {
-      notify(t('app.settings.storage-backup.load-failed-tips'))
+      notify.error(t('app.settings.storage-backup.load-failed-tips'))
     },
     checkFileType: type => {
       if (type !== 'txt') {
-        notify(t('app.settings.storage-backup.wrong-file-type-tips'))
+        notify.error(t('app.settings.storage-backup.wrong-file-type-tips'))
         return false
       }
       return true
@@ -269,7 +168,7 @@ const loadLocalStorage = () => {
 }
 
 const settingStore = useSettingStore()
-const { appFont, appRem, appNightMode } = storeToRefs(settingStore)
+const { appFont, appRem } = storeToRefs(settingStore)
 
 const appFontOptions = [
   {
@@ -286,3 +185,114 @@ const appFontOptions = [
   },
 ]
 </script>
+
+<template>
+  <cy-modal v-model:visible="mainStore.settingVisible" class="app-settings" width="wide">
+    <template #title>
+      <div class="flex w-full min-w-0 items-center gap-2">
+        <cy-icon icon="lucide:settings" class="text-primary-ink" />
+        <h2 class="text-ink text-lg">{{ t('app.settings.title') }}</h2>
+        <span class="text-muted ml-auto text-sm tabular-nums">v{{ mainStore.version }}</span>
+      </div>
+    </template>
+    <div class="flex flex-col gap-5">
+      <div
+        v-if="mainStore.serviceWorker.hasUpdate"
+        class="bg-haze flex flex-wrap items-center justify-between gap-2 rounded-xl p-3"
+      >
+        <span class="flex items-center gap-2">
+          <cy-icon icon="lucide:sparkles" class="text-gold" />
+          {{ t('app.settings.update.new-version-detected') }}
+        </span>
+        <button type="button" class="paper-action paper-action-primary" @click="swUpdate">
+          <cy-icon icon="lucide:refresh-cw" class="text-current" />
+          {{ t('app.settings.update.force-update') }}
+        </button>
+      </div>
+      <AppSettingsRow :title="t('app.settings.switch-font.title')">
+        <p class="settings-description">{{ t('app.settings.switch-font.caption') }}</p>
+        <cy-button-radio-group v-model:value="appFont" :options="appFontOptions" />
+      </AppSettingsRow>
+      <AppSettingsRow :title="t('app.settings.set-rem.title')">
+        <p class="settings-description">
+          {{ t('app.settings.set-rem.caption') }}
+          {{ t('app.settings.set-rem.tips-1') }}
+        </p>
+        <cy-button-radio-group
+          v-model:value="appRem"
+          :options="appRemOptions"
+          class="tabular-nums"
+        />
+      </AppSettingsRow>
+      <AppSettingsRow :title="t('app.settings.primary-language.title')">
+        <AppSettingsWarningText :text="t('app.settings.primary-language.tips-1')" />
+        <p class="settings-description">{{ t('app.settings.primary-language.caption') }}</p>
+        <cy-button-radio-group
+          v-model:value="primaryLanguage"
+          :options="primaryLanguageOptions.map(getLanguageOption)"
+        />
+        <h4 class="text-title mt-3">
+          {{ t('app.settings.secondary-language.title') }}
+        </h4>
+        <p class="settings-description">
+          {{ t('app.settings.secondary-language.caption') }}
+          {{ t('app.settings.secondary-language.tips-2') }}
+        </p>
+        <cy-button-radio-group
+          v-model:value="fallbackLanguage"
+          :options="fallbackLanguageOptions.map(getLanguageOption)"
+        />
+      </AppSettingsRow>
+      <AppSettingsRow :title="t('app.settings.storage-backup.title')">
+        <p class="settings-description">{{ t('app.settings.storage-backup.caption') }}</p>
+        <AppSettingsWarningText
+          v-if="currentRoute.name !== AppRouteNames.Home"
+          :text="t('app.settings.storage-backup.restriction-homepage')"
+        />
+        <template v-else>
+          <button type="button" class="paper-action border-line border" @click="saveLocalStorage">
+            <cy-icon icon="lucide:download" class="text-current" />
+            {{ t('app.settings.storage-backup.save') }}
+          </button>
+          <div class="border-line mt-3 flex flex-wrap items-center gap-3 border-t pt-3">
+            <div class="min-w-0 grow basis-64 space-y-1">
+              <AppSettingsWarningText :text="t('app.settings.storage-backup.tips-1')" danger />
+              <p class="settings-description">
+                {{ t('app.settings.storage-backup.tips-2') }}
+              </p>
+            </div>
+            <button type="button" class="paper-action border-line border" @click="loadLocalStorage">
+              <cy-icon icon="lucide:upload" class="text-current" />
+              {{ t('app.settings.storage-backup.load') }}
+            </button>
+          </div>
+        </template>
+      </AppSettingsRow>
+    </div>
+  </cy-modal>
+</template>
+
+<style>
+.app-settings {
+  --modal-wide-width: 38rem;
+  --app-title: var(--app-primary-90);
+
+  .theme--night-mode & {
+    --app-title: var(--app-primary-40);
+  }
+
+  .paper-title {
+    font-size: 1.125rem;
+  }
+
+  .settings-description {
+    color: var(--app-ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+
+    @supports (color: color-mix(in srgb, red, blue)) {
+      color: color-mix(in srgb, var(--app-ink) 60%, var(--app-muted));
+    }
+  }
+}
+</style>

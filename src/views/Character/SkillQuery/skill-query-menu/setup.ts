@@ -10,6 +10,7 @@ import { convertEffectEquipment } from '@/lib/Skill/SkillComputing'
 
 function setupEquipmentSelect(
   skillTree: Ref<SkillTree>,
+  selectedEquipment: Ref<EquipmentRestrictions>,
   emit: (event: 'update:selected-equipment', data: EquipmentRestrictions) => void
 ) {
   const { t } = Grimoire.i18n
@@ -64,6 +65,8 @@ function setupEquipmentSelect(
     key: EquipmentRestrictionsBaseKeys,
     force?: EquipmentTypes | null
   ) => {
+    // A quick switch may have changed the combination since the last field edit.
+    currentEquipment.value = EquipmentRestrictions.create(selectedEquipment.value)
     handleToggleCurrentEquipment(key, true, force)
     submitCurrentEquipment()
   }

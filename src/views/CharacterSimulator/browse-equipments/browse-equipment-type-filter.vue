@@ -1,126 +1,75 @@
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useToggleList } from '@/shared/composables/State'
 
-import { EquipmentField } from '@/lib/Character/Character'
-import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEquipment'
+import { CharacterEquipment, type EquipmentTypes } from '@/lib/Character/CharacterEquipment'
 
-import { getEquipmentFieldFilterOptions, useEquipmentsDisplayedItems } from './setup'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
+
+import { useEquipmentsDisplayedItems } from './setup'
 
 interface Props {
-  modelValue: EquipmentTypes[]
-  currentField?: EquipmentField | null
-  currentFieldTypes?: EquipmentTypes[]
-}
-interface Emits {
-  (evt: 'update:model-value', value: EquipmentTypes[]): void
-  (evt: 'update:current-field-types', value: EquipmentTypes[]): void
+  defaults: EquipmentTypes[]
 }
 
 const props = defineProps<Props>()
-const emit = defineEmits<Emits>()
+
+const types = defineModel<EquipmentTypes[]>({ required: true })
 
 const { t } = useI18n()
+const { displayedItems, allTypes } = useEquipmentsDisplayedItems()
+const { itemSelected, toggleItem } = useToggleList(types)
 
-const equipmentFieldOptions = getEquipmentFieldFilterOptions()
-const selectedTypes = ref([] as EquipmentTypes[])
-const allTypes = [...equipmentFieldOptions.values()].flat()
+const allSelected = computed(() => allTypes.every(itemSelected))
 
-const { itemSelected: typeSelected, toggleItem: toggleType } = useToggleList(selectedTypes)
-
-const selectAllTypes = () => {
-  selectedTypes.value = allTypes.slice()
-}
-
-const getTypeOfField = (targetField: EquipmentField) => {
-  return equipmentFieldOptions.get(targetField.type)!.slice()
-}
-
-const selectAllTypesOfField = (targetField: EquipmentField) => {
-  selectedTypes.value = equipmentFieldOptions.get(targetField.type)!.slice()
-}
-
-const allTypesSelected = computed({
-  get() {
-    return selectedTypes.value.length === allTypes.length
-  },
-  set() {
-    if (selectedTypes.value.length === allTypes.length) {
-      selectedTypes.value = []
-    } else {
-      selectAllTypes()
-    }
-  },
-})
-
-const { displayedItems: displayedOptions } = useEquipmentsDisplayedItems()
-
-const resetFieldsFilter = () => {
-  if (props.currentField) {
-    selectAllTypesOfField(props.currentField)
-  } else {
-    selectAllTypes()
-  }
-}
-
-watch(
-  () => props.currentField,
-  newValue => {
-    resetFieldsFilter()
-    if (newValue) {
-      emit('update:current-field-types', getTypeOfField(newValue))
-    }
-  },
-  { immediate: true }
-)
-
-watch(
-  selectedTypes,
-  newValue => {
-    emit('update:model-value', newValue)
-  },
-  { immediate: true }
+const changed = computed(
+  () => types.value.length !== props.defaults.length || !props.defaults.every(itemSelected)
 )
 </script>
 
 <template>
-  <cy-popover class="shrink-0">
-    <cy-button-circle icon="lucide:funnel" small />
-    <template #popper>
-      <div class="p-3">
-        <div class="border-primary-10 mb-2 border-b pb-2">
-          <cy-button-check v-model:selected="allTypesSelected">
-            <span class="text-primary-30">
-              {{ t('global.select-all') }}
-            </span>
-          </cy-button-check>
-        </div>
-        <div
-          v-for="[key, types] in displayedOptions"
-          :key="key"
-          class="flex flex-wrap items-center py-2"
+  <PaperMenu :title="t('character-simulator.equipment-basic-editor.equipment-type')">
+    <template #trigger="{ shown }">
+      <button
+        class="paper-action relative w-11"
+        :class="{ active: shown || changed }"
+        :title="t('character-simulator.equipment-basic-editor.equipment-type')"
+      >
+        <cy-icon icon="lucide:funnel" width="1.25rem" />
+        <span
+          v-if="changed"
+          class="bg-primary-solid text-on-primary absolute top-0 right-0 rounded-full px-1 text-xs"
+          >{{ types.length }}</span
         >
-          <div v-for="equipmentType in types" :key="equipmentType">
-            <cy-button-check
-              :selected="typeSelected(equipmentType)"
-              class="mr-2.5"
-              @click="toggleType(equipmentType)"
-            >
-              <div class="flex items-center">
-                <cy-icon :icon="CharacterEquipment.getImagePath(equipmentType)" class="mr-1" />
-                {{ CharacterEquipment.getTypeText(equipmentType) }}
-              </div>
-            </cy-button-check>
-          </div>
-        </div>
-      </div>
-      <div class="flex justify-end px-4 pb-2">
-        <span class="text-primary-50 cursor-pointer text-sm" @click="resetFieldsFilter">
-          {{ t('global.reset') }}
-        </span>
+      </button>
+    </template>
+    <template #default>
+      <div
+        v-for="[key, options] in displayedItems"
+        :key="key"
+        class="border-line grid grid-cols-2 gap-1 border-b py-1 last:border-0"
+      >
+        <PaperChoice
+          v-for="type in options"
+          :key="type"
+          :selected="itemSelected(type)"
+          @click="toggleItem(type)"
+        >
+          <cy-icon :icon="CharacterEquipment.getImagePath(type)" />
+          {{ CharacterEquipment.getTypeText(type) }}
+        </PaperChoice>
       </div>
     </template>
-  </cy-popover>
+    <template #actions>
+      <PaperChoice :selected="allSelected" @click="types = allSelected ? [] : allTypes.slice()">{{
+        t('global.select-all')
+      }}</PaperChoice>
+      <button class="paper-action" @click="types = defaults.slice()">
+        {{ t('global.reset') }}
+      </button>
+    </template>
+  </PaperMenu>
 </template>

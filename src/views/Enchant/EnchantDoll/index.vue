@@ -1,5 +1,5 @@
 <template>
-  <AppLayoutMain class="pb-6">
+  <AppLayoutMain class="paper-theme enchant-page pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
     <div
       class="mx-auto w-full max-w-2xl px-3 sm:px-5"
       :class="currentStep === StepIds.Equipment ? 'pt-10 sm:pt-20' : 'pt-5 sm:pt-8'"
@@ -11,9 +11,10 @@
         <EnchantDollStepResult v-if="currentStep === StepIds.Result" />
       </div>
       <div v-if="currentStep !== StepIds.Equipment" class="mt-4 flex justify-end">
-        <cy-button-plain color="gray" icon="lucide:rotate-ccw" @click="reset">
+        <button class="paper-action" @click="reset">
+          <cy-icon icon="lucide:rotate-ccw" />
           {{ t('global.reset') }}
-        </cy-button-plain>
+        </button>
       </div>
     </div>
     <EnchantSelectItem
@@ -24,7 +25,7 @@
       :selected-items="selectedItems"
       :disabled-items="disabledItems"
       @select-item="selectItem"
-      @close="toggleSelectItemVisible"
+      @close="toggleSelectItemVisible(false)"
     />
   </AppLayoutMain>
 </template>
@@ -61,13 +62,13 @@ import {
 
 import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
 
-import EnchantSelectItem from '../EnchantSimulator/enchant-select-item.vue'
+import EnchantSelectItem from '@/components/views/enchant/enchant-select-item.vue'
 import EnchantDollStepEquipment from './enchant-doll-step-equipment.vue'
 import EnchantDollStepNegativeStats from './enchant-doll-step-negative-stats.vue'
 import EnchantDollStepPositiveStats from './enchant-doll-step-positive-stats.vue'
 import EnchantDollStepResult from './enchant-doll-step-result.vue'
 
-import { type EnchantStatOptionBase } from '../EnchantSimulator/setup'
+import { type EnchantStatOptionBase } from '@/components/views/enchant/setup'
 import { EnchantDollInjectionKey } from './injection-keys'
 import { AUTO_FIND_POTENTIAL_MIMUMUM_UPPER_LIMIT, SelectItemModes, StepIds } from './setup'
 
@@ -176,7 +177,7 @@ const updateAutoFindNegativeStats = async (value: boolean) => {
     return
   }
 
-  loading.show()
+  const finish = loading.show(t('enchant-doll.loading.negatives'))
   try {
     await nextTick()
     const result = await doll.value.autoFindNegaitveStats(
@@ -190,11 +191,9 @@ const updateAutoFindNegativeStats = async (value: boolean) => {
     CommonLogger.start('autoFindNegaitveStats', 'unknown error when auto find negative stats')
       .warn(err)
       .end()
-    notify(t('enchant-doll.tips.unknown-error-when-calc'))
+    notify.error(t('enchant-doll.tips.unknown-error-when-calc'))
   } finally {
-    if (searchId === negativeSearchId || !negativeStatsState.auto) {
-      loading.hide()
-    }
+    finish()
   }
 }
 
@@ -232,7 +231,13 @@ const autoFindPotentialMinimumEquipment = async () => {
 }
 
 const reset = async () => {
-  if (await confirm(t('enchant-doll.tips.reset-confirm'))) {
+  const accepted = await confirm({
+    title: t('enchant-doll.tips.reset-title'),
+    message: t('enchant-doll.tips.reset-confirm'),
+    confirmText: t('global.reset'),
+    variant: 'danger',
+  })
+  if (accepted) {
     doll.value = EnchantDoll.create()
     currentStep.value = StepIds.Equipment
     equipmentState.autoFindPotentialMinimum = false
@@ -272,9 +277,13 @@ const nextStep = async () => {
     }
     doll.value.config.baseType = current
   } else if (currentStep.value === StepIds.SelectNegativeStat) {
-    loading.show()
-    await nextTick()
+    const finish = loading.show(
+      equipmentState.autoFindPotentialMinimum
+        ? t('enchant-doll.loading.potential')
+        : t('enchant-doll.loading.results')
+    )
     try {
+      await nextTick()
       const results = equipmentState.autoFindPotentialMinimum
         ? await autoFindPotentialMinimumEquipment()
         : await doll.value.calcResults(negativeStats.value)
@@ -282,7 +291,7 @@ const nextStep = async () => {
       doll.value.lastResults = results.map(equipment => markRaw(equipment))
       resultEquipment.value = results[0] ?? null
       if (!resultEquipment.value) {
-        notify(t('enchant-doll.tips.unknown-error-when-calc'))
+        notify.error(t('enchant-doll.tips.unknown-error-when-calc'))
         return
       }
 
@@ -292,10 +301,10 @@ const nextStep = async () => {
       currentStep.value = StepIds.Result
     } catch (err) {
       CommonLogger.start('nextStep', 'some error when auto find potential minimum').warn(err).end()
-      notify(t('enchant-doll.tips.unknown-error-when-calc'))
+      notify.error(t('enchant-doll.tips.unknown-error-when-calc'))
     } finally {
       await nextTick()
-      loading.hide()
+      finish()
     }
     return
   }
@@ -325,12 +334,12 @@ const selectItem = (item: EnchantStatOptionBase) => {
     }
     const value = positiveStatsState.autoFill ? item.origin.getLimit(item.type).max : 1
     if (!doll.value.appendPositiveStat(item.origin, item.type, value)) {
-      notify(t('enchant-doll.tips.stats-reached-upper-limit'))
+      notify.warning(t('enchant-doll.tips.stats-reached-upper-limit'))
     }
   } else {
     const nstats = negativeStats.value
     if (doll.value.hasPositiveStat(item.origin, item.type)) {
-      notify(t('enchant-doll.tips.stat-repeated'))
+      notify.warning(t('enchant-doll.tips.stat-repeated'))
       return
     }
     const findNegStat = nstats.find(
@@ -341,7 +350,7 @@ const selectItem = (item: EnchantStatOptionBase) => {
       return
     }
     if (nstats.length >= doll.value.numNegativeStats) {
-      notify(t('enchant-doll.tips.stats-reached-upper-limit'))
+      notify.warning(t('enchant-doll.tips.stats-reached-upper-limit'))
       return
     }
     negativeStatsState.manually.push(

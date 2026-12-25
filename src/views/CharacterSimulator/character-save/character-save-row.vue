@@ -1,20 +1,20 @@
-<script lang="ts" setup>
+<script setup lang="ts">
+import type { VNodeChild } from 'vue'
+
 interface Props {
-  icon: string
+  title: string
+}
+interface Slots {
+  default(): VNodeChild
 }
 
 defineProps<Props>()
+defineSlots<Slots>()
 </script>
 
 <template>
-  <div class="wd:flex wd:items-start p-4">
-    <div
-      class="bg-primary-5 mb-4 mr-2 flex size-16 shrink-0 items-center justify-center rounded-full"
-    >
-      <cy-icon :icon="icon" width="1.5rem" />
-    </div>
-    <div class="px-4">
-      <slot />
-    </div>
-  </div>
+  <section class="paper-surface space-y-3 p-4">
+    <h2 class="paper-title">{{ title }}<span class="paper-rule" /></h2>
+    <slot />
+  </section>
 </template>

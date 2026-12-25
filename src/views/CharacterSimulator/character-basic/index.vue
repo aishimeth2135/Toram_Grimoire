@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia'
-import { h, shallowRef } from 'vue'
+import { watch, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
@@ -9,8 +9,10 @@ import { useNotify } from '@/shared/composables/Notify'
 
 import { Character, type CharacterBaseStatTypes } from '@/lib/Character/Character'
 
+import { CHARACTER_COMPARISON_CHARACTER_LIMIT } from '@/lib/Character/CharacterComparisonTable'
+
 import CommonBuildPage from '../common/common-build-page.vue'
-import CommonPropNumberInput from '../common/common-prop-number-input.vue'
+import PaperCounter from '@/components/ui/form/paper-counter.vue'
 
 defineOptions({
   name: 'CharacterBasic',
@@ -22,12 +24,13 @@ const { characters, currentCharacter } = storeToRefs(characterStore)
 const { t } = useI18n()
 const notify = useNotify()
 
-const baseStatRange = [1, 900]
-const optionalBaseStatRange = [0, 255]
-
 const characterOptionalBaseStatOptions = Character.optionalBaseStatTypeList
 
 const selectedCharacter = shallowRef<Character>(currentCharacter.value)
+
+watch(currentCharacter, value => {
+  selectedCharacter.value = value
+})
 
 const changeOptionalBaseStat = (value: CharacterBaseStatTypes | null) => {
   if (value === null) {
@@ -43,10 +46,20 @@ const copySelectedCharacter = () => {
 
 const removeSelectedCharacter = () => {
   if (characters.value.length <= 1) {
-    notify(t('character-simulator.character-basic.at-least-one-character'))
+    notify.warning(t('character-simulator.character-basic.at-least-one-character'))
     return
   }
   const from = selectedCharacter.value
+  const bindings = { ...characterStore.getCharacterState(from) }
+  const wasCurrent = from === currentCharacter.value
+  const originalIndex = characters.value.indexOf(from)
+  const comparisons = characters.value
+    .map(character => ({
+      character,
+      index: character.comparisonTableBuild.comparedCharacters.indexOf(from),
+    }))
+    .filter(item => item.index !== -1)
+
   const nextIdx = characterStore.removeCharacter(from)
   selectedCharacter.value = characterStore.characters[nextIdx]
   notify.undo(
@@ -57,10 +70,30 @@ const removeSelectedCharacter = () => {
       icon: 'lucide:trash',
       label: t('global.recovery'),
       onUndo: () => {
-        if (!characterStore.appendCharacter(from)) {
+        if (!characterStore.appendCharacter(from, { updateIndex: false })) {
           return false
         }
-        notify(
+
+        Object.assign(characterStore.getCharacterState(from), bindings)
+        const ordered = characters.value.filter(item => item !== from)
+        ordered.splice(originalIndex, 0, from)
+        characters.value = ordered
+        for (const { character, index } of comparisons) {
+          if (
+            characters.value.includes(character) &&
+            character.comparisonTableBuild.comparedCharacters.length <
+              CHARACTER_COMPARISON_CHARACTER_LIMIT
+          ) {
+            character.comparisonTableBuild.comparedCharacters.splice(index, 0, from)
+          }
+        }
+
+        if (wasCurrent) {
+          characterStore.setCurrentCharacter(from)
+        } else {
+          selectedCharacter.value = from
+        }
+        notify.success(
           t('character-simulator.character-basic.restore-character-success', {
             name: from.name,
           })
@@ -70,24 +103,11 @@ const removeSelectedCharacter = () => {
   )
 }
 
-const addCharacater = () => {
+const addCharacter = () => {
   const character = characterStore.createCharacter(false)
   if (character) {
     selectedCharacter.value = character
   }
-}
-
-const RenderContentTitie = (attrs: { title: string }) => {
-  return h(
-    'div',
-    {
-      class: 'mt-6 flex w-full max-w-lg items-center',
-    },
-    [
-      h('div', { class: 'flex shrink-0 items-center text-sm text-gray-40' }, attrs.title),
-      h('div', { class: 'ml-2 w-full border-b border-gray-20' }),
-    ]
-  )
 }
 </script>
 
@@ -96,68 +116,61 @@ const RenderContentTitie = (attrs: { title: string }) => {
     v-if="currentCharacter"
     v-model:selected-build="selectedCharacter"
     v-model:builds="characters"
+    icon="lucide:user-round"
     :current-build="currentCharacter"
     @select-build="characterStore.setCurrentCharacter"
-    @add-build="addCharacater"
+    @add-build="addCharacter"
     @copy-build="copySelectedCharacter"
     @remove-build="removeSelectedCharacter"
   >
-    <template #header>
-      <div class="pb-4">
-        <div class="gap-icon text-primary-50 inline-flex items-start text-sm">
-          <cy-icon icon="lucide:info" small class="icon-first-line text-primary-30" />
-          {{ t('character-simulator.character-basic.character-builds-tip') }}
-        </div>
-      </div>
-    </template>
     <template #content>
-      <div class="px-2">
-        <RenderContentTitie :title="t('character-simulator.character-basic.character-level')" />
-        <div class="mt-2">
-          <CommonPropNumberInput
-            v-model:value="selectedCharacter.level"
-            :title="t('character-simulator.character-basic.character-level')"
-            :range="[0, 350]"
-          />
-        </div>
-        <RenderContentTitie
-          :title="t('character-simulator.character-basic.character-stat-points')"
+      <div class="border-line flex items-center justify-between gap-2 border-b pb-3">
+        <h2 class="paper-title">
+          {{ t('character-simulator.character-basic.character-level') }}<span class="paper-rule" />
+        </h2>
+        <PaperCounter
+          v-model:value="selectedCharacter.level"
+          :min="0"
+          :max="350"
+          :title="t('character-simulator.character-basic.character-level')"
         />
-        <div class="mt-2 space-y-2">
-          <div v-for="baseStat in selectedCharacter.normalBaseStats" :key="baseStat.name">
-            <CommonPropNumberInput
-              v-model:value="baseStat.value"
-              :range="baseStatRange"
-              :title="baseStat.name"
-            />
-          </div>
-          <cy-transition>
-            <div>
-              <CommonPropNumberInput
-                v-if="selectedCharacter.optionalBaseStat"
-                :key="selectedCharacter.optionalBaseStat.name"
-                v-model:value="selectedCharacter.optionalBaseStat.value"
-                :range="optionalBaseStatRange"
-                :title="selectedCharacter.optionalBaseStat.name"
-              />
-            </div>
-          </cy-transition>
-        </div>
-        <RenderContentTitie
-          :title="t('character-simulator.character-basic.character-optional-base-stat')"
-        />
-        <div class="mt-3">
-          <cy-button-radio-group
-            :value="selectedCharacter.optionalBaseStat?.name ?? null"
-            :options="[
-              { value: null, text: t('global.none') },
-              ...characterOptionalBaseStatOptions.map(value => ({ value, text: value })),
-            ]"
-            class="items-center"
-            @update:value="changeOptionalBaseStat"
-          />
-        </div>
       </div>
+      <h3 class="paper-title my-3">
+        {{ t('character-simulator.character-basic.character-stat-points') }}
+        <span class="paper-rule" />
+      </h3>
+      <div
+        v-for="stat in selectedCharacter.normalBaseStats"
+        :key="stat.name"
+        class="border-line flex items-center justify-between border-b py-2"
+      >
+        <span class="pl-2 text-lg">{{ stat.name }}</span>
+        <PaperCounter v-model:value="stat.value" :min="1" :max="900" />
+      </div>
+      <h3 class="paper-title my-3">
+        {{ t('character-simulator.character-basic.character-optional-base-stat') }}
+        <span class="paper-rule" />
+      </h3>
+      <cy-button-radio-group
+        :value="selectedCharacter.optionalBaseStat?.name ?? null"
+        :options="[
+          { value: null, text: t('global.none') },
+          ...characterOptionalBaseStatOptions.map(value => ({ value, text: value })),
+        ]"
+        class="items-center"
+        @update:value="changeOptionalBaseStat"
+      />
+      <div v-if="selectedCharacter.optionalBaseStat" class="mt-3 flex items-center justify-between">
+        {{ selectedCharacter.optionalBaseStat.name }}
+        <PaperCounter
+          v-model:value="selectedCharacter.optionalBaseStat.value"
+          :min="0"
+          :max="255"
+        />
+      </div>
+      <p class="text-muted mt-4 text-sm">
+        {{ t('character-simulator.character-basic.character-builds-tip') }}
+      </p>
     </template>
   </CommonBuildPage>
 </template>

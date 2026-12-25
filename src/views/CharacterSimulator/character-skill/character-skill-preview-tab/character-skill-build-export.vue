@@ -2,14 +2,16 @@
 import { computed, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { useDevice } from '@/shared/composables/Device'
 import { useNotify } from '@/shared/composables/Notify'
 import Cyteria from '@/shared/utils/Cyteria'
 
-import { SkillBuild } from '@/lib/Character/SkillBuild'
-import { getSkillBuildImageDataURL, getSkillBuildText } from '@/lib/Character/SkillBuild'
+import {
+  type SkillBuild,
+  getSkillBuildImageDataURL,
+  getSkillBuildText,
+} from '@/lib/Character/SkillBuild'
 
-import FloatPage from '@/components/app-layout/float-page/float-page.vue'
+import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
 interface Props {
   skillBuild: SkillBuild
@@ -18,7 +20,6 @@ interface Props {
 const props = defineProps<Props>()
 const { t } = useI18n()
 const notify = useNotify()
-const { device } = useDevice()
 
 const visible = ref(false)
 
@@ -29,35 +30,49 @@ const ExportMode = {
 export type ExportMode = (typeof ExportMode)[keyof typeof ExportMode]
 
 const currentExportMode = ref<ExportMode>(ExportMode.Text)
-const eportedTextContent = useTemplateRef('eportedTextContent')
+const exportedTextContent = useTemplateRef('exportedTextContent')
 
 const exportedText = computed(() => getSkillBuildText(props.skillBuild))
 
-const lastSkillBuild = ref<SkillBuild | null>(null)
-const exportedImage = ref('')
+const exportedImage = ref<string | null>(null)
+const generating = ref(false)
+const zoomed = ref(false)
 
-watch(currentExportMode, value => {
-  if (value === ExportMode.Image && lastSkillBuild.value !== props.skillBuild) {
-    lastSkillBuild.value = props.skillBuild
-    getSkillBuildImageDataURL(props.skillBuild).then(
-      result => (exportedImage.value = result ?? '#')
-    )
+watch([visible, currentExportMode], async ([open, mode], _previous, onCleanup) => {
+  if (!open) {
+    exportedImage.value = null
+    zoomed.value = false
+    return
+  }
+
+  if (mode !== ExportMode.Image || exportedImage.value) {
+    return
+  }
+
+  let cancelled = false
+  onCleanup(() => {
+    cancelled = true
+    generating.value = false
+  })
+  generating.value = true
+  const image = await getSkillBuildImageDataURL(props.skillBuild)
+  if (!cancelled) {
+    exportedImage.value = image
+    generating.value = false
   }
 })
 
 const copyText = () => {
-  if (!eportedTextContent.value) {
-    return
-  }
-  if (Cyteria.copyToClipboard(eportedTextContent.value.innerText)) {
-    notify(t('app.features.copy-to-clipboard-success-tips'))
+  if (exportedTextContent.value && Cyteria.copyToClipboard(exportedTextContent.value.innerText)) {
+    notify.success(t('app.features.copy-to-clipboard-success-tips'))
   }
 }
 
 const downloadImage = () => {
-  if (!props.skillBuild || !exportedImage.value) {
+  if (!exportedImage.value) {
     return
   }
+
   Cyteria.file.save({
     dataUrl: exportedImage.value,
     fileName: props.skillBuild.name + '.png',
@@ -66,60 +81,87 @@ const downloadImage = () => {
 </script>
 
 <template>
-  <div>
-    <cy-button-circle small icon="lucide:share" @click="visible = true" />
-    <FloatPage
-      v-model:visible="visible"
-      :title="t('character-simulator.skill-build.export-buile-title')"
-    >
-      <div class="wd:flex size-full p-4">
-        <cy-tabs
-          v-model="currentExportMode"
-          :class="device.isWide ? 'mr-6 min-w-[8rem]' : 'mb-6'"
-          :direction="device.isWide ? 'vertical' : 'horizontal'"
+  <button class="paper-action" @click="visible = true">
+    <cy-icon icon="lucide:share" />{{ t('global.export') }}
+  </button>
+  <PaperPanel
+    v-if="visible"
+    wide
+    :title="t('character-simulator.skill-build.export-buile-title')"
+    @close="visible = false"
+  >
+    <div class="bg-paper sticky -top-4 z-1 pb-3">
+      <div class="paper-tabs grid grid-cols-2">
+        <button
+          v-for="mode in [ExportMode.Text, ExportMode.Image]"
+          :key="mode"
+          class="paper-action"
+          :class="{ active: currentExportMode === mode }"
+          @click="currentExportMode = mode"
         >
-          <cy-tab :value="ExportMode.Text">
-            {{ t('character-simulator.skill-build.export-text') }}
-          </cy-tab>
-          <cy-tab :value="ExportMode.Image">
-            {{ t('character-simulator.skill-build.export-image') }}
-          </cy-tab>
-        </cy-tabs>
-        <div
-          v-if="currentExportMode === ExportMode.Text"
-          :class="device.isWide ? 'grow overflow-y-auto' : 'pb-6'"
-        >
-          <div class="mb-4 flex">
-            <cy-button-circle icon="lucide:copy" small @click="copyText" />
-            <div class="text-primary-50 flex min-h-full items-center px-4 text-sm">
-              {{ t('character-simulator.skill-build.export-text-caption') }}
-            </div>
-          </div>
-          <div ref="eportedTextContent" v-html="exportedText" />
-        </div>
-        <div
-          v-if="currentExportMode === ExportMode.Image"
-          :class="device.isWide ? 'grow overflow-y-auto' : 'pb-6'"
-        >
-          <div class="mb-4 flex">
-            <cy-button-circle icon="lucide:download" small @click="downloadImage" />
-            <div class="text-primary-50 space-y-2 px-4 text-sm">
-              <div>
-                {{ t('character-simulator.skill-build.export-image-caption.0') }}
-              </div>
-              <div>
-                {{ t('character-simulator.skill-build.export-image-caption.1') }}
-              </div>
-              <div>
-                {{ t('character-simulator.skill-build.export-image-caption.2') }}
-              </div>
-            </div>
-          </div>
-          <div class="w-full overflow-x-auto">
-            <img :src="exportedImage" class="max-w-none" />
-          </div>
-        </div>
+          {{
+            mode === ExportMode.Text
+              ? t('character-simulator.skill-build.export-text')
+              : t('character-simulator.skill-build.export-image')
+          }}
+        </button>
       </div>
-    </FloatPage>
-  </div>
+    </div>
+    <h3 class="paper-title mb-2">{{ skillBuild.name }}<span class="paper-rule" /></h3>
+    <div v-if="currentExportMode === ExportMode.Text">
+      <p class="text-muted mb-3 text-sm">
+        {{ t('character-simulator.skill-build.export-text-caption') }}
+      </p>
+      <div ref="exportedTextContent" class="tabular-nums select-text" v-html="exportedText" />
+    </div>
+    <div v-else>
+      <p v-if="generating" class="text-muted flex items-center gap-2 py-4">
+        <cy-icon icon="lucide:loader-circle" class="animate-spin" />
+        {{ t('character-simulator.skill-build.generating-image') }}
+      </p>
+      <p v-else-if="!exportedImage" class="text-loss py-4">
+        {{ t('character-simulator.skill-build.image-failed') }}
+      </p>
+      <template v-else>
+        <details class="text-muted mb-3 text-sm">
+          <summary class="min-h-11 cursor-pointer py-2">
+            {{ t('character-simulator.skill-build.export-image-caption.0') }}
+          </summary>
+          <p>{{ t('character-simulator.skill-build.export-image-caption.1') }}</p>
+          <p>{{ t('character-simulator.skill-build.export-image-caption.2') }}</p>
+        </details>
+        <div class="overflow-x-auto">
+          <img
+            :src="exportedImage"
+            :alt="skillBuild.name"
+            :title="
+              t(
+                zoomed ? 'character-simulator.workbench.full' : 'character-simulator.workbench.zoom'
+              )
+            "
+            class="mx-auto"
+            :class="zoomed ? 'max-w-none cursor-zoom-out' : 'max-w-full cursor-zoom-in'"
+            @click="zoomed = !zoomed"
+          />
+        </div>
+      </template>
+    </div>
+    <template #actions>
+      <button
+        v-if="currentExportMode === ExportMode.Text"
+        class="paper-action paper-action-primary"
+        @click="copyText"
+      >
+        <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+      </button>
+      <button
+        v-else
+        class="paper-action paper-action-primary"
+        :disabled="!exportedImage"
+        @click="downloadImage"
+      >
+        <cy-icon icon="lucide:download" />{{ t('global.download') }}
+      </button>
+    </template>
+  </PaperPanel>
 </template>

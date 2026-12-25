@@ -1,23 +1,20 @@
 <template>
-  <div class="skill-effect-history-item-wrapper" :class="{ 'detail-active': detailVisible }">
-    <cy-list-item @click="detailVisible = !detailVisible">
-      <div class="flex w-full items-center py-1">
-        <div
-          class="gap-icon inline-flex items-center"
-          :class="detailVisible ? 'text-primary-50' : 'text-primary-90'"
-        >
-          <cy-icon icon="lucide:rotate-ccw-clock" class="text-primary-30" />
-          {{ historyItem.date }}
-        </div>
-        <cy-icon
-          :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-          class="ml-auto"
-        />
-      </div>
-    </cy-list-item>
+  <div class="skill-effect-history-item-wrapper paper-frame">
+    <button
+      class="paper-action w-full"
+      :class="{ active: detailVisible }"
+      @click="detailVisible = !detailVisible"
+    >
+      <cy-icon icon="lucide:history" />
+      {{ historyItem.date }}
+      <cy-icon
+        :icon="detailVisible ? 'lucide:chevron-up' : 'lucide:chevron-down'"
+        class="ml-auto"
+      />
+    </button>
     <div
       v-if="introductionBranchItemDatas.length > 0 && !detailVisible"
-      class="pl-5.5 flex w-full items-start pb-2"
+      class="text-muted px-3 pb-2"
     >
       <SkillBranch
         :skill-branch-item="introductionBranchItemDatas[0].branchItem"
@@ -25,12 +22,12 @@
         sub
       />
     </div>
-    <div v-if="detailVisible">
+    <div v-if="detailVisible" class="p-2 sm:p-3">
       <div v-if="introductionBranchItemDatas.length > 0" class="space-y-3 pb-4">
         <div
           v-for="{ branchItem, iid } in introductionBranchItemDatas"
           :key="iid"
-          class="pl-5.5 pr-2"
+          class="text-muted"
         >
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
@@ -48,17 +45,15 @@
         <div>
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
-        <div class="history-item-compare-arrow-wrapper">
-          <cy-icon icon="lucide:chevrons-down" class="text-primary-60" />
+        <div class="flex justify-center py-1">
+          <cy-icon icon="lucide:chevrons-down" class="text-gold" />
         </div>
         <div v-if="next && !next.isEmpty">
           <SkillBranch :skill-branch-item="next" :computing="computing" sub />
         </div>
-        <div v-else class="history-item-compare-empty">
-          <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="lucide:book-minus" class="text-primary-30" />
-            {{ t('skill-query.branch-removed') }}
-          </div>
+        <div v-else class="text-loss flex items-center justify-center gap-2 py-2">
+          <cy-icon icon="lucide:book-minus" class="text-inherit" />
+          {{ t('skill-query.branch-removed') }}
         </div>
       </div>
       <div
@@ -66,14 +61,12 @@
         :key="iid"
         class="history-item-compare"
       >
-        <div class="history-item-compare-empty">
-          <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="lucide:book-plus" class="text-primary-30" />
-            {{ t('skill-query.branch-added') }}
-          </div>
+        <div class="text-positive flex items-center justify-center gap-2 py-2">
+          <cy-icon icon="lucide:book-plus" class="text-inherit" />
+          {{ t('skill-query.branch-added') }}
         </div>
-        <div class="history-item-compare-arrow-wrapper">
-          <cy-icon icon="lucide:chevrons-down" class="text-primary-60" />
+        <div class="flex justify-center py-1">
+          <cy-icon icon="lucide:chevrons-down" class="text-gold" />
         </div>
         <div>
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
@@ -87,14 +80,12 @@
         <div>
           <SkillBranch :skill-branch-item="branchItem" :computing="computing" sub />
         </div>
-        <div class="history-item-compare-arrow-wrapper">
-          <cy-icon icon="lucide:chevrons-down" class="text-primary-60" />
+        <div class="flex justify-center py-1">
+          <cy-icon icon="lucide:chevrons-down" class="text-gold" />
         </div>
-        <div class="history-item-compare-empty">
-          <div class="gap-icon text-primary-90 inline-flex items-center">
-            <cy-icon icon="lucide:book-minus" class="text-primary-30" />
-            {{ t('skill-query.branch-removed') }}
-          </div>
+        <div class="text-loss flex items-center justify-center gap-2 py-2">
+          <cy-icon icon="lucide:book-minus" class="text-inherit" />
+          {{ t('skill-query.branch-removed') }}
         </div>
       </div>
     </div>
@@ -175,38 +166,9 @@ const detailVisible = ref(introductionBranchItemDatas.value.length === 0)
 </script>
 
 <style scoped>
-@reference "@/tailwind.css";
-
-.skill-effect-history-item-wrapper {
-  border-width: 1px;
-  border-color: var(--color-primary-10);
-
-  &.detail-active {
-    border-color: var(--color-primary-30);
-  }
-}
-
-.history-item-compare {
-  border-left-width: 4px;
-  border-color: var(--color-primary-50);
-  padding: --spacing(2);
-  padding-left: --spacing(4);
-}
-
 .history-item-compare + .history-item-compare {
-  margin-top: --spacing(4);
-}
-.history-item-compare-arrow-wrapper {
-  display: flex;
-  justify-content: center;
-  padding-block: --spacing(2);
-  width: 100%;
-}
-.history-item-compare-empty {
-  display: flex;
-  justify-content: center;
-  border-width: 1px;
-  border-color: var(--color-primary-30);
-  padding: --spacing(4);
+  margin-top: 12px;
+  border-top: 1px solid var(--app-line);
+  padding-top: 12px;
 }
 </style>

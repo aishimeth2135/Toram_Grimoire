@@ -1,11 +1,26 @@
 <template>
-  <div class="text-content" :class="rootClassList" @click="rootClicked">
+  <div
+    class="flex w-full gap-2"
+    :class="{
+      'items-start px-2 py-1': !branchItem.isGroup && !branchItem.propBoolean('is_mark'),
+      'text-muted text-sm': isTips,
+      'border-gold bg-haze rounded-r-xl border-l-2 p-3': branchItem.propBoolean('is_mark'),
+      'text-primary-ink hover:bg-primary-surface border-line min-h-11 cursor-pointer items-center rounded-xl border px-3 py-2':
+        branchItem.isGroup,
+      'bg-primary-tint border-primary-line': branchItem.isGroup && branchItem.groupState.expanded,
+    }"
+    @click="rootClicked"
+  >
+    <cy-icon v-if="isTips" icon="lucide:lightbulb" class="icon-first-line text-gold" />
+    <cy-icon v-else-if="branchItem.isGroup" icon="lucide:sparkle" class="text-gold" />
+    <div class="min-w-0 flex-1">
+      <SkillBranchPropValue :result="container.result('text')" />
+    </div>
     <cy-icon
-      v-if="branchItem.isA(SkillBranchNames.Tips)"
-      icon="lucide:lightbulb"
-      class="ml-1 mr-2 mt-0.5"
+      v-if="branchItem.isGroup"
+      :icon="branchItem.groupState.expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
+      class="text-inherit"
     />
-    <SkillBranchPropValue :result="container.result('text')" />
   </div>
 </template>
 
@@ -37,93 +52,5 @@ const rootClicked = () => {
   }
 }
 
-const rootClassList = computed(() => {
-  return {
-    'is-tips': props.branchItem.isA(SkillBranchNames.Tips),
-    'is-mark': props.branchItem.propBoolean('is_mark'),
-    'is-group': props.branchItem.isGroup,
-    'group-active': props.branchItem.groupState.expanded,
-  }
-})
+const isTips = computed(() => props.branchItem.isA(SkillBranchNames.Tips))
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.text-content {
-  display: flex;
-  align-items: flex-start;
-  padding-inline: --spacing(3);
-  padding-block: --spacing(1);
-  width: 100%;
-
-  &.is-tips {
-    padding-left: --spacing(5);
-
-    /* APPLY text-primary-50 */
-    color: var(--app-primary-50);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-
-    & :deep(.text-primary-50) {
-      color: var(--app-fuchsia-60);
-    }
-  }
-
-  &.is-mark {
-    border-width: 2px;
-    border-left-width: 6px;
-    border-color: var(--color-primary-50);
-    padding-inline: --spacing(4);
-    padding-block: --spacing(3);
-  }
-
-  &.is-group {
-    position: relative;
-    transition-duration: 300ms;
-    cursor: pointer;
-    margin-block: --spacing(2);
-    border-width: 2px;
-    border-color: var(--color-primary-30);
-    padding-inline: --spacing(5);
-    padding-block: --spacing(2);
-    color: var(--color-primary-80);
-
-    &.group-active {
-      border-color: var(--color-primary-50);
-      border-right-color: transparent;
-      border-bottom-color: transparent;
-      border-left-color: transparent;
-
-      &::after {
-        display: none;
-      }
-    }
-
-    &:hover {
-      border-color: var(--color-primary-60);
-
-      &::before {
-        background-color: var(--color-primary-60);
-      }
-    }
-
-    &::before,
-    &::after {
-      position: absolute;
-      background-color: var(--color-primary-50);
-      width: --spacing(4);
-      height: --spacing(4);
-      content: '';
-    }
-    &::before {
-      top: --spacing(-2);
-      left: --spacing(-2);
-    }
-    &::after {
-      right: --spacing(-2);
-      bottom: --spacing(-2);
-    }
-  }
-}
-</style>

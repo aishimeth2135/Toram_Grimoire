@@ -9,7 +9,6 @@ export interface RouteLinkData {
 interface RouteLinkGroup {
   id: 'main' | 'search' | 'other'
   icon: string
-  color: 'fuchsia' | 'emerald' | 'gray'
   links: RouteLinkData[]
 }
 
@@ -17,18 +16,17 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'main',
     icon: 'lucide:star',
-    color: 'fuchsia',
     links: [
       {
         icon: '@potum',
         pathName: AppRouteNames.CharacterSimulator,
       },
       {
-        icon: 'lucide:square-sparkles',
+        icon: 'lucide:sparkles',
         pathName: AppRouteNames.EnchantDoll,
       },
       {
-        icon: 'lucide:book-search',
+        icon: 'lucide:scroll-text',
         pathName: AppRouteNames.MainQuestCalc,
       },
     ],
@@ -36,7 +34,6 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'search',
     icon: 'lucide:search',
-    color: 'emerald',
     links: [
       {
         icon: 'lucide:book-open',
@@ -67,18 +64,17 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'other',
     icon: 'lucide:ellipsis',
-    color: 'gray',
     links: [
       {
         icon: 'lucide:palette',
         pathName: AppRouteNames.ChromaticTransSimulator,
       },
       {
-        icon: 'mdi:cube-scan',
+        icon: 'lucide:square-sparkles',
         pathName: AppRouteNames.EnchantSimulator,
       },
       {
-        icon: 'lucide:tag',
+        icon: 'lucide:tags',
         pathName: AppRouteNames.GlossaryQuery,
       },
       {
@@ -88,9 +84,3 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
     ],
   },
 ]
-
-export const ROUTE_LINK_GROUP_ICON_CLASSES = {
-  fuchsia: 'text-fuchsia-30',
-  emerald: 'text-emerald-30',
-  gray: 'text-gray-30',
-} satisfies Record<RouteLinkGroup['color'], string>

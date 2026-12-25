@@ -1,23 +1,23 @@
 <template>
-  <div>
-    <div class="heal-formula-main inline-flex flex-wrap items-center pb-1.5">
-      <div class="heal-formula-main-first" />
-      <span v-if="isSingleValue" class="attr-item text-primary-30 mr-1 text-sm">
-        {{ t('skill-query.branch.heal.constant-prefix') }}
-      </span>
-      <template v-if="container.has('constant')">
-        <SkillBranchPropValue class="attr-item" :result="container.result('constant')" />
-        <cy-icon v-if="extraItems.length !== 0" icon="lucide:plus" />
-      </template>
-
-      <template v-for="(item, idx) in extraItems" :key="item.key">
-        <span class="attr-item space-x-0.5">
-          <span>{{ item.text }}</span>
-          <cy-icon icon="lucide:x" />
-          <SkillBranchPropValue class="attr-item" :result="container.result(item.key)" />
-        </span>
-        <cy-icon v-if="idx !== extraItems.length - 1" icon="lucide:plus" />
-      </template>
+  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 py-1 tabular-nums">
+    <span v-if="isSingleValue" class="text-muted text-sm">
+      {{ t('skill-query.branch.heal.constant-prefix') }}
+    </span>
+    <SkillBranchPropValue v-if="container.has('constant')" :result="container.result('constant')" />
+    <div
+      v-for="(item, idx) in extraItems"
+      :key="item.key"
+      class="inline-flex max-w-full flex-wrap items-center gap-1"
+    >
+      <cy-icon
+        v-if="idx > 0 || container.has('constant')"
+        icon="lucide:plus"
+        small
+        class="text-muted"
+      />
+      <span>{{ item.text }}</span>
+      <cy-icon icon="lucide:x" small class="text-muted" />
+      <SkillBranchPropValue :result="container.result(item.key)" />
     </div>
   </div>
 </template>
@@ -47,17 +47,3 @@ const isSingleValue = computed(() => {
   return extraItems.value.length === 0 && isNumberString(container.value.getValue('constant'))
 })
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.attr-item {
-  display: inline-flex;
-  align-items: center;
-  padding-inline: --spacing(1.5);
-}
-
-.heal-formula-main > .heal-formula-main-first + .attr-item {
-  padding-left: --spacing(0);
-}
-</style>

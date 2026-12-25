@@ -1,5 +1,5 @@
 <template>
-  <div v-if="skillEffectItem.historys.length > 0" class="space-y-2 pt-2">
+  <div v-if="skillEffectItem.historys.length > 0" class="space-y-3">
     <SkillEffectItemHistory
       v-for="historyItem in skillEffectItem.historys"
       :key="historyItem.date"
@@ -7,7 +7,7 @@
       :computing="rootComputingContainer"
     />
   </div>
-  <div v-else class="text-primary-30 h-48 px-1 py-3 text-sm">
+  <div v-else class="bg-haze text-muted rounded-xl p-3 text-sm">
     {{ t('skill-query.historical-record-equipment-type-invalid-tips') }}
   </div>
 </template>

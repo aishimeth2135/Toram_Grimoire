@@ -1,31 +1,3 @@
-<template>
-  <span class="inline-flex items-center">
-    <i18n-t
-      keypath="character-simulator.character-stat-detail.equipped-with-text"
-      tag="div"
-      scope="global"
-      class="text-orange-60"
-    >
-      <template #equip>
-        <span class="text-emerald-60 mx-1 inline-flex items-center">
-          <template v-for="text in equipmentTexts" :key="'text-i-' + text.id">
-            <cy-icon v-if="text.text === '+'" icon="lucide:plus" />
-            <cy-icon v-else-if="text.text === '/'" icon="lucide:slash" />
-            <span
-              v-else-if="text.text === '(' || text.text === ')'"
-              :key="'separate-' + text.id"
-              class="border-primary-30 mx-2 inline-block h-4 border-l border-solid"
-            />
-            <span v-else :key="'text-' + text.id">
-              {{ text.text }}
-            </span>
-          </template>
-        </span>
-      </template>
-    </i18n-t>
-  </span>
-</template>
-
 <script lang="ts" setup>
 import type { TextWithId } from '@/shared/utils/data/text'
 
@@ -35,3 +7,32 @@ interface Props {
 
 defineProps<Props>()
 </script>
+
+<template>
+  <i18n-t
+    keypath="character-simulator.character-stat-detail.equipped-with-text"
+    tag="span"
+    scope="global"
+    class="text-muted"
+  >
+    <template #equip>
+      <span class="text-primary-ink mx-1">
+        <template v-for="text in equipmentTexts" :key="text.id">
+          <cy-icon
+            v-if="text.text === '+'"
+            icon="lucide:plus"
+            small
+            class="mx-0.5 inline-block align-middle"
+          />
+          <cy-icon
+            v-else-if="text.text === '/'"
+            icon="lucide:slash"
+            small
+            class="mx-0.5 inline-block align-middle"
+          />
+          <span v-else>{{ text.text }}</span>
+        </template>
+      </span>
+    </template>
+  </i18n-t>
+</template>

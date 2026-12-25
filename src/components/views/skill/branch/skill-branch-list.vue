@@ -3,10 +3,10 @@
     <div
       v-for="{ container, iid } in containerStates"
       :key="iid"
-      class="list-text-content"
-      :class="{ tips: isTips }"
+      class="flex items-start gap-2 px-2 py-0.5"
+      :class="{ 'text-muted text-sm': isTips }"
     >
-      <cy-icon icon="lucide:leaf" class="mr-2" width="1rem" />
+      <cy-icon icon="lucide:leaf" class="icon-first-line text-gold" width="1rem" />
       <SkillBranchPropValue :result="container.result('text')" />
     </div>
   </div>
@@ -38,32 +38,3 @@ const isTips = computed(() => {
   return branchItem.value.propBoolean('is_tips')
 })
 </script>
-
-<style scoped>
-@reference "@/tailwind.css";
-
-.list-text-content {
-  display: flex;
-  align-items: flex-start;
-  padding-inline: --spacing(3);
-  padding-block: --spacing(0.5);
-  width: 100%;
-
-  &.tips {
-    padding-left: --spacing(5);
-    color: var(--app-primary-50);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-
-    & :deep(.text-primary-50) {
-      color: var(--app-fuchsia-60);
-    }
-  }
-
-  &.is-mark {
-    border-width: 2px;
-    border-color: var(--color-primary-50);
-    padding-block: --spacing(3);
-  }
-}
-</style>

@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import { computed, onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue'
+import { computed } from 'vue'
 
 import type { DamageChartSeries } from './character-dashboard-damage-chart-types'
-import { Chart, type ChartData, type ChartOptions } from './chart'
 
 interface Props {
   series: DamageChartSeries[]
@@ -10,120 +9,43 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const canvas = useTemplateRef('canvas')
-let chart: Chart<'bar'> | null = null
-
-const options: ChartOptions<'bar'> = {
-  responsive: true,
-  maintainAspectRatio: false,
-  indexAxis: 'y',
-  interaction: {
-    intersect: false,
-    mode: 'index',
-  },
-  plugins: {
-    legend: {
-      display: false,
-    },
-    tooltip: {
-      callbacks: {
-        label(context) {
-          return `${context.label}: ${(context.parsed.x ?? 0).toFixed(2)}%`
-        },
-      },
-    },
-  },
-  scales: {
-    x: {
-      beginAtZero: true,
-      max: 100,
-      ticks: {
-        callback(value) {
-          return `${value}%`
-        },
-      },
-    },
-    y: {
-      grid: {
-        display: false,
-      },
-      ticks: {
-        display: false,
-      },
-    },
-  },
+interface DamageRatio {
+  label: string
+  color: string
+  percent: number
 }
 
-const averageDamages = computed(() =>
-  props.series
+const ratios = computed<DamageRatio[]>(() => {
+  const averages = props.series
     .map(series => ({
-      borderColor: series.borderColor,
-      backgroundColor: series.backgroundColor,
       label: series.label,
+      color: series.borderColor,
       value: series.values.reduce((sum, value) => sum + value, 0) / series.values.length,
     }))
     .sort((left, right) => right.value - left.value)
-)
+  const highest = Math.max(0, ...averages.map(damage => damage.value))
 
-const highestAverageDamage = computed(() =>
-  Math.max(0, ...averageDamages.value.map(damage => damage.value))
-)
-
-const chartData = computed<ChartData<'bar'>>(() => ({
-  labels: averageDamages.value.map(damage => damage.label),
-  datasets: [
-    {
-      data: averageDamages.value.map(damage =>
-        highestAverageDamage.value === 0 ? 0 : (damage.value * 100) / highestAverageDamage.value
-      ),
-      backgroundColor: averageDamages.value.map(damage => damage.backgroundColor),
-      borderColor: averageDamages.value.map(damage => damage.borderColor),
-      borderWidth: 1,
-      borderRadius: 4,
-      borderSkipped: false,
-      maxBarThickness: 30,
-    },
-  ],
-}))
-
-const copyData = (data: ChartData<'bar'>): ChartData<'bar'> => ({
-  labels: data.labels ? [...data.labels] : [],
-  datasets: data.datasets.map(dataset => ({
-    ...dataset,
-    data: [...dataset.data],
-  })),
-})
-
-onMounted(() => {
-  if (!canvas.value) {
-    return
-  }
-
-  chart = new Chart(canvas.value, {
-    type: 'bar',
-    data: copyData(chartData.value),
-    options,
-  })
-})
-
-watch(chartData, data => {
-  if (!chart) {
-    return
-  }
-
-  const nextData = copyData(data)
-  chart.data.labels = nextData.labels
-  Object.assign(chart.data.datasets[0], nextData.datasets[0])
-  chart.update()
-})
-
-onBeforeUnmount(() => {
-  chart?.destroy()
+  return averages.map(({ label, color, value }) => ({
+    label,
+    color,
+    percent: highest === 0 ? 0 : (value * 100) / highest,
+  }))
 })
 </script>
 
 <template>
-  <div class="mx-auto h-80">
-    <canvas ref="canvas"></canvas>
-  </div>
+  <ol class="space-y-3 text-sm">
+    <li v-for="(ratio, index) in ratios" :key="index">
+      <div class="mb-1 flex items-baseline justify-between gap-2">
+        {{ ratio.label }}
+        <span class="shrink-0 tabular-nums">{{ ratio.percent.toFixed(2) }}%</span>
+      </div>
+      <div class="bg-tabs h-2 overflow-hidden rounded-full">
+        <div
+          class="h-full rounded-full"
+          :style="{ width: ratio.percent + '%', backgroundColor: ratio.color }"
+        />
+      </div>
+    </li>
+  </ol>
 </template>

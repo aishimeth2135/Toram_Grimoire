@@ -46,7 +46,7 @@ export const useEnchantStore = defineStore('view-enchant', () => {
 
   const appendBuild = (build: EnchantBuild) => {
     enchantBuilds.value.push(build)
-    currentBuildIndex.value += 1
+    currentBuildIndex.value = enchantBuilds.value.length - 1
   }
 
   const removeBuild = (build: EnchantBuild) => {
@@ -126,7 +126,10 @@ export const useEnchantStore = defineStore('view-enchant', () => {
       if (!hasFirstLoaded) {
         saveDisabled = true
         const notify = useNotify()
-        notify(Grimoire.i18n.t('enchant-simulator.tips.first-load-failed-tips'))
+        notify.error(Grimoire.i18n.t('enchant-simulator.tips.first-load-failed-tips'), {
+          id: 'enchant-simulator.tips.first-load-failed-tips',
+          persistent: true,
+        })
       }
     }
   }

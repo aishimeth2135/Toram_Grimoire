@@ -5,15 +5,15 @@ interface CommonBuild extends CommonItem {
 </script>
 
 <script lang="ts" setup generic="Build extends CommonBuild">
-import { computed, ref } from 'vue'
+import { computed, ref, type VNodeChild } from 'vue'
 import Draggable from 'vuedraggable'
-import CommonBuildDropdowns from './common-build-dropdowns.vue'
-import CommonSelectBuildContent from './common-select-build-content.vue'
-import CommonSideOptions from './common-side-options.vue'
 import { type CommonItem } from '@/lib/common/Items'
 import { useI18n } from 'vue-i18n'
 
+import PaperSelect from '@/components/ui/form/paper-select.vue'
+
 interface Props {
+  icon?: string
   currentBuild: Build
   buildsReadonly?: boolean
 }
@@ -24,19 +24,29 @@ interface Emits {
   (evt: 'remove-build'): void
 }
 
+interface Slots {
+  header?(): VNodeChild
+  content(): VNodeChild
+  modals?(): VNodeChild
+}
+
 const selectedBuild = defineModel<Build>('selectedBuild', {
   required: true,
 })
 const builds = defineModel<Build[]>('builds', { required: true })
 
 const props = withDefaults(defineProps<Props>(), {
+  icon: 'lucide:layers',
   buildsReadonly: false,
 })
 const emit = defineEmits<Emits>()
 
+defineSlots<Slots>()
+
 const { t } = useI18n()
 
-const innerCurrentBuild = computed<Build>(() => props.currentBuild)
+const active = computed(() => props.currentBuild.id === selectedBuild.value.id)
+const managing = ref(false)
 
 const buildName = computed<string>({
   get() {
@@ -48,85 +58,91 @@ const buildName = computed<string>({
     }
   },
 })
-
-const moveMode = ref(false)
 </script>
 
 <template>
-  <div class="wd-lg:flex px-2">
-    <div class="border-primary-10 wd-lg:hidden mb-3 border-b px-1 pb-4">
-      <div class="wd-lg:hidden flex items-center">
-        <CommonBuildDropdowns
+  <div class="min-w-0">
+    <section class="paper-surface mb-3 p-3">
+      <div class="flex items-center gap-2">
+        <PaperSelect
           v-model="selectedBuild"
-          :options="builds"
-          :current-value="innerCurrentBuild"
-          class="shrink-0"
-          addable
-          @add-item="emit('add-build')"
+          :icon="icon"
+          :items="builds"
+          by="id"
+          menu-class="min-w-[min(24rem,calc(100vw-24px))]"
+          class="flex-1"
         >
-          <template #item="{ item: build }">
-            {{ build.name }}
+          <template #badge="{ item }">
+            <span v-if="item.id === currentBuild.id" class="text-positive shrink-0 text-sm">
+              {{ t('character-simulator.workbench.using') }}
+            </span>
           </template>
-        </CommonBuildDropdowns>
-        <cy-button-circle
-          v-if="!buildsReadonly"
-          icon="lucide:arrow-up-down"
-          small
-          class="ml-4"
-          :selected="moveMode"
-          color="blue"
-          @click="moveMode = !moveMode"
-        />
+        </PaperSelect>
+        <span v-if="active" class="text-positive flex shrink-0 items-center gap-1 text-sm"
+          ><cy-icon icon="lucide:check" />{{ t('character-simulator.workbench.using') }}</span
+        >
+        <button
+          v-else
+          class="paper-action paper-action-primary shrink-0"
+          @click="emit('select-build', selectedBuild)"
+        >
+          {{ t('global.apply') }}
+        </button>
+        <button
+          class="paper-action shrink-0"
+          :class="{ active: managing }"
+          :title="t('character-simulator.workbench.manage')"
+          @click="managing = !managing"
+        >
+          <cy-icon icon="lucide:ellipsis" width="1.25rem" />
+        </button>
       </div>
-      <div v-if="moveMode" class="mt-4 w-full max-w-xs pb-2">
-        <div class="text-primary-30 px-1 py-1.5 text-right text-sm">
-          {{ t('character-simulator.build-common.move-tips') }}
-        </div>
-        <Draggable v-model="builds" item-key="id" class="border-primary-20 rounded-sm border-2">
-          <template #item="{ element }">
-            <div class="flex cursor-move items-center px-4 py-2.5">
-              <cy-icon icon="lucide:grip-vertical" class="mr-2" />
-              {{ element.name }}
-            </div>
-          </template>
-        </Draggable>
-      </div>
-    </div>
-    <CommonSideOptions
-      v-model="selectedBuild"
-      v-model:options="builds"
-      :current-value="innerCurrentBuild"
-      :addable="!buildsReadonly"
-      :movable="!buildsReadonly"
-      @add-item="emit('add-build')"
-    >
-      <template #item="{ item: build }">
-        {{ build.name }}
-      </template>
-    </CommonSideOptions>
-    <div class="wd-lg:w-full">
-      <CommonSelectBuildContent
-        :selected-build="selectedBuild"
-        :current-build="innerCurrentBuild"
-        @select-build="emit('select-build', selectedBuild)"
-      />
-      <div class="mt-4">
-        <slot name="header" />
-      </div>
-      <div class="mb-2 flex items-center">
+      <p v-if="!active" class="text-muted mt-2 text-sm">
+        {{ t('character-simulator.workbench.preview') }} ·
+        {{ t('character-simulator.workbench.bound', { name: currentBuild.name }) }}
+      </p>
+      <div v-if="managing" class="border-line mt-3 border-t pt-3">
         <cy-title-input v-model:value="buildName" icon="lucide:file-pen-line" />
-        <div class="ml-4 flex items-center space-x-2">
-          <cy-button-circle icon="lucide:copy" small @click="emit('copy-build')" />
-          <cy-button-circle
-            icon="lucide:trash"
-            color="secondary"
-            small
+        <div class="flex flex-wrap items-center gap-2">
+          <button v-if="!buildsReadonly" class="paper-action" @click="emit('add-build')">
+            <cy-icon icon="lucide:plus" />{{ t('global.create') }}
+          </button>
+          <button class="paper-action" @click="emit('copy-build')">
+            <cy-icon icon="lucide:copy" />{{ t('global.copy') }}
+          </button>
+          <button
+            class="paper-action ml-auto"
+            :disabled="builds.length < 2"
             @click="emit('remove-build')"
-          />
+          >
+            <cy-icon icon="lucide:trash" />{{ t('global.delete') }}
+          </button>
         </div>
+        <template v-if="!buildsReadonly && builds.length > 1">
+          <p class="text-muted py-2 text-sm">
+            {{ t('character-simulator.build-common.move-tips') }}
+          </p>
+          <Draggable
+            v-model="builds"
+            item-key="id"
+            handle=".build-grip"
+            class="max-h-60 overflow-y-auto pr-2"
+          >
+            <template #item="{ element }"
+              ><div class="border-line flex min-h-11 items-center gap-2 border-b">
+                <span class="build-grip cursor-move touch-none p-2"
+                  ><cy-icon icon="lucide:grip-vertical" /></span
+                >{{ element.name }}
+              </div></template
+            >
+          </Draggable>
+        </template>
       </div>
+    </section>
+    <section class="paper-surface p-3 sm:p-4">
+      <slot name="header" />
       <slot name="content" />
-    </div>
+    </section>
     <slot name="modals" />
   </div>
 </template>

@@ -1,222 +1,111 @@
 <script lang="ts" setup>
-import { reactive, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { EquipmentFieldTypes } from '@/lib/Character/Character'
-import { getEquipmentFieldTypeText } from '@/lib/Character/Character'
-import {
-  CharacterEquipment,
-  EquipmentTypes,
-  MainWeaponTypeList,
-  SubArmorTypeList,
-  SubWeaponTypeList,
-} from '@/lib/Character/CharacterEquipment'
-import { type ObtainType, obtainTypeKeys } from '@/lib/Items/BagItem'
+import { EquipmentFieldTypes, getEquipmentFieldTypeText } from '@/lib/Character/Character'
+import { obtainTypeKeys } from '@/lib/Items/BagItem'
 
-import { type CommonOption, handleOptions } from './setup'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
-interface Props {
-  equipments: CharacterEquipment[]
-}
-interface Emits {
-  (evt: 'filter', filteredEquipments: CharacterEquipment[]): void
-}
+import { isAllOptionsSelected, toggleAll, useItemFilters } from './filters'
+import { useNormalSearchMode } from './modes/normal'
+import { type NormalSearchTarget, useItemQueryState } from './setup'
 
-const props = defineProps<Props>()
-const emit = defineEmits<Emits>()
+const targetKeys = {
+  'name': 'item-query.options-normal.name',
+  'material': 'item-query.options-normal.material',
+  'obtain-name': 'item-query.options-normal.obtain-name',
+  'map': 'item-query.options-normal.map',
+} as const satisfies { [K in NormalSearchTarget]: `item-query.options-normal.${K}` }
 
 const { t } = useI18n()
+const { state } = useItemQueryState()
+const normalMode = useNormalSearchMode()
+const { equipmentFieldOptions, obtainOptions, toggleAllEquipmentFilters } = useItemFilters()
 
-// common option
-const toggleAll = (list: CommonOption[], value: boolean) => {
-  list.forEach(item => {
-    item.selected = value
-  })
-}
-
-const isAllOptionsSelected = (options: CommonOption[]) => {
-  return options.every(option => option.selected)
-}
-
-// filters
-interface EquipmentTypeFilterOption extends CommonOption<EquipmentTypes> {
-  text: string
-  imagePath: string
-}
-
-interface EquipmentFieldFilterOption {
-  id: EquipmentFieldTypes
-  types: EquipmentTypeFilterOption[]
-}
-
-const handleEquipmentTypes = (options: EquipmentTypes[]): EquipmentTypeFilterOption[] => {
-  const newOpts = handleOptions(options)
-  const finalOpts = newOpts.map(option => ({
-    ...option,
-    text: CharacterEquipment.getTypeText(option.value),
-    imagePath: CharacterEquipment.getImagePath(option.value),
-  }))
-  return finalOpts
-}
-
-const equipmentFieldOptions: EquipmentFieldFilterOption[] = reactive([
-  {
-    id: EquipmentFieldTypes.MainWeapon,
-    types: handleEquipmentTypes(MainWeaponTypeList),
-  },
-  {
-    id: EquipmentFieldTypes.SubWeapon,
-    types: [...handleEquipmentTypes(SubWeaponTypeList), ...handleEquipmentTypes(SubArmorTypeList)],
-  },
-  {
-    id: EquipmentFieldTypes.BodyArmor,
-    types: handleEquipmentTypes([EquipmentTypes.BodyNormal]),
-  },
-  {
-    id: EquipmentFieldTypes.Additional,
-    types: handleEquipmentTypes([EquipmentTypes.Additional]),
-  },
-  {
-    id: EquipmentFieldTypes.Special,
-    types: handleEquipmentTypes([EquipmentTypes.Special]),
-  },
-])
-
-const toggleAllEquipmentFilters = (value: boolean) => {
-  equipmentFieldOptions.forEach(fieldOption => {
-    toggleAll(fieldOption.types, value)
-  })
-}
-
-const obtainOptions = reactive(
-  handleOptions<ObtainType>([
-    'smith',
-    'boss',
-    'mini_boss',
-    'mobs',
-    'quest',
-    'box',
-    'exchange',
-    'other',
-    'unknown',
-    'ex_skill',
-  ])
+const weaponFields = equipmentFieldOptions.filter(
+  field => field.id === EquipmentFieldTypes.MainWeapon || field.id === EquipmentFieldTypes.SubWeapon
 )
-
-watchEffect(() => {
-  const validTypes: EquipmentTypes[] = []
-  equipmentFieldOptions.forEach(fieldOption => {
-    fieldOption.types.forEach(option => {
-      if (option.selected) {
-        validTypes.push(option.value)
-      }
-    })
-  })
-
-  const hasUnknownObtain = obtainOptions.find(
-    obtain => obtain.value === 'unknown' && obtain.selected
-  )
-  const validObtainOptions = obtainOptions.filter(
-    obtain => obtain.value !== 'unknown' && obtain.selected
-  )
-
-  if (validTypes.length === 0 && validObtainOptions.length === 0 && !hasUnknownObtain) {
-    validTypes.push(EquipmentTypes.Avatar)
-  }
-
-  const filteredEquipments = props.equipments.filter(equip => {
-    if (!validTypes.includes(equip.type)) {
-      return false
-    }
-    // 彩蛋
-    if (equip.type === EquipmentTypes.Avatar) {
-      return true
-    }
-    if (hasUnknownObtain && equip.origin!.obtains.length === 0) {
-      return true
-    }
-    return validObtainOptions.some(option =>
-      equip.origin!.obtains.find(obtain => obtain['type'] === option.value)
-    )
-  })
-
-  emit('filter', filteredEquipments)
-})
+const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes(field))
 </script>
 
 <template>
-  <div>
-    <div class="space-y-2 px-3 py-2.5">
-      <div v-for="fieldOption in equipmentFieldOptions" :key="fieldOption.id">
-        <template v-if="fieldOption.types.length > 1">
-          <div>
-            <cy-button-check
-              :selected="isAllOptionsSelected(fieldOption.types)"
-              color="orange"
-              @update:selected="toggleAll(fieldOption.types, $event)"
+  <div class="divide-line divide-y">
+    <section v-if="state.currentMode === 'normal'" class="pb-2">
+      <h3 class="paper-title p-2">{{ t('item-query.search-range') }}<span class="paper-rule" /></h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4">
+        <PaperChoice
+          v-for="target in normalMode.state.targets"
+          :key="target.value"
+          :selected="target.selected"
+          @click="target.selected = !target.selected"
+        >
+          {{ t(targetKeys[target.value]) }}
+        </PaperChoice>
+      </div>
+    </section>
+    <section class="py-2">
+      <div class="flex items-center gap-1">
+        <h3 class="paper-title pl-2">
+          {{ t('item-query.equipment-detail.equipment-type') }}<span class="paper-rule" />
+        </h3>
+        <button class="paper-action text-sm" @click="toggleAllEquipmentFilters(true)">
+          {{ t('global.select-all') }}
+        </button>
+        <button class="paper-action text-sm" @click="toggleAllEquipmentFilters(false)">
+          {{ t('global.clear') }}
+        </button>
+      </div>
+      <div class="space-y-2">
+        <div v-for="field in weaponFields" :key="field.id" class="border-line rounded-xl border">
+          <PaperChoice
+            class="bg-haze text-muted! w-full"
+            :selected="isAllOptionsSelected(field.types)"
+            @click="toggleAll(field.types, !isAllOptionsSelected(field.types))"
+          >
+            {{ getEquipmentFieldTypeText(field.id, t) }}
+          </PaperChoice>
+          <div class="grid grid-cols-2 sm:grid-cols-4">
+            <PaperChoice
+              v-for="option in field.types"
+              :key="option.value"
+              :selected="option.selected"
+              @click="option.selected = !option.selected"
             >
-              {{ getEquipmentFieldTypeText(fieldOption.id, t) }}
-            </cy-button-check>
+              <cy-icon :icon="option.imagePath" />
+              {{ option.text }}
+            </PaperChoice>
           </div>
-          <div>
-            <cy-button-check
-              v-for="typeOption in fieldOption.types"
-              :key="typeOption.value"
-              v-model:selected="typeOption.selected"
-            >
-              <div class="flex items-center">
-                <cy-icon :icon="typeOption.imagePath" class="mr-1" />
-                {{ typeOption.text }}
-              </div>
-            </cy-button-check>
-          </div>
-        </template>
-        <div v-else-if="fieldOption.types.length === 1" class="mt-0.5">
-          <cy-button-check v-model:selected="fieldOption.types[0].selected">
-            <div class="flex items-center">
-              <cy-icon :icon="fieldOption.types[0].imagePath" class="mr-1" />
-              {{ getEquipmentFieldTypeText(fieldOption.id, t) }}
-            </div>
-          </cy-button-check>
+        </div>
+        <div class="border-line grid grid-cols-2 rounded-xl border sm:grid-cols-3">
+          <PaperChoice
+            v-for="field in otherFields"
+            :key="field.id"
+            :selected="field.types[0].selected"
+            @click="field.types[0].selected = !field.types[0].selected"
+          >
+            <cy-icon :icon="field.types[0].imagePath" />
+            {{ getEquipmentFieldTypeText(field.id, t) }}
+          </PaperChoice>
         </div>
       </div>
-      <div class="flex justify-end px-2">
-        <span
-          class="text-primary-50 mr-3 inline-flex cursor-pointer text-sm"
-          @click="toggleAllEquipmentFilters(true)"
+    </section>
+    <section class="pt-2">
+      <PaperChoice
+        :selected="isAllOptionsSelected(obtainOptions)"
+        @click="toggleAll(obtainOptions, !isAllOptionsSelected(obtainOptions))"
+      >
+        {{ t('item-query.equipment-detail.content-titles.obtains') }}
+      </PaperChoice>
+      <div class="grid grid-cols-2 sm:grid-cols-4">
+        <PaperChoice
+          v-for="option in obtainOptions"
+          :key="option.value"
+          :selected="option.selected"
+          @click="option.selected = !option.selected"
         >
-          <cy-icon icon="lucide:refresh-cw" class="mr-1" />
-          {{ t('global.reset') }}
-        </span>
-        <span
-          class="text-primary-50 inline-flex cursor-pointer text-sm"
-          @click="toggleAllEquipmentFilters(false)"
-        >
-          <cy-icon icon="lucide:x" class="mr-1" />
-          {{ t('global.clear') }}
-        </span>
+          {{ t(obtainTypeKeys[option.value]) }}
+        </PaperChoice>
       </div>
-    </div>
-    <div class="border-primary-10 border-t px-3 py-2.5">
-      <div>
-        <cy-button-check
-          :selected="isAllOptionsSelected(obtainOptions)"
-          color="orange"
-          @update:selected="toggleAll(obtainOptions, $event)"
-        >
-          {{ t('item-query.equipment-detail.content-titles.obtains') }}
-        </cy-button-check>
-      </div>
-      <div class="mt-0.5">
-        <cy-button-check
-          v-for="obtain in obtainOptions"
-          :key="obtain.value"
-          v-model:selected="obtain.selected"
-          class="mr-1"
-        >
-          {{ t(obtainTypeKeys[obtain.value]) }}
-        </cy-button-check>
-      </div>
-    </div>
+    </section>
   </div>
 </template>

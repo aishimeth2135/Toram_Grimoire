@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import FloatPage from '@/components/app-layout/float-page/float-page.vue'
+import PaperWorkspace from '@/components/ui/overlay/paper-workspace.vue'
 
 import BrowseEquipmentEquippedItems from '../browse-equipments/browse-equipment-equipped-items.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
@@ -39,11 +39,17 @@ const currentMode = ref<CharacterEquipmentEditModes | null>(
 watch(
   () => props.initMode,
   newValue => {
-    if (newValue) {
+    if (newValue !== null && newValue !== undefined) {
       currentMode.value = newValue
     }
   }
 )
+
+watch(equipment, (value, old) => {
+  if (value && !old) {
+    currentMode.value = props.initMode ?? CharacterEquipmentEditModes.Basic
+  }
+})
 
 const updateCurrentMode = (value: CharacterEquipmentEditModes | null) => {
   currentMode.value = value
@@ -55,18 +61,17 @@ const BrowseMode = {
 } as const
 export type BrowseMode = (typeof BrowseMode)[keyof typeof BrowseMode]
 
-const browseMode = ref(BrowseMode.Equipped)
+const browseMode = ref<BrowseMode>(BrowseMode.Equipped)
 </script>
 
 <template>
-  <FloatPage
-    :visible="!!equipment"
+  <PaperWorkspace
+    v-if="equipment"
     :title="t('character-simulator.equipment-basic-editor.title')"
-    title-icon="lucide:pencil"
-    @update:visible="emit('close')"
+    @close="emit('close')"
   >
-    <div class="wd-lg:flex size-full overflow-y-auto p-4">
-      <div class="wd:flex wd-lg:h-full shrink-0 py-2">
+    <div class="wd-lg:flex wd-lg:h-full wd-lg:max-w-none mx-auto w-full max-w-3xl gap-3">
+      <div class="wd:flex wd-lg:h-full wd-lg:pr-2 shrink-0 gap-3 overflow-y-auto">
         <CharacterEquipmentDetails
           :current-edit-mode="currentMode"
           :equipment="equipment"
@@ -74,7 +79,7 @@ const browseMode = ref(BrowseMode.Equipped)
         />
         <div
           v-if="equipment"
-          class="max-w-88 wd:mx-4 wd:my-0 wd:h-full wd:w-88 my-6 w-full overflow-y-auto px-4"
+          class="paper-surface wd:my-0 wd:h-full wd:w-88 my-3 w-full overflow-y-auto p-3"
         >
           <CharacterEquipmentDetailsEditBasic
             v-if="currentMode === CharacterEquipmentEditModes.Basic"
@@ -94,32 +99,36 @@ const browseMode = ref(BrowseMode.Equipped)
           />
         </div>
       </div>
-      <div
-        class="max-w-181 border-primary-10 wd:grow wd-lg:h-full flex max-h-full flex-col rounded-sm border bg-white pb-2"
+      <section
+        class="paper-surface wd-lg:h-full wd-lg:min-h-0 flex h-[min(80dvh,42rem)] min-h-80 min-w-0 grow flex-col overflow-hidden"
       >
-        <div class="text-gray-40 px-3 pt-2 text-sm">
-          {{ t('character-simulator.equipment-basic-editor.select-equipment-to-edit-tips') }}
+        <h2 class="paper-title m-3 flex-none!">
+          {{ t('character-simulator.equipment-basic-editor.select-equipment-to-edit-tips')
+          }}<span class="paper-rule" />
+        </h2>
+        <div class="paper-tabs mx-2 grid grid-cols-2">
+          <button
+            class="paper-action"
+            :class="{ active: browseMode === BrowseMode.Equipped }"
+            @click="browseMode = BrowseMode.Equipped"
+          >
+            <cy-icon icon="lucide:check" />{{ t('character-simulator.browse-equipments.equipped') }}
+          </button>
+          <button
+            class="paper-action"
+            :class="{ active: browseMode === BrowseMode.All }"
+            @click="browseMode = BrowseMode.All"
+          >
+            <cy-icon icon="lucide:list" />{{ t('global.all') }}
+          </button>
         </div>
-        <cy-tabs v-model="browseMode" class="mb-4 px-2">
-          <cy-tab :value="BrowseMode.Equipped">
-            <cy-icon icon="lucide:check" />
-          </cy-tab>
-          <cy-tab :value="BrowseMode.All">
-            <cy-icon icon="lucide:list" />
-          </cy-tab>
-        </cy-tabs>
-        <div
+        <BrowseEquipmentEquippedItems
           v-if="browseMode === BrowseMode.Equipped"
-          class="border-primary-10 mx-2 grow overflow-y-auto rounded-sm border"
-        >
-          <BrowseEquipmentEquippedItems v-model:selected-equipment="equipment" />
-        </div>
-        <BrowseEquipmentsMain
-          v-else-if="browseMode === BrowseMode.All"
           v-model:selected-equipment="equipment"
-          class="min-h-0 min-w-0 grow"
+          class="mt-2 min-h-0 grow overflow-y-auto"
         />
-      </div>
+        <BrowseEquipmentsMain v-else v-model:selected-equipment="equipment" class="min-h-0 grow" />
+      </section>
     </div>
-  </FloatPage>
+  </PaperWorkspace>
 </template>

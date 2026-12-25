@@ -2,11 +2,14 @@
   <cy-popover
     v-if="currentBranchItem && rootComputingContainer"
     tag="span"
-    class="inline-block px-0.5"
+    class="inline-block max-w-full px-0.5"
     triggers="click hover"
-    popper-content-class="border-0!"
+    :popper-content-class="[
+      'skill-popover p-2 tabular-nums',
+      { 'w-80 max-w-full': currentBranchItem.isA(SkillBranchNames.Stack) },
+    ]"
   >
-    <span class="text-cyan-60 cursor-pointer underline">
+    <span class="text-cyan-ink cursor-pointer underline underline-offset-4">
       {{ currentBranchItem.prop('name') }}
     </span>
     <template #popper>
@@ -19,13 +22,15 @@
       />
     </template>
   </cy-popover>
-  <span v-else class="text-red-60">
+  <span v-else class="text-loss">
     {{ branchName }}
   </span>
 </template>
 
 <script lang="ts" setup>
 import { type InjectionKey, computed, inject } from 'vue'
+
+import { SkillBranchNames } from '@/lib/Skill/Skill'
 
 import SkillBranch from '../skill-branch.vue'
 

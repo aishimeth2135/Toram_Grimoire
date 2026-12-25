@@ -1,0 +1,161 @@
+.paper-theme {
+  color: var(--app-ink);
+  font-weight: 400;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+
+.paper-frame,
+.paper-surface {
+  border: 1px solid var(--app-line);
+  border-radius: 14px;
+  background: var(--app-paper);
+}
+
+.paper-surface {
+  box-shadow: var(--app-paper-shadow);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .paper-surface {
+    background: color-mix(in srgb, var(--app-paper) var(--app-paper-alpha), transparent);
+  }
+}
+
+.paper-title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  color: var(--app-title);
+  font-weight: normal;
+  font-size: 1rem;
+}
+
+.paper-title::before {
+  flex: none;
+  clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
+  background: linear-gradient(115deg, var(--app-gold-highlight), var(--app-gold));
+  width: 13px;
+  height: 17px;
+  content: '';
+}
+
+.paper-rule {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(90deg, var(--app-rule), transparent);
+  min-width: 12px;
+  height: 1px;
+}
+
+.paper-rule::before {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  transform: rotate(45deg);
+  background: var(--app-rule);
+  width: 5px;
+  height: 5px;
+  content: '';
+}
+
+.paper-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 0 10px;
+  min-height: 44px;
+  color: var(--app-primary-ink);
+}
+
+.paper-action:hover:where(:not(:disabled)),
+.paper-action.active {
+  background: var(--app-primary-10);
+  color: var(--app-primary-ink);
+}
+
+.paper-action.paper-action-primary {
+  background: var(--app-primary-solid);
+  padding-inline: 18px;
+  color: var(--app-on-primary);
+}
+
+.paper-action.paper-action-primary:enabled:hover {
+  background: var(--app-primary-solid-hover);
+  color: var(--app-on-primary);
+}
+
+.paper-action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.paper-tabs {
+  border-radius: 11px;
+  background: var(--app-tabs);
+  padding: 3px;
+}
+
+.paper-tabs > .paper-action {
+  padding-inline: 4px;
+}
+
+.paper-tabs > :is(.paper-action, .cy-tab) {
+  border-radius: 8px;
+  min-width: 0;
+  color: var(--app-tab-ink);
+  font-size: 15px;
+}
+
+.paper-tabs > :is(.paper-action, .cy-tab):hover:where(:not(:disabled)) {
+  color: var(--app-primary-ink);
+}
+
+.paper-tabs > .paper-action.active,
+.paper-tabs > .cy-tab[data-state='active'] {
+  box-shadow: var(--app-tab-shadow);
+  background: var(--app-paper);
+  color: var(--app-primary-ink);
+}
+
+@media (width < 365px) {
+  .paper-tabs > :is(.paper-action, .cy-tab) {
+    font-size: 14px;
+  }
+}
+
+.paper-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--app-line);
+  border-radius: 12px;
+  background: var(--app-paper);
+  padding-inline: 12px;
+  color: var(--app-muted);
+}
+
+.paper-field:focus-within {
+  border-color: var(--app-primary-focus);
+}
+
+.paper-field input {
+  background-color: transparent;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  color: var(--app-ink);
+}
+
+.paper-action > svg,
+.paper-field > svg {
+  color: inherit;
+}
+
+body:has(:is(#app-float-pages, #app-modals) .paper-overlay) #app-root {
+  overflow-y: hidden;
+}

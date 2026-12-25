@@ -1,6 +1,9 @@
 <script lang="ts" setup>
-import { FoodsBuild } from '@/lib/Character/FoodBuild'
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
+import { useCharacterStore } from '@/stores/views/character'
+import type { FoodsBuild } from '@/lib/Character/FoodBuild'
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
 
 import CharacterDashboardSideWrapper from './character-dashboard-side-wrapper.vue'
@@ -9,26 +12,35 @@ interface Props {
   foodBuild: FoodsBuild
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
+
+const { t } = useI18n()
+const characterStore = useCharacterStore()
+const displayedItems = computed<FoodsBuild['selectedFoods']>(() => props.foodBuild.selectedFoods)
 </script>
 
 <template>
   <CharacterDashboardSideWrapper
     icon="lucide:apple"
+    :label="t('character-simulator.food-build.title')"
     :title="foodBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Food"
+    :disabled-text="
+      characterStore.setupOptions.handleFood
+        ? ''
+        : t('character-simulator.character-dashboard.disabled')
+    "
+    :empty-text="displayedItems.length ? '' : t('character-simulator.character-dashboard.no-food')"
   >
-    <div class="5r space-y-1">
-      <div
-        v-for="food in foodBuild.selectedFoods"
-        :key="food.foodBase.foodBaseId"
-        class="flex items-center"
+    <ul class="divide-line divide-y tabular-nums">
+      <li
+        v-for="item in displayedItems"
+        :key="item.foodBase.foodBaseId"
+        class="flex items-center justify-between gap-3 py-2"
       >
-        {{ food.stat().show() }}
-        <div class="text-primary-40 ml-2 text-sm">
-          {{ `Lv.${food.level}` }}
-        </div>
-      </div>
-    </div>
+        <span>{{ item.stat().show() }}</span>
+        <span class="text-muted shrink-0">Lv. {{ item.level }}</span>
+      </li>
+    </ul>
   </CharacterDashboardSideWrapper>
 </template>

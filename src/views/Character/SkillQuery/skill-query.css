@@ -1,0 +1,313 @@
+.sq-background {
+  background: var(--app-primary-5);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    background:
+      linear-gradient(
+        175deg,
+        color-mix(in srgb, var(--app-blue-10) 42%, transparent),
+        transparent 22rem
+      ),
+      linear-gradient(205deg, var(--app-primary-10), transparent 26rem),
+      color-mix(in srgb, var(--app-paper) 60%, var(--app-primary-5));
+  }
+}
+
+.skill-query {
+  container: query / inline-size;
+  --query-top: 68px;
+}
+
+@media (width >= 880px) {
+  #app-root .app-left-menu--wrapper.wrapper-pinned ~ .sq-background .app-layout-main--container {
+    padding-left: max(
+      var(--app-side-menu-minimize-width),
+      var(--app-side-menu-width) - max(0px, (100% - var(--app-screen-max-width)) / 2)
+    );
+  }
+}
+
+.sq-page {
+  margin-inline: auto;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+  max-width: 960px;
+}
+
+.sq-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  align-items: center;
+  gap: 8px;
+  z-index: 15;
+  margin: 0 -12px 12px;
+  border-bottom: 1px solid var(--app-line);
+  background: var(--app-paper);
+  padding: 6px 12px;
+  min-height: 60px;
+}
+
+.sq-search {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border-radius: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--app-muted);
+}
+
+@media (width >= 30rem) {
+  .sq-search {
+    justify-content: start;
+    border: 1px solid var(--app-line);
+    background: var(--app-haze);
+    padding-inline: 12px;
+    width: min(42%, 24rem);
+  }
+}
+
+.sq-search:hover {
+  border-color: var(--app-primary-30);
+  color: var(--app-primary-ink);
+}
+
+.sq-categories.cy-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.sq-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 4px;
+  padding-inline: 10px;
+  width: 100%;
+  min-height: 44px;
+}
+
+.sq-trees {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.sq-trees.expanded {
+  display: grid;
+}
+
+.sq-trees .paper-action {
+  position: relative;
+  border-radius: 8px;
+  padding: 4px;
+  color: var(--app-muted);
+  font-size: 15px;
+}
+
+.sq-trees .paper-action:is(:hover, .active) {
+  background: var(--app-primary-5);
+  color: var(--app-primary-ink);
+}
+
+.sq-trees .paper-action.active::after {
+  position: absolute;
+  bottom: 0;
+  transform: rotate(45deg);
+  background: var(--app-primary-70);
+  width: 6px;
+  height: 6px;
+  content: '';
+}
+
+.sq-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.sq-diagram {
+  border-radius: 14px;
+  background: var(--app-paper);
+  padding-block: 8px;
+  overflow: auto;
+}
+
+.sq-diagram .skill-name {
+  color: var(--app-ink);
+}
+
+.sq-tree-name {
+  display: none;
+}
+
+.sq-result {
+  container: result / inline-size;
+  scroll-margin-top: var(--query-top);
+}
+
+/* Leave room for the effect while content-visibility defers off-screen branches. */
+.sq-result .skill-branch-wrapper.content-auto {
+  contain-intrinsic-block-size: auto 6rem;
+}
+
+.sq-menu {
+  display: flex;
+  position: sticky;
+  top: var(--query-top);
+  flex-wrap: wrap;
+  align-items: center;
+  z-index: 10;
+  border-bottom: 1px solid var(--app-line);
+  border-radius: 14px 14px 0 0;
+  background: var(--app-paper);
+  padding: 4px 8px;
+}
+
+.sq-menu > button {
+  padding-inline: 8px;
+}
+
+.sq-menu > button + button {
+  position: relative;
+}
+
+.sq-menu > button + button::before {
+  position: absolute;
+  left: 0;
+  background: var(--app-line);
+  width: 1px;
+  height: 18px;
+  content: '';
+}
+
+@container result (width < 390px) {
+  .sq-menu {
+    padding-inline: 4px;
+  }
+
+  .sq-menu > button {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+
+  .sq-menu > button:first-child svg {
+    display: none;
+  }
+
+  .sq-menu:has(> button:nth-of-type(4)) > button {
+    padding-inline: 3px;
+    font-size: 14px;
+  }
+
+  .sq-menu:has(> button:nth-of-type(4)) > button :is(img, svg) {
+    display: none;
+  }
+}
+
+.sq-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  column-gap: 12px;
+}
+
+@media (width < 880px) {
+  #app-root:has(.skill-query) .app-mobile-menu-space {
+    margin-bottom: calc(-49px - env(safe-area-inset-top));
+    width: 52px;
+  }
+
+  #app-root:has(.skill-query) .app-mobile-menu-bar {
+    border: none;
+    background: none;
+    padding-inline: 6px;
+  }
+
+  .skill-query {
+    --query-top: calc(60px + env(safe-area-inset-top));
+  }
+
+  .sq-header {
+    gap: 4px;
+    padding: calc(4px + env(safe-area-inset-top)) 8px 4px 56px;
+    min-height: 52px;
+  }
+}
+
+@supports not (container-type: inline-size) {
+  @media (max-width: 414px) {
+    .sq-menu > button {
+      padding-inline: 3px;
+      font-size: 14px;
+    }
+
+    .sq-menu > button :is(img, svg),
+    .sq-categories .cy-tab > svg,
+    .sq-tree .paper-action > svg {
+      display: none;
+    }
+  }
+}
+
+@container query (width < 370px) {
+  .sq-categories .cy-tab > svg,
+  .sq-tree .paper-action > svg {
+    display: none;
+  }
+}
+
+@container query (width >= 640px) {
+  .sq-categories.cy-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@container query (width >= 820px) {
+  .sq-picker,
+  .sq-tree-caption {
+    display: none;
+  }
+
+  .sq-tree-name {
+    display: inline;
+  }
+
+  .sq-trees {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+}
+
+@container query (width >= 1040px) {
+  .sq-list-jump.paper-action {
+    display: none;
+  }
+
+  .sq-page {
+    max-width: none;
+  }
+
+  .sq-workspace {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sq-tree {
+    position: sticky;
+    top: var(--query-top);
+  }
+
+  .sq-diagram {
+    max-height: calc(100dvh - var(--query-top) - 72px);
+  }
+}

@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import CommonEditModeButton from '../common/common-edit-mode-button.vue'
+import EquipmentEditModeButton from './equipment-edit-mode-button.vue'
 import CharacterEquipmentDetailsCrystal from './character-equipment-details-crystal.vue'
 import CharacterEquipmentDetailsSelectCrystal from './character-equipment-details-select-crystal.vue'
 
@@ -29,13 +29,13 @@ watch(
   <div class="flex size-full flex-col py-2">
     <template v-if="equipment.supportCrystal">
       <div class="mb-3 flex justify-end">
-        <CommonEditModeButton v-model:is-editing="isEditing" />
+        <EquipmentEditModeButton v-model:is-editing="isEditing" />
       </div>
       <div v-if="equipment.missingCrystalRefs.length" class="mb-3 flex flex-col gap-1">
         <div
           v-for="({ reference }, index) in equipment.missingCrystalRefs"
           :key="index"
-          class="text-primary-60 flex items-center gap-2 text-sm"
+          class="text-muted flex items-center gap-2 text-sm"
         >
           <span>{{
             t('character-simulator.select-crystals.missing-crystal', { name: reference.name })
@@ -56,13 +56,13 @@ watch(
             @remove="equipment.removeCrystal($event)"
           />
         </div>
-        <div v-else-if="!equipment.missingCrystalRefs.length" class="text-primary-60 py-2 text-sm">
+        <div v-else-if="!equipment.missingCrystalRefs.length" class="text-muted py-2 text-sm">
           {{ t('character-simulator.select-crystals.crystal-empty-tips') }}
         </div>
       </template>
       <CharacterEquipmentDetailsSelectCrystal v-else :equipment="equipment" />
     </template>
-    <div v-else class="text-primary-60 text-sm">
+    <div v-else class="text-muted text-sm">
       {{ t('character-simulator.select-crystals.equipment-type-not-support-crystal-tips') }}
     </div>
   </div>

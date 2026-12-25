@@ -1,19 +1,18 @@
 import { storeToRefs } from 'pinia'
-import { type Ref, computed, ref } from 'vue'
+import { type Ref, computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 import { useCharacterBuildLabelStore } from '@/stores/views/character/setup/setupCharacterBuildLabels'
 
 import { useNotify } from '@/shared/composables/Notify'
-import { defineViewState, useToggleList } from '@/shared/composables/State'
+import { defineViewState } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 
 import { EquipmentFieldTypes } from '@/lib/Character/Character'
 import { CharacterBuildLabel } from '@/lib/Character/Character'
 import {
   CharacterEquipment,
-  EquipmentCrystal,
   EquipmentTypes,
   MainWeaponTypeList,
   SubArmorTypeList,
@@ -28,34 +27,10 @@ export const useEquipmentsDisplayedItems = defineViewState(ViewNames.CharacterSi
     ['other', [EquipmentTypes.Additional, EquipmentTypes.Special, EquipmentTypes.Avatar]],
   ])
 
-  return { displayedItems }
+  const allTypes = [...displayedItems.values()].flat()
+
+  return { displayedItems, allTypes }
 })
-
-export function getCrystalClasses(crystal: EquipmentCrystal | undefined) {
-  if (!crystal) {
-    return null
-  }
-
-  let backgroundClass: string
-  switch (crystal.origin.category) {
-    case 0:
-      backgroundClass = 'bg-red-40'
-      break
-    case 1:
-      backgroundClass = 'bg-emerald-40'
-      break
-    case 2:
-      backgroundClass = 'bg-orange-40'
-      break
-    case 3:
-      backgroundClass = 'bg-fuchsia-40'
-      break
-    default:
-      backgroundClass = 'bg-blue-40'
-  }
-
-  return crystal.origin.enhancerId ? [backgroundClass, 'item-enhancer'] : [backgroundClass]
-}
 
 export function getEquipmentFieldFilterOptions() {
   return new Map<EquipmentFieldTypes, EquipmentTypes[]>([
@@ -82,27 +57,20 @@ export function getEquipmentFieldFilterOptions() {
 }
 
 export function setupEquipmentLabelFilter() {
-  const { buildLabels } = useCharacterBuildLabelStore()
+  const { buildLabels } = storeToRefs(useCharacterBuildLabelStore())
 
-  const selectedLabels = ref([] as CharacterBuildLabel[])
+  const selectedLabels = shallowRef<CharacterBuildLabel[]>([])
 
-  const { itemSelected: labelSelected, toggleItem: toggleLabel } = useToggleList(selectedLabels)
-
-  return {
-    labelOptions: buildLabels,
-    selectedLabels,
-    labelSelected,
-    toggleLabel,
-  }
+  return { labelOptions: buildLabels, selectedLabels }
 }
 
 export function useEquipmentsForSearch() {
   const characterStore = useCharacterStore()
 
-  const equipmentSearchListMap = computed(() => {
+  const equipmentSearchListMap = computed<Map<number, string[]>>(() => {
     const searchListMap = new Map<number, string[]>()
     characterStore.equipments.forEach(eq => {
-      const searchList: string[] = [eq.name]
+      const searchList: string[] = [eq.name, CharacterEquipment.getTypeText(eq.type)]
       searchList.push(...eq.stats.map(stat => stat.title))
       searchList.push(...eq.crystals.map(crystal => crystal.name))
       searchListMap.set(eq.instanceId, searchList)
@@ -111,10 +79,10 @@ export function useEquipmentsForSearch() {
   })
 
   const getEquipmentSearchList = (equipment: CharacterEquipment): string[] => {
-    return equipmentSearchListMap.value.get(equipment.id)!
+    return equipmentSearchListMap.value.get(equipment.instanceId) ?? []
   }
 
-  const allEquipments = computed(() => characterStore.equipments)
+  const allEquipments = computed<CharacterEquipment[]>(() => characterStore.equipments)
 
   return { allEquipments, getEquipmentSearchList }
 }
@@ -141,7 +109,7 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
       return
     }
 
-    notify(t('character-simulator.browse-equipments.copy-equipment-tips'), {
+    notify.success(t('character-simulator.browse-equipments.copy-equipment-tips'), {
       icon: 'lucide:copy',
       id: 'copy-equipment-tips',
     })
@@ -155,8 +123,14 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
     }
 
     const eq = equipment.value
+    const index = equipments.value.indexOf(eq)
+    if (index < 0) {
+      return
+    }
+
     const newIdx = characterStore.removeEquipment(eq)
-    equipment.value = equipments.value[newIdx] ?? null
+    const next = equipments.value[newIdx] ?? equipments.value[0] ?? null
+    equipment.value = next
 
     notify.undo(
       t('character-simulator.browse-equipments.remove-equipment-tips', {
@@ -166,12 +140,15 @@ export const useEquipmentActions = (equipment: Ref<CharacterEquipment | null>) =
         icon: 'lucide:trash',
         label: t('global.recovery'),
         onUndo: () => {
-          const restoredEquipment = characterStore.appendEquipment(eq)
+          const restoredEquipment = characterStore.appendEquipment(eq, index)
           if (!restoredEquipment) {
             return false
           }
-          equipment.value = restoredEquipment
-          notify(
+          if (equipment.value === next || !equipment.value) {
+            equipment.value = restoredEquipment
+          }
+
+          notify.success(
             t('character-simulator.browse-equipments.removed-equipment-restore-tips', {
               name: eq.name,
             })

@@ -1,42 +1,54 @@
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
 import { SkillLevelMode, useSkillTreeLevelOptions } from './character-skill-preview-tab/setup'
 
 const { skillLevelIncreaseMode, skillLevelIncreaseSign, skillLevelIncreaseStep } =
   useSkillTreeLevelOptions()
 
-const tabsClass = 'pointer-events-auto rounded-sm border border-primary-20 bg-white mb-2'
+const { t } = useI18n()
 </script>
 
 <template>
-  <div class="mt-2 flex grow flex-wrap items-center justify-end space-x-3 px-1">
-    <cy-tabs v-model="skillLevelIncreaseMode" :class="tabsClass" plain>
-      <cy-tab :value="SkillLevelMode.Level" class="hover:bg-primary-10 flex px-2.5 py-2">
-        <cy-icon icon="mdi:star-four-points-outline" width="1.25rem" />
-      </cy-tab>
-      <cy-tab :value="SkillLevelMode.StarGem" class="hover:bg-primary-10 flex px-2.5 py-2">
-        <cy-icon icon="mdi:star-four-points-circle-outline" width="1.25rem" />
-      </cy-tab>
-    </cy-tabs>
-    <div class="flex items-center space-x-3">
-      <cy-tabs v-model="skillLevelIncreaseSign" :class="tabsClass" plain>
-        <cy-tab :value="1" class="hover:bg-primary-10 flex px-2.5 py-2">
-          <cy-icon icon="lucide:plus" width="1.25rem" />
-        </cy-tab>
-        <cy-tab :value="-1" class="hover:bg-primary-10 flex px-2.5 py-2">
-          <cy-icon icon="lucide:minus" width="1.25rem" />
-        </cy-tab>
-      </cy-tabs>
-      <cy-tabs v-model="skillLevelIncreaseStep" :class="tabsClass" plain>
-        <cy-tab :value="1" class="hover:bg-primary-10 flex px-2 py-1.5">
-          <cy-icon icon="mdi:number-1" width="1.5rem" />
-        </cy-tab>
-        <cy-tab :value="5" class="hover:bg-primary-10 flex px-2 py-1.5">
-          <cy-icon icon="mdi:number-5" width="1.5rem" />
-        </cy-tab>
-        <cy-tab :value="10" class="hover:bg-primary-10 flex px-2 py-1.5">
-          <cy-icon icon="mdi:numeric-10" width="1.5rem" />
-        </cy-tab>
-      </cy-tabs>
+  <div
+    class="sim-adjust paper-frame grid grid-cols-[minmax(4.25rem,1.2fr)_1fr_1.5fr] gap-1.5 p-1.5 max-[365px]:gap-1 max-[365px]:p-1"
+  >
+    <div class="paper-tabs grid grid-cols-2">
+      <button
+        v-for="mode in [SkillLevelMode.Level, SkillLevelMode.StarGem]"
+        :key="mode"
+        class="paper-action"
+        :class="{ active: skillLevelIncreaseMode === mode }"
+        @click="skillLevelIncreaseMode = mode"
+      >
+        {{
+          mode === SkillLevelMode.Level
+            ? t('character-simulator.workbench.level')
+            : t('character-simulator.workbench.star')
+        }}
+      </button>
+    </div>
+    <div class="paper-tabs grid grid-cols-2">
+      <button
+        v-for="sign in [1, -1]"
+        :key="sign"
+        class="paper-action"
+        :class="{ active: skillLevelIncreaseSign === sign }"
+        @click="skillLevelIncreaseSign = sign"
+      >
+        <cy-icon :icon="sign === 1 ? 'lucide:plus' : 'lucide:minus'" />
+      </button>
+    </div>
+    <div class="paper-tabs grid grid-cols-3">
+      <button
+        v-for="step in [1, 5, 10]"
+        :key="step"
+        class="paper-action"
+        :class="{ active: skillLevelIncreaseStep === step }"
+        @click="skillLevelIncreaseStep = step"
+      >
+        {{ step }}
+      </button>
     </div>
   </div>
 </template>

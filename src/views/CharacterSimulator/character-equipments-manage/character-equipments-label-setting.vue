@@ -9,15 +9,9 @@ import { useCharacterBuildLabelStore } from '@/stores/views/character/setup/setu
 
 import { CharacterBuildLabel } from '@/lib/Character/Character'
 
-import CardRow from '@/components/card/card-row.vue'
-import CardRowsWrapper from '@/components/card/card-rows-wrapper.vue'
-import CardRows from '@/components/card/card-rows.vue'
-import IconSelection from '@/components/common/icon-selection.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
 
-import {
-  equipmentLabelColors,
-  getEquipmentLabelColorClasses,
-} from '../common/equipment-label-colors'
+import { equipmentLabelColors, getEquipmentLabelColorClass } from '../common/equipment-label-colors'
 
 interface Props {
   selectedLabels: CharacterBuildLabel[]
@@ -39,7 +33,7 @@ const { buildLabels } = storeToRefs(buildLabelStore)
 
 const { equipments } = storeToRefs(useCharacterStore())
 
-const currentEquipmentLabelIds = computed(() => {
+const currentEquipmentLabelIds = computed<Set<number>>(() => {
   return new Set(props.selectedLabels.map(label => label.id))
 })
 
@@ -54,6 +48,9 @@ const toggleCurrentEditedLabel = (label: CharacterBuildLabel) => {
 
 const removeLabel = (label: CharacterBuildLabel) => {
   currentEditedLabel.value = null
+  if (currentEquipmentLabelIds.value.has(label.id)) {
+    emit('label-click', label)
+  }
   removeBuildLabel(label, equipments.value)
 }
 
@@ -63,70 +60,71 @@ const closeEditingLabel = () => {
 </script>
 
 <template>
-  <div>
-    <div class="text-gray-40 flex items-center px-1.5 py-2 text-sm">
-      {{ t('character-simulator.equipment-basic-editor.equipment-label') }}
-      <cy-button-icon icon="lucide:circle-plus" class="ml-auto" @click="createBuildLabel" />
+  <section class="paper-theme sim-theme">
+    <div class="flex items-center gap-2">
+      <h3 class="paper-title">
+        {{ t('character-simulator.equipment-basic-editor.equipment-label')
+        }}<span class="paper-rule" />
+      </h3>
+      <button class="paper-action text-sm" @click="createBuildLabel">
+        <cy-icon icon="lucide:plus" />{{ t('global.create') }}
+      </button>
     </div>
-    <CardRowsWrapper class="wd-lg:max-h-none max-h-96 overflow-y-auto">
-      <CardRows v-if="buildLabels.length > 0">
-        <Draggable v-model="buildLabels" item-key="id" handle=".drag-handle">
-          <template #item="{ element: label }">
-            <CardRow>
-              <div class="flex items-center px-4 py-2">
-                <IconSelection
-                  :selected="currentEquipmentLabelIds.has(label.id)"
-                  class="mr-3.5 shrink-0 cursor-pointer"
-                  @click="emit('label-click', label)"
-                />
-                <div
-                  class="mr-2 size-3.5 shrink-0 cursor-pointer rounded-sm"
-                  :class="getEquipmentLabelColorClasses(label.color).background"
-                  @click="toggleCurrentEditedLabel(label)"
-                />
-                <div class="w-full pr-4">
-                  <input
-                    v-model="label.text"
-                    class="focus:border-b-primary-60 focus:text-primary-90 w-full border-2 border-transparent bg-transparent px-1 duration-150"
-                    :class="getEquipmentLabelColorClasses(label.color).text"
-                  />
-                </div>
-                <cy-icon icon="lucide:grip-vertical" class="drag-handle shrink-0 cursor-pointer" />
-              </div>
-              <div
-                v-if="currentEditedLabel === label"
-                class="bg-orange-5/50 mx-1 rounded-md py-2 pl-9 pr-2"
+    <Draggable
+      v-if="buildLabels.length"
+      v-model="buildLabels"
+      item-key="id"
+      handle=".drag-handle"
+      class="max-h-72 overflow-y-auto pr-2"
+    >
+      <template #item="{ element: label }">
+        <div class="border-line border-t">
+          <div class="flex items-center py-1">
+            <PaperChoice
+              class="w-11 shrink-0 justify-center"
+              :selected="currentEquipmentLabelIds.has(label.id)"
+              @click="emit('label-click', label)"
+            />
+            <button
+              class="paper-action w-11 shrink-0"
+              :class="{ active: currentEditedLabel === label }"
+              :title="t('character-simulator.browse-equipments.change-color')"
+              @click="toggleCurrentEditedLabel(label)"
+            >
+              <span class="size-4 rounded-sm" :class="getEquipmentLabelColorClass(label.color)" />
+            </button>
+            <input
+              v-model="label.text"
+              class="focus:border-primary-focus border-line bg-paper! h-11 min-w-0 grow rounded-xl border px-2"
+            />
+            <span
+              class="drag-handle text-muted grid size-11 shrink-0 cursor-move touch-none place-items-center"
+              ><cy-icon icon="lucide:grip-vertical"
+            /></span>
+          </div>
+          <div v-if="currentEditedLabel === label" class="bg-primary-tint rounded-xl p-1">
+            <div class="flex flex-wrap">
+              <button
+                v-for="color in equipmentLabelColors"
+                :key="color"
+                class="paper-action w-11"
+                :class="{ active: label.color === color }"
+                @click="((label.color = color), closeEditingLabel())"
               >
-                <cy-tabs v-model="label.color" plain>
-                  <cy-tab
-                    v-for="color in equipmentLabelColors"
-                    :key="color"
-                    :value="color"
-                    class="flex justify-center p-2"
-                    @click="closeEditingLabel"
-                  >
-                    <div
-                      class="size-3.5 shrink-0 rounded-sm"
-                      :class="getEquipmentLabelColorClasses(color).background"
-                    />
-                  </cy-tab>
-                </cy-tabs>
-                <div class="mt-3 text-right">
-                  <span
-                    class="text-primary-50 cursor-pointer text-sm underline"
-                    @click="removeLabel(label)"
-                  >
-                    {{ t('character-simulator.equipment-basic-editor.label-delete') }}
-                  </span>
-                </div>
-              </div>
-            </CardRow>
-          </template>
-        </Draggable>
-      </CardRows>
-      <div v-else class="text-primary-50 p-4 text-sm">
-        {{ t('character-simulator.equipment-basic-editor.label-empty-caption') }}
-      </div>
-    </CardRowsWrapper>
-  </div>
+                <span class="size-4 rounded-sm" :class="getEquipmentLabelColorClass(color)" />
+              </button>
+            </div>
+            <button class="paper-action text-loss! text-sm" @click="removeLabel(label)">
+              <cy-icon icon="lucide:trash" />{{
+                t('character-simulator.equipment-basic-editor.label-delete')
+              }}
+            </button>
+          </div>
+        </div>
+      </template>
+    </Draggable>
+    <p v-else class="text-muted py-2 text-sm">
+      {{ t('character-simulator.browse-equipments.no-labels') }}
+    </p>
+  </section>
 </template>

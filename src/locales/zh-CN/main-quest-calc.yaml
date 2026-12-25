@@ -2,7 +2,7 @@ character-start-level-title: 角色起始等级
 character-start-level-percentage-title: 角色经验值百分比
 diary-rounds: 日记轮次
 select-start-section-title: 选择日记开始的章节
-common-settings-title: 基本设定
+common-settings-title: 基本设置
 select-skipped-sub-section-title: 选择要跳过的子章节
 no-skippable-sub-setion: 没有可以跳过的章节
 calc-result-title: 计算结果
@@ -13,3 +13,9 @@ character-level-diff-title: 角色等级变化
 selected-section-range-title: 选择的章节
 exp-rate-overview-button-title: 查看章节经验分布
 change-end-section-title: 更改结束章节
+start-section: 开始章节
+end-section: 结束章节
+jump-to-chapter: 跳至章节
+skipped: 已跳过
+no-submit-items: 所选章节不需要提交道具
+no-quests: 目前没有可选的主线任务

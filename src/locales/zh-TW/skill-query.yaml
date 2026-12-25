@@ -6,11 +6,20 @@ main-menu-title-common: 基本設定
 skill-level: 技能等級
 character-level: 角色等級
 registlet-level: 雷吉斯托環等級
+registlet-disabled: 已停用
 registlet-level-abbreviation: 托環等級
 registlet-info-tip: 關於雷吉斯托環的詳細資訊，請查看{link}。
 registlet-max-level-title: 最大等級
-search-tips: 點擊這裡來搜尋技能
-quick-switch-equipment-type-caption: 這裡可以快速切換目前技能的裝備類型。
+search-tips: 搜尋技能名稱
+search-empty: 找不到符合的技能，請試試其他名稱。
+skill-list: 技能清單
+skill-tree: 技能樹
+tree-full: 全圖
+tree-zoom: 原尺寸
+back-to-tree: 回到技能樹
+switch-equipment: 切換裝備
+settings: 查詢設定
+quick-switch-equipment-type-caption: 選擇裝備組合後，技能效果會立即更新。
 go-to-skill: 查看
 formula-display-mode:
   title: 公式顯示模式
@@ -20,7 +29,7 @@ branch-added: 新增
 branch-removed: 移除
 no-any-skill-effect-match-message:
   - 目前選取的技能與裝備不相符。
-  - 可以透過下方的按鈕快速切換裝備類型或是選擇其他技能。
+  - 請切換為相符的裝備組合，或選擇其他技能。
 equipment:
   no-select: 任意
   none: 通用

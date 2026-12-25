@@ -1,116 +1,83 @@
 <template>
-  <div class="home-title-root">
-    <HomeIconTitle class="home-title-wrapper" :root-el="rootEl" />
-    <div class="home-title-title">
-      <div class="home-title-sub text-primary-70 text-4xl">Cy's Grimoire</div>
-      <div class="home-title-sub text-primary-40 mt-2 text-xl">布偶的魔法書</div>
-    </div>
-    <div class="home-title-author text-xl text-blue-50">By. Cyteria</div>
-  </div>
+  <header class="home-title absolute grid w-max -translate-1/2 justify-items-center text-center">
+    <div class="home-game tracking-[0.2em]">TORAM ONLINE</div>
+    <h1 class="font-normal tracking-[0.035em]">布偶的魔法書</h1>
+    <div class="home-brand flex items-center gap-[0.55em] tracking-[0.055em]">Cy’s Grimoire</div>
+  </header>
 </template>
 
-<script lang="ts" setup>
-import HomeIconTitle from './home-icon-title.vue'
+<style scoped>
+.home-title {
+  top: 22.5cqw;
+  left: 24.8%;
+  color: var(--home-title);
+  font-size: 6.38cqw;
+  line-height: 1.6;
+  text-shadow: var(--home-title-shadow);
 
-interface Props {
-  rootEl: HTMLElement | null
+  @supports not (width: 1cqw) {
+    top: 22.5vw;
+    font-size: 6.38vw;
+  }
 }
 
-defineProps<Props>()
-</script>
+.home-game,
+.home-brand {
+  line-height: 1.3;
+  font-family: Georgia, 'Times New Roman', serif;
+}
 
-<style>
-@reference "@/tailwind.css";
+.home-game {
+  font-size: max(9px, 0.36em);
+}
 
-.home-title-root {
-  display: flex;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  align-items: center;
-  transition-duration: 150ms;
-  padding-left: calc((100% - 1024px) / 2 - 12rem);
-  width: calc((100% - 1024px) / 2 - 1rem);
-  height: --spacing(48);
+.home-brand {
+  color: var(--home-subtitle);
+  font-size: 0.62em;
 
-  &:hover {
-    z-index: 50;
-    background: linear-gradient(
-      to right,
-      --alpha(var(--app-white) / 75%) 0%,
-      --alpha(var(--app-white) / 75%) 75%,
-      --alpha(var(--app-white) / 25%) 100%
-    );
-    width: 100%;
+  &::before,
+  &::after {
+    clip-path: polygon(0 46%, 82% 43%, 91% 0, 100% 50%, 91% 100%, 82% 57%, 0 54%);
+    background: currentColor;
+    width: 1.5em;
+    height: 0.45em;
+    content: '';
+  }
 
-    & > .home-title-wrapper {
-      background: linear-gradient(
-        to bottom right,
-        var(--app-blue-10) 0%,
-        var(--app-primary-10) 100%
-      );
+  &::after {
+    transform: rotate(180deg);
+  }
+}
+
+@container home (width >= 560px) and (aspect-ratio >= 1.15) {
+  .home-title {
+    top: 19.8cqh;
+    left: 42cqh;
+    color: #fff9ee;
+    font-size: 6.25cqh;
+    line-height: 1.32;
+    text-shadow:
+      0 2px 1px #613b62a8,
+      0 0 11px #45346569;
+  }
+
+  h1 {
+    -webkit-text-stroke: 0.045em #684567;
+    paint-order: stroke fill;
+  }
+
+  .home-game {
+    font-size: max(10px, 1.6cqh);
+  }
+
+  .home-brand {
+    color: #fff2cc;
+    font-size: 3.2cqh;
+
+    &::before,
+    &::after {
+      width: 2.1em;
     }
-
-    & > .home-title-title {
-      opacity: 1;
-      width: 100%;
-    }
-
-    & > .home-title-author {
-      opacity: 1;
-      transition-delay: 0.75s;
-      transition-duration: 150ms;
-    }
-  }
-}
-
-.home-title-wrapper {
-  display: flex;
-  align-items: center;
-  transform: translate(0, 8%);
-  animation: wrapper-floating ease 8s infinite;
-  transition-duration: 150ms;
-  border-radius: calc(infinity * 1px);
-  background-color: --alpha(var(--app-white) / 50%);
-  padding: --spacing(5);
-}
-
-.home-title-title {
-  opacity: 0;
-  transition-duration: 150ms;
-  padding-left: --spacing(12);
-  width: 0;
-  overflow: hidden;
-
-  & > .home-title-sub {
-    white-space: nowrap;
-  }
-}
-
-.home-title-author {
-  display: flex;
-  position: absolute;
-  right: calc((100% - 1024px) / 2 - 12rem);
-  bottom: --spacing(6);
-  align-items: center;
-  opacity: 0;
-}
-
-@keyframes wrapper-floating {
-  0% {
-    transform: translate(0, 8%);
-  }
-  25% {
-    transform: translate(0, -8%);
-  }
-  50% {
-    transform: translate(0, 8%);
-  }
-  75% {
-    transform: translate(0, -4%);
-  }
-  100% {
-    transform: translate(0, 8%);
   }
 }
 </style>

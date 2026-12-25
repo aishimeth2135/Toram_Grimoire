@@ -1,107 +1,120 @@
-<template>
-  <div class="border-primary-30 border-t p-2">
-    <div class="text-fuchsia-60 mb-1 text-sm">{{ calculation.name }}</div>
-    <div class="flex items-center">
-      <div class="gap-icon text-primary-90 inline-flex items-center">
-        <cy-icon icon="lucide:star" class="text-primary-30" />
-        {{ t('damage-calculation.result.modes.expected') }}
-      </div>
-      <span class="text-primary-50 ml-2 mr-4">{{ expectedResult }}</span>
-      <div :class="calculationResultDifferenceRate >= 0 ? 'text-blue-60' : 'text-red-60'">
-        {{ calculationResultDifferenceRateDisplay }}
-      </div>
-    </div>
-    <div class="mt-2 space-y-1 px-2">
-      <div
-        v-for="comparedItem in comparedItems"
-        :key="comparedItem.item.base.id"
-        class="flex items-center"
-      >
-        <div class="gap-icon text-primary-90 mr-2 inline-flex items-center text-sm">
-          <cy-icon small class="text-primary-30" />
-          <span>
-            <span v-html="markText(t(damageItemTitleKeys[comparedItem.item.base.id]))"></span>
-          </span>
-        </div>
-        <span :class="comparedItem.value >= 0 ? 'text-blue-60' : 'text-red-60'" class="text-sm">
-          {{
-            (comparedItem.value > 0 ? '+' : '') + comparedItem.value + comparedItem.item.base.unit
-          }}
-        </span>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script lang="ts" setup>
-import { computed, inject, toRefs } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { numberToFixed } from '@/shared/utils/number'
 import { markText } from '@/shared/utils/view'
 
-import { damageItemTitleKeys, CalcItem, Calculation } from '@/lib/Damage/DamageCalculation'
+import {
+  type Calculation,
+  type CalculationItemIds,
+  damageItemTitleKeys,
+} from '@/lib/Damage/DamageCalculation'
 
-import { DamageCalculationRootInjectionKey } from './injection-keys'
 import { setupCalculationStoreState, setupExpectedResults } from './setup'
 
 interface Props {
   calculation: Calculation
+  baseline: number
 }
 
 const props = defineProps<Props>()
-const { calculation } = toRefs(props)
 
 const { t } = useI18n()
 
-const { currentCalculation: comparedCalculation } = setupCalculationStoreState()
+const { currentCalculation } = setupCalculationStoreState()
 
-const { expectedResult } = setupExpectedResults(calculation)
+const { expectedResult } = setupExpectedResults(computed<Calculation>(() => props.calculation))
 
-const { currentExpectedResult: comparedCalculationExpectedResult } = inject(
-  DamageCalculationRootInjectionKey
-)!
+const difference = computed(() => expectedResult.value - props.baseline)
 
-const calculationResultDifferenceRate = computed(() => {
-  const comparedResult = comparedCalculationExpectedResult.value
-  if (comparedResult < 1) {
-    return 1000
+const differenceRate = computed(() => {
+  if (props.baseline < 1) {
+    return null
   }
-  return numberToFixed(((expectedResult.value - comparedResult) * 100) / comparedResult, 1)
+
+  const rate = numberToFixed((difference.value * 100) / props.baseline, 1)
+  return rate > 999 ? '+999~%' : signed(rate) + '%'
 })
 
-const calculationResultDifferenceRateDisplay = computed(() => {
-  if (calculationResultDifferenceRate.value > 999) {
-    return '+999~%'
-  }
-  const sign = calculationResultDifferenceRate.value >= 0 ? '+' : ''
-  return sign + calculationResultDifferenceRate.value + '%'
-})
+function signed(value: number) {
+  return (value > 0 ? '+' : '') + value
+}
 
-const comparedItems = computed(() => {
-  const result: { item: CalcItem; value: number }[] = []
-  Array.from(calculation.value.containers.values()).forEach(container => {
-    const comparedContainer = comparedCalculation.value.containers.get(container.base.id)!
-    if (container.selectable) {
-      result.push({
-        item: container.currentItem,
-        value: container.currentItem.value - comparedContainer.currentItem.value,
-      })
-    } else {
-      Array.from(container.items.values()).forEach(item => {
-        if (result.find(resItem => resItem.item.base.id === item.base.id)) {
-          return
-        }
-        const comparedItem = comparedContainer.items.get(item.base.id)!
-        result.push({
-          item,
-          value: container.customItemAddable
-            ? container.result() - comparedContainer.result()
-            : item.value - comparedItem.value,
-        })
+interface Difference {
+  id: CalculationItemIds | null
+  from: string
+  change: string
+}
+
+const comparedItems = computed<Difference[]>(() => {
+  const rows: Difference[] = []
+  for (const container of props.calculation.containers.values()) {
+    if (container.base.isVirtual) {
+      continue
+    }
+
+    const original = currentCalculation.value.containers.get(container.base.id)!
+    const current = container.currentItem
+    if (container.enabled !== original.enabled) {
+      rows.push({
+        id: current.base.id,
+        from: t(original.enabled ? 'damage-calculation.enabled' : 'damage-calculation.disabled'),
+        change: t(container.enabled ? 'damage-calculation.enabled' : 'damage-calculation.disabled'),
       })
     }
-  })
-  return result.filter(item => item.value !== 0)
+    if (container.currentItemId !== original.currentItemId) {
+      rows.push({
+        id: null,
+        from: t(damageItemTitleKeys[original.currentItem.base.id]),
+        change: t(damageItemTitleKeys[current.base.id]),
+      })
+    }
+
+    const items =
+      container.selectable || container.base.getCurrentItemId ? [current] : container.items.values()
+    for (const item of items) {
+      const { id, unit } = item.base
+      const from = container.customItemAddable
+        ? original.result()
+        : container.selectable
+          ? original.currentItem.value
+          : original.getItemValue(id)
+      const value = container.customItemAddable ? container.result() : item.value
+      const delta = (Math.floor(value * 100) - Math.floor(from * 100)) / 100
+      if (delta !== 0) {
+        rows.push({ id, from: numberToFixed(from, 2) + unit, change: signed(delta) + unit })
+      }
+    }
+  }
+  return rows
 })
 </script>
+
+<template>
+  <div class="px-2 pb-3">
+    <div class="flex flex-wrap items-center justify-between gap-x-2 tabular-nums">
+      <span class="text-primary-ink text-lg">{{ expectedResult }}</span>
+      <span :class="{ 'text-positive': difference > 0, 'text-loss': difference < 0 }">
+        {{ signed(difference) }}<template v-if="differenceRate"> ({{ differenceRate }})</template>
+      </span>
+    </div>
+    <div
+      v-if="comparedItems.length"
+      class="mt-1 grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-2 gap-y-1 text-right text-sm tabular-nums"
+    >
+      <span />
+      <span class="text-muted">{{ t('damage-calculation.compare.original') }}</span>
+      <span class="text-muted">{{ t('damage-calculation.compare.change') }}</span>
+      <template v-for="(row, index) in comparedItems" :key="index">
+        <span v-if="row.id" class="text-left" v-html="markText(t(damageItemTitleKeys[row.id]))" />
+        <span v-else class="text-left">{{ t('damage-calculation.compare.selection') }}</span>
+        <span class="text-muted">{{ row.from }}</span>
+        <span>{{ row.change }}</span>
+      </template>
+    </div>
+    <p v-else class="text-muted mt-1 text-sm">
+      {{ t('damage-calculation.compare.unchanged') }}
+    </p>
+  </div>
+</template>

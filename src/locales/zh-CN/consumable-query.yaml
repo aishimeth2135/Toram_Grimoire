@@ -1,18 +1,21 @@
 select-stat:
   title: 选择能力
-  search-placeholder: 搜寻能力
+  search-placeholder: 搜索能力
 modes:
   normal: 一般
   stat: 消耗品能力
 category:
   title: 消耗品类型
-no-results-tips: 找不到任何结果0.0
+results: '{count} 种消耗品'
+search-placeholder: 搜索消耗品名称
+no-results-tips: 找不到符合条件的消耗品
 obtain-prefix: 取得自
 content-titles:
   stats: 消耗品能力
+  production: 制作方式
   obtains: 取得方式
 no-any-stat-tips: 此消耗品没有任何能力。
-no-any-obtain-tips: 尚无取得方式资料。
+no-any-obtain-tips: 尚无取得方式数据。
 heal:
   hp: HP回复
   mp: MP回复
@@ -29,9 +32,9 @@ duration:
 restrictions:
   tradable: 不可交易
   sellable: 不可出售
-  storable: 不可存入仓库
+  storable: 不可收入仓库
 obtain-types:
-  synthesist: 合成师
-  raid: 团队战
+  synthesist: 合成所
+  raid: 团体战
   trade: 交易
   world-drop: 全地图地落

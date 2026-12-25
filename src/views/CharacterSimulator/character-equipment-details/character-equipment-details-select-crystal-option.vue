@@ -3,8 +3,8 @@ import { computed } from 'vue'
 
 import type { BagCrystal } from '@/lib/Items/BagItem'
 
-import CardRow from '@/components/card/card-row.vue'
-import ShowStat from '@/components/common/show-stat.vue'
+import PaperChoice from '@/components/ui/form/paper-choice.vue'
+import CharacterEquipmentDetailsStat from './character-equipment-details-stat.vue'
 
 interface Props {
   equipmentRelatedCrystals: BagCrystal[]
@@ -25,30 +25,18 @@ const optionDisabled = computed(() => {
 </script>
 
 <template>
-  <CardRow
-    :class="[{ 'opacity-50': optionDisabled }, 'flex cursor-pointer items-center px-4 py-2']"
-    :item="crystal"
-    :disabled="optionDisabled"
-    hover
-  >
-    <div>
-      <div class="flex items-center">
-        <cy-icon
-          :icon="selected ? 'lucide:circle-check' : 'lucide:circle'"
-          :class="[{ 'opacity-50': !selected }, 'mr-3']"
-        />
-        <cy-icon :icon="crystal.crystalIconPath" class="mr-1.5" />
-        {{ crystal.name }}
-      </div>
-      <div v-if="showCrystalStats" class="mt-1 pl-8">
-        <ShowStat
+  <PaperChoice class="w-full" :selected="selected" :disabled="optionDisabled">
+    <span class="min-w-0">
+      <span class="flex items-center gap-1.5"
+        ><cy-icon :icon="crystal.crystalIconPath" />{{ crystal.name }}</span
+      >
+      <span v-if="showCrystalStats" class="mt-1 block text-sm">
+        <CharacterEquipmentDetailsStat
           v-for="stat in crystal.stats"
           :key="stat.statId"
           :stat="stat"
-          :negative-value="stat.value < 0"
-          class="text-sm"
         />
-      </div>
-    </div>
-  </CardRow>
+      </span>
+    </span>
+  </PaperChoice>
 </template>

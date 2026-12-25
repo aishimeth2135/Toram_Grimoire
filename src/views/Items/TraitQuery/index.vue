@@ -1,35 +1,3 @@
-<template>
-  <AppLayoutMain class="py-6">
-    <TraitQueryResult :trait-items="currentItems" :default-visible="itemDefaultVisible" />
-    <AppLayoutBottom>
-      <template #default>
-        <div class="flex w-full items-center">
-          <cy-icon icon="lucide:search" class="shrink-0" />
-          <input
-            v-model="searchText"
-            type="text"
-            class="ml-2 inline-block w-full border-0 bg-transparent p-1"
-            :placeholder="t('global.search')"
-          />
-          <cy-button-icon
-            :class="{ invisible: searchText === '' }"
-            class="shrink-0"
-            icon="lucide:circle-x"
-            @click="searchText = ''"
-          />
-        </div>
-      </template>
-      <template #side-buttons>
-        <cy-button-circle
-          icon="lucide:expand"
-          color="blue"
-          @click="itemDefaultVisible = !itemDefaultVisible"
-        />
-      </template>
-    </AppLayoutBottom>
-  </AppLayoutMain>
-</template>
-
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -37,23 +5,31 @@ import { useI18n } from 'vue-i18n'
 import Grimoire from '@/shared/Grimoire'
 import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon'
 
-import AppLayoutBottom from '@/components/app-layout/app-layout-bottom.vue'
-import AppLayoutMain from '@/components/app-layout/app-layout-main.vue'
+import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
-import TraitQueryResult from './trait-query-result.vue'
+import EquipmentTraitCaption from '@/components/views/equipment/equipment-trait-caption.vue'
+import PaperSearch from '@/components/ui/form/paper-search.vue'
+
+import QueryExpandTool from '@/components/query/query-expand-tool.vue'
+import QueryPage from '@/components/query/query-page.vue'
+import QueryRow from '@/components/query/query-row.vue'
+import QueryToolbar from '@/components/query/query-toolbar.vue'
 
 defineOptions({ name: 'TraitQuery' })
 
 const { t } = useI18n()
+
 const searchText = ref('')
-const itemDefaultVisible = ref(false)
+const expanded = ref(false)
+
 const traitItems = Grimoire.EquipmentTrait.equipmentTraitItems
 
-const currentItems = computed(() => {
+const currentItems = computed<EquipmentTraitItem[]>(() => {
   const text = prepareFuzzySearch(searchText.value)
   if (!text) {
     return traitItems
   }
+
   return traitItems.filter(item =>
     [
       item.name,
@@ -64,3 +40,36 @@ const currentItems = computed(() => {
   )
 })
 </script>
+
+<template>
+  <QueryPage
+    :title="t('app.page-title.trait-query')"
+    :items="currentItems"
+    :count-text="t('trait-query.results', { count: currentItems.length })"
+    :empty-text="t('trait-query.no-results-tips')"
+    @reset="searchText = ''"
+  >
+    <template #default="{ items }">
+      <QueryRow
+        v-for="item in items"
+        :key="item.id"
+        icon="lucide:pentagon"
+        :name="item.name"
+        :expanded="expanded"
+      >
+        <template #summary>{{ t(`trait-query.category.${item.category}`) }}</template>
+        <EquipmentTraitCaption :trait-item="item" class="space-y-1" />
+      </QueryRow>
+    </template>
+    <template #toolbar>
+      <QueryToolbar>
+        <PaperSearch
+          v-model="searchText"
+          class="flex-1 max-sm:gap-1! max-sm:px-2!"
+          :placeholder="t('trait-query.search-placeholder')"
+        />
+        <QueryExpandTool v-model="expanded" />
+      </QueryToolbar>
+    </template>
+  </QueryPage>
+</template>

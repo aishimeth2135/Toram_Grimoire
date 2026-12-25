@@ -8,6 +8,8 @@ import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEqu
 
 import CharacterEquipmentAppend from '../character-equipment-append/character-equipment-append.vue'
 
+import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
+
 import { useCharacterSimulatorState } from '../setup'
 import { useEquipmentsDisplayedItems } from './setup'
 
@@ -36,39 +38,39 @@ const { displayedItems } = useEquipmentsDisplayedItems()
 </script>
 
 <template>
-  <div class="flex items-center">
-    <cy-button-circle
-      small
-      icon="lucide:square-plus"
-      class="mr-2"
-      @click="equipmentAppendVisible = true"
-    />
-    <cy-popover placement="bottom-end">
-      <cy-button-circle icon="lucide:pencil" small />
-      <template #popper="{ hide }">
-        <div class="space-y-2.5 px-2 py-3">
-          <div
-            v-for="[category, types] of displayedItems"
-            :key="category"
-            class="flex flex-wrap items-center"
-          >
-            <div
-              v-for="item of types"
-              :key="item"
-              class="border-primary-10 hover:border-primary-40 m-1.5 flex size-12 cursor-pointer items-center justify-center rounded-full border-2 duration-150"
-              hover
-              @click="(createCustomEquipment(item), hide())"
-            >
-              <cy-icon :icon="getEquipmentTypeImage(item)" width="1.5rem" />
-            </div>
-          </div>
-        </div>
-        <div class="px-4 py-3 text-sm text-gray-50">
+  <div class="flex items-center text-sm">
+    <button class="paper-action" @click="equipmentAppendVisible = true">
+      <cy-icon icon="lucide:plus" />{{
+        t('character-simulator.browse-equipments.append-equipments')
+      }}
+    </button>
+    <PaperMenu :title="t('character-simulator.custom-equipment.button-title')">
+      <template #trigger="{ shown }">
+        <button class="paper-action" :class="{ active: shown }">
+          <cy-icon icon="lucide:pencil" />{{ t('character-simulator.browse-equipments.custom') }}
+        </button>
+      </template>
+      <template #default="{ hide }">
+        <p class="text-muted px-2 py-1 text-sm">
           {{ t('character-simulator.create-custom-equipment.select-equipment-type-message') }}
+        </p>
+        <div
+          v-for="[category, types] of displayedItems"
+          :key="category"
+          class="border-line grid grid-cols-2 gap-1 border-b py-1 last:border-0"
+        >
+          <button
+            v-for="item in types"
+            :key="item"
+            class="paper-action justify-start! text-left"
+            @click="(hide(), createCustomEquipment(item))"
+          >
+            <cy-icon :icon="getEquipmentTypeImage(item)" width="1.4rem" />
+            {{ CharacterEquipment.getTypeText(item) }}
+          </button>
         </div>
       </template>
-    </cy-popover>
-
+    </PaperMenu>
     <CharacterEquipmentAppend v-model:visible="equipmentAppendVisible" />
   </div>
 </template>

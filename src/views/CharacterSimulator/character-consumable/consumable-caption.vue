@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { BagConsumable } from '@/lib/Items/BagItem'
 
-import ShowStat from '@/components/common/show-stat.vue'
+import ShowStat from '@/components/views/stat/show-stat.vue'
 
 interface Props {
   consumable: BagConsumable

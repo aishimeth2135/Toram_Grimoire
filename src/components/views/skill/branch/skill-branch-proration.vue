@@ -1,26 +1,11 @@
 <template>
-  <div>
-    <div
-      class="border-primary-10 flex flex-wrap items-center rounded-sm border-2 bg-white px-4 py-0.5"
-    >
-      <div class="my-1 flex items-center">
-        <cy-icon icon="lucide:sword" />
-        <div class="text-primary-80 ml-1">
-          {{ container.title('proration') }}
-        </div>
-        <SkillBranchPropValue
-          class="text-primary-60 ml-2"
-          :result="container.result('proration')"
-        />
-      </div>
-      <div class="border-primary-10 mx-4 h-6 border-l" />
-      <div class="my-1 flex items-center">
-        <cy-icon icon="lucide:sword" />
-        <div class="text-primary-80 ml-1">
-          {{ container.title('damage') }}
-        </div>
-        <SkillBranchPropValue class="text-primary-60 ml-2" :result="container.result('damage')" />
-      </div>
+  <div class="bg-haze flex flex-wrap items-center gap-x-5 gap-y-1 rounded-xl px-3 py-2">
+    <div v-for="key in ['proration', 'damage']" :key="key" class="flex items-center gap-2">
+      <span class="text-muted inline-flex items-center gap-1 text-sm">
+        <cy-icon icon="lucide:sword" class="text-inherit" small />
+        {{ container.title(key) }}
+      </span>
+      <SkillBranchPropValue :result="container.result(key)" />
     </div>
   </div>
 </template>

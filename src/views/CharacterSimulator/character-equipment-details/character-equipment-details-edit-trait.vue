@@ -4,10 +4,10 @@ import { useI18n } from 'vue-i18n'
 
 import { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import EquipmentTraitCaption from '@/components/common/equipment-trait-caption.vue'
+import EquipmentTraitCaption from '@/components/views/equipment/equipment-trait-caption.vue'
 
-import CommonEditModeButton from '../common/common-edit-mode-button.vue'
-import CommonPropNumberInput from '../common/common-prop-number-input.vue'
+import EquipmentEditModeButton from './equipment-edit-mode-button.vue'
+import PaperNumberInput from '@/components/ui/form/paper-number-input.vue'
 import CharacterEquipmentDetailsSelectTrait from './character-equipment-details-select-trait.vue'
 import CharacterEquipmentTraitTitle from './character-equipment-trait-title.vue'
 
@@ -34,43 +34,40 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
   <div class="flex size-full flex-col py-2">
     <template v-if="equipment.supportTrait">
       <div class="mb-3 flex justify-end">
-        <CommonEditModeButton v-model:is-editing="isEditing" />
+        <EquipmentEditModeButton v-model:is-editing="isEditing" />
       </div>
       <div v-if="equipment.missingTrait" class="mb-3 flex items-center gap-2 text-sm" role="status">
         <span>{{
           t('equipment-trait.saved-trait-missing', { id: equipment.missingTrait.id })
         }}</span>
-        <cy-button-icon
-          icon="lucide:circle-x"
-          color="gray"
-          class="ml-auto"
+        <button
+          class="paper-action ml-auto w-11 shrink-0"
           :aria-label="t('equipment-trait.remove-saved-trait')"
           @click="equipment.removeTrait()"
-        />
+        >
+          <cy-icon icon="lucide:x" />
+        </button>
       </div>
       <template v-if="!isEditing">
         <div v-if="equipment.trait">
-          <div class="border-gray-20 flex w-full items-center border-b py-1">
+          <div class="border-line flex w-full items-center border-b py-1">
             <CharacterEquipmentTraitTitle :equipment-trait="equipment.trait" />
-            <cy-button-icon
-              icon="lucide:circle-x"
-              color="gray"
-              class="ml-auto"
-              @click="equipment.removeTrait()"
-            />
+            <button class="paper-action ml-auto w-11 shrink-0" @click="equipment.removeTrait()">
+              <cy-icon icon="lucide:x" />
+            </button>
           </div>
           <div class="mt-2 pl-1.5">
             <EquipmentTraitCaption :trait-item="equipment.trait!.base" class="text-sm" />
           </div>
           <div class="mt-6">
-            <CommonPropNumberInput
+            <PaperNumberInput
               v-model:value="equipment.trait!.level"
               :title="t('equipment-trait.trait-level')"
               :range="[1, equipment.trait!.base.maxLevel]"
             />
           </div>
           <div v-if="maxStack > 1" class="mt-4">
-            <CommonPropNumberInput
+            <PaperNumberInput
               v-model:value="equipment.trait!.currentStack"
               :title="t('character-simulator.select-trait.trait-stack')"
               :range="[1, maxStack]"
@@ -78,13 +75,13 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
             />
           </div>
         </div>
-        <div v-else-if="!equipment.missingTrait" class="text-primary-60 py-2 text-sm">
+        <div v-else-if="!equipment.missingTrait" class="text-muted py-2 text-sm">
           {{ t('character-simulator.select-trait.trait-empty-tips') }}
         </div>
       </template>
       <CharacterEquipmentDetailsSelectTrait v-else :equipment="equipment" />
     </template>
-    <div v-else class="text-primary-60 text-sm">
+    <div v-else class="text-muted text-sm">
       {{ t('character-simulator.select-trait.equipment-type-not-support-trait-tips') }}
     </div>
   </div>

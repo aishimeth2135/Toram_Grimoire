@@ -1,48 +1,55 @@
-<template>
-  <teleport to="#app-loading">
-    <div
-      v-show="store.active"
-      class="z-100 fixed left-0 top-0 flex size-full justify-center bg-white/60 p-4"
-      @click.stop
-    >
-      <div class="mt-[15vh]">
-        <cy-icon icon="@grimoire-cat" class="custom-icon" />
-        <div class="text-primary-80 mt-4 text-xl">
-          {{ store.loadingText }}
-        </div>
-      </div>
-    </div>
-  </teleport>
-</template>
-
 <script lang="ts" setup>
+import { ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 import { useLoadingStore } from '@/stores/app/loading'
 
+import AppInitializeLogo from './app-initialize-logo.vue'
+
 const store = useLoadingStore()
+const { t } = useI18n()
+const visible = ref(false)
+
+watch(
+  () => store.active,
+  (active, _previous, onCleanup) => {
+    visible.value = false
+    if (active) {
+      const timer = window.setTimeout(() => (visible.value = true), 200)
+      onCleanup(() => window.clearTimeout(timer))
+    }
+  },
+  { immediate: true }
+)
 </script>
 
-<style scoped>
-.custom-icon {
-  animation: loading-page-main-icon ease 4s infinite;
-  width: 6rem;
-  height: 6rem;
-  color: #f7a8d3;
-}
-@keyframes loading-page-main-icon {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(0, -25%);
-  }
-  50% {
-    transform: translate(0, 0);
-  }
-  75% {
-    transform: translate(0, -15%);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-</style>
+<template>
+  <Teleport to="#app-loading">
+    <div
+      v-if="store.active"
+      class="paper-theme pointer-events-auto fixed inset-0 z-130 h-dvh touch-none"
+      @click.stop
+    >
+      <Transition
+        enter-active-class="motion-safe:transition-opacity motion-safe:duration-150"
+        enter-from-class="opacity-0"
+      >
+        <div v-if="visible" class="bg-scrim flex size-full items-center justify-center p-4">
+          <div class="paper-surface flex w-full max-w-88 items-center gap-4 p-4 shadow-lg">
+            <AppInitializeLogo class="size-12" />
+            <div class="min-w-0">
+              <p class="text-lg">{{ store.loadingText || t('app.loading-message.processing') }}</p>
+              <div class="text-muted mt-1 flex items-center gap-2 text-sm">
+                <cy-icon
+                  icon="lucide:loader-circle"
+                  class="text-primary-ink motion-safe:animate-spin"
+                />
+                {{ t('app.loading-message.please-wait') }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </div>
+  </Teleport>
+</template>

@@ -1,16 +1,19 @@
 <script lang="ts" setup>
 interface Props {
   text: string
+  danger?: boolean
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), { danger: false })
 </script>
 
 <template>
-  <div class="gap-icon flex items-start text-sm">
-    <cy-icon class="icon-first-line" small icon="lucide:circle-exclamation-point" />
-    <div class="text-primary-60">
-      {{ text }}
-    </div>
-  </div>
+  <p class="flex items-start gap-2 text-sm" :class="danger ? 'text-loss' : 'text-primary-ink'">
+    <cy-icon
+      class="icon-first-line text-current"
+      small
+      :icon="danger ? 'lucide:triangle-alert' : 'lucide:info'"
+    />
+    {{ text }}
+  </p>
 </template>

@@ -28,6 +28,7 @@ export default {
       path: '',
       component: DamageCalculatiomView,
       meta: {
+        wideLayout: true,
         title: PAGE_TITLE_KEYS[AppRouteNames.DamageCalculation],
       },
     },

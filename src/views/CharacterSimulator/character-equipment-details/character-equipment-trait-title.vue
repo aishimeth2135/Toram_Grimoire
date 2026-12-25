@@ -28,10 +28,15 @@ const titleData = computed<TitleData>(() => {
       'mdi:number-9-circle-outline',
     ].at(props.equipmentTrait.level - 1) ?? ''
 
-  const colorMap = ['text-gray-60', 'text-emerald-60', 'text-blue-60', 'text-violet-60']
+  const colorMap = [
+    'text-gray-accent',
+    'text-emerald-accent',
+    'text-blue-accent',
+    'text-violet-accent',
+  ]
   const color =
     props.equipmentTrait.level > 4
-      ? 'text-orange-60'
+      ? 'text-orange-accent'
       : (colorMap.at(props.equipmentTrait.level - 1) ?? '')
 
   return {

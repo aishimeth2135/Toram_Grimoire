@@ -1,49 +1,34 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import { EquipmentField } from '@/lib/Character/Character'
+import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
-import ShowStat from '@/components/common/show-stat.vue'
+import ShowStat from '@/components/views/stat/show-stat.vue'
 
+import EquipmentBrowseTitle from '../browse-equipments/equipment-browse-title.vue'
 import CharacterEquipmentTraitTitle from '../character-equipment-details/character-equipment-trait-title.vue'
-import CommonEquipmentIcon from '../common/common-equipment-icon.vue'
 
 interface Props {
-  equipmentField: EquipmentField
+  equipment: CharacterEquipment
+  index: number
 }
 
-const props = defineProps<Props>()
-
-const equipment = computed(() => props.equipmentField.equipment)
+defineProps<Props>()
+const { t } = useI18n()
 </script>
 
 <template>
-  <div v-if="equipment" class="flex-start flex px-5 py-4">
-    <div class="shrink-0">
-      <CommonEquipmentIcon :equipment="equipment" width="1.375rem" />
-    </div>
-    <div class="ml-3 mt-0.5">
-      <div>
-        {{ equipment.name }}
-        <span
-          v-if="equipment.supportRefining && equipment.refining > 0"
-          class="text text-blue-70 ml-2 inline-flex items-center"
-        >
-          <span class="text-primary-60 mr-0.5">{{ equipment.basicValue }}</span>
-          {{ `+${equipment.refiningText}` }}
-        </span>
-      </div>
-      <div v-if="equipment.stats.length > 0" class="mt-2">
+  <div class="grid gap-1 py-3 @min-[30rem]:grid-cols-[5rem_1fr]">
+    <span class="text-muted">{{
+      index < 5
+        ? t('character-simulator.workbench.slots.' + index)
+        : t('character-simulator.workbench.avatar', { n: index - 4 })
+    }}</span>
+    <div class="min-w-0 space-y-2">
+      <EquipmentBrowseTitle :equipment="equipment" class="text-base" />
+      <CharacterEquipmentTraitTitle v-if="equipment.trait" :equipment-trait="equipment.trait" />
+      <div v-if="equipment.stats.length" class="flex flex-wrap gap-y-1 tabular-nums">
         <ShowStat v-for="stat in equipment.stats" :key="stat.statId" :stat="stat" />
-      </div>
-      <div v-if="equipment.crystals.length > 0" class="mt-2 flex flex-wrap items-center">
-        <div v-for="crystal in equipment.crystals" :key="crystal.id" class="mr-3 flex items-center">
-          <cy-icon :icon="crystal.crystalIconPath" />
-          <span class="text-cyan-60 ml-1 text-sm">{{ crystal.name }}</span>
-        </div>
-      </div>
-      <div v-if="equipment.trait" class="mt-2">
-        <CharacterEquipmentTraitTitle :equipment-trait="equipment.trait" />
       </div>
     </div>
   </div>
