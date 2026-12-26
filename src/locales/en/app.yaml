@@ -1,132 +1,152 @@
 loading-message:
-  Stats: Loading Character's Stats List
-  CharacterStats: Loading Character Simulator
-  Items: Loading Item List
-  Crystals: Loading Xtal List
-  Skill: Loading Skill List
-  Glossary: Loading Glossary List
-  Enchant: Loading Statting Information
-  DamageCalculation: Loading Damage Calculation
-  Food: Loading Food Buff List
-  Registlet: Loading Registlet List
-  Consumables: Loading Consumable List
-  Quest: Loading Quest List
-  init: Initializing
-  bottom-tips:
-    '0': It will take extra time for loading the first time.  Please wait...
-    '1': Please refresh the website first if any errors occur.
-  init-locale: Loading Locale
-  load-failed: Loading failed. Please try again later.
+  processing: Processing…
+  please-wait: Please wait
+  Stats: Stats
+  CharacterStats: Character Simulator data
+  Items: Equipment data
+  Crystals: Crysta data
+  Skill: Skill data
+  Glossary: Glossary
+  Enchant: Statting data
+  DamageCalculation: Damage Calculator
+  Food: Food data
+  Registlet: Registlet data
+  Consumables: Consumable data
+  Quest: Quest data
+  EquipmentTrait: Equipment traits
+  init: Getting the Grimoire ready
+  init-locale: Language data
+  preparing: Preparing {page}
+  failed-page: 'Failed to load {page}'
+  show-all: Show all items
+  wait: Please wait. Loading may take a little longer the first time.
+  load-failed: The following items failed to load. Check your connection and try again.
   retry: Retry
-  retrying: Retrying
+  retrying: Retrying…
+confirm:
+  title: Confirm action
+notify:
+  undo-failed: Cannot undo this action right now. Check the current state of the affected item.
 home:
   groups:
-    main: Adventure
+    main: Adventure tools
     search: Database
     other: Other tools
-  about: About
+  about: About this site
+skill-dataset:
+  home: Back to home
+side-menu:
+  title: Tools menu
+  pin: Pin sidebar
+  unpin: Unpin sidebar
+  groups:
+    main: Main tools
+    search: Search
+    other: Other
 page-title:
-  base: "Cy's Grimoire"
   chromatic-trans-simulator: Chromatic Trans
+  trait-query: Equipment traits
+  base: "Cy's Grimoire"
   character-simulator: Character Simulator
-  trait-query: Trait Search
   skill-simulator: Skill Simulator
-  skill-query: Skill
-  item-query: Item
-  registlet-query: Registlet
-  crystal-query: Xtal
+  skill-query: Skills
+  item-query: Equipment
+  crystal-query: Crysta
   consumable-query: Consumables
+  registlet-query: Registlets
   damage-calculation: Damage Calculator
   enchant-simulator: Statting Simulator
   enchant-doll: Statting Doll
   glossary-query: Glossary
   main-quest-calc: Main Quest
-  book-main: Book Template
-  book-preview: Book Template Preview
+  book-main: Article Template
+  book-preview: Article Template Preview
   home: Home
   about: About
+about:
+  author:
+    title: Author
+    sub-title: Just your average claw machine plushie.
+    toram-id: Toram ID
+    grimoire-email: Grimoire email
+    github-message: If you have a moment, please give this a click.
+    coffee: Support the author
+  team:
+    title: Team
+    sub-title: Thanks to everyone who helped make the Grimoire 0.0
+    main: Core members
+    skill-data: Skill data contributors
+    equipment-data: Equipment data contributors
+  sponsor:
+    title: Sponsors
+    sub-title: Thanks to everyone who supports the Grimoire in the game!
+    group: Guild sponsors
+    personal: Individual sponsors
+    spina: Spina
+  words:
+    title: A few words
+    sub-title: Just a bit of chit-chat.
+    contents:
+      - You can reach me at the Grimoire email address at the top of this page or send me a private message in the game. I usually hang out in Hora Diomedea.
+      - Feel free to get in touch with questions, feedback, or bug reports.
+      - I'd love to hear from you if you can help with testing, data entry, or translation. Donations of in-game resources are welcome too!
+  partnership:
+    title: Partners
+    join: Join
+  disclaimer: Toram Online is operated by {link}. This site is just a little place to share information.
 settings:
   title: Settings
   update:
-    new-version-detected: New Update Available
-    force-update: Update immediately
-    new-version-detected-tips: New update available. Please go to setting for the newest update.
+    updating: Updating the Grimoire
+    failed: Update failed. Please try again later.
+    new-version-detected: Update available
+    force-update: Update now
+    new-version-detected-tips: A new version is available. You can update manually in Settings.
   night-mode:
     title: Night mode
-    caption: If you prefer black color as your background, you can switch to the Night mode.
+    caption: Turn on night mode if you prefer a dark background.
   switch-font:
-    title: Changing Word Font
-    caption: If there's any error (specific device might occur) or dislike the default font, you can switch to the basic font.
-    tips-1: It might take some time to download the font after changing the font setting.
-    default-font: Default Font
-    base-font: Basic Font
+    title: Font
+    caption: If text looks wrong, switch to the basic font. Fonts may take a few seconds to load the first time.
+    tips-1: When you switch fonts, it may take a few seconds to download and apply the new font.
+    default-font: Default font
+    base-font: Basic font
+    kai-font: Standard Kai
   set-rem:
-    title: Page scaling
-    caption: You can adjust the size of elements to your preference.
-    rem-title: Size
-    tips-1: The adjustable range is 120~200, default value is 160.
+    title: Page size
+    caption: Increase this value to make the text and interface larger.
+    rem-title: Unit of length
+    tips-1: The default value is 160.
   primary-language:
-    title: Language settings
-    caption: Language is automatically detected. You can change to another language below.
-    tips-1: After changing the language, the page needs to be refresh for the change to take effect.
-    tips-2: Sections that have not been translated will still be displayed in other languages.
+    title: Language
+    caption: Choose your primary language. Select Automatic to use your browser's language.
+    tips-1: Refresh the page to apply changes to your primary or secondary language.
+    tips-2: Untranslated content may still appear in another language.
     lang-title:
+      auto: Automatic
       en: English
       zh-TW: 繁體中文
       ja: 日本語
       zh-CN: 简体中文
-      auto: Auto
   secondary-language:
-    title: Secondary language setting
-    caption: Setting for secondary language. If the translation for the primary language is unfinished, it will show the secondary language.
-    tips-1: After changing the language, the page needs to be refresh for the change to take effect.
-    tips-2: If the language is still not finished translating, it will then show the original data (which usually is in Traditional Chinese).
+    title: Secondary language
+    caption: The Grimoire uses this language when a translation is missing in your primary language.
+    tips-1: Refresh the page for the change to take effect.
+    tips-2: If neither language has a translation, the original text appears, usually in Traditional Chinese.
   storage-backup:
-    title: Backup
-    caption: Grimoire uses function of the browser to store data locally, so user data may be lost due to factors such as clearing browsing data or changing the device. You can however extract your data to a backup file and load it later when needed. You can also load other people's backup files, or load your backup files in multiple browsers.
-    tips-1: After loading new data, current data will be overwritten.
-    tips-2: Please refresh the page immediately after loading data to ensure that the program works correctly.
-    save: Extract backup data
-    load: Load data
-    save-success-tips: Data extracted successfully.
-    load-success-tips: Data loaded successfully.
-    load-failed-tips: Data loading failed.
-    wrong-file-type-tips: Wrong file type (expected .txt)
-    restriction-homepage: In order to avoid unexpected errors, this function can only be used on the home page.
+    title: Backup and restore
+    caption: Your data is saved in this browser. Download a backup before clearing your browsing data or switching devices. You can restore the backup in another browser.
+    tips-1: Restoring a backup overwrites the Grimoire data saved in this browser.
+    tips-2: Select a .txt backup file. Refresh the page immediately after the restore succeeds.
+    save: Back up
+    load: Restore
+    save-success-tips: Backup saved.
+    save-failed-tips: Could not save the backup.
+    load-success-tips: Backup restored.
+    load-failed-tips: Could not load the backup.
+    wrong-file-type-tips: Select a text file (.txt).
+    restriction-homepage: To avoid unexpected errors, you can only back up or restore data on the home page.
 features:
   copy-to-clipboard-success-tips: Text copied to clipboard.
-  localStorage-inavailable-tips: The built-in storage feature is not available for this browser version.
   copy-url-to-clipboard-success-tips: URL copied to clipboard.
-about:
-  author:
-    sub-title: Doll.
-    title: Author
-    toram-id: Toram ID
-    grimoire-email: Grimoire Email
-    github-message: If you have time, you can click here to help me
-    coffee: Support the author
-  team:
-    title: Team
-    main: Core members
-    equipment-data: Equipment Datas
-    skill-data: Skill Datas
-    sub-title: Thanks to the entire production team 0.0
-  sponsor:
-    title: Sponsors
-    personal: Personal Sponsorship
-    sub-title: Thank you to everyone who is willing to sponsor within the game~
-    group: Guild Sponsor
-    spina: Spina
-  words:
-    title: Notes
-    sub-title: Just some random thoughts.
-    contents:
-      - If you need to contact the author, send an email to the Grimoire email address at the top of this page. You can also send a private message in game.
-      - Any feedback, questions, or suspected bugs are welcome.
-      - If you are willing to help with data testing, data entry, or translation, or would like to sponsor (in-game resources), feel free to reach out to the author.
-  disclaimer: Toram Online is a game operated by {link}. This website is just a small place to share information.
-  partnership:
-    title: Partnership
-    join: Join
-notices:
-  enchant-refactor: Due to an enchant system update, if you encounter any errors please go to Settings and clear the cache. The enchant system will work correctly after the data is re-downloaded.
+  localStorage-inavailable-tips: This browser version does not support local storage.

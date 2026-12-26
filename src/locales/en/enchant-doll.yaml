@@ -1,69 +1,74 @@
-next-step: Next step
+send: Submit answer
+loading:
+  negatives: Looking for negative stats…
+  potential: Finding the minimum potential…
+  results: Calculating statting results…
+calculate: Calculate for me
 back-to-step: Back to this step
 select-item: Select stats
 export-result:
-  title: Load this configuration
-  caption: Save this configuration to Statting simulator,to make manual adjustments。
-  build-default-name: auto configuration
-  redirect-to-enchant-simulator: Move to Statting simulator
+  title: Export this build
+  caption: Save this build to the Statting Simulator to adjust it manually.
+  build-default-name: Auto-generated build
+  redirect-to-enchant-simulator: Go to the Statting Simulator
 top-caption:
-  - Here is Statting Calculator Doll (Statting Doll) 0.0, it is a doll that automatically calculates Statting steps ~
-  - Statting Doll will ask you some question first, and try to figure out the Statting steps with the highest success rate according to the conditions that you have set.(=￣ω￣=)
+  - Hi, I'm the Statting Doll 0.0 I'll use your answers to work out the statting steps for your equipment.
 equipment:
   select-type:
-    title: What are we going to Statting this time? o((>ω< ))o
-    caption: Select equipment type to Statting
+    title: What type of equipment would you like to add stats to?
   original-potential:
-    title: Please set the initial potential value of the equipment.
-    caption: Please set the initial potential value of the equipment, or let Statting Doll find the lowest potential requirement with 100% success rate.
-    auto-find-minimum: Automatically find the lowest potential requirement
+    title: How much initial potential does this item have?
+    caption: If you're not sure, I can find the minimum potential you need for a 100% success rate.
+    answer: 'Initial potential: {value} pt'
+    auto-find-minimum: Find the minimum automatically
   set-config:
-    title: Click here for other settings
-    character-level-tips: The currently set character level is not the maximum level for the current version. If you intentionally set a lower character level, you can ignore this notice.
+    title: Character and smithing settings
+    character-level-tips: Your character level differs from the current level cap. If you chose a lower level on purpose, you can ignore this message.
 select-positives:
-  title: Select positive stats.(。-`ω´-)
-  caption: Please select positive stats, at least one, up to 8 stats 0.0
-  auto-fill: Automatically fill to the maximum value when selected
+  title: Which positive stats would you like to add?
+  caption: Select at least one stat, then adjust the values. You can also enter stats in shorthand!
+  reserve-slot: All eight slots are full. Leave one free so you can recover potential.
+  auto-fill: Set each stat to its maximum value when selected
   use-shorthand: Add stats using shorthand
 select-negatives:
-  title: Select negative stats.ヘ(￣ω￣ヘ)
-  caption: Please select negative stats, or you can also let the doll automatically select for you 0.0. Statting Doll will try to figure out the highest success rate set of negative stats.
-  tips-1: will not select "Natural MP Regen".
-  auto-select: Auto select by Statting Doll
+  title: Which negative stats should we use to recover potential?
+  caption: 'Slots left: {count}. Pick the negative stats yourself or let me choose them for you.'
+  tips-1: When I automatically select negative stats for a weapon, I skip "Natural MP Regen" by default. Turn on the option below to include it.
+  auto-select: Let the Statting Doll choose
   select-config:
     base-type:
-      title: Set the purpose of the equipment
-      caption: Please select what purpose will this equipment be used, physical class or magic class, so the Statting doll can choose the correct set of negative stats. Statting doll will select one according to the positive stats。
+      title: How will you use this equipment?
+      caption: Tell me whether this item is for a physical or magic build so I can choose suitable negative stats. I'll preselect a build type based on the positive stats you picked.
       option-texts:
-        physical: physical
-        magic: magic
-        none: both/none
+        physical: Physical
+        magic: Magic
+        none: Either
     auto-find-negatives:
-      title: Please set additional conditions for automatic selection.
-      caption: You can set the doll to give priority to the highest success rate or the lower material consumption when automatically choosing. The set of negatives with the highest success rate and lowest material consumption may also be exactly the same.
+      title: Should I prioritize a higher success rate or lower material costs?
+      caption: I can pick negative stats for the highest success rate or to use fewer materials. Sometimes the same stats give you both the highest success rate and the lowest material cost.
       option-texts:
         success-rate: Success rate
-        material: Material consumption
+        material: Material cost
   stats-from-auto-not-enough:
-    - Insufficient number of automatically selected negative stat, you may need to add negative stat by yourself.
-    - When the number of negative stats are insufficient, Statting doll may not be able to correctly calculate the set of negative stats with the highest success rate.
-  auto-selected: Doll automatic selection
-  manually-selected: Manual selection
+    - I couldn't find enough negative stats automatically. You may need to add some yourself.
+    - Without enough negative stats, I might miss the combination with the highest success rate.
+  auto-selected: Chosen by the Statting Doll
+  manually-selected: Chosen manually
   contains-natural-mp-regen-constant: Include "Natural MP Regen"
 result:
-  title: Calculation results ~ (๑＞ω＜)☆
-  caption: Calculation result is here 0.0. You can simply copy the results, or exportthe results to the Statting simulator for manual adjustment.
-  current-potential-is: Current potential is
-  select-other-result: Select another result
+  title: All done! Here are the statting steps I worked out for you.
+  caption: Copy the steps or export the build to the Statting Simulator to make further adjustments.
+  current-potential-is: Current potential
+  select-other-result: Choose another result
 tips:
-  no-stat-selected: You have not chosen any stats...
-  stats-reached-upper-limit: 8 stats have been already selected...
-  stat-repeated: Already have this stat 0.0
-  reset-confirm: Are you sure you want to reset? The current settings will be deleted.
+  no-stat-selected: You haven't selected any stats yet…
+  stats-reached-upper-limit: You've already selected eight stats…
+  stat-repeated: You've already selected this stat 0.0
+  reset-title: Reset statting settings
+  reset-confirm: Resetting clears your answers and calculation results. You cannot undo this.
   performance:
-    auto-find-negatives: According to the selected stats, Statting doll may need some calculations when automatically selecting negatives, And may cause the page to be freeze for a few seconds, which is normal.
-    auto-find-original-potential-minimum: According to the selected stats, finding the lowest potential requirement may require a huge amount of calculation. And may cause the page to be freeze for a few seconds, which is normal.
-    auto-find-original-potential-minimum-and-auto-find-negatives: When performing 「finding the lowest potential requirement」, Statting doll will simplify the calculation process of finding the set of negatives with the highest success rate, so the accuracy may be reduced by 0.0
-  cannot-auto-find-original-potential-minimum: Even if the potential exceeds {limit}, the success rate of this equipment is still not 100%, so the lowest potential requirement cannot be found. You can try other stats 0.0
-  cannot-directly-modify-previous-step: You can't modify the previous steps directly 0.0
-  unknown-error-when-calc: Statting Doll don't know why he got lost...Please contact the author.
+    auto-find-negatives: It may take me a few seconds to choose negative stats.
+    auto-find-original-potential-minimum: It may take me a few seconds to find the minimum potential.
+    auto-find-original-potential-minimum-and-auto-find-negatives: When I look for the minimum potential and choose negative stats at the same time, I simplify the calculation. The result may be less accurate.
+  cannot-auto-find-original-potential-minimum: I tried up to {limit} pt of potential and still couldn't reach a 100% success rate. Click an earlier answer to change your stats and try again.
+  unknown-error-when-calc: Somehow I got lost… Please contact the author.

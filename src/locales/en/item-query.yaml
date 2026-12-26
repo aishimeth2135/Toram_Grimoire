@@ -1,19 +1,29 @@
 modes:
   normal: Normal
-  stat: Equipment stat
+  stat: Equipment stats
   item-level: Item level
   dye: Dye
-no-result-tips: No results found.
+results: '{count} piece of equipment | {count} pieces of equipment'
+filter: Filter
+sort: Sort
+reset-conditions: Reset search filters
+search-placeholder: Search by equipment name, material, source, or map
+search-range: Search scope
+show-basic: Show base stats
+select-dye: Select a part to dye
+all-colors: All colors
+no-result-tips: No matching equipment
 options-normal:
-  title: Search by
+  title: Choose which fields to search
   name: Name
   material: Crafting material
-  obtain-name: Obtain source
+  obtain-name: Source
   map: Map
 options-stat:
   select-stat:
     title: Select one or more stats
-    title-multiple: '{num} stats selected'
+    button: Select stats
+    title-multiple: 'Stats selected: {num}'
     search-placeholder: Search stats
 sort-options:
   title: Sort by
@@ -30,16 +40,19 @@ sort-options:
     down: Descending
 equipment-detail:
   production-equipment: Craftable equipment
+  multiple-obtains: Multiple sources
   equipment-type: Equipment type
   stability: Stability
   content-titles:
     stats: Equipment stats
+    production: Crafting method
     recipe: Crafting recipe
-    obtains: Obtain methods
+    obtains: How to obtain
   recipe:
+    no-data: No data yet
     item-level: Item level
     item-difficulty: Difficulty
-    base-potential: Base potential
+    base-potential: Potential
     spina: Spina
-  no-any-obtain-tips: Obtain method unknown.
-  no-any-stat-tips: This equipment has no stats.
+  no-any-obtain-tips: The source of this equipment is unknown.
+  no-any-stat-tips: This equipment has no additional stats.

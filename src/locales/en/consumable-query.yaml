@@ -1,11 +1,37 @@
+select-stat:
+  title: Select stats
+  search-placeholder: Search stats
+modes:
+  normal: Normal
+  stat: Consumable stats
+category:
+  title: Consumable type
+results: '{count} consumable | {count} consumables'
+search-placeholder: Search by consumable name
+no-results-tips: No matching consumables
+obtain-prefix: Obtained from
+content-titles:
+  stats: Consumable stats
+  production: Crafting method
+  obtains: How to obtain
+no-any-stat-tips: This consumable has no stats.
+no-any-obtain-tips: No information yet on how to obtain this consumable.
+heal:
+  hp: HP recovery
+  mp: MP recovery
 recipe:
+  title: Crafting recipe
+  item_level: Item level
+  item_difficulty: Difficulty
+  potential: Potential
+  cost: Spina
   set: Yield per craft
 duration:
   time: Duration
-  cycle: Cycle
+  cycle: Interval
 restrictions:
-  tradable: Untradable
-  sellable: Unsellable
+  tradable: Cannot be traded
+  sellable: Cannot be sold
   storable: Cannot be stored
 obtain-types:
   synthesist: Synthesist

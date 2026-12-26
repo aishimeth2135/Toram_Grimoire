@@ -1,0 +1,46 @@
+steps: Chromatic Trans steps
+step: 'Step {step}'
+required: Required
+optional: Optional
+clear-step: Clear this step
+reset-steps: Reset all steps
+base: Choose a base color
+shade: Lighten or darken
+grayscale: Add Grayscale
+grayscale-tips-1: Add Grayscale first to get black, white, or shades of gray.
+grayscale-tips-2: Pearl and Obsidian can also lighten or darken colors.
+narrow: Narrow the range
+mix: Mix colors
+preview: Step preview
+preview-step: 'Step {step} preview'
+preview-hint: Choose a gem to highlight the possible colors for this step on the color chart.
+gray-table: Grayscale chart
+pending: Not selected yet
+pool: Color pool
+count: '{count} color | {count} colors'
+empty: Choose a base color first.
+result-title: Final result
+random: One of these colors will be chosen at random.
+color-table-lock-tips: 'Diamond has locked Hue at {color}. Grayscale can still change.'
+gems:
+  ruby: Ruby
+  garnet: Garnet
+  red-agate: Red Agate
+  topaz: Topaz
+  citrine: Citrine
+  peridot: Peridot
+  emerald: Emerald
+  beryl: Beryl
+  sapphire: Aquamarine
+  zircon: Zircon
+  rose-quartz: Sapphire
+  lapis-lazuli: Lapis Lazuli
+  onyx: Onyx
+  amethyst: Amethyst
+  red-quartz: Rose Quartz
+  tourmaline: Tourmaline
+  cat-eye: Sunstone
+  moonstone: Moonstone
+  pearl: Pearl
+  obsidian: Obsidian
+  diamond: Diamond

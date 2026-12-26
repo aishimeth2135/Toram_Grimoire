@@ -2,7 +2,7 @@ Equipment:
   field:
     main-weapon: Main Weapon
     sub-weapon: Sub Weapon
-    sub-armor: Sub Armor(Shield)
+    sub-armor: Sub Armor
     body-armor: Body Armor
     additional: Additional Equipment
     special: Special Equipment
@@ -28,14 +28,14 @@ Equipment:
     additional: Additional Equipment
     special: Special Equipment
     avatar: Avatar
-    empty: Empty
+    empty: Bare hands
   stat-restriction:
     event: Event
     one-hand-sword: One-Handed Sword
     two-hand-sword: Two-Handed Sword
     dual-sword: Dual Sword
     bow: Bow
-    bowgun: Bowgin
+    bowgun: Bowgun
     staff: Staff
     magic-device: Magic Device
     knuckle: Knuckle
@@ -48,36 +48,52 @@ Equipment:
       katana: Katana (Sub)
       magic-device: Magic Device (Sub)
       knuckle: Knuckle (Sub)
-      one-hand-sword: One-Hand Sword (Dual Sword Sub)
+      one-hand-sword: Dual Sword
       ninjutsu-scroll: Ninjutsu Scroll
     body:
       body-normal: Normal Armor
       body-dodge: Light Armor
       body-defense: Heavy Armor
   obtain:
-    mobs: Mob Drop
-    boss: Boss Drop
-    mini_boss: Mini Boss Drop
-    quest: Quest Reward
-    smith: Craftable (NPC)
+    mobs: Mob drop
+    boss: Boss drop
+    mini_boss: Mini-boss drop
+    quest: Quest reward
+    smith: Blacksmith (NPC)
     synthesist: Synthesist
     unknown: Unknown
     other: Other
-    box: Loot Box content
+    box: Item box
+    raid: Raid
     exchange: Exchange
-    ex_skill: Ex SKill
+    ex_skill: EX Skill
 Stat:
   type-total: Total {text}
 Registlet:
   title: Registlet
 auto-save:
   save-unknown-error-tips: An unknown error occurred while autosaving.
-  load-unknown-error-tips: An unknown error occurred while autoloading.
+  load-unknown-error-tips: An unknown error occurred while loading your data automatically.
 export-build:
   save-unknown-error-tips: An unknown error occurred while generating the file.
   load-success-tips: File loaded successfully.
   load-unknown-error-tips: An unknown error occurred while loading the file.
-  load-failed-tips: An error occurred while parsing the file. The file may be corrupted or in the wrong format.
+  load-failed-tips: Could not read the file. Check that the contents are in the correct format.
   load-wrong-file-type-tips: The file must be a text (.txt) file.
 tips:
-  view-unknown-error-tips: An unknown error occurred. Click the button below to try restoring the interface.
+  view-unknown-error-tips: An unknown error occurred. Use the button below to try to restore the interface.
+  search-no-result: I looked everywhere, but nothing matched.
+item-query:
+  filter: Filter
+  reset-conditions: Reset search filters
+  preview-stat: Stat preview
+  expand-all: Expand all
+  collapse-all: Collapse all
+  recipe:
+    title: Crafting recipe
+    no-data: No data yet
+    item_level: Item level
+    item_difficulty: Difficulty
+    potential: Potential
+    set: Yield per craft
+    cost: Spina

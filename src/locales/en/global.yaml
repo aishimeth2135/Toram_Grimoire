@@ -9,7 +9,7 @@ remove: Remove
 copy: Copy
 download: Download
 search: Search
-recovery: Recovery
+recovery: Undo
 button: Button
 none: None
 create: Create
@@ -22,3 +22,5 @@ all: All
 select-all: Select all
 apply: Apply
 next-step: Next step
+expand: Expand
+collapse: Collapse

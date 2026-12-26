@@ -1,14 +1,21 @@
 character-start-level-title: Starting character level
-character-start-level-percentage-title: Character EXP percentage
+character-start-level-percentage-title: Character EXP (%)
 diary-rounds: Diary rounds
-select-start-section-title: Select starting chapter
-common-settings-title: General settings
-select-skipped-sub-section-title: Select sub-chapters to skip
-calc-result-title: Calculation result
-submit-items-title: Items to submit
+select-start-section-title: Select a starting chapter for the Diary
+common-settings-title: Basic settings
+select-skipped-sub-section-title: Select subchapters to skip
+no-skippable-sub-setion: No subchapters can be skipped.
+calc-result-title: Results
+submit-items-title: Items to turn in
 skippable-sub-section-annotation: Skippable
 exp-sum-title: Total EXP
 character-level-diff-title: Character level change
 selected-section-range-title: Selected chapters
-exp-rate-overview-button-title: View chapter EXP distribution
+exp-rate-overview-button-title: View EXP breakdown by chapter
 change-end-section-title: Change ending chapter
+start-section: Starting chapter
+end-section: Ending chapter
+jump-to-chapter: Jump to chapter
+skipped: Skipped
+no-submit-items: No items to turn in for the selected chapters.
+no-quests: There are no Main Quests to choose from right now.

@@ -22,6 +22,7 @@ options-normal:
 options-stat:
   select-stat:
     title: 選擇一項或多項能力
+    button: 選擇能力
     title-multiple: 選擇了{num}項能力
     search-placeholder: 搜尋能力
 sort-options:

@@ -107,10 +107,10 @@ onBeforeRouteLeave(() => {
         "
       >
         <header class="border-line flex shrink-0 items-center gap-1 border-b py-1 pr-1 pl-3">
-          <h2 class="paper-title">
+          <h2 class="paper-title flex-wrap gap-y-0! py-1">
             {{ panelTitle }}
             <span class="text-sm">{{ countText }}</span>
-            <span class="paper-rule" />
+            <span class="paper-rule hidden sm:block" />
           </h2>
           <slot name="actions" />
           <button class="paper-action w-11" :title="t('global.close')" @click="emit('close')">
@@ -133,14 +133,13 @@ onBeforeRouteLeave(() => {
           <template #default="{ shown }">
             <button
               type="button"
-              class="paper-action bg-tabs gap-0.5! px-1! text-sm sm:gap-1.5! sm:px-2! sm:text-base"
+              class="paper-action bg-tabs min-w-11 gap-0.5! px-1! text-sm sm:gap-1.5! sm:px-2! sm:text-base"
+              :title="currentMode.text"
               :class="{ active: shown }"
               @click="emit('close')"
             >
-              <span class="hidden sm:inline-flex"
-                ><cy-icon :icon="currentMode.icon" class="text-primary-ink"
-              /></span>
-              {{ currentMode.text }}
+              <cy-icon :icon="currentMode.icon" class="text-primary-ink" />
+              <span class="hidden sm:inline">{{ currentMode.text }}</span>
               <cy-icon icon="lucide:chevron-up" small :class="{ 'rotate-180': shown }" />
             </button>
           </template>

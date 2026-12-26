@@ -10,6 +10,7 @@ import QueryExpandTool from '@/components/query/query-expand-tool.vue'
 import QueryPage from '@/components/query/query-page.vue'
 import QueryTool from '@/components/query/query-tool.vue'
 import QueryToolbar from '@/components/query/query-toolbar.vue'
+import QuerySearch from '@/components/query/query-search.vue'
 
 import { type QueryItem, type StatOption, createStatOptions, searchByStat } from './setup'
 
@@ -204,10 +205,9 @@ function togglePanel(id: Panel) {
             </p>
           </div>
         </template>
-        <PaperSearch
+        <QuerySearch
           v-if="mode === 'normal'"
           v-model="searchText"
-          class="flex-1 max-sm:gap-1! max-sm:px-2!"
           :placeholder="t(`${namespace}.search-placeholder`)"
         />
         <button

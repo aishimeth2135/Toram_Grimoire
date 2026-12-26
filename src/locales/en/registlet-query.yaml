@@ -1,14 +1,17 @@
+results: '{count} registlet | {count} registlets'
+search-placeholder: Search by name or effect
+no-results-tips: No matching registlets
 display-mode:
   title: Display mode
   category: Category
-  obtain-levels: Unlock levels
+  obtain-levels: Available stages
 category:
-  stat: Character stat
-  skill: Skill
-  special: Special
+  stat: Stats
+  skill: Skills
+  special: Utility
 detail:
-  obtain-levels: Unlock levels
-  obtain-levels-all: All levels
+  obtain-levels: Available stages
+  obtain-levels-all: All stages
   max-level: Max level
-  powder-cost: Upgrade powder cost
+  powder-cost: Powder needed to upgrade
   registlet-level: Level

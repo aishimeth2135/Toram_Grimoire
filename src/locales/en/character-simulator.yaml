@@ -1,5 +1,26 @@
-character-stats: Character stats
+character-stats: Stats
 character: Character
+character-comparison:
+  title: Character comparison
+  overview: Table overview
+  select-tables: Select tables
+  physical: Physical damage output
+  magic: Magic damage output
+  survival: Survivability
+  new-table: New comparison table
+  select-stats: Select character stats
+  no-stats: Go to "Select tables" to edit the character stats shown in this table.
+  no-tables: Go to "Select tables" to choose which tables to show.
+  compare-characters: Select other characters to compare with the current one (up to {num}).
+  table-limits: 'Tables selected: {selected}/{selectionLimit} · Total tables: {total}/{totalLimit}'
+  shared-tables-tips: All characters share these tables. Editing or deleting a table affects every character that uses it.
+  edit-table: Edit comparison table
+  table-name: Table name
+  delete-table: Deleting "{name}" removes this table for all characters. You cannot undo this.
+  choose-characters: Select characters to compare
+  no-match: No matching stats. Try a different search term or clear the search.
+  no-selection: No stats selected yet.
+build-limit-reached: You have reached the limit of {num} for this type of build.
 custom-equipment:
   button-title: Custom equipment
 character-basic:
@@ -7,53 +28,90 @@ character-basic:
   character-level: Character level
   character-name: Character name
   character-stat-points: Stat points
-  character-optional-base-stat: Personal stats
-  copy-character-success: '"{name}" copied successfully.'
-  remove-character-success: '"{name}" removed successfully.'
-  restore-character-success: Restored deleted character "{name}".
+  character-optional-base-stat: Personal stat
+  copy-character-success: 'Copied "{name}".'
+  remove-character-success: 'Removed "{name}".'
+  restore-character-success: 'Restored the deleted character "{name}".'
   at-least-one-character: At least one character must remain.
-  character-builds-tip: Skill builds, food builds, and other builds are bound per character. The system records which builds are linked to each character.
+  character-builds-tip: The simulator remembers which skill, food, and other builds each character uses.
 character-dashboard:
   title: Overview
-  no--any-equipment-tips: No equipment equipped. Click the button on the right to edit equipment.
+  character-build-title: Character build
+  no-points: No stat points assigned yet. Open character settings to assign them.
+  no--any-equipment-tips: Nothing equipped yet. Open equipment settings to choose an item.
+  disabled: Disabled
+  disabled-group: '{name} (disabled)'
+  no-skill: No active or passive skill effects to show. Check your skill build.
+  no-food: No food selected yet. Edit your food build to choose dishes.
+  no-consumable: No consumables that grant stats are enabled. Check your consumable build.
+  no-registlet: No stat registlets enabled. Check your registlet build.
+  damage-chart:
+    title: Damage chart
+    include-resistance: Include physical and magic resistance
+    tabs:
+      low: Low defense
+      medium: Medium defense
+      high: High defense
+    x-axis-title: Physical & magic resistance / DEF & MDEF
+    y-axis-title: Expected damage (M)
+    damage-title: Damage dealt
+    comparison-title: Damage comparison
+    ratio-tips: The skill with the highest average damage is shown as 100%.
+    tips: Physical and magic resistance range from 0% to 30%. DEF and MDEF range from {min} to {max}.
+    tips-without-resistance: Physical and magic resistance are fixed at 0%. DEF and MDEF range from {min} to {max}.
+    no-skill-tips: No damage skills available for this chart. Enable a skill in the damage calculation panel.
 character-equipments-manage:
   title: Manage all equipment
   mode-selections-title: Select view mode
-  mode-common: Normal mode
-  mode-common-caption: In this mode, you can drag equipment to reorder them.
-  mode-batch-move: Batch move mode
-  mode-batch-move-caption: This mode has two steps. First, select the equipment to move (multiple selections allowed). Then, select where to move them.
+  mode-common: Drag to reorder
+  mode-common-caption: Drag the handle next to an item to change its position.
+  mode-batch-move: Move multiple items
+  mode-batch-move-caption: Select the items to move, then choose which item to place them after.
   mode-batch-move-steps:
-    step-select-caption: Select equipment to move.
-    move-to-head-caption: Select destination. If nothing is selected, items will be moved to the front.
-    move-to-equipment-behind-caption: Select destination. Currently set to move behind {name}.
-  mode-label: Label edit mode
-  mode-label-caption: In this mode, select a label from the list, then click equipment to add or remove that label.
-  batch-sorting-title: Batch sort
+    step-select-caption: Select the items to move.
+    move-to-head-caption: Choose a destination. With none selected, the items will move to the top of the list.
+    move-to-equipment-behind-caption: Choose a destination. The items are currently set to move after "{name}".
+  mode-label: Edit labels
+  mode-label-caption: Select a label, then click an item to add or remove that label.
+  batch-sorting-title: Sort all equipment
   batch-sorting-by-equipment-type: Sort by equipment type
   batch-sorting-by-label: Sort by label (labeled items first)
   batch-sorting-by-label-end: Sort by label (labeled items last)
 browse-equipments:
-  append-equipments: Add equipment
+  search: Search equipment
+  search-scope: Search by name, type, stat, or Crysta
+  reset-filters: Reset search and filters
+  no-labels: No equipment labels yet
+  incompatible: Incompatible
+  custom: Custom
+  by-name: Name
+  by-stat: Stat
+  sort-value: Sort by value
+  stat-search: Search stats
+  selected-count: '{num} selected'
+  change-color: Change label color
+  choose: Select
+  adjust: Adjust
+  append-equipments: Add
   equip-label: Equip
   equip-cancel-label: Unequip
-  select-equipment-tips: Selected equipment will appear here
-  remove-equipment-tips: Equipment "{name}" removed.
-  removed-equipment-restore-tips: Equipment "{name}" restored.
+  select-equipment-tips: Selected equipment will appear here.
+  remove-equipment-tips: Removed "{name}" from your equipment library.
+  removed-equipment-restore-tips: Restored "{name}" to your equipment library.
   copy-equipment-tips: Equipment copied.
-  no-any-equipment-tips: Nothing here yet... Click the button in the top right to add equipment.
+  no-any-equipment-tips: Your equipment library is empty. Add equipment from the database or create a custom item.
   serach-no-equipment-tips: No equipment found.
-  double-click-to-select-tips: 'Tip: double-click to quickly swap equipment'
+  double-click-to-select-tips: Double-click an item to switch equipment immediately.
   equipped: Equipped
-  click-edit-tips: Or click any section above to edit directly
-  auto-arrange-success-tips: Auto-arrange successful.
+  click-edit-tips: You can also click any section above to edit it directly.
+  auto-arrange-success-tips: Equipment sorted automatically.
   equipped-equipments-title: Currently equipped
 append-equipments:
   title: Add equipment
-  search-equipment-placeholder: Search equipment name...
-  search-equipment-selected-text: '{num} equipment selected'
-  search-text-empty-tips: Search keyword must be at least one character.
-  append-equipments-success-tips: '{num} equipment added successfully.'
+  search-equipment-placeholder: Equipment name
+  search-equipment-selected-text: 'Equipment selected: {num}'
+  search-text-empty-tips: Enter at least one character to search.
+  append-equipments-success-tips: 'Equipment added: {num}'
   selected-equipments-cleared-tips: Selection cleared.
   selected-equipments-default-tips: Selected equipment will appear here.
   search-stat-tips: Click here to select a stat
@@ -65,85 +123,139 @@ equipment-info:
   equipment: Equipment
   stability: Stability
   refining: Refinement
-  stat-empty: This equipment has no stats
-  crystal-empty: This equipment has no crystals
+  stat-empty: This item has no stats.
+  crystal-empty: This item has no Crysta.
+  trait-empty: This item has no equipment traits.
 equipment-basic-editor:
   title: Equipment settings
+  basic: Basics
+  crystal: Crysta
+  trait: Trait
+  pick: Select equipment
+  details: Details
+  info: Equipment info
+  unequipped: Not equipped
+  select-trait: Select a trait
+  change-trait: Change trait
+  back-to-adjust: Back to adjustments
   select-equipment-to-edit-tips: Select equipment to edit
   clone-stats:
-    caption-1: This feature lets you copy stats from another equipment to the current one.
-    caption-2: After selecting an equipment, its stats will appear here. Check the ones you want to copy.
+    caption-1: Copy stats from another item to add them to the current item.
+    caption-2: Select an item to see its stats here, then check the ones you want to copy.
   equipment-name: Equipment name
   equipment-type: Equipment type
   equipment-label: Equipment label
   label-delete: Delete label
   label-empty-caption: No labels yet. Click the button above to add one.
-  only-one-element-stat-tips: An equipment can only have one element stat. Please check the stat list being edited.
+  only-one-element-stat-tips: Each item can have only one element. Check the stats you are editing.
+  mark-as-custom-title: Custom equipment
+  mark-as-custom-caption: This setting indicates that you created the item as custom equipment. You usually do not need to change it. Only stats from custom equipment are included in "Quick replace".
+select-stats:
+  select-tab: Select stats
+  quick-replace-tab: Quick replace
+  quick-replace-positive: 'Quick replace: positive stats'
+  quick-replace-negative: 'Quick replace: negative stats'
+  quick-replace-success: Stats replaced.
+  stat-empty-tips: This item has no stats yet. Click "Select stats" to add some.
 select-crystals:
-  missing-crystal: 'Crystal unavailable: {name}'
-  title: Select crystals
-  show-crystal-stats: Show crystal stats
-  filter-all-crystal: All crystals
-  filter-last-crystal: High-tier crystals
-  search-placeholder: Search crystals
-  selected-crystals: Selected crystals
+  missing-crystal: 'Crysta not found: {name}'
+  title: Select Crysta
+  show-crystal-stats: Show Crysta stats
+  filter-all-crystal: All Crysta
+  filter-last-crystal: Top-tier Crysta
+  search-placeholder: Search Crysta
+  selected-crystals: Selected Crysta
   category-title:
     - Weapon
-    - Body armor
+    - Body Armor
     - Additional
     - Special
     - Universal
-  equipment-type-not-support-crystal-tips: This equipment type does not support crystals.
+  equipment-type-not-support-crystal-tips: This equipment type does not support Crysta.
+  crystal-empty-tips: This item has no Crysta yet. Click "Select Crysta" to add one.
+select-trait:
+  trait-stack: Stacks
+  equipment-type-not-support-trait-tips: This equipment type does not support equipment traits.
+  trait-empty-tips: This item has no equipment traits yet. Click "Select a trait" to add one.
 skill-build:
   title: Skills
   passive-skills: Passive skills
   active-skills: Active skills
-  skills-preview: Skills overview
+  buff-skills: Buff skills
+  buff-skills-tips-1: All buff skills are listed here, including those that affect the next skill you use.
+  buff-skills-tips-2: Enabling a buff skill adds an option to the damage calculation panel. It does not change your stats directly.
+  skills-preview: Skill overview
+  no-effects: This build has no adjustable skill effects yet.
+  search-trees: Search skill trees
+  remove-tree-warning: Removing "{name}" clears all skill and star gem levels in this tree. You cannot undo this.
   skill-trees-directory:
     title: Skill tree directory
-    caption: Click a skill tree name to quickly jump to it.
+    caption: Click a skill tree name to jump to that tree.
   disable-skills: Disable {type}
-  display-stats-only: Show only effects that affect character stats
+  display-stats-only: Show only skill effects that change stats
   user-set-title: Parameter settings
   stack-default-name: Skill stacks
   skill-effect-default-name: Skill effect
   skill-invalid: Incompatible equipment.
-  skill-multiple-effects: Contains multiple effects.
+  matching-equipment-types: Compatible equipment types
+  skill-inspect:
+    title: Skill list
+    select-build-to-inspect: Skill details are unavailable because this skill build is not in use.
+    inspect-caption-1: Click a skill icon to view its effects in detail.
+    inspect-caption-2: Grayed-out skills are incompatible with your current equipment. You cannot view their details.
+  skill-multiple-effects: Has multiple effects.
   formula-text:
     target_def: Target DEF
     target_level: Target level
   apply-skill-level-tips:
-    - Skill level changes have not been saved yet.
-    - When updating a skill level, the system will automatically update related skills on the same skill tree. Press the confirm button above to apply changes.
+    - Your skill level changes have not been saved yet.
+    - Changing a skill level automatically updates the levels of related skills in the same tree. Click "Confirm" above to apply the changes.
   effected-skills-title: Affected skills
-  no-any-build-tips: No builds created yet. Go to Skill Simulator from the top-left menu to create a new skill build.
+  no-any-build-tips: No skill builds yet.
   no-any-skill-tips:
-    - This build is empty.
-    - Click the button on the right to add skill trees.
-  skill-tree-empty-tips: This skill tree has no skills.
+    - This build has no skill trees yet.
+    - Add a skill tree to adjust skill and star gem levels.
+  skill-tree-empty-tips: This skill tree has no skills yet.
   export-buile-title: Export build
   export-text: Export text
-  export-text-caption: The skill list below is auto-generated. Press the button to copy it. You can edit it afterwards as needed.
+  export-text-caption: Copy the skill list and paste it elsewhere to edit or share it.
   export-image: Export image
+  generating-image: Generating skill tree image…
+  image-failed: Could not generate the image. Reopen the export panel and try again.
   export-image-caption:
-    - The skill image below is auto-generated. Press the button to download it directly.
-    - On iOS, some browsers do not support setting a filename when downloading images. If the downloaded file does not have a .png extension, please rename it to "XXX.png" manually.
-    - If you cannot download the image via the button, use your browser's default image saving method. For example, on desktop, right-click the image and select Save.
+    - How to download the image
+    - Some iOS browsers cannot set the file name. If the downloaded image will not open, change the file extension to .png.
+    - If you cannot download the image, press and hold it or right-click it to save it.
+  skill-branch-state-save-tips-1: Values you set using the gear icon are saved automatically. Major updates to the skill data may reset them.
+  skill-branch-state-save-tips-2: If a skill has different effects depending on the equipment type, the settings under the gear icon are saved separately for each effect.
 character-damage:
   title: Damage calculation
+  self-optional-buffs: Optional bonuses
+  select-buffs: Other buffs
+  damage-source:
+    additional: Additional damage
   target-options-title: Target stat settings
   options-base-title: Basic settings
-  options-other-title: Other settings
-  armor-break-display: Show damage with armor break
-  force-critical: Force critical hit
-  armor-break: Armor break
   element-none: None
   no-result: Damage formula pending update
-  range-damage-title: Target distance
-  no-any-skill-tips: No damage skills yet. Add damage skills in your skill build to use the damage calculator.
-  test-version-tips: This feature is still in testing. Some skill edge cases are still being added, which may cause inaccurate results.
+  range-damage-title: Target distance check
+  no-any-skill-tips: Your current skill build has no damage skills. Learn a damage skill, then return here to see the results.
+  go-to-skills: Go to skill build
+  limit-reached: You have reached the skill selection limit. Deselect a skill before choosing another.
+  skill-settings: Skill settings
+  search-buffs: Search skills, registlets, or target ailments
+  breakdown: Calculation breakdown
+  excluded: Excluded
+  test-version-tips: This feature is still in testing. Some skills have special cases that the calculator does not yet account for, so results may be inaccurate.
   basic-tips:
-    - Damage calculation results are expected values factoring in stability, accuracy, and critical rate.
+    - All results show expected damage based on stability, hit rate, critical rate, and other factors.
+enemy-debuffs:
+  title: Target ailments
+  weaken: Weaken
+  armor-break: Armor Break
+  captions:
+    weaken: Magic critical rate conversion +50%
+    armor-break: Reduces the target's DEF and MDEF by 50%.
 enemy-elements:
   title: Target element
   neutral: Neutral
@@ -155,41 +267,46 @@ enemy-elements:
   dark: Dark
 character-stat-detail:
   show-detail-preview: Show simplified values
-  toggle-detail-visibility-caption: Click any stat to view its value breakdown.
+  short-preview: Simplified values
+  toggle-detail-visibility-caption: Click a stat to see its breakdown.
+  original-value: Original value
+  minimum: Minimum
+  maximum: Maximum
   base-value: Base value
   init-value: Initial value
   additional-value: Additional bonus
-  equipped-with-text: When equipped with {equip}
-  crystal: Crystal
+  equipped-with-text: With {equip}
+  crystal: Crysta
   food: Food
+  trait: Equipment traits
   equipment-restriction-text:
-    1h_sword: Main | One-Handed Sword
+    1h_sword: One-Handed Sword (Main)
     2h_sword: Two-Handed Sword
     bow: Bow
     bowgun: Bowgun
     staff: Staff
-    magic_device: Main | Magic Device
-    knuckle: Main | Knuckle
+    magic_device: Magic Device (Main)
+    knuckle: Knuckle (Main)
     dual_sword: Dual Sword
     halberd: Halberd
     katana: Katana
     main:
-      none: Main | Bare hands
+      none: Bare hands (Main)
     sub:
-      magic_device: Sub | Magic Device
-      knuckle: Sub | Knuckle
+      magic_device: Magic Device (Sub)
+      knuckle: Knuckle (Sub)
       arrow: Arrow
       dagger: Dagger
       shield: Shield
     armor:
-      normal: Body armor | Normal
-      dodge: Body armor | Light
-      defense: Body armor | Heavy
-      none: Body armor | None
+      normal: Normal Armor
+      dodge: Light Armor
+      defense: Heavy Armor
+      none: No body armor
 build-common:
   at-least-one-build-tips: At least one build must remain.
   select-build-button: Use this build
-  build-selected-message: Currently selected build
+  build-selected-message: Current build
   move-tips: Drag to reorder
 food-build:
   title: Food
@@ -197,30 +314,43 @@ food-build:
   food-build: Food build
   food-build-name: Food build name
   food-list: Food list
-  copy-food-build-success-tips: Food build copied successfully.
-  remove-food-build-success-tips: Food build removed successfully.
-  restore-food-build-success-tips: Food build restored successfully.
-  selected-food-limit-reached: Maximum number of selected food reached.
+  copy-food-build-success-tips: Food build copied.
+  remove-food-build-success-tips: Food build removed.
+  restore-food-build-success-tips: Food build restored.
+  selected-food-limit-reached: You have reached the limit of five dishes.
   introduction:
-    - Click the dot on the left to select up to 5 foods.
-    - Foods that start at level 0 will be automatically selected when their level is increased.
+    - Click a dish name to select it. You can select up to five dishes.
+    - Raising a dish's level from 0 automatically selects it.
 registlet-build:
   title: Registlet
   disable-registlet: Disable registlets
   registlet-build: Registlet build
-  edit-registlet: Edit registlets
+  registlet-settings: Registlet settings
+  registlet-list: Registlet overview
   show-detail: Show details
-  default-tips: Nothing here yet. Click "Edit registlets" above to add items.
-  main-tips-1: This is still in beta. Some registlet data may be incomplete, causing certain registlets to have no effect. If you notice any missing registlets, please report them to the dev team.
-  main-tips-2: Currently only stat-related registlets are supported, such as character stat bonuses, skill multipliers, and skill hit counts. Some registlets with complex conditions may not yet be supported.
+  detail: Details
+  search: Search by registlet name
+  default-tips: This build has no registlets yet.
+  main-tips-1: This feature is still in beta. Incomplete skill data may prevent some registlets from taking effect. Please report any missing registlets to the development team.
+  main-tips-2: Only registlets with numerical effects are supported. These include stat bonuses and changes to skill multipliers or hit counts. Some registlets with complex conditions may not work yet.
 consumable-build:
   title: Consumables
   disable-consumable: Disable consumables
   consumable: Consumable
   consumable-build: Consumable build
-  edit-consumable: Edit consumables
-  default-tips: Nothing here yet. Click "Edit consumables" above to add items.
+  consumable-settings: Consumable settings
+  consumable-list: Consumable overview
+  search: Search by consumable name
+  selection-tips: You can enable one consumable per category. Click it again to disable it.
+  default-tips: This build has no consumables yet.
 combo:
+  title: Combo
+  add-combo: Add combo
+  add-skill: Add skill
+  choose-skill: Select a skill
+  unavailable: Skill unavailable
+  rate: Multiplier
+  damage-ratio: Damage share
   tags:
     consecutive: Consecutive
     smite: Smite
@@ -235,30 +365,82 @@ combo:
     none: None
   damage-calc:
     damage-sum-title: Total damage
-    previous-skill-next-title: Bonus effects from previous skill
+    previous-skill-next-title: Extra effects from the previous skill
   tips:
-    - The combo damage calculation is for damage estimation only. Settings here are not saved.
-    - By default, all damage from each skill is added together. However, some skills have multiple damage types — for those, you will need to manually select which damage types to include in the calculation.
+    - The combo damage calculator only estimates damage. It does not save your settings.
+    - By default, the calculator adds up all damage dealt by each skill. If a skill has multiple damage components, choose which ones to include.
 save-load-control:
   title: Save data
-  export-save-data-title: Export character simulator data
-  export-save-data-caption: Export your character simulator data to a file for backup or sharing. You can choose which characters, equipment, skill builds, or food builds to export.
+  export-save-data-title: Export Character Simulator data
+  transfer: Export and import files
+  local: Local save
+  file-name: File name
+  auto-save-caption: The Character Simulator loads your local save when you open it and saves automatically when you leave.
+  export-save-data-caption: Select characters, equipment, skill builds, food builds, or comparison tables to export to a file for backup or sharing.
   export-save-data-tips:
-    - Importing data will not overwrite existing data.
+    - Imported data is added after your existing data. Nothing is overwritten.
   auto-save-success-tips: Auto-save successful.
   auto-load-success-tips: Auto-load successful.
   manual-save-button-title: Manual save
   manual-load-button-title: Manual load
-  manual-save-load-caption: Normally, the system auto-saves and auto-loads when you leave or enter the page. If needed, the buttons below allow you to save or load manually.
-  deleta-all-data-title: Delete all character simulator data
-  deleta-all-data-success-tips: All character simulator data deleted successfully. Auto-save has been disabled. Please refresh the page.
+  manual-save-load-caption: Loading manually restores your last save. You will lose any unsaved changes.
+  deleta-all-data-title: Delete all Character Simulator data
+  deleta-all-data-success-tips: All Character Simulator data has been deleted. Auto-save is off. Refresh the page.
   deleta-all-data-counter-title: Counter
   deleta-all-data-caption:
-    - In some cases, character simulator data may become corrupted and prevent the system from working correctly. Use the button below to delete all character simulator data. Auto-save will be temporarily disabled, meaning current data will not be saved automatically.
-    - Set the counter below to 10 to reveal the delete button.
-    - After deleting data, refresh the page immediately to reinitialize the system.
+    - This deletes all Character Simulator data saved in this browser. You cannot undo this. Auto-save will pause after deletion. Refresh the page immediately.
+    - Set the counter to 10 to reveal the delete button.
+    - Auto-save is off. Export any data you want to keep, then refresh the page.
   export-build: Export build
 main-tips:
   no-equipment-selected: This slot is empty
-  no-result: No results found.
+  no-result: No results found 0.0
   character-stats-compare-no-result: No stat changes.
+workbench:
+  nav:
+    character: Character
+    equipment: Equip
+    consumables: Consum
+  more: More
+  stats: Stats
+  damage: Damage
+  switch: Switch character
+  manage: Manage
+  using: In use
+  bound: 'Currently using "{name}"'
+  slots: [Main, Sub, Body, Additional, Special, Avatar]
+  slot-tabs: [Wep, Sub, Arm, Add, Spec, Avatar]
+  avatar: 'Avatar {n}'
+  shelf: Equipment library
+  candidate: Candidate equipment
+  compare: Compare character stats
+  changed: Changed
+  before: Original value
+  delta: Difference
+  search-stats: Search stats
+  replace: 'Change {slot}'
+  remove: Unequip
+  removed-sub: The item in your sub slot will also be unequipped because it is incompatible with the new main weapon.
+  changed-slot: 'Updated equipment for {slot}.'
+  undo-unavailable: The character or equipment has changed, so you can no longer undo this action.
+  incompatible: This item is incompatible with the current slot or main weapon.
+  add-tree: Add skill tree
+  full: Full tree
+  zoom: Zoom in
+  list: List
+  level: Level
+  star: Star gem
+  overview: Go to overview
+  target: Basic and target settings
+  expected: Expected damage
+  selection: Selected
+  details: View details
+  original: Current equipment
+  edit: Edit
+  preview: Preview
+  settings: Build settings
+  on: Enabled
+  added: Added
+  effects-disabled: All effects are disabled. You can still edit this build.
+  catalog-tips: Check an item to add it to the build. Uncheck it to remove it.
+  search: Search

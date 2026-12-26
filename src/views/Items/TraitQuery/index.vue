@@ -8,7 +8,7 @@ import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon'
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
 import EquipmentTraitCaption from '@/components/views/equipment/equipment-trait-caption.vue'
-import PaperSearch from '@/components/ui/form/paper-search.vue'
+import QuerySearch from '@/components/query/query-search.vue'
 
 import QueryExpandTool from '@/components/query/query-expand-tool.vue'
 import QueryPage from '@/components/query/query-page.vue'
@@ -63,11 +63,7 @@ const currentItems = computed<EquipmentTraitItem[]>(() => {
     </template>
     <template #toolbar>
       <QueryToolbar>
-        <PaperSearch
-          v-model="searchText"
-          class="flex-1 max-sm:gap-1! max-sm:px-2!"
-          :placeholder="t('trait-query.search-placeholder')"
-        />
+        <QuerySearch v-model="searchText" :placeholder="t('trait-query.search-placeholder')" />
         <QueryExpandTool v-model="expanded" />
       </QueryToolbar>
     </template>

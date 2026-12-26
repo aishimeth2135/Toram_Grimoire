@@ -80,7 +80,7 @@ const tabDatas = computed<{ path: Pages; icon: string; text: string }[]>(() => {
     {
       path: Pages.Basic,
       icon: 'lucide:user-round',
-      text: t('character-simulator.character-basic.title'),
+      text: t('character-simulator.workbench.nav.character'),
     },
     {
       path: Pages.Dashboard,
@@ -90,7 +90,7 @@ const tabDatas = computed<{ path: Pages; icon: string; text: string }[]>(() => {
     {
       path: Pages.Equipment,
       icon: 'lucide:swords',
-      text: t('character-simulator.equipment-info.equipment'),
+      text: t('character-simulator.workbench.nav.equipment'),
     },
     {
       path: Pages.Skill,
@@ -110,7 +110,7 @@ const tabDatas = computed<{ path: Pages; icon: string; text: string }[]>(() => {
     {
       path: Pages.Consumable,
       icon: 'lucide:flask-round',
-      text: t('character-simulator.consumable-build.title'),
+      text: t('character-simulator.workbench.nav.consumables'),
     },
     {
       path: Pages.Save,

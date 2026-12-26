@@ -53,7 +53,7 @@ character-dashboard:
       medium: 中防禦
       high: 高防禦
     x-axis-title: 雙抗/雙防
-    y-axis-title: 傷害期望值 (m)
+    y-axis-title: 傷害期望值 (M)
     damage-title: 傷害量
     comparison-title: 傷害比較
     ratio-tips: 以平均傷害最高的技能為 100%。
@@ -397,6 +397,10 @@ main-tips:
   no-result: 找不到任何結果0.0
   character-stats-compare-no-result: 沒有任何能力值變化。
 workbench:
+  nav:
+    character: 角色設定
+    equipment: 裝備
+    consumables: 消耗品
   more: 更多
   stats: 能力
   damage: 傷害
@@ -405,6 +409,7 @@ workbench:
   using: 使用中
   bound: '目前使用「{name}」'
   slots: [主手, 副手, 身體, 追加, 特殊, 時裝]
+  slot-tabs: [主手, 副手, 身體, 追加, 特殊, 時裝]
   avatar: '時裝 {n}'
   shelf: 裝備庫
   candidate: 候選裝備

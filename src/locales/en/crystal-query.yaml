@@ -1,17 +1,21 @@
 select-stat:
-  title: Select stat
+  title: Select stats
+  search-placeholder: Search stats
 modes:
   title: Search mode
   normal: Normal
-  stat: Xtal stat
+  stat: Crysta stats
 crystal-category:
-  title: Xtal type
+  title: Crysta type
   categorys:
-    - Weapon Xtal
-    - Armor Xtal
-    - Additional Xtal
-    - Special Xtal
-    - Universal Xtal
-no-results-tips: No results found.
+    - Weapon Crysta
+    - Armor Crysta
+    - Additional Crysta
+    - Special Crysta
+    - Universal Crysta
+results: 'Crysta found: {count}'
+search-placeholder: Search by Crysta name or related Crysta
+no-results-tips: No matching Crysta
 enhancer-prefix: Can enhance
 obtain-prefix: Dropped by
+obtains: How to obtain

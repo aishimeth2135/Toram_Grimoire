@@ -1,30 +1,62 @@
 build: Build
+new-build: Add build
+manage-build: Manage builds
+copy-build: Copy current build
+build-name: Build name
+remove-item-title: Delete custom item
+remove-item: If you delete "{name}", you cannot recover it.
+outside-formula: Settings outside the formula
+parameters: Parameter settings
+back-to-formula: Back to formula
+container-titles:
+  base: ATK/MATK
+  dual-sword: Dual Sword sub-weapon
+  two-handed: Two-Handed
+  resistance: Target resistance
+  level-difference: Level difference
+  defense: Target defense
+  pierce: Pierce
+  other-constant: Other constants
+  critical-accuracy-stability: Critical hits / Accuracy / Stability
+  range: Range damage
+  element: Element
+  proration: Proration
+  combo: Combo
+  other-multiplier: Other multipliers
+inapplicable: Does not apply to this damage type
+enable: Enable this parameter group
+disable: Disable this parameter group
+enabled: Enabled
+disabled: Disabled
 create-custom-item: Add
 result:
-  title: Calculation result
+  title: Results
   modes:
     expected: Expected damage
     stability: Damage range
-    stability-with-graze: Damage range (with Graze)
+    stability-with-graze: Damage range with Graze
   modes-caption:
-    expected: Expected damage value factoring in critical rate, accuracy, and stability.
-    stability: Shows the maximum and minimum possible damage. Max is the highest damage on a critical hit, min is the lowest damage without a critical at minimum stability.
-    stability-with-graze: Similar to damage range, but the minimum also accounts for Graze.
+    expected: Expected damage accounts for critical rate, hit rate, and stability.
+    stability: The maximum is the highest possible damage from a critical hit. The minimum is the lowest possible damage from a non-critical hit at minimum stability.
+    stability-with-graze: The minimum damage also accounts for Graze. The maximum stays the same.
 calc-mode:
-  title: Calculation formula
-  caption: Select which formula is displayed in the interface. The selected formula only affects the display, not the available fields or calculation results.
+  title: Formula display
+  caption: Switching formulas only changes how the parameters are arranged. Your settings and results stay the same.
   modes:
     common: Basic formula
     critical: Critical hit formula
   modes-caption:
-    common: The basic damage formula. Suitable for most calculations.
-    critical: The critical hit damage formula, mainly used to display Two-Handed in the formula. Only shows critical hit damage — some fields are outside the formula.
+    common: The formula combines critical hits, accuracy, and stability into one multiplier. You can adjust Two-Handed outside the formula.
+    critical: The formula shows Two-Handed and critical damage. You can adjust critical rate, accuracy, and stability outside the formula.
 compare:
   title: Build comparison
-  caption: Compare the current build against other builds.
+  baseline: Baseline build
+  original: Original value
+  change: Change
+  selection: Options
+  unchanged: No differences in the selected parameters.
   select-build: Select builds to compare
-  introduction: Click the button above to select builds to compare.
-  at-least-two-builds-tips: At least two builds are required to use the comparison feature.
+  at-least-two-builds-tips: You need at least two builds to compare expected damage.
 tips:
   at-least-one-build: At least one build must remain.
   removed-build-success: Build "{name}" removed.
@@ -35,9 +67,9 @@ item-base-titles:
   matk: MATK
   atk_rate: ATK%
   matk_rate: MATK%
-  sub_atk: Sub ATK
-  sub_stability: Sub stability
-  skill_level_two_handed: Two-Handed level
+  sub_atk: Sub-weapon ATK
+  sub_stability: Sub-weapon multiplier
+  skill_level_two_handed: ((!Two-Handed)) level
   character_level: Character level
   target_level: Target level
   target_def: Target DEF
@@ -50,12 +82,12 @@ item-base-titles:
   skill_multiplier: Skill multiplier
   critical_damage: Critical damage
   critical_rate: Critical rate
-  target_critical_rate_resistance: Target critical resistance
-  target_critical_rate_resistance_total: Target total critical resistance
+  target_critical_rate_resistance: Target's critical rate resistance
+  target_critical_rate_resistance_total: Target's total critical rate resistance
   magic_critical_rate_conversion_rate: Magic critical rate conversion
   magic_critical_damage_conversion_rate: Magic critical damage conversion
-  short_range_damage: Short range damage
-  long_range_damage: Long range damage
+  short_range_damage: Short-range damage
+  long_range_damage: Long-range damage
   unsheathe_attack_multiplier: Unsheathe attack%
   stronger_against_neutral: vs Neutral
   stronger_against_fire: vs Fire
@@ -66,12 +98,12 @@ item-base-titles:
   stronger_against_dark: vs Dark
   target_physical_resistance: Target physical resistance
   target_magic_resistance: Target magic resistance
-  proration: Proration
+  proration: Proration bonus
   stability: Stability
   target_dodge: Target dodge
   accuracy: Accuracy
-  skill_real_mp_cost: Skill MP cost
-  promised_accuracy_rate: Guaranteed accuracy rate
-  skill_level_long_range: Long Range level
+  skill_real_mp_cost: Actual skill MP cost
+  promised_accuracy_rate: Guaranteed hit rate
+  skill_level_long_range: ((!Long Range)) level
   combo_multiplier: Combo multiplier
   other_multiplier: Other multiplier

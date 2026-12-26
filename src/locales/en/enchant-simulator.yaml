@@ -1,86 +1,108 @@
-build: Stat build
-base-options: Base settings
+build: Build
+manage-build: Manage builds
+build-name: Build name
+remaining-potential: Remaining potential
+empty-steps: Add a step, then select the stats to apply.
+base-options: Basic settings
 advanced-options: Advanced settings
 common-options: Common settings
-skill-level-options: General skill level settings
-material-skill-level-options: Material skill level settings
+skill-level-options: General skill levels
+material-skill-level-options: Material Compassion levels
 equipment-type: Equipment type
-append-build: New stat build
+append-build: Add build
 equipment-types:
-  main-weapon: Weapon
-  body-armor: Body armor
-  main-weapon_original-element: Weapon｜Original element
-enchant-step: Stat filling step
-append-enchant-step: Add new stat filling step
+  main-weapon: Main Weapon
+  body-armor: Body Armor
+  main-weapon_original-element: Main Weapon (original element)
+enchant-step: Step
+append-enchant-step: Add step
 last-step: Final step
 invalid-step: Invalid step
-success-rate: Success rate
+success-rate: Per-stat success rate
 expected-success-rate: Expected success rate
 success-rate-unlimited: Unlimited
-equipment-original-potential: Equipment initial potential
-equipment-base-potential: Equipment base potential
+equipment-original-potential: Initial equipment potential
+equipment-base-potential: Base potential for crafting
 character-level: Character level
-smith-level: Smith level
+smith-level: Base smithing proficiency
 material-point-type-list:
-  - Metal point
-  - Beast point
-  - Wood point
-  - Cloth point
-  - Medicine point
-  - Mana point
+  - Metal
+  - Beast
+  - Wood
+  - Cloth
+  - Medicine
+  - Mana
 material-anvil-skill-level-sum: Total anvil skill level
-material-anvil-skill-level-desc: The total skill level of all anvil-type skills that reduce material cost, excluding your own anvil skill.
-experts-customization-2-skill: Expert Customization II
-experts-customization-2-skill-desc: Used only for calculating the actual success rate.
+material-anvil-skill-level-desc: Add up the levels of all anvil skills that reduce material costs, excluding "Your Own Anvil".
+experts-customization-2-skill: Expert's Customization II
+experts-customization-2-skill-desc: Used only to calculate the actual success rate.
 step:
-  insert-step-before: Insert a step before this one
-  step-move-up: Move this step up
-  step-move-down: Move this step down
-  auto-fill-positive-stat: Auto fill positive stat (only under certain conditions will appear)
+  delete: Delete step
+  select-one: Select one
+  select-multiple: Select multiple
+  auto-fill: Max out positive stats
+  disabled: Disabled
+  enable: Enable step
+  disable: Disable step
+  each-hint: Step-by-step statting uses only the first stat.
+  insert-step-before: Insert step before this one
+  step-move-up: Move up
+  step-move-down: Move down
+  auto-fill-positive-stat: Max out positive stats (only available under certain conditions)
   select-one-stat-item: Select one stat
-  select-multiple-stat-items: Select multiple stat
-  step-type-each: Split fill mode
-  button-caption-title: About button
-  step-type-each-title: Split fill, Every time fill
+  select-multiple-stat-items: Select multiple stats
+  step-type-each: Step-by-step statting
+  button-caption-title: Button guide
+  step-type-each-title: Step-by-step statting (amount per step)
 select-item:
-  show-negative-suggested-list: Show suggested negative stat
+  search: Search by stat name
+  no-match: No matching stats.
+  show-negative-suggested-list: Show suggested negative stats
+category:
+  attributes: Enhance attributes
+  hp-mp: Enhance HP and MP
+  attack: Enhance attack
+  defense: Enhance defense
+  accuracy: Enhance accuracy
+  dodge: Enhance dodge
+  speed: Enhance speed
+  critical: Enhance critical hits
+  element: Enhance element
+  special: Special enhancements
+  element-awakening: Element awakening
 result:
-  enchant-step-normal: Fill
-  enchant-step-each: Split fill, Every time fill {stat}, Until {target}
+  details: Stats and material costs
+  empty: Enable a step and select stats to see success rates and material costs.
+  enchant-step-normal: Add
+  enchant-step-each: Add {stat} at a time until you reach {target}
   stats: Final result
-  materials: Material consumption
-  materials-skill-levels: About material skill levels
-  operation-steps-quantity: Steps
+  materials: Material costs
+  materials-skill-levels: Material Compassion levels
+  operation-steps-quantity: Number of steps
   success-rate-detail:
-    title: About success rate
+    title: How success rates work
     captions:
+      - The ((_per-stat success rate)) shown in the game is the chance that ((!a single stat succeeds)).
       - >-
-        ((_Success rate)) Is the success rate displayed in the
-        game, showing ((!single stat success rate)). ( ´ ▽ ` )/
+        The ((_expected success rate)) is the chance that ((!all positive stats succeed)).
+        The formula is ((_per-stat success rate ^ number of positive stats)).
+        For example, with a 90% success rate per stat and 5 positive stats, 0.9⁵ ≈ 59%.
       - >-
-        ((_Expected success rate)) is the ((!Overall success rate of all positive
-        stat)), The calculation formula is ((_single stat success rate power the
-        number of positive attributes)). example：single stat success rate is
-        90%, the number of positive attributes is 5, then the calculation method
-        is 90% to the 5th power,around 59%.
-      - >-
-        To facilitate the user to fine-tune the steps, ((!single stat success
-        rate)) will display more than 100% when is possible. Only on the final
-        step there are remaining potential will display ((!Unlimited))。
-      - >-
-        ((!Expected success rate)) has the concept of actual success rate, so it
-        will only show up to 100%.
+        To help you fine-tune your steps, the ((!per-stat success rate)) can display values above 100%.
+        It shows ((!Unlimited)) only if you have potential left after the final step.
+      - The ((!expected success rate)) represents an actual probability, so the displayed value never exceeds 100%.
 stat-display-mode:
-  title: Toggle stat Information
+  title: Stat details
   potential-cost: Potential cost
-  material-point: Material consumption
+  material-point: Material cost
 tips:
-  first-load-failed-tips: An unknown error occurred while loading save data. To prevent data loss, auto-save has been temporarily disabled.
-  step-stat-repeated: In this step there is already this stat (つд⊂)
-  step-empty: This step is still empty (～￣▽￣)~
-  stats-reached-upper-limit: This equipment reached the maximum number of stats (´-ω-｀)
-  keep-at-least-one-build: Please keep at least one build |ω`)...
-  invalid-enchant-result: Can't produce results with the current configuration desu 0.0/
-  remove-build-confirm: Are you sure to delete this stat build "("´Д｀")"?
-  copy-build-success: Build was successful copied.
-  copy-result-text-success: result text was successful copied.
+  step-stat-repeated: This step already includes that stat 0.0
+  step-empty: This step is still empty…
+  stats-reached-upper-limit: This item has reached its stat limit.
+  keep-at-least-one-build: Please keep at least one build 0.0
+  invalid-enchant-result: This build can't produce a result yet 0.0
+  remove-build-title: Remove statting build
+  remove-build-confirm: If you remove "{name}", you cannot recover the build or its statting steps.
+  copy-build-success: Build copied.
+  copy-result-text-success: Results copied.
+  first-load-failed-tips: An unknown error occurred while loading your save. Saving in the Statting Simulator has been temporarily disabled to prevent data loss.

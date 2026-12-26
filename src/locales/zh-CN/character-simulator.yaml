@@ -53,7 +53,7 @@ character-dashboard:
       medium: 中防御
       high: 高防御
     x-axis-title: 双抗/双防
-    y-axis-title: 伤害期望值 (m)
+    y-axis-title: 伤害期望值 (M)
     damage-title: 伤害量
     comparison-title: 伤害比较
     ratio-tips: 以平均伤害最高的技能为 100%。
@@ -397,6 +397,10 @@ main-tips:
   no-result: 找不到任何结果0.0
   character-stats-compare-no-result: 没有任何能力值变化。
 workbench:
+  nav:
+    character: 角色设置
+    equipment: 装备
+    consumables: 消耗品
   more: 更多
   stats: 能力
   damage: 伤害
@@ -405,6 +409,7 @@ workbench:
   using: 使用中
   bound: '目前使用「{name}」'
   slots: [主手, 副手, 身体, 追加, 特殊, 时装]
+  slot-tabs: [主手, 副手, 身体, 追加, 特殊, 时装]
   avatar: '时装 {n}'
   shelf: 装备库
   candidate: 候选装备

@@ -1,0 +1,6 @@
+results: '{count} equipment trait | {count} equipment traits'
+search-placeholder: Search by trait name, description, or stat
+no-results-tips: No matching equipment traits
+category:
+  stat: Stats
+  special: Special

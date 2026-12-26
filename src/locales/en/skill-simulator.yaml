@@ -7,12 +7,12 @@ increase-level: Increase
 decrease-level: Decrease
 skill-build: Skill build
 create-build: Add build
-default-tips: No skill tree selected. Click the button at the bottom right to add one.
+default-tips: No skill trees selected yet. Use the button in the bottom right to add a skill tree 0.0
 remove-build-tips: Build removed successfully.
 export-image:
-  skill-point-sum-caption: '{sum} skill points used in total.'
-  star-gem-point-sum-caption: 'Star gems provide {sum} skill points in total.'
+  skill-point-sum-caption: 'Total skill points used: {sum}'
+  star-gem-point-sum-caption: 'Skill points from star gems: {sum}'
   watermark: Cy's Grimoire cy-grimoire.netlify.app
-  preview-ios-tips: On iOS, some browsers do not support setting a filename when downloading images. If the downloaded file does not have a .png extension, please rename it to "XXX.png" manually.
+  preview-ios-tips: Some iOS browsers cannot set the file name when you download an image. If the file name does not end in .png, rename it to "XXX.png" to open the image.
   title: Export image
 export-text-title: Export text

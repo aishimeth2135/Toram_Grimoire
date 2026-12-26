@@ -10,6 +10,7 @@ import PaperRadio from '@/components/ui/form/paper-radio.vue'
 import PaperSearch from '@/components/ui/form/paper-search.vue'
 
 import QueryToolbar from '@/components/query/query-toolbar.vue'
+import QuerySearch from '@/components/query/query-search.vue'
 import QueryTool from '@/components/query/query-tool.vue'
 import ItemQueryFilterMenu from './item-query-filter-menu.vue'
 
@@ -196,7 +197,7 @@ function resetFilters() {
         <h3 class="paper-title p-2">
           {{ t('item-query.sort-options.order.title') }}<span class="paper-rule" />
         </h3>
-        <div class="grid grid-cols-2">
+        <div class="grid min-[360px]:grid-cols-2">
           <PaperRadio
             v-for="id in sortOrders"
             :key="id"
@@ -253,10 +254,9 @@ function resetFilters() {
         />
       </div>
     </template>
-    <PaperSearch
+    <QuerySearch
       v-if="state.currentMode === 'normal'"
       v-model="normalMode.state.searchText"
-      class="flex-1 max-sm:gap-1! max-sm:px-2!"
       :placeholder="placeholder"
     />
     <button
@@ -267,7 +267,7 @@ function resetFilters() {
     >
       <span class="truncate">{{
         statMode.state.currentStats.map(stat => stat.text).join(t('global.split-string')) ||
-        t('item-query.options-stat.select-stat.title')
+        t('item-query.options-stat.select-stat.button')
       }}</span>
       <cy-icon icon="lucide:chevron-up" />
     </button>

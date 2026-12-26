@@ -6,7 +6,7 @@ import Grimoire from '@/shared/Grimoire'
 
 import type { GlossaryTag } from '@/lib/Glossary/GlossaryTag'
 
-import PaperSearch from '@/components/ui/form/paper-search.vue'
+import QuerySearch from '@/components/query/query-search.vue'
 import QueryExpandTool from '@/components/query/query-expand-tool.vue'
 import QueryPage from '@/components/query/query-page.vue'
 import QueryToolbar from '@/components/query/query-toolbar.vue'
@@ -50,11 +50,7 @@ const currentTags = computed<GlossaryTag[]>(() => {
     </template>
     <template #toolbar>
       <QueryToolbar>
-        <PaperSearch
-          v-model="searchText"
-          class="flex-1 max-sm:gap-1! max-sm:px-2!"
-          :placeholder="t('glossary-query.search-placeholder')"
-        />
+        <QuerySearch v-model="searchText" :placeholder="t('glossary-query.search-placeholder')" />
         <QueryExpandTool v-model="expanded" />
       </QueryToolbar>
     </template>

@@ -1,43 +1,54 @@
 skill-info: Skill info
 historical-record: Change history
-historical-record-equipment-type-invalid-tips: No change history for the currently selected equipment type.
-select-skill: Choose skills
-main-menu-title-common: General settings
-skill-level: Skill Level
-character-level: Character Level
-registlet-level: Registlet Level
-registlet-level-abbreviation: Registlet Level
-registlet-info-tip: For more details about Registlets, see {link}.
-registlet-max-level-title: Max Level
-search-tips: Click here to search skills
-quick-switch-equipment-type-caption: You can quickly switch the equipment type of the current skill here.
+historical-record-equipment-type-invalid-tips: No change history for this equipment type.
+select-skill: Select a skill
+main-menu-title-common: Basic settings
+skill-level: Skill level
+character-level: Character level
+registlet-level: Registlet level
+registlet-disabled: Disabled
+registlet-level-abbreviation: Registlet Lv.
+registlet-info-tip: For more about registlets, see {link}.
+registlet-max-level-title: Max level
+search-tips: Search by skill name
+search-empty: No matching skills. Try another name.
+skill-list: Skill list
+skill-tree: Skill tree
+tree-full: Full tree
+tree-zoom: Actual size
+back-to-tree: Back to skill tree
+switch-equipment: Switch equipment
+settings: Search settings
+quick-switch-equipment-type-caption: Skill effects update as soon as you select an equipment combination.
 go-to-skill: View
 formula-display-mode:
-  title: Display Mode of Formulas
+  title: Formula display
   normal: Normal
-  original-formula: Original Formula
+  original-formula: Show original formula
 branch-added: Added
 branch-removed: Removed
 no-any-skill-effect-match-message:
-  - The currently selected skill does not match the equipment.
-  - Please change the equipment type or select another skill.
+  - The selected skill is incompatible with your equipment.
+  - Switch to compatible equipment or select another skill.
 equipment:
-  no-select: No selection
+  no-select: Any
   none: Universal
-  'main: title': Main Hand Weapon
-  'sub: title': Sub Weapon
-  'body: title': Body Equipment
+  'main: title': Main Weapon
+  'sub: title': Sub Equipment
+  'body: title': Body Armor
 skill-buffs:
   mp_cost_half:
     title: MP cost halved
+  guaranteed_critical:
+    title: Guaranteed critical hit
 branch:
-  duration-caption: Lasts for {duration} seconds
-  ailment-title: After successful hit
-  apply-element: Applied {element}。
-  unknown-variable: Unknown variable
-  dual-element-title: Dual Element
+  duration-caption: Lasts {duration} s
+  ailment-title: On hit
+  apply-element: Applies {element}.
+  unknown-variable: Unknown parameter
+  dual-element-title: Dual element
   current-effect-equipments-prefix: Current
-  compared-effect-equipments-prefix: Compared
+  compared-effect-equipments-prefix: Comparison
   formula-replaced-text:
     BSTR: Base STR
     BINT: Base INT
@@ -53,42 +64,42 @@ branch:
     AGI: Total AGI
     VIT: Total VIT
     DEX: Total DEX
-    shield_refining: Shield Refining
+    shield_refining: Shield refinement
     dagger_atk: Dagger ATK
     target_def: Target DEF
-    target_level: Target Level
-    guard_power: Guard Power
+    target_level: Target level
+    guard_power: Guard power
   skill-area:
-    button-text: Skill Area
+    button-text: View skill area
     'point: character': Character
     'point: target': Target
   action-frame:
-    title: Action Time Frames
-    title-base: Action time 100%
-    title-min: Action time 50%
+    title: Action time (frames)
+    title-base: At 100% action time
+    title-min: At 50% action time
   global-suffix:
     extra:
-      condition-default-value: Additional
+      condition-default-value: Extra effect
       condition-next-default-value: Next skill
   basic:
     'mp_cost: title': MP cost
-    'range: title': Cast range
-    'skill_type: title': Cast type
+    'range: title': Range
+    'skill_type: title': Skill type
     'in_combo: title': Combo
-    'action_time: title': Motion
-    'casting_time: title': Casting
+    'action_time: title': Action time
+    'casting_time: title': Cast time
     mp_cost:
-      0: No cost
+      '0': No cost
     skill_type:
       instant: Instant
-      casting: Cast
-      charging: Charge
+      casting: Requires casting
+      charging: Requires charging
       passive: Passive
       extra: EX Skill
     in_combo:
       '1': 'Yes'
       '0': 'No'
-      not_lead: Cannot be used as combo opener
+      not_lead: Cannot start a combo
     action_time:
       very_slow: Very slow
       slow: Slow
@@ -98,38 +109,38 @@ branch:
       fast: Fast
       very_fast: Very fast
     range:
-      no_limit: No limit
+      no_limit: Unlimited
       main: 'Same as #[Weapon Used]'
-      magic_device: 'Same as Magic Device #[Weapon Used]'
-      katana: 'Same as Katana #[Weapon Used]'
-      knuckle: 'Same as Knuckle #[Weapon Used]'
+      magic_device: 'Same as #[Weapon Used] (Magic Device)'
+      katana: 'Same as #[Weapon Used] (Katana)'
+      knuckle: 'Same as #[Weapon Used] (Knuckle)'
   damage:
     base-name: Damage
     base:
-      atk: ATK
-      matk: MATK
+      atk: Effective ATK
+      matk: Effective MATK
       '@custom':
-        default: Valid ATK/MATK
-        both: ATK/MATK
-        dual_sword: Combined dual sword ATK
+        default: Effective attack power
+        both: Effective ATK / Effective MATK
+        dual_sword: Effective ATK (Dual Sword)
     damage_type:
-      physical: Physical Damage
-      magic: Magic Damage
+      physical: Physical damage
+      magic: Magic damage
     type:
       AOE: AOE
     title:
-      normal_attack: Normal Attack Damage Boost
+      normal_attack: Normal attack damage boost
     ailment-caption: Has a {chance} chance to inflict {name} on the target.
     effective_area:
       circle: Circle
       line: Line
       sector: Sector
     start_position_offsets:
-      positive: '{value}m in front of self'
-      negative: '{value}m behind self'
+      positive: '{value} m in front of you'
+      negative: '{value} m behind you'
     end_position_offsets:
-      positive: '{value}m behind target'
-      negative: '{value}m in front of target'
+      positive: '{value} m behind the target'
+      negative: '{value} m in front of the target'
     element:
       neutral: Neutral
       fire: Fire
@@ -138,60 +149,53 @@ branch:
       wind: Wind
       light: Light
       dark: Dark
-      one_hand_sword: One-handed Sword Element
-      arrow: Arrow Element
-      against: Effective element
+      one_hand_sword: One-Handed Sword element
+      arrow: Arrow element
+      against: Element the target is weak to
     dual_element:
       one_hand_sword: One-Handed Sword
       arrow: Arrow
       magic_device: Magic Device
     judgment:
-      common: Common damage judgment
-      separate: Separate damage judgment
+      common: All hits share one check
+      separate: Each hit is checked separately
     frequency_judgment:
-      single: Single damage judgment
-      multiple: Multiple damage judgment
+      single: Counts as one hit for the damage cap
+      multiple: Counts as multiple hits for the damage cap
     unsheathe_damage:
-      'true': Affected by Unsheathe Damage
-      'false': Unaffected by Unsheathe Damage
-      none: Unknown affected/unaffected by Unsheathe Damage
+      'true': Affected by unsheathe damage
+      'false': Unaffected by unsheathe damage
+      none: It is unclear whether unsheathe damage applies.
     range_damage:
-      'true': Affected by Range Damage
-      'false': Unaffected by Range Damage
-      long: Always affected by Long Range Damage
-      short: Always affected by Short Range Damage
-      both: Takes the higher of Short/Long Range Damage
-      none: Unknown affected/unaffected by Range Damage
-    combo_rate:
-      'false': Combo Rate
+      'true': Affected by range damage
+      'false': Unaffected by range damage
+      long: Always uses long-range damage
+      short: Always uses short-range damage
+      both: Uses the higher of the short-range and long-range damage bonuses.
+      none: It is unclear whether range damage applies.
     is_place:
       'true': In-place skill
+    combo_rate:
+      'false': Unaffected by the combo multiplier
     '@custom-base-caption':
-      both: Based on ![Character's ATK/MATK]. When ATK is higher than MATK, use ![Valid ATK]; when MATK is higher than ATK, use ![Valid MATK].
-      dual_sword: 'Dual swords have their own unique Valid ATK formula. Please see #[Dual Swords Characteristics Description] for details.'
+      both: Compare ![your ATK and MATK]. If ATK is higher, use ![Effective ATK]. If MATK is higher, use ![Effective MATK].
+      dual_sword: 'Dual Sword has its own formula for Effective ATK. See #[Dual Sword mechanics] for details.'
     'effective_area: title': Area type
-    'radius: title': Radius
-    'move_distance: title': Move Distance
+    'radius: title': Damage radius
+    'move_distance: title': Movement distance
     'angle: title': Angle
-    'start_position_offsets: title': Start Position Offset
-    'end_position_offsets: title': End Position Offset
-    duration-caption-with-cycle: Lasts for {duration} seconds, and applies damage once every {cycle} seconds.
-    frequency-caption: Total damage is split into {frequency} times
-  'damage: proration':
-    'damage: title': Damage Proration
-    'proration: title': Inflicted Proration
-    damage:
-      physical: Physical
-      magic: Magic
-      normal_attack: Normal Attack
-      none: Not affected by proration
-    proration:
-      physical: Physical
-      magic: Magic
-      normal_attack: Normal Attack
-      none: Does not inflict proration
+    'start_position_offsets: title': Start position
+    'end_position_offsets: title': End position
+    duration-caption-with-cycle: Lasts {duration} s and deals damage every {cycle} s.
+    frequency-caption: 'Number of hits the damage is split across: {frequency}'
+    total-damage-caption: 'This formula shows the total damage before it is split. Hit count: {frequency}.'
+    view-hit-damage: Show damage per hit
+    hit-damage-label: Damage for hit {hit}
   'damage:extra':
     condition-default-value: This damage
+    self_buffs:
+      guaranteed_critical: 'This hit is #[guaranteed to be critical].'
+      guaranteed_hit: 'This attack is #[guaranteed to hit].'
   proration:
     'damage: title': Damage Proration
     'proration: title': Inflicted Proration
@@ -206,19 +210,22 @@ branch:
       normal_attack: Normal Attack
       none: Does not inflict proration
   stack:
-    base-name: Skill Stack
+    base-name: Skill stacks
   effect:
-    base-name: Skill Effect
+    base-name: Skill effect
+    buffs:
+      guaranteed_critical: 'Damage dealt is #[guaranteed to be critical].'
+      mp_cost_half: 'Grants the #[MP cost halved] effect.'
     condition:
-      auto: After successful cast
-      hit: After successful hit
+      auto: While the effect is active
+      hit: On hit
       '@next': Next skill
     type:
-      self: Self Buff
-      party: Party Buff
+      self: Self buff
+      party: Party buff
       aura: Aura
-      circle: Circle Area
-      target: Single Target Buff
+      circle: Field
+      target: Single-target buff
     is_place:
       'true': In-place skill
     effective_area:
@@ -229,17 +236,17 @@ branch:
   next:
     condition-default-value: Next skill
   passive:
-    base-name: Passive
+    base-name: Passive effect
   heal:
-    base-name: Healing
+    base-name: Healing effect
     type:
       hp: Restore HP
       mp: Restore MP
-    duration-caption-with-cycle: Lasts for {duration} seconds, and applies once every {cycle} seconds.
-    constant-prefix: Constant Amount
+    duration-caption-with-cycle: Lasts {duration} s and takes effect every {cycle} s.
+    constant-prefix: Fixed amount
     effective_area:
       circle: Circle
     'effective_area: title': Area type
     'radius: title': Radius
   reference:
-    base-title: Reference Link
+    base-title: Reference link

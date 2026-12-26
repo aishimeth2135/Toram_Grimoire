@@ -84,7 +84,7 @@ function undoReset() {
           {{ t('chromatic-trans-simulator.reset-steps') }}
         </button>
       </div>
-      <nav class="grid grid-cols-5 gap-1">
+      <nav class="grid grid-cols-3 gap-1 @min-[29rem]/page:grid-cols-5">
         <button
           v-for="(gem, index) in selections"
           :key="index"

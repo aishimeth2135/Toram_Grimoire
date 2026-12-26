@@ -10,7 +10,7 @@ import { fuzzySearch, prepareFuzzySearch } from '@/shared/utils/data/dataCommon'
 import type { RegistletItemBase } from '@/lib/Registlet/RegistletItem'
 
 import PaperRadio from '@/components/ui/form/paper-radio.vue'
-import PaperSearch from '@/components/ui/form/paper-search.vue'
+import QuerySearch from '@/components/query/query-search.vue'
 import QueryExpandTool from '@/components/query/query-expand-tool.vue'
 import QueryPage from '@/components/query/query-page.vue'
 import QueryTool from '@/components/query/query-tool.vue'
@@ -155,11 +155,7 @@ registViewStatesCleaning(ViewNames.RegistletQuery)
             </PaperRadio>
           </div>
         </template>
-        <PaperSearch
-          v-model="searchText"
-          class="flex-1 max-sm:gap-1! max-sm:px-2! max-[350px]:[&>svg]:hidden"
-          :placeholder="t('registlet-query.search-placeholder')"
-        />
+        <QuerySearch v-model="searchText" :placeholder="t('registlet-query.search-placeholder')" />
         <QueryExpandTool v-model="state.itemDefaultVisible" />
         <QueryTool
           :label="t('common.item-query.filter')"

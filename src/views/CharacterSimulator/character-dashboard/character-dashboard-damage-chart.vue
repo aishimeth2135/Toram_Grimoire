@@ -22,6 +22,8 @@ const numberFormatter = new Intl.NumberFormat(undefined, {
   maximumFractionDigits: 2,
 })
 
+const formatMillions = (value: number) => `${numberFormatter.format(value)}M`
+
 const getOptions = (element: HTMLCanvasElement): ChartOptions<'line'> => {
   const theme = getComputedStyle(element)
   const labelColor = theme.getPropertyValue('--app-muted').trim()
@@ -44,7 +46,7 @@ const getOptions = (element: HTMLCanvasElement): ChartOptions<'line'> => {
             return tooltipItems.at(0)?.label.split(',').join('/') ?? ''
           },
           label(context) {
-            return `${context.dataset.label}: ${numberFormatter.format(context.parsed.y ?? 0)}m`
+            return `${context.dataset.label}: ${formatMillions(context.parsed.y ?? 0)}`
           },
         },
       },
@@ -70,7 +72,7 @@ const getOptions = (element: HTMLCanvasElement): ChartOptions<'line'> => {
         ticks: {
           color: labelColor,
           callback(value) {
-            return `${numberFormatter.format(Number(value))}m`
+            return formatMillions(Number(value))
           },
         },
       },

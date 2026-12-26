@@ -1,2 +1,18 @@
-saved-trait-missing: 'Saved equipment trait unavailable ({id}).'
+trait-level: Level
+trait-var-texts:
+  STR: Total STR
+  DEX: Total DEX
+  INT: Total INT
+  AGI: Total AGI
+  VIT: Total VIT
+  TEC: TEC
+  CRT: CRT
+  LUK: LUK
+  MEN: MEN
+  BSTR: Base STR
+  BDEX: Base DEX
+  BINT: Base INT
+  BAGI: Base AGI
+  BVIT: Base VIT
+saved-trait-missing: Could not find the saved equipment trait ({id}).
 remove-saved-trait: Remove saved equipment trait

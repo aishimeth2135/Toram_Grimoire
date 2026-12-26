@@ -95,7 +95,7 @@
             </div>
           </section>
           <div class="flex flex-wrap items-center gap-2 px-1">
-            <h2 class="paper-title">
+            <h2 class="paper-title min-w-max">
               {{ t('enchant-simulator.enchant-step') }}<span class="paper-rule" />
             </h2>
             <div class="paper-tabs flex" :title="t('enchant-simulator.stat-display-mode.title')">

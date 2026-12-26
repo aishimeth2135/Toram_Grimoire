@@ -76,7 +76,7 @@ const otherFields = equipmentFieldOptions.filter(field => !weaponFields.includes
             </PaperChoice>
           </div>
         </div>
-        <div class="border-line grid grid-cols-2 rounded-xl border sm:grid-cols-3">
+        <div class="border-line grid rounded-xl border min-[360px]:grid-cols-2 sm:grid-cols-3">
           <PaperChoice
             v-for="field in otherFields"
             :key="field.id"
