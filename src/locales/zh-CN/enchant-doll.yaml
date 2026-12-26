@@ -1,4 +1,8 @@
 send: 送出回答
+loading:
+  negatives: 正在寻找退潜项目
+  potential: 正在寻找最低需求潜力
+  results: 正在计算附魔结果
 calculate: 帮我算算看
 back-to-step: 回到此步骤
 select-item: 选择能力
@@ -8,7 +12,7 @@ export-result:
   build-default-name: 自动配置
   redirect-to-enchant-simulator: 移至附魔模拟器
 top-caption:
-  - 嗨，我是附魔布偶 0.0 告诉我想附的能力，我来计算步骤～
+  - 你好，我是附魔布偶 0.0 我可以协助你计算附魔步骤。
 equipment:
   select-type:
     title: 这次想附哪一种装备呢？
@@ -60,7 +64,8 @@ tips:
   no-stat-selected: 还没有选择任何能力...
   stats-reached-upper-limit: 已经选择八个能力了...
   stat-repeated: 已经有这个能力了0.0
-  reset-confirm: 确定要重置吗？目前的设置都将被清空。
+  reset-title: 重置附魔设置
+  reset-confirm: 重置会清空这次的回答与计算结果，且无法复原。
   performance:
     auto-find-negatives: 自动选取退潜可能需要几秒钟。
     auto-find-original-potential-minimum: 寻找最低需求潜力可能需要几秒钟。

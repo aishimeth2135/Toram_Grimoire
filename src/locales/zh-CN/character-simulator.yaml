@@ -128,6 +128,16 @@ equipment-info:
   trait-empty: 此装备没有装备特性
 equipment-basic-editor:
   title: 装备设置
+  basic: 基本
+  crystal: 锻晶
+  trait: 特性
+  pick: 选装备
+  details: 详情
+  info: 装备信息
+  unequipped: 未装备
+  select-trait: 选择特性
+  change-trait: 更换特性
+  back-to-adjust: 返回调整
   select-equipment-to-edit-tips: 选择要编辑的装备
   clone-stats:
     caption-1: 此功能可以透过拷贝其他装备的能力，来添加能力到目前的装备上。
@@ -146,7 +156,7 @@ select-stats:
   quick-replace-positive: 快速替换正属
   quick-replace-negative: 快速替换负属
   quick-replace-success: 快速替换成功。
-  stat-empty-tips: 此装备还没有能力，切换到「选择」即可添加。
+  stat-empty-tips: 此装备还没有能力，点击「选择能力」即可添加。
 select-crystals:
   missing-crystal: '找不到锻晶：{name}'
   title: 选择锻晶
@@ -162,11 +172,11 @@ select-crystals:
     - 特殊装备
     - 通用
   equipment-type-not-support-crystal-tips: 此装备类型不支持锻晶。
-  crystal-empty-tips: 此装备还没有锻晶，切换到「选择」即可添加。
+  crystal-empty-tips: 此装备还没有锻晶，点击「选择锻晶」即可添加。
 select-trait:
   trait-stack: 层数
   equipment-type-not-support-trait-tips: 此装备类型不支持装备特性。
-  trait-empty-tips: 此装备还没有装备特性，切换到「选择」即可添加。
+  trait-empty-tips: 此装备还没有装备特性，点击「选择特性」即可添加。
 skill-build:
   title: 技能
   passive-skills: 被动技能
@@ -187,6 +197,7 @@ skill-build:
   stack-default-name: 技能层数
   skill-effect-default-name: 技能效果
   skill-invalid: 装备不符。
+  matching-equipment-types: 符合的装备类型
   skill-inspect:
     title: 技能清单
     select-build-to-inspect: 目前没有使用此技能配置，所有技能都无法查看详细信息。
@@ -333,6 +344,13 @@ consumable-build:
   selection-tips: 每类只能激活一项，再点一次可取消。
   default-tips: 这份配置还没有消耗品。
 combo:
+  title: 连击
+  add-combo: 添加连击
+  add-skill: 添加技能
+  choose-skill: 选择技能
+  unavailable: 技能无法使用
+  rate: 倍率
+  damage-ratio: 伤害占比
   tags:
     consecutive: 连击
     smite: 增幅
@@ -399,6 +417,7 @@ workbench:
   remove: 卸下
   removed-sub: 副手与新主手不兼容，将一并卸下。
   changed-slot: '已更新{slot}装备。'
+  undo-unavailable: 角色或装备状态已变更，无法复原。
   incompatible: 目前字段或主手与此装备不兼容。
   add-tree: 添加技能树
   full: 全图

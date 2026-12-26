@@ -3,7 +3,8 @@ new-build: 添加配置
 manage-build: 管理配置
 copy-build: 拷贝目前配置
 build-name: 配置名称
-remove-item: 确定要删除「{name}」吗？删除后无法复原。
+remove-item-title: 删除自订项目
+remove-item: 删除「{name}」后无法复原。
 outside-formula: 公式外的设置
 parameters: 参数设置
 back-to-formula: 回到公式

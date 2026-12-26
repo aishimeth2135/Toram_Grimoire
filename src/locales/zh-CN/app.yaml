@@ -1,25 +1,32 @@
 loading-message:
-  Stats: 加载角色能力清单
-  CharacterStats: 加载角色模拟器数据
-  Items: 加载装备数据
-  Crystals: 加载锻晶数据
-  Skill: 加载技能数据
-  Glossary: 加载名词解释
-  Enchant: 加载附魔数据
-  DamageCalculation: 加载伤害计算器
-  Food: 加载料理数据
-  Registlet: 加载雷吉斯托环数据
-  Consumables: 加载消耗品数据
-  Quest: 加载任务数据
-  EquipmentTrait: 加载装备特性数据
-  init: 初始化
-  bottom-tips:
-    0: 初次加载需要较长的时间，请稍候...
-    1: 若加载途中发生错误，请先试着刷新网页。
-  init-locale: 加载语言数据
-  load-failed: 加载失败，请稍后重试。
+  processing: 正在处理
+  please-wait: 请稍候
+  Stats: 角色能力清单
+  CharacterStats: 角色模拟器数据
+  Items: 装备数据
+  Crystals: 锻晶数据
+  Skill: 技能数据
+  Glossary: 名词解释
+  Enchant: 附魔数据
+  DamageCalculation: 伤害计算器
+  Food: 料理数据
+  Registlet: 雷吉斯托环数据
+  Consumables: 消耗品数据
+  Quest: 任务数据
+  EquipmentTrait: 装备特性数据
+  init: 正在准备魔法书
+  init-locale: 语言数据
+  preparing: 正在准备{page}
+  failed-page: '{page}加载失败'
+  show-all: 查看全部加载项目
+  wait: 初次加载可能需要较长时间，请稍候。
+  load-failed: 以下项目未能加载，请确认网络连接后重试。
   retry: 重新加载
   retrying: 重新加载中
+confirm:
+  title: 确认操作
+notify:
+  undo-failed: 目前无法复原，请确认操作对象的状态。
 home:
   groups:
     main: 冒险助手
@@ -90,6 +97,8 @@ about:
 settings:
   title: 设置
   update:
+    updating: 正在更新魔法书
+    failed: 更新失败，请稍后再试。
     new-version-detected: 侦测到新版本
     force-update: 立即更新
     new-version-detected-tips: 侦测到新版本，可到设置里进行手动更新。
@@ -102,6 +111,7 @@ settings:
     tips-1: 切换后可能要花费数秒的时间下载字体，才能完成替换。
     default-font: 预设字体
     base-font: 基本字体
+    kai-font: 标楷体
   set-rem:
     title: 页面大小
     caption: 数值越大，文字与界面就越大。

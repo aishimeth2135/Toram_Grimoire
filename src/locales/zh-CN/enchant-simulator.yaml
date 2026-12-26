@@ -96,7 +96,8 @@ tips:
   stats-reached-upper-limit: 这件装备的能力数量已达上限。
   keep-at-least-one-build: 请至少保留一个配置0.0
   invalid-enchant-result: 目前的配置还没办法产生结果唷0.0
-  remove-build-confirm: 确定要移除这个配置吗0.0？
+  remove-build-title: 移除附魔配置
+  remove-build-confirm: 移除「{name}」后，这份配置与附魔步骤将无法复原。
   copy-build-success: 拷贝配置成功。
   copy-result-text-success: 拷贝结果成功。
   first-load-failed-tips: 读档时发生未知的错误。为了避免附魔模拟的存盘遗失，系统已暂时关闭的附魔模拟的存盘功能。
