@@ -337,7 +337,7 @@ const { t } = useI18n()
           class="sticky bottom-0 z-10 mt-auto min-w-0 @min-[56.25rem]:top-[calc(var(--formula-offset)+0.25rem)] @min-[56.25rem]:bottom-auto @min-[56.25rem]:mt-0"
         >
           <div
-            class="paper-surface no-container:rounded-b-none! no-container:pb-[calc(var(--damage-bottom-gap,0.5rem)+env(safe-area-inset-bottom))] overflow-hidden @max-[56.25rem]:rounded-b-none! @max-[56.25rem]:pb-[calc(var(--damage-bottom-gap,0.5rem)+env(safe-area-inset-bottom))]"
+            class="paper-surface no-container:rounded-b-none! no-container:pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-hidden @max-[56.25rem]:rounded-b-none! @max-[56.25rem]:pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
           >
             <button
               class="paper-action w-full px-3! py-1 @min-[56.25rem]:hidden!"
@@ -394,13 +394,8 @@ const { t } = useI18n()
   padding-bottom: 0;
 }
 
-body:has(#__vue-devtools-container__) .damage-page {
-  --damage-bottom-gap: 2.75rem;
-}
-
 .damage-page [data-editor] :is(input, button) {
-  scroll-margin-block: var(--editor-offset)
-    calc(var(--editor-bottom, var(--damage-bottom-gap, 0px)) + 0.5rem);
+  scroll-margin-block: var(--editor-offset) calc(var(--editor-bottom, 0px) + 0.5rem);
 }
 
 @media (width < 880px) {
