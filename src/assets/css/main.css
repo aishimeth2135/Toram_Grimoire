@@ -9,6 +9,7 @@
   --app-screen-max-width: 1376px;
   --app-side-menu-width: 240px;
   --app-side-menu-minimize-width: 56px;
+  --app-mobile-menu-height: calc(env(safe-area-inset-top) + --spacing(12) + 1px);
   --app-main-content-width: 768px;
   --app-main-content-padding-x: 32px;
 }

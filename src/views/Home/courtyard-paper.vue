@@ -15,7 +15,7 @@ defineSlots<Slots>()
     <PaperCorner
       v-for="side in ['left', 'right']"
       :key="side"
-      class="top-2 w-8.75 opacity-86 @min-[433px]:w-11.75"
+      class="top-2 w-8.75 opacity-86 @min-[27.0625rem]:w-11.75"
       :class="side === 'left' ? 'left-2.25' : 'right-2.25 -scale-x-100'"
     />
     <slot />
@@ -41,9 +41,9 @@ defineSlots<Slots>()
   &::before {
     position: absolute;
     mask-image: linear-gradient(black, rgb(0 0 0 / 60%) 70%, black);
-    inset: 5px;
+    inset: 0.3125rem;
     border: 1px solid var(--home-rule);
-    border-radius: 10px;
+    border-radius: 0.625rem;
     pointer-events: none;
     content: '';
   }

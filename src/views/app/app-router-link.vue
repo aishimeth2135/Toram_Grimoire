@@ -72,16 +72,16 @@ const handleClick = async (
   position: relative;
   align-items: center;
   gap: --spacing(2);
-  border-radius: 12px;
-  padding: --spacing(1.5) 12px;
+  border-radius: 0.75rem;
+  padding: --spacing(1.5) 0.75rem;
   width: 100%;
-  min-height: 44px;
+  min-height: 2.75rem;
   color: var(--app-ink);
 
   & > :first-child {
     flex: none;
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
     color: var(--app-muted);
   }
 
@@ -97,7 +97,7 @@ const handleClick = async (
       display: none;
       position: absolute;
       top: calc(50% - 3px);
-      right: 12px;
+      right: 0.75rem;
       transform: rotate(45deg);
       border-radius: 1px;
       background: var(--app-primary-70);
@@ -113,7 +113,7 @@ const handleClick = async (
 
   &.selected {
     background: var(--app-primary-10);
-    padding-right: 28px;
+    padding-right: 1.75rem;
 
     &::after {
       display: block;

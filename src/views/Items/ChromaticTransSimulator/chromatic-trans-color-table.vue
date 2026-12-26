@@ -21,17 +21,17 @@ const chromaticColors = getChromaticColors()
 <template>
   <div class="@container">
     <div
-      class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start gap-3 @min-[420px]:grid-cols-1"
+      class="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start gap-3 @min-[26.25rem]:grid-cols-1"
     >
       <!-- Transpose the palette when sixteen numbered columns no longer fit. -->
       <div
-        class="grid grid-flow-col grid-cols-5 grid-rows-16 gap-0.5 @min-[420px]:grid-flow-row @min-[420px]:grid-cols-16 @min-[420px]:grid-rows-5"
+        class="grid grid-flow-col grid-cols-5 grid-rows-16 gap-0.5 @min-[26.25rem]:grid-flow-row @min-[26.25rem]:grid-cols-16 @min-[26.25rem]:grid-rows-5"
       >
         <ChromaticTransSwatch
           v-for="color in chromaticColors"
           :key="color"
           :color="color"
-          class="h-5 @min-[420px]:h-8"
+          class="h-5 @min-[26.25rem]:h-8"
           :class="{ 'opacity-25': preview.pool.length && !preview.pool.includes(color) }"
         />
       </div>

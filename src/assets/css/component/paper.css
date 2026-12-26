@@ -8,7 +8,7 @@
 .paper-frame,
 .paper-surface {
   border: 1px solid var(--app-line);
-  border-radius: 14px;
+  border-radius: 0.875rem;
   background: var(--app-paper);
 }
 
@@ -26,7 +26,7 @@
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
   color: var(--app-title);
   font-weight: normal;
   font-size: 1rem;
@@ -36,8 +36,8 @@
   flex: none;
   clip-path: polygon(50% 0, 65% 36%, 100% 50%, 65% 64%, 50% 100%, 35% 64%, 0 50%, 35% 36%);
   background: linear-gradient(115deg, var(--app-gold-highlight), var(--app-gold));
-  width: 13px;
-  height: 17px;
+  width: 0.8125rem;
+  height: 1.0625rem;
   content: '';
 }
 
@@ -45,7 +45,7 @@
   position: relative;
   flex: 1;
   background: linear-gradient(90deg, var(--app-rule), transparent);
-  min-width: 12px;
+  min-width: 0.75rem;
   height: 1px;
 }
 
@@ -64,11 +64,11 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 0.375rem;
   cursor: pointer;
-  border-radius: 12px;
-  padding: 0 10px;
-  min-height: 44px;
+  border-radius: 0.75rem;
+  padding: 0 0.625rem;
+  min-height: 2.75rem;
   color: var(--app-primary-ink);
 }
 
@@ -80,7 +80,7 @@
 
 .paper-action.paper-action-primary {
   background: var(--app-primary-solid);
-  padding-inline: 18px;
+  padding-inline: 1.125rem;
   color: var(--app-on-primary);
 }
 
@@ -95,20 +95,20 @@
 }
 
 .paper-tabs {
-  border-radius: 11px;
+  border-radius: 0.6875rem;
   background: var(--app-tabs);
-  padding: 3px;
+  padding: 0.1875rem;
 }
 
 .paper-tabs > .paper-action {
-  padding-inline: 4px;
+  padding-inline: 0.25rem;
 }
 
 .paper-tabs > :is(.paper-action, .cy-tab) {
-  border-radius: 8px;
+  border-radius: 0.5rem;
   min-width: 0;
   color: var(--app-tab-ink);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .paper-tabs > :is(.paper-action, .cy-tab):hover:where(:not(:disabled)) {
@@ -124,18 +124,18 @@
 
 @media (width < 365px) {
   .paper-tabs > :is(.paper-action, .cy-tab) {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
 .paper-field {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   border: 1px solid var(--app-line);
-  border-radius: 12px;
+  border-radius: 0.75rem;
   background: var(--app-paper);
-  padding-inline: 12px;
+  padding-inline: 0.75rem;
   color: var(--app-muted);
 }
 
@@ -147,7 +147,7 @@
   background-color: transparent;
   width: 100%;
   min-width: 0;
-  min-height: 42px;
+  min-height: 2.625rem;
   color: var(--app-ink);
 }
 

@@ -51,7 +51,7 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
 
 <template>
   <div>
-    <section class="paper-surface border-rule! px-3 py-2 shadow-lg! sm:px-4 @min-[848px]:py-4">
+    <section class="paper-surface border-rule! px-3 py-2 shadow-lg! sm:px-4 @min-[53rem]:py-4">
       <div class="text-muted flex flex-wrap items-center gap-x-3 text-sm">
         <h2 class="paper-title">
           {{ t('main-quest-calc.calc-result-title') }}<span class="paper-rule" />
@@ -63,13 +63,13 @@ const levelDiff = computed<{ level: number; percentage: number }>(() => {
           {{ end.chapterId }}.{{ end.sectionId }}
         </span>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-x-2 py-1 @min-[848px]:py-3">
+      <div class="flex flex-wrap items-center justify-between gap-x-2 py-1 @min-[53rem]:py-3">
         <span class="whitespace-nowrap"
           >Lv.{{ characterStartLevel }}
           <span class="text-muted text-sm">{{ characterStartPercentage }}%</span></span
         >
         <cy-icon icon="lucide:arrow-right" class="text-gold" />
-        <span class="text-primary-ink text-xl whitespace-nowrap @min-[848px]:text-2xl"
+        <span class="text-primary-ink text-xl whitespace-nowrap @min-[53rem]:text-2xl"
           >Lv.{{ levelDiff.level }} <span class="text-base">{{ levelDiff.percentage }}%</span></span
         >
       </div>

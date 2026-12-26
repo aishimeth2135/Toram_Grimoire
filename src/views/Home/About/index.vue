@@ -88,15 +88,15 @@ const sponsors: SponsorGroup[] = [
 <template>
   <CourtyardLayout fixed-background>
     <CourtyardPaper class="w-full max-w-216 justify-self-center text-base">
-      <div class="no-container:px-5 px-[clamp(20px,6cqw,60px)] pt-6 pb-4">
+      <div class="no-container:px-5 px-[clamp(1.25rem,6cqw,3.75rem)] pt-6 pb-4">
         <header class="grid grid-cols-[1fr_auto_1fr] items-center text-sm">
           <router-link
             class="paper-action min-w-11 justify-self-start"
             :to="{ name: AppRouteNames.Home }"
             :title="t('app.page-title.home')"
           >
-            <cy-icon icon="lucide:arrow-left" width="20px" class="text-(--home-icon)" />
-            <span class="hidden @min-[380px]:inline">{{ t('app.page-title.home') }}</span>
+            <cy-icon icon="lucide:arrow-left" width="1.25rem" class="text-(--home-icon)" />
+            <span class="hidden @min-[23.75rem]:inline">{{ t('app.page-title.home') }}</span>
           </router-link>
           <h2
             class="no-container:text-xl text-[clamp(1.3rem,5cqw,1.75rem)] font-normal tracking-[0.12em] text-(--home-heading)"
@@ -110,8 +110,8 @@ const sponsors: SponsorGroup[] = [
             :title="t('app.settings.title')"
             @click="mainStore.toggleSetting(true)"
           >
-            <cy-icon icon="lucide:settings" width="19px" class="text-(--home-icon)" />
-            <span class="hidden @min-[380px]:inline">{{ t('app.settings.title') }}</span>
+            <cy-icon icon="lucide:settings" width="1.1875rem" class="text-(--home-icon)" />
+            <span class="hidden @min-[23.75rem]:inline">{{ t('app.settings.title') }}</span>
           </button>
         </header>
         <section v-for="chapter in chapters" :key="chapter" class="mt-7 first-of-type:mt-4">
@@ -124,17 +124,17 @@ const sponsors: SponsorGroup[] = [
             {{ t(`app.about.${chapter}.sub-title`) }}
           </p>
           <template v-if="chapter === 'author' || chapter === 'team'">
-            <dl class="grid items-center gap-x-5 gap-y-3 @min-[440px]:grid-cols-[9rem_1fr]">
+            <dl class="grid items-center gap-x-5 gap-y-3 @min-[27.5rem]:grid-cols-[9rem_1fr]">
               <div
                 v-for="row in details[chapter]"
                 :key="row.label"
-                class="grid gap-1 @min-[440px]:contents"
+                class="grid gap-1 @min-[27.5rem]:contents"
               >
                 <dt class="text-muted flex items-center gap-2 text-sm">
-                  <cy-icon :icon="row.icon" width="18px" class="text-(--home-icon)" />
+                  <cy-icon :icon="row.icon" width="1.125rem" class="text-(--home-icon)" />
                   {{ t(`app.about.${chapter}.${row.label}`) }}
                 </dt>
-                <dd class="flex min-w-0 flex-wrap gap-x-5 pl-6.5 @min-[440px]:pl-0">
+                <dd class="flex min-w-0 flex-wrap gap-x-5 pl-6.5 @min-[27.5rem]:pl-0">
                   <span
                     v-for="value in row.values"
                     :key="value"
@@ -158,18 +158,23 @@ const sponsors: SponsorGroup[] = [
                 :href="link.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group hover:bg-adjust grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm @min-[440px]:px-4"
+                class="group hover:bg-adjust grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm @min-[27.5rem]:px-4"
               >
                 <span class="text-muted flex items-center gap-2 text-balance">
-                  <cy-icon :icon="link.icon" width="20px" class="shrink-0 text-(--home-icon)" />
+                  <cy-icon :icon="link.icon" width="1.25rem" class="shrink-0 text-(--home-icon)" />
                   {{ t(link.caption) }}
                 </span>
                 <span
                   class="ml-auto flex min-h-8 items-center gap-1.5 text-(--home-heading) group-hover:underline"
                 >
-                  <cy-icon v-if="link.star" icon="lucide:star" width="17px" class="text-gold" />
+                  <cy-icon
+                    v-if="link.star"
+                    icon="lucide:star"
+                    width="1.0625rem"
+                    class="text-gold"
+                  />
                   {{ link.name }}
-                  <cy-icon icon="lucide:arrow-up-right" width="16px" class="text-(--home-icon)" />
+                  <cy-icon icon="lucide:arrow-up-right" width="1rem" class="text-(--home-icon)" />
                 </span>
               </a>
             </div>
@@ -180,7 +185,7 @@ const sponsors: SponsorGroup[] = [
               <h4 class="mb-2 text-sm font-normal text-(--home-heading)">
                 {{ t(`app.about.sponsor.${group.id}`) }}
               </h4>
-              <ul class="grid gap-x-7 gap-y-2 @min-[540px]:grid-cols-2">
+              <ul class="grid gap-x-7 gap-y-2 @min-[33.75rem]:grid-cols-2">
                 <li
                   v-for="member in group.members"
                   :key="member.name"
@@ -214,7 +219,7 @@ const sponsors: SponsorGroup[] = [
           </i18n-t>
           <div class="mt-3 flex items-center justify-center gap-2">
             <router-link class="paper-action" :to="{ name: AppRouteNames.Home }">
-              <cy-icon icon="lucide:house" width="18px" />
+              <cy-icon icon="lucide:house" width="1.125rem" />
               {{ t('app.page-title.home') }}
             </router-link>
             <AppNightModeToggle v-if="storageAvailable" compact />

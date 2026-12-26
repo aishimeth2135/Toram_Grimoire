@@ -45,16 +45,16 @@ onMounted(async () => {
     :href="`https://discord.com/invite/${invite}`"
     target="_blank"
     rel="noopener noreferrer"
-    class="group bg-haze hover:bg-adjust mt-4 block overflow-hidden rounded-xl @min-[540px]:flex"
+    class="group bg-haze hover:bg-adjust mt-4 block overflow-hidden rounded-xl @min-[33.75rem]:flex"
   >
     <img
       v-if="group?.splashUrl"
       :src="group.splashUrl"
       alt=""
-      class="no-container:h-28 h-[clamp(96px,30cqw,160px)] w-full object-cover @min-[540px]:h-28 @min-[540px]:w-1/3"
+      class="no-container:h-28 h-[clamp(6rem,30cqw,10rem)] w-full object-cover @min-[33.75rem]:h-28 @min-[33.75rem]:w-1/3"
       @error="group.splashUrl = ''"
     />
-    <div class="flex grow items-center gap-3 p-3 @min-[440px]:px-5">
+    <div class="flex grow items-center gap-3 p-3 @min-[27.5rem]:px-5">
       <img
         v-if="group?.iconUrl"
         :src="group.iconUrl"
@@ -64,13 +64,13 @@ onMounted(async () => {
         class="shrink-0 rounded-xl"
         @error="group.iconUrl = ''"
       />
-      <cy-icon v-else icon="mdi:discord" width="36px" class="shrink-0 text-(--home-icon)" />
+      <cy-icon v-else icon="mdi:discord" width="2.25rem" class="shrink-0 text-(--home-icon)" />
       <div>
         <div>{{ group?.name ?? "Toram's Pelulu" }}</div>
         <div class="text-muted flex flex-wrap items-center gap-1.5 text-sm">
           Discord
           <template v-if="group?.members">
-            <cy-icon icon="lucide:users-round" width="15px" />
+            <cy-icon icon="lucide:users-round" width="0.9375rem" />
             {{ group.members }}
           </template>
         </div>
@@ -79,7 +79,7 @@ onMounted(async () => {
         class="ml-auto flex shrink-0 items-center gap-1 text-sm text-(--home-heading) group-hover:underline"
       >
         {{ t('app.about.partnership.join') }}
-        <cy-icon icon="lucide:arrow-up-right" width="17px" class="text-(--home-icon)" />
+        <cy-icon icon="lucide:arrow-up-right" width="1.0625rem" class="text-(--home-icon)" />
       </span>
     </div>
   </a>

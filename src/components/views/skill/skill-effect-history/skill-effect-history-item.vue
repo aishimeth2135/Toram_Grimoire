@@ -167,8 +167,8 @@ const detailVisible = ref(introductionBranchItemDatas.value.length === 0)
 
 <style scoped>
 .history-item-compare + .history-item-compare {
-  margin-top: 12px;
+  margin-top: 0.75rem;
   border-top: 1px solid var(--app-line);
-  padding-top: 12px;
+  padding-top: 0.75rem;
 }
 </style>

@@ -22,7 +22,7 @@ const settingStore = useSettingStore()
   >
     <cy-icon
       :icon="settingStore.appNightMode ? 'lucide:moon' : 'lucide:sun'"
-      width="20px"
+      width="1.25rem"
       class="text-current"
     />
     <span class="ml-2">{{ t('app.settings.night-mode.title') }}</span>
@@ -34,10 +34,10 @@ const settingStore = useSettingStore()
   display: flex;
   flex-direction: row-reverse;
   justify-content: space-between;
-  border-radius: 12px;
-  padding-inline: 12px;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
   width: 100%;
-  min-height: 44px;
+  min-height: 2.75rem;
   color: var(--app-ink);
   text-align: left;
 
@@ -61,7 +61,7 @@ const settingStore = useSettingStore()
 }
 
 .app-night-mode.compact {
-  width: 44px;
+  width: 2.75rem;
 
   span {
     display: none;
@@ -70,7 +70,9 @@ const settingStore = useSettingStore()
 
 @container side-menu (width <= 56px) {
   .app-night-mode {
-    width: 44px;
+    justify-content: center;
+    padding-inline: 0;
+    width: var(--menu-item-width);
 
     span {
       display: none;

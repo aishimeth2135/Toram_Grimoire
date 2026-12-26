@@ -61,7 +61,7 @@ const limitReached = computed(
 
 <template>
   <div
-    class="wd:grid wd:grid-cols-[minmax(0,1fr)_340px] wd:grid-rows-1 wd:gap-4 flex h-[min(76dvh,calc(94dvh-6rem-env(safe-area-inset-bottom)))] min-w-0 flex-col"
+    class="wd:grid wd:grid-cols-[minmax(0,1fr)_21.25rem] wd:grid-rows-1 wd:gap-4 flex h-[min(76dvh,calc(94dvh-6rem-env(safe-area-inset-bottom)))] min-w-0 flex-col"
   >
     <div class="paper-tabs wd:hidden mb-3 grid shrink-0 grid-cols-2">
       <button class="paper-action" :class="{ active: tabIndex === 0 }" @click="tabIndex = 0">

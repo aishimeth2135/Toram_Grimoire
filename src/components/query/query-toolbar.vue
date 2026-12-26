@@ -84,7 +84,7 @@ onBeforeRouteLeave(() => {
 
 <template>
   <div
-    class="sticky z-20 mt-auto pt-2 pb-[calc(8px+env(safe-area-inset-bottom))]"
+    class="sticky z-20 mt-auto pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))]"
     :style="{
       'bottom': bottomInset + 'px',
       'marginBottom': bottomInset + 'px',
@@ -103,7 +103,7 @@ onBeforeRouteLeave(() => {
         :class="
           availableHeight < 360
             ? 'bottom-0 max-h-[calc(var(--visible-height)-4.5rem-env(safe-area-inset-bottom))]'
-            : 'bottom-[calc(100%+8px)] max-h-[min(36rem,calc(var(--visible-height)-8rem-env(safe-area-inset-bottom)))]'
+            : 'bottom-[calc(100%+0.5rem)] max-h-[min(36rem,calc(var(--visible-height)-8rem-env(safe-area-inset-bottom)))]'
         "
       >
         <header class="border-line flex shrink-0 items-center gap-1 border-b py-1 pr-1 pl-3">

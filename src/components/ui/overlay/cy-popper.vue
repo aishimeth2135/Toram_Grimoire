@@ -67,7 +67,7 @@ const selectInput = () => {
   --cy-popper-viewport-padding: 8px;
   z-index: 100;
   min-width: min(15rem, var(--reka-popover-content-available-width));
-  max-width: min(512px, var(--reka-popover-content-available-width));
+  max-width: min(32rem, var(--reka-popover-content-available-width));
 
   /* 讓有陰影的那一層負責捲動，避免外層裁切陰影。 */
   &.theme-common,
@@ -78,7 +78,7 @@ const selectInput = () => {
 
   &.theme-common {
     box-shadow: var(--shadow-md);
-    border-radius: 14px;
+    border-radius: 0.875rem;
   }
 
   &[data-state='open'] {

@@ -22,10 +22,10 @@ const canHover = window.matchMedia('(hover: hover)')
     :class="{ 'wrapper-minimize': minimize, 'wrapper-pinned': pinned }"
   >
     <div class="content-container flex h-full flex-col">
-      <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-1.5">
+      <div class="flex min-h-14 shrink-0 items-center gap-2 py-1 pr-12 pl-(--menu-inset)">
         <button
           type="button"
-          class="app-left-menu-toggle paper-action size-11 shrink-0"
+          class="app-left-menu-toggle paper-action h-11 w-(--menu-item-width) shrink-0"
           :class="{ active: pinned }"
           :title="pinned ? t('app.side-menu.unpin') : t('app.side-menu.pin')"
           @click="pinned = !pinned"
@@ -58,6 +58,8 @@ const canHover = window.matchMedia('(hover: hover)')
   .app-left-menu--wrapper {
     --aside-inset: 0px;
     --aside-width: var(--app-side-menu-minimize-width);
+    --menu-inset: max(0.25rem, (var(--app-side-menu-minimize-width) - 2.75rem) / 2);
+    --menu-item-width: calc(var(--app-side-menu-minimize-width) - 2 * var(--menu-inset));
     display: block;
     position: fixed;
     z-index: 50;
@@ -115,14 +117,15 @@ const canHover = window.matchMedia('(hover: hover)')
 
       &::after {
         display: block;
-        top: 8px;
-        right: 7px;
+        top: 0.5rem;
+        right: 0.4375rem;
       }
     }
 
     .app-router-link {
-      padding-right: 12px;
-      width: 44px;
+      justify-content: center;
+      padding-inline: 0;
+      width: var(--menu-item-width);
     }
   }
 }

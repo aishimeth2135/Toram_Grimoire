@@ -87,7 +87,9 @@ const openSettings = () => {
   <div class="flex min-h-0 flex-col" :class="{ 'menu-collapsed': collapsed }">
     <PaperCorner class="menu-corner top-2.25 right-2.5 w-10 -scale-x-100" />
     <PaperCorner class="menu-corner right-2.5 bottom-2.25 w-10 rotate-180" />
-    <nav class="min-h-0 grow overflow-y-auto overscroll-contain py-1 pr-3 pl-1.5">
+    <nav
+      class="min-h-0 grow overflow-y-auto overscroll-contain py-1 pr-3 pl-(--menu-inset,0.375rem)"
+    >
       <AppRouterLink
         v-if="route.name !== AppRouteNames.Home"
         :data="homeRouteData"
@@ -125,7 +127,7 @@ const openSettings = () => {
         </div>
       </div>
     </nav>
-    <div class="border-line shrink-0 border-t py-2 pr-3 pl-1.5">
+    <div class="border-line shrink-0 border-t py-2 pr-3 pl-(--menu-inset,0.375rem)">
       <AppRouterLink :data="aboutRouteData" @navigate="emit('navigate')" />
       <AppNightModeToggle v-if="storageAvailable" />
       <button
@@ -154,13 +156,14 @@ const openSettings = () => {
 
     .app-router-link,
     .app-night-mode {
-      padding-right: 12px;
-      width: 44px;
+      justify-content: center;
+      padding-inline: 0;
+      width: var(--menu-item-width);
     }
 
     .app-router-link.selected::after {
-      top: 8px;
-      right: 7px;
+      top: 0.5rem;
+      right: 0.4375rem;
     }
   }
 }

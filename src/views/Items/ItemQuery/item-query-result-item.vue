@@ -80,7 +80,7 @@ const showBasic = computed(
 </script>
 
 <template>
-  <article class="last:rounded-b-[14px]" :class="{ 'bg-primary-tint/50': detailVisible }">
+  <article class="last:rounded-b-[0.875rem]" :class="{ 'bg-primary-tint/50': detailVisible }">
     <button
       type="button"
       class="hover:bg-primary-tint flex min-h-14 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left sm:gap-3 sm:px-4"

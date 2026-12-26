@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
 
-import { useResizeObserver } from '@/shared/composables/ElementObserver'
+import { useElementWidthInRem } from '@/shared/composables/ElementObserver'
 
 import { type EquipmentField, EquipmentFieldTypes } from '@/lib/Character/Character'
 import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
@@ -41,14 +41,13 @@ const field = computed<EquipmentField | undefined>(() =>
 )
 
 const workspace = useTemplateRef('workspace')
-const width = ref(0)
-const showSummary = computed(() => width.value >= 1140)
-const showList = computed(() => width.value >= 800)
+const workspaceWidth = useElementWidthInRem(workspace)
+const showSummary = computed(() => workspaceWidth.value >= 71.25)
+const showList = computed(() => workspaceWidth.value >= 50)
 const detailsOpen = ref(false)
 const pickerOpen = ref(false)
 
-useResizeObserver(workspace, () => {
-  width.value = workspace.value?.clientWidth ?? 0
+watch([showSummary, showList], () => {
   if (showSummary.value) {
     detailsOpen.value = false
   }
@@ -140,7 +139,7 @@ watch(
       </button>
     </template>
     <div ref="workspace" class="mx-auto flex h-full min-h-0 gap-4">
-      <div v-if="showSummary" class="w-[clamp(340px,27%,380px)] shrink-0 overflow-y-auto">
+      <div v-if="showSummary" class="w-[clamp(21.25rem,27%,23.75rem)] shrink-0 overflow-y-auto">
         <CharacterEquipmentDetails
           :equipment="equipment"
           :equipped="!!field"

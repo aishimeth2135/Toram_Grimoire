@@ -59,7 +59,7 @@ footer.paper-surface,
 }
 
 .paper-action {
-  padding-inline: 14px;
+  padding-inline: 0.875rem;
   color: var(--app-muted);
 }
 </style>

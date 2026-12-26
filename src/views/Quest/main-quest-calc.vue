@@ -93,21 +93,21 @@ const submitSections = computed<SubmitSection[]>(() =>
     <div class="@container mx-auto w-full max-w-6xl grow px-2 pt-3 tabular-nums sm:px-4">
       <div
         v-if="start && end"
-        class="flex min-h-full flex-col gap-3 @min-[848px]:grid @min-[848px]:grid-cols-2 @min-[848px]:items-start @min-[848px]:gap-4 @min-[848px]:pb-3"
+        class="flex min-h-full flex-col gap-3 @min-[53rem]:grid @min-[53rem]:grid-cols-2 @min-[53rem]:items-start @min-[53rem]:gap-4 @min-[53rem]:pb-3"
       >
         <MainQuestChapters
           :sections="sections"
           :start="start"
           :end="end"
           :skipped-sub-section-ids="skippedSubSectionIds"
-          class="@min-[848px]:sticky @min-[848px]:top-3"
+          class="@min-[53rem]:sticky @min-[53rem]:top-3"
           @update:start="start = $event"
           @update:end="end = $event"
         />
         <div
-          class="contents @min-[848px]:flex @min-[848px]:min-w-0 @min-[848px]:flex-col @min-[848px]:gap-3"
+          class="contents @min-[53rem]:flex @min-[53rem]:min-w-0 @min-[53rem]:flex-col @min-[53rem]:gap-3"
         >
-          <section class="paper-surface order-first p-3 sm:p-4 @min-[848px]:order-0">
+          <section class="paper-surface order-first p-3 sm:p-4 @min-[53rem]:order-0">
             <h1 class="paper-title mb-2">
               {{ t('app.page-title.main-quest-calc') }}<span class="paper-rule" />
             </h1>
@@ -203,7 +203,7 @@ const submitSections = computed<SubmitSection[]>(() =>
             :character-start-level="characterStartLevel"
             :character-start-percentage="characterStartPercentage"
             :diary-rounds="diaryRounds"
-            class="sticky bottom-0 z-10 mt-auto pb-[calc(8px+env(safe-area-inset-bottom))] @min-[848px]:top-0 @min-[848px]:bottom-auto @min-[848px]:order-first @min-[848px]:mt-0 @min-[848px]:pb-0"
+            class="sticky bottom-0 z-10 mt-auto pb-[calc(0.5rem+env(safe-area-inset-bottom))] @min-[53rem]:top-0 @min-[53rem]:bottom-auto @min-[53rem]:order-first @min-[53rem]:mt-0 @min-[53rem]:pb-0"
           />
         </div>
       </div>

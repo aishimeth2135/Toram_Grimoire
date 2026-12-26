@@ -2,7 +2,7 @@
   <div class="skill-branch-layout-normal paper-frame">
     <div class="pb-2">
       <div
-        class="border-line bg-haze flex min-h-11 items-center gap-2 rounded-t-[13px] border-b px-3 py-1.5 pr-12"
+        class="border-line bg-haze flex min-h-11 items-center gap-2 rounded-t-[0.8125rem] border-b px-3 py-1.5 pr-12"
       >
         <cy-icon :icon="nameIcon" class="text-gold" />
         <span>{{ container.get('name') }}</span>

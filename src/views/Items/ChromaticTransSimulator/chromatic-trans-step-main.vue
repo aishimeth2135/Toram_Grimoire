@@ -69,7 +69,7 @@ const groups = computed<GemGroup[]>(() => {
   <div class="@container space-y-4">
     <section v-for="group in groups" :key="group.id">
       <h3 class="paper-title mb-2">{{ t(groupKeys[group.id]) }}<span class="paper-rule" /></h3>
-      <div class="grid grid-cols-2 gap-x-1 gap-y-0.5 @min-[380px]:gap-x-3">
+      <div class="grid grid-cols-2 gap-x-1 gap-y-0.5 @min-[23.75rem]:gap-x-3">
         <ChromaticTransGemOption
           v-for="gem in group.gems"
           :key="gem"

@@ -33,7 +33,7 @@ const selected = defineModel<Item | null>({ required: true })
   <SelectRoot v-model="selected" :by="by">
     <SelectTrigger
       v-bind="$attrs"
-      class="group hover:border-primary-line data-[state=open]:border-primary-hint border-line bg-paper flex min-h-11 min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[12px_6px] border px-3 text-left text-lg"
+      class="group hover:border-primary-line data-[state=open]:border-primary-hint border-line bg-paper flex min-h-11 min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[0.75rem_0.375rem] border px-3 text-left text-lg"
     >
       <cy-icon :icon="icon" class="text-primary-mark shrink-0" />
       <span v-if="selected" class="grow truncate">
@@ -51,7 +51,7 @@ const selected = defineModel<Item | null>({ required: true })
         :side-offset="4"
         :collision-padding="8"
         :class="menuClass"
-        class="paper-theme border-line bg-paper z-100 max-h-[min(50dvh,var(--reka-select-content-available-height))] w-(--reka-select-trigger-width) overflow-hidden rounded-[14px_6px] border shadow-lg"
+        class="paper-theme border-line bg-paper z-100 max-h-[min(50dvh,var(--reka-select-content-available-height))] w-(--reka-select-trigger-width) overflow-hidden rounded-[0.875rem_0.375rem] border shadow-lg"
       >
         <SelectViewport class="p-1">
           <SelectItem

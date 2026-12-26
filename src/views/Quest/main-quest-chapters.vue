@@ -116,7 +116,7 @@ function selectSection(section: MainQuestSection) {
     </div>
     <div
       ref="list"
-      class="border-line relative max-h-[min(22rem,45dvh)] overflow-y-auto border-t @min-[848px]:max-h-[clamp(18rem,calc(100dvh-10rem),42rem)]"
+      class="border-line relative max-h-[min(22rem,45dvh)] overflow-y-auto border-t @min-[53rem]:max-h-[clamp(18rem,calc(100dvh-10rem),42rem)]"
     >
       <div v-for="chapter in chapters" :key="chapter.id" ref="groups" :data-chapter="chapter.id">
         <h3

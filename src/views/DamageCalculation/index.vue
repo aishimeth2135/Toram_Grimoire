@@ -173,12 +173,12 @@ const { t } = useI18n()
       v-if="currentCalculation"
       class="@container mx-auto w-full max-w-6xl grow space-y-3 px-2 pt-3 sm:px-4"
       :style="{
-        '--formula-offset': pinFormula ? formulaHeight + 20 + 'px' : '0px',
+        '--formula-offset': pinFormula ? `calc(${formulaHeight}px + 1.25rem)` : '0px',
         '--result-height': resultHeight + 'px',
       }"
     >
       <section
-        class="paper-surface grid grid-cols-1 gap-x-4 gap-y-2 p-3 @min-[840px]:grid-cols-[minmax(0,1fr)_auto]"
+        class="paper-surface grid grid-cols-1 gap-x-4 gap-y-2 p-3 @min-[52.5rem]:grid-cols-[minmax(0,1fr)_auto]"
       >
         <div class="flex min-w-0 items-center gap-1">
           <PaperSelect
@@ -187,7 +187,7 @@ const { t } = useI18n()
             by="index"
             :items="calculationItems"
             :model-value="calculationItems[currentIndex] ?? null"
-            menu-class="min-w-[min(24rem,100vw-24px)]"
+            menu-class="min-w-[min(24rem,100vw-1.5rem)]"
             @update:model-value="$event && store.selectCalculation($event.index)"
           />
           <button
@@ -196,7 +196,9 @@ const { t } = useI18n()
             @click="store.createCalculation()"
           >
             <cy-icon icon="lucide:plus" />
-            <span class="hidden @min-[500px]:inline">{{ t('damage-calculation.new-build') }}</span>
+            <span class="hidden @min-[31.25rem]:inline">{{
+              t('damage-calculation.new-build')
+            }}</span>
           </button>
           <button
             class="paper-action min-w-11"
@@ -209,7 +211,7 @@ const { t } = useI18n()
         </div>
         <div
           v-if="manageVisible"
-          class="border-line col-span-full space-y-2 border-y py-3 @min-[840px]:row-start-2"
+          class="border-line col-span-full space-y-2 border-y py-3 @min-[52.5rem]:row-start-2"
         >
           <label class="paper-field">
             <cy-icon icon="lucide:pencil" />
@@ -249,7 +251,7 @@ const { t } = useI18n()
               {{ t(damageItemTitleKeys[item.base.id]) }}
             </PaperRadio>
           </div>
-          <div class="flex min-w-0 grow items-center gap-1 @min-[600px]:grow-0">
+          <div class="flex min-w-0 grow items-center gap-1 @min-[37.5rem]:grow-0">
             <div class="paper-tabs grid grow grid-cols-2">
               <button
                 v-for="mode in calcModeList"
@@ -286,14 +288,14 @@ const { t } = useI18n()
         />
       </div>
       <div
-        class="contents @min-[900px]:grid @min-[900px]:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] @min-[900px]:items-start @min-[900px]:gap-4"
+        class="contents @min-[56.25rem]:grid @min-[56.25rem]:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] @min-[56.25rem]:items-start @min-[56.25rem]:gap-4"
       >
         <section
           ref="editorList"
-          class="paper-surface no-container:mb-3 no-container:[--editor-bottom:var(--result-height)] min-w-0 px-2 pb-3 sm:px-3 @max-[900px]:mb-3 @max-[900px]:[--editor-bottom:var(--result-height)]"
+          class="paper-surface no-container:mb-3 no-container:[--editor-bottom:var(--result-height)] min-w-0 px-2 pb-3 sm:px-3 @max-[56.25rem]:mb-3 @max-[56.25rem]:[--editor-bottom:var(--result-height)]"
           :class="
             pinFormula
-              ? '[--editor-offset:calc(var(--formula-offset)+8px)]'
+              ? '[--editor-offset:calc(var(--formula-offset)+0.5rem)]'
               : '[--editor-offset:calc(7rem+env(safe-area-inset-top))]'
           "
         >
@@ -332,16 +334,16 @@ const { t } = useI18n()
         </section>
         <aside
           ref="resultPanel"
-          class="sticky bottom-0 z-10 mt-auto min-w-0 @min-[900px]:top-[calc(var(--formula-offset)+4px)] @min-[900px]:bottom-auto @min-[900px]:mt-0"
+          class="sticky bottom-0 z-10 mt-auto min-w-0 @min-[56.25rem]:top-[calc(var(--formula-offset)+0.25rem)] @min-[56.25rem]:bottom-auto @min-[56.25rem]:mt-0"
         >
           <div
-            class="paper-surface no-container:rounded-b-none! no-container:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))] overflow-hidden @max-[900px]:rounded-b-none! @max-[900px]:pb-[calc(var(--damage-bottom-gap,8px)+env(safe-area-inset-bottom))]"
+            class="paper-surface no-container:rounded-b-none! no-container:pb-[calc(var(--damage-bottom-gap,0.5rem)+env(safe-area-inset-bottom))] overflow-hidden @max-[56.25rem]:rounded-b-none! @max-[56.25rem]:pb-[calc(var(--damage-bottom-gap,0.5rem)+env(safe-area-inset-bottom))]"
           >
             <button
-              class="paper-action w-full px-3! py-1 @min-[900px]:hidden!"
+              class="paper-action w-full px-3! py-1 @min-[56.25rem]:hidden!"
               @click="resultVisible = !resultVisible"
             >
-              <cy-icon :icon="resultMode.icon" class="hidden! shrink-0 @min-[400px]:inline-flex!" />
+              <cy-icon :icon="resultMode.icon" class="hidden! shrink-0 @min-[25rem]:inline-flex!" />
               <DamageCalculationResultItem :result-item="resultMode" />
               <cy-icon
                 class="shrink-0"
@@ -349,7 +351,7 @@ const { t } = useI18n()
               />
             </button>
             <div
-              class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[900px]:block @min-[900px]:max-h-[calc(100dvh-var(--formula-offset)-1.5rem)] @min-[900px]:p-4"
+              class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[56.25rem]:block @min-[56.25rem]:max-h-[calc(100dvh-var(--formula-offset)-1.5rem)] @min-[56.25rem]:p-4"
               :class="{ hidden: !resultVisible }"
             >
               <h2 class="paper-title mb-2">
@@ -393,17 +395,17 @@ const { t } = useI18n()
 }
 
 body:has(#__vue-devtools-container__) .damage-page {
-  --damage-bottom-gap: 44px;
+  --damage-bottom-gap: 2.75rem;
 }
 
 .damage-page [data-editor] :is(input, button) {
   scroll-margin-block: var(--editor-offset)
-    calc(var(--editor-bottom, var(--damage-bottom-gap, 0px)) + 8px);
+    calc(var(--editor-bottom, var(--damage-bottom-gap, 0px)) + 0.5rem);
 }
 
 @media (width < 880px) {
   .app-mobile-menu-space.bar-visible ~ .damage-page .damage-editor-header {
-    top: calc(3rem + 1px + env(safe-area-inset-top));
+    top: var(--app-mobile-menu-height);
   }
 }
 

@@ -62,11 +62,11 @@ const sliderStyle = useTabsSlider(tabsEl, currentValue, isHorizontal)
   }
 
   &.paper-tabs {
-    gap: 3px;
+    gap: 0.1875rem;
 
     & > .cy-tab {
       flex: 1;
-      padding: 4px 12px;
+      padding: 0.25rem 0.75rem;
       text-align: center;
     }
 

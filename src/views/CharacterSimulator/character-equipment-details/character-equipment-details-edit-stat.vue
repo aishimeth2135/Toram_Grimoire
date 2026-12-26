@@ -67,11 +67,11 @@ const getStatKey = (stat: StatRestriction) => stat.statId
         handle=".drag-handle"
       >
         <template #item="{ element: stat }">
-          <div class="flex items-end py-1.5 @min-[328px]:items-center">
+          <div class="flex items-end py-1.5 @min-[20.5rem]:items-center">
             <PaperNumberInput
               v-model:value="stat.value"
               :title="stat.title"
-              class="@min-[328px]:[&_label]:text-ink min-w-0 @min-[328px]:grid @min-[328px]:grid-cols-[minmax(0,1fr)_10rem] @min-[328px]:items-center @min-[328px]:gap-1 @min-[450px]:grid-cols-[minmax(0,1fr)_12rem] @min-[328px]:[&_label]:mb-0 @min-[328px]:[&_label]:wrap-anywhere @min-[450px]:[&_label]:text-base"
+              class="@min-[20.5rem]:[&_label]:text-ink min-w-0 @min-[20.5rem]:grid @min-[20.5rem]:grid-cols-[minmax(0,1fr)_10rem] @min-[20.5rem]:items-center @min-[20.5rem]:gap-1 @min-[28.125rem]:grid-cols-[minmax(0,1fr)_12rem] @min-[20.5rem]:[&_label]:mb-0 @min-[20.5rem]:[&_label]:wrap-anywhere @min-[28.125rem]:[&_label]:text-base"
             />
             <button
               class="paper-action w-11 shrink-0"

@@ -51,7 +51,7 @@ watch(
         </div>
       </div>
       <div v-if="!isEditing" class="min-h-0 grow overflow-y-auto">
-        <div v-if="equipment.crystals.length > 0" class="grid gap-4 @min-[540px]:grid-cols-2">
+        <div v-if="equipment.crystals.length > 0" class="grid gap-4 @min-[33.75rem]:grid-cols-2">
           <CharacterEquipmentDetailsCrystal
             v-for="crystal in equipment.crystals"
             :key="crystal.id"

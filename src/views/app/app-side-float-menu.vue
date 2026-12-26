@@ -100,9 +100,8 @@ watch(
 @reference "@/tailwind.css";
 
 .app-mobile-menu-space {
-  --mobile-menu-height: calc(env(safe-area-inset-top) + --spacing(12) + 1px);
-  top: calc(-1 * var(--mobile-menu-height));
-  height: var(--mobile-menu-height);
+  top: calc(-1 * var(--app-mobile-menu-height));
+  height: var(--app-mobile-menu-height);
 
   &.bar-visible {
     top: 0;

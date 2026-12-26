@@ -46,7 +46,7 @@ const { t } = useI18n()
         </button>
       </div>
     </div>
-    <div class="grid gap-3 @min-[460px]:grid-cols-2">
+    <div class="grid gap-3 @min-[28.75rem]:grid-cols-2">
       <template v-if="equipment.is(EquipmentKinds.Weapon)">
         <PaperNumberInput v-model:value="equipment.basicValue" title="ATK" />
         <PaperNumberInput

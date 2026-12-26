@@ -89,7 +89,7 @@ function undoReset() {
           v-for="(gem, index) in selections"
           :key="index"
           type="button"
-          class="enabled:hover:bg-primary-tint flex min-h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-b-2 px-0.5 py-1 text-sm disabled:cursor-default disabled:opacity-50 @min-[680px]/page:flex-row @min-[680px]/page:gap-2 @min-[680px]/page:text-base"
+          class="enabled:hover:bg-primary-tint flex min-h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-b-2 px-0.5 py-1 text-sm disabled:cursor-default disabled:opacity-50 @min-[42.5rem]/page:flex-row @min-[42.5rem]/page:gap-2 @min-[42.5rem]/page:text-base"
           :class="
             activeIndex === index
               ? 'border-primary-mark bg-primary-selected text-primary-ink'
@@ -115,7 +115,7 @@ function undoReset() {
       </nav>
     </section>
     <div
-      class="flex grow flex-col gap-3 @min-[820px]/page:grid @min-[820px]/page:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @min-[820px]/page:items-start @min-[820px]/page:gap-4"
+      class="flex grow flex-col gap-3 @min-[51.25rem]/page:grid @min-[51.25rem]/page:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] @min-[51.25rem]/page:items-start @min-[51.25rem]/page:gap-4"
     >
       <section class="paper-surface min-w-0 px-2 pb-3 sm:px-4 sm:pb-4">
         <div
@@ -153,9 +153,9 @@ function undoReset() {
         />
       </section>
       <aside
-        class="bg-haze sticky bottom-0 z-10 mt-auto flex max-h-[62dvh] min-w-0 flex-col gap-1 rounded-t-2xl pb-[max(8px,env(safe-area-inset-bottom))] @min-[820px]/page:top-3 @min-[820px]/page:bottom-auto @min-[820px]/page:mt-0 @min-[820px]/page:max-h-[calc(100dvh-1rem)] @min-[820px]/page:gap-3"
+        class="bg-haze sticky bottom-0 z-10 mt-auto flex max-h-[62dvh] min-w-0 flex-col gap-1 rounded-t-2xl pb-[max(0.5rem,env(safe-area-inset-bottom))] @min-[51.25rem]/page:top-3 @min-[51.25rem]/page:bottom-auto @min-[51.25rem]/page:mt-0 @min-[51.25rem]/page:max-h-[calc(100dvh-1rem)] @min-[51.25rem]/page:gap-3"
       >
-        <section class="paper-surface px-3 pb-3 @min-[820px]/page:p-4" aria-live="polite">
+        <section class="paper-surface px-3 pb-3 @min-[51.25rem]/page:p-4" aria-live="polite">
           <div class="flex items-center gap-2">
             <h2 class="paper-title">
               {{ t('chromatic-trans-simulator.result-title') }}
@@ -166,23 +166,23 @@ function undoReset() {
             </h2>
             <button
               type="button"
-              class="paper-action text-sm @min-[820px]/page:hidden!"
+              class="paper-action text-sm @min-[51.25rem]/page:hidden!"
               @click="showPreview = !showPreview"
             >
               {{ t('chromatic-trans-simulator.preview') }}
               <cy-icon :icon="showPreview ? 'lucide:chevron-down' : 'lucide:chevron-up'" small />
             </button>
           </div>
-          <div v-if="container.pool.length" class="flex flex-wrap gap-1 @min-[820px]/page:mt-3">
+          <div v-if="container.pool.length" class="flex flex-wrap gap-1 @min-[51.25rem]/page:mt-3">
             <ChromaticTransSwatch
               v-for="color in container.pool"
               :key="color"
               :color="color"
-              class="h-6 w-7 @min-[360px]/page:h-7 @min-[360px]/page:w-8 @min-[820px]/page:h-8 @min-[820px]/page:w-9"
+              class="h-6 w-7 @min-[22.5rem]/page:h-7 @min-[22.5rem]/page:w-8 @min-[51.25rem]/page:h-8 @min-[51.25rem]/page:w-9"
             />
           </div>
           <p
-            class="text-muted mt-2 text-sm @min-[820px]/page:block"
+            class="text-muted mt-2 text-sm @min-[51.25rem]/page:block"
             :class="{ hidden: container.pool.length }"
           >
             {{
@@ -193,7 +193,7 @@ function undoReset() {
           </p>
         </section>
         <section
-          class="paper-surface overflow-y-auto p-3 @min-[820px]/page:order-first @min-[820px]/page:block @min-[820px]/page:p-4"
+          class="paper-surface overflow-y-auto p-3 @min-[51.25rem]/page:order-first @min-[51.25rem]/page:block @min-[51.25rem]/page:p-4"
           :class="{ hidden: !showPreview }"
         >
           <h2 class="paper-title mb-3 flex-wrap">

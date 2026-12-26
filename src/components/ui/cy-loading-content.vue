@@ -9,7 +9,10 @@ defineProps<Props>()
 <template>
   <div>
     <cy-transition>
-      <div v-if="loading" class="bg-paper grid h-full min-h-60 place-items-center rounded-[14px]">
+      <div
+        v-if="loading"
+        class="bg-paper grid h-full min-h-60 place-items-center rounded-[0.875rem]"
+      >
         <cy-icon
           class="text-primary-mark motion-safe:animate-spin"
           icon="lucide:loader-circle"

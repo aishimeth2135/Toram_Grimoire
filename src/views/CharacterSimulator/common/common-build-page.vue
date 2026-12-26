@@ -69,7 +69,7 @@ const buildName = computed<string>({
           :icon="icon"
           :items="builds"
           by="id"
-          menu-class="min-w-[min(24rem,calc(100vw-24px))]"
+          menu-class="min-w-[min(24rem,calc(100vw-1.5rem))]"
           class="flex-1"
         >
           <template #badge="{ item }">

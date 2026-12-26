@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { computed, ref, useTemplateRef, watch, nextTick, onMounted } from 'vue'
+import { computed, nextTick, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useCharacterStore } from '@/stores/views/character'
 
 import { useAutoSave } from '@/shared/composables/AutoSave'
-import { useResizeObserver } from '@/shared/composables/ElementObserver'
+import { useElementWidthInRem } from '@/shared/composables/ElementObserver'
 import { registViewStatesCleaning } from '@/shared/composables/State'
 import { ViewNames } from '@/shared/consts/view'
 
@@ -32,16 +32,8 @@ const router = useRouter()
 const { editedCurrentEquipment, editedEquipmentEditMode, panel, characterSimulatorOptions } =
   useCharacterSimulatorState()
 const book = useTemplateRef('book')
-const wide = ref(false)
-
-const updateLayout = () => {
-  wide.value = (book.value?.clientWidth ?? 0) >= 1000
-}
-
-onMounted(updateLayout)
-
-// Switching columns also changes the observed container's height.
-useResizeObserver(book, () => requestAnimationFrame(updateLayout))
+const bookWidth = useElementWidthInRem(book)
+const wide = computed(() => bookWidth.value >= 62.5)
 
 watch(wide, () => {
   if (panel.value === 'stats' || panel.value === 'more') {
@@ -143,7 +135,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
 <template>
   <AppLayoutMain class="paper-theme sim-theme">
     <div ref="book" class="sim-book grow" :class="{ 'sim-wide': wide }">
-      <header class="sim-header paper-surface rounded-[3px]! shadow-none!">
+      <header class="sim-header paper-surface rounded-[0.1875rem]! shadow-none!">
         <button class="paper-action min-w-0" @click="panel = 'players'">
           <span class="sim-avatar"><cy-icon icon="lucide:user-round" width="1.25rem" /></span>
           <span class="text-ink truncate text-lg">

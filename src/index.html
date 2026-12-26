@@ -70,8 +70,8 @@
               var top = document.createElement('div')
               top.innerText =
                 '發生未知的錯誤，請將下方的錯誤訊息回報給作者。\nAn unknown error has occurred, please report the error message below to the author.'
-              top.style.marginBottom = '32px'
-              top.style.padding = '16px'
+              top.style.marginBottom = '2rem'
+              top.style.padding = '1rem'
               el.appendChild(top)
             }
             var row = document.createElement('div')
@@ -79,8 +79,8 @@
             if (extraMessage) {
               row.innerText += '\n' + extraMessage
             }
-            row.style.marginBottom = '16px'
-            row.style.padding = '16px'
+            row.style.marginBottom = '1rem'
+            row.style.padding = '1rem'
             el.appendChild(row)
           }
           if (extraMessage) {
@@ -127,6 +127,6 @@
     <div id="app-popovers"></div>
     <div id="app-loading"></div>
 
-    <div id="app--error" data-flag="0" style="max-width: 800px; margin: 16px auto"></div>
+    <div id="app--error" data-flag="0" style="max-width: 50rem; margin: 1rem auto"></div>
   </body>
 </html>

@@ -125,7 +125,7 @@ const selectInput = (event: MouseEvent) => {
 
 <style scoped>
 .counter-content.compact :deep(.cy-button-icon) {
-  width: clamp(36px, 11vw, 44px);
+  width: clamp(2.25rem, 11vw, 2.75rem);
 }
 
 .counter-content.cyan :deep(.cy-button-icon) {

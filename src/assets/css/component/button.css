@@ -3,9 +3,9 @@
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   max-width: 100%;
-  min-height: 44px;
+  min-height: 2.75rem;
   color: var(--app-ink);
   text-align: left;
   overflow-wrap: anywhere;
@@ -86,7 +86,7 @@
 .cy-button-icon {
   flex-shrink: 0;
   justify-content: center;
-  width: 44px;
+  width: 2.75rem;
   color: var(--button-color-main);
 
   & .cy-button-base-icon {

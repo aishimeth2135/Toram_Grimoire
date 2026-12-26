@@ -28,7 +28,7 @@
 }
 
 .home-game {
-  font-size: max(9px, 0.36em);
+  font-size: max(0.5625rem, 0.36em);
 }
 
 .home-brand {
@@ -67,7 +67,7 @@
   }
 
   .home-game {
-    font-size: max(10px, 1.6cqh);
+    font-size: max(0.625rem, 1.6cqh);
   }
 
   .home-brand {

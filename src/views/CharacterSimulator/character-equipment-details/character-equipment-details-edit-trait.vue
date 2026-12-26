@@ -66,7 +66,7 @@ const maxStack = computed(() => props.equipment.trait?.getMaxStack() ?? 1)
           <div class="mt-2 pl-1.5">
             <EquipmentTraitCaption :trait-item="equipment.trait!.base" class="text-sm" />
           </div>
-          <div class="mt-4 grid gap-3 @min-[460px]:grid-cols-2">
+          <div class="mt-4 grid gap-3 @min-[28.75rem]:grid-cols-2">
             <PaperNumberInput
               v-model:value="equipment.trait!.level"
               :title="t('equipment-trait.trait-level')"

@@ -176,7 +176,7 @@ const editCandidate = () => {
       <button
         v-for="(tab, i) in tabs"
         :key="tab.icon"
-        class="relative flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 border-b-2 text-sm @min-[600px]:flex-row @min-[600px]:gap-2 @min-[600px]:text-base"
+        class="relative flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 border-b-2 text-sm @min-[37.5rem]:flex-row @min-[37.5rem]:gap-2 @min-[37.5rem]:text-base"
         :class="
           slot === tab.index
             ? 'border-primary-mark text-primary-ink'
@@ -204,7 +204,7 @@ const editCandidate = () => {
         {{ t('character-simulator.workbench.avatar', { n }) }}
       </button>
     </div>
-    <div class="grid items-start gap-4 @min-[1150px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div class="grid items-start gap-4 @min-[71.875rem]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div>
         <CharacterEquipmentDetails
           v-if="currentField.equipment"

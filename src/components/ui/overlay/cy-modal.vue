@@ -12,7 +12,7 @@
       >
         <div class="modal-wrapper" :class="{ 'h-full': heightFull }">
           <div
-            class="border-line bg-paper flex h-full max-h-[94dvh] flex-col overflow-hidden rounded-t-[20px] border shadow-xl sm:rounded-[20px]"
+            class="border-line bg-paper flex h-full max-h-[94dvh] flex-col overflow-hidden rounded-t-[1.25rem] border shadow-xl sm:rounded-[1.25rem]"
           >
             <header class="border-line flex shrink-0 items-center gap-2 border-b py-1 pr-1 pl-4">
               <DialogTitle
@@ -211,7 +211,7 @@ const { t } = useI18n()
     max-height: 94dvh;
 
     @media (width >= 40rem) {
-      margin: 12px;
+      margin: 0.75rem;
     }
   }
 

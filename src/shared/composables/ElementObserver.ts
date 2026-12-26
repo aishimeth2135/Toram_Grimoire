@@ -1,4 +1,8 @@
-import { type Ref, onUnmounted, watch } from 'vue'
+import { type Ref, onUnmounted, ref, watch } from 'vue'
+
+import { useSettingStore } from '@/stores/app/setting'
+
+import { remToPixels } from '@/shared/utils/dom'
 
 export function useResizeObserver(target: Ref<HTMLElement | null>, cb: () => void) {
   if (window.ResizeObserver) {
@@ -38,4 +42,19 @@ export function useResizeObserver(target: Ref<HTMLElement | null>, cb: () => voi
       observer.disconnect()
     })
   }
+}
+
+export function useElementWidthInRem(target: Ref<HTMLElement | null>) {
+  const settings = useSettingStore()
+  const width = ref(0)
+
+  const update = () => {
+    width.value = target.value ? target.value.clientWidth / remToPixels(1) : 0
+  }
+
+  // Changing the font size can move a breakpoint without resizing the element.
+  watch([target, () => settings.appRem], update, { flush: 'post' })
+  useResizeObserver(target, () => requestAnimationFrame(update))
+
+  return width
 }

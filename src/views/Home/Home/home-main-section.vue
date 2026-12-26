@@ -17,18 +17,18 @@ const { t } = useI18n()
       <CourtyardHeading
         tag="h2"
         :title="t(`app.home.groups.${group.id}`)"
-        class="min-h-6.5 text-[0.8125rem] @min-[433px]:min-h-6.75 @min-[433px]:text-sm"
+        class="min-h-6.5 text-[0.8125rem] @min-[27.0625rem]:min-h-6.75 @min-[27.0625rem]:text-sm"
       />
       <div class="grid" :class="group.id === 'other' ? 'grid-cols-2' : 'grid-cols-3'">
         <router-link
           v-for="link in group.links"
           :key="link.pathName"
           :to="{ name: link.pathName }"
-          class="home-link hover:bg-adjust focus-visible:bg-adjust relative flex min-w-0 items-center rounded-[10px] hover:text-(--home-heading)"
+          class="home-link hover:bg-adjust focus-visible:bg-adjust relative flex min-w-0 items-center rounded-[0.625rem] hover:text-(--home-heading)"
         >
-          <cy-icon :icon="link.icon" width="max(23px, 1.22em)" class="text-(--home-icon)" />
+          <cy-icon :icon="link.icon" width="max(1.4375rem, 1.22em)" class="text-(--home-icon)" />
           <span>{{ t(PAGE_TITLE_KEYS[link.pathName]) }}</span>
-          <span class="ml-auto hidden @min-[551px]:flex">
+          <span class="ml-auto hidden @min-[34.4375rem]:flex">
             <cy-icon icon="lucide:chevron-right" width="0.95em" class="text-(--home-icon)" />
           </span>
         </router-link>
@@ -39,7 +39,7 @@ const { t } = useI18n()
 
 <style scoped>
 .home-note {
-  padding: 11px 10px 13px;
+  padding: 0.6875rem 0.625rem 0.8125rem;
 }
 
 h2 {
@@ -52,14 +52,14 @@ h2 {
 
 @container home (width >= 560px) and (aspect-ratio >= 1.15) {
   .home-note {
-    padding: 9px clamp(10px, 2.66%, 30px) 11px;
+    padding: 0.5625rem clamp(0.625rem, 2.66%, 1.875rem) 0.6875rem;
   }
 }
 
 .home-link {
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
+  gap: 0.375rem;
   min-height: var(--home-link-height);
   font-size: clamp(0.875rem, 4.68cqw, 1em);
   line-height: 1.4;
@@ -86,18 +86,18 @@ h2 {
   }
 }
 
-@container (width >= 433px) {
+@container (width >= 27.0625rem) {
   .home-link {
     flex-direction: row;
     justify-content: flex-start;
-    gap: clamp(5px, 1.4cqw, 13px);
-    padding-inline: clamp(6px, 1.9cqw, 20px);
+    gap: clamp(0.3125rem, 1.4cqw, 0.8125rem);
+    padding-inline: clamp(0.375rem, 1.9cqw, 1.25rem);
     font-size: min(1em, 3.62cqw);
     text-align: left;
   }
 }
 
-@container (width >= 551px) {
+@container (width >= 34.4375rem) {
   .home-link {
     font-size: min(1em, 3.1cqw);
   }
@@ -105,11 +105,11 @@ h2 {
 
 @container home (height < 560px) {
   .home-note {
-    padding-block: 6px 8px;
+    padding-block: 0.375rem 0.5rem;
   }
 
   .home-link {
-    row-gap: 3px;
+    row-gap: 0.1875rem;
     line-height: 1.3;
   }
 }

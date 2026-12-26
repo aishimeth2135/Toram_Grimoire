@@ -73,7 +73,7 @@ const pick = (item: CharacterEquipment) => {
     <section
       v-show="inline || panelContent"
       class="flex h-full min-h-0 min-w-0 flex-col overflow-hidden"
-      :class="{ 'paper-surface w-[clamp(340px,27%,380px)] shrink-0': inline }"
+      :class="{ 'paper-surface w-[clamp(21.25rem,27%,23.75rem)] shrink-0': inline }"
       @keydown.esc="handleEscape"
       @scroll.capture="rememberPosition"
     >

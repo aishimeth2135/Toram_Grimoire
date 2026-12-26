@@ -2,7 +2,7 @@
 
 .skill-branch-formula-popover-wrapper {
   text-decoration: underline dotted var(--app-primary-40);
-  text-underline-offset: 4px;
+  text-underline-offset: 0.25rem;
 }
 
 .skill-effect-wrapper,

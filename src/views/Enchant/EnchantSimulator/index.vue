@@ -2,7 +2,7 @@
   <AppLayoutMain class="paper-theme enchant-page">
     <div v-if="currentBuild" class="@container mx-auto w-full max-w-6xl grow px-2 pt-3 sm:px-4">
       <div
-        class="flex min-h-full flex-col gap-3 @min-[860px]:grid @min-[860px]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] @min-[860px]:items-start @min-[860px]:gap-4"
+        class="flex min-h-full flex-col gap-3 @min-[53.75rem]:grid @min-[53.75rem]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] @min-[53.75rem]:items-start @min-[53.75rem]:gap-4"
       >
         <div class="min-w-0 space-y-3 pb-3">
           <section class="paper-surface p-3 sm:p-4">
@@ -13,7 +13,7 @@
                 by="id"
                 :items="buildOptions"
                 :model-value="buildOptions[enchantBuilds.indexOf(currentBuild)] ?? null"
-                menu-class="min-w-[min(24rem,100vw-24px)]"
+                menu-class="min-w-[min(24rem,100vw-1.5rem)]"
                 @update:model-value="$event && store.setCurrentBuild($event.id)"
               />
               <button
@@ -21,7 +21,7 @@
                 :title="t('enchant-simulator.append-build')"
                 @click="createBuild"
               >
-                <cy-icon icon="lucide:plus" /><span class="hidden @min-[540px]:inline">{{
+                <cy-icon icon="lucide:plus" /><span class="hidden @min-[33.75rem]:inline">{{
                   t('enchant-simulator.append-build')
                 }}</span>
               </button>
@@ -131,11 +131,11 @@
           </div>
         </div>
         <aside
-          class="sticky bottom-0 z-10 mt-auto min-w-0 pb-[calc(8px+env(safe-area-inset-bottom))] @min-[860px]:top-3 @min-[860px]:bottom-auto @min-[860px]:mt-0"
+          class="sticky bottom-0 z-10 mt-auto min-w-0 pb-[calc(0.5rem+env(safe-area-inset-bottom))] @min-[53.75rem]:top-3 @min-[53.75rem]:bottom-auto @min-[53.75rem]:mt-0"
         >
           <div class="paper-surface overflow-hidden">
             <button
-              class="paper-action w-full flex-wrap justify-between! @min-[860px]:hidden!"
+              class="paper-action w-full flex-wrap justify-between! @min-[53.75rem]:hidden!"
               @click="resultVisible = !resultVisible"
             >
               <span class="flex items-center gap-2"
@@ -150,7 +150,7 @@
               <cy-icon :icon="resultVisible ? 'lucide:chevron-down' : 'lucide:chevron-up'" />
             </button>
             <div
-              class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[860px]:block @min-[860px]:max-h-[calc(100dvh-6rem)] @min-[860px]:p-4"
+              class="max-h-[55dvh] overflow-y-auto overscroll-contain px-3 pb-3 @min-[53.75rem]:block @min-[53.75rem]:max-h-[calc(100dvh-6rem)] @min-[53.75rem]:p-4"
               :class="{ hidden: !resultVisible }"
             >
               <EnchantResult :equipment="currentEquipment" />
