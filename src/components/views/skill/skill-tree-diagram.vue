@@ -3,9 +3,9 @@
     class="app--draw-skill-tree select-none"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:xlink="http://www.w3.org/1999/xlink"
-    :width="drawTreeData.width"
+    :width="diagramWidth"
     :height="drawTreeData.height + labelTopPadding"
-    :viewBox="`0 ${-labelTopPadding} ${drawTreeData.width} ${drawTreeData.height + labelTopPadding}`"
+    :viewBox="`${trimLeft} ${-labelTopPadding} ${diagramWidth} ${drawTreeData.height + labelTopPadding}`"
   >
     <defs>
       <pattern
@@ -159,9 +159,14 @@ if (!document.getElementById('app--draw-skill-tree-defs')) {
   document.body.append(svg)
 }
 
-const labelWidth = GetDrawSetting().gridWidth * 2 - 4
+const { gridWidth, svgPaddingX, textMargin } = GetDrawSetting()
+const labelWidth = gridWidth * 2 - 4
 const labelHeight = 36
 const labelTopPadding = 16
+const labelSidePadding = 4
+
+const trimRight = svgPaddingX - (labelWidth - gridWidth) / 2 - labelSidePadding
+const trimLeft = trimRight + textMargin
 
 const drawTreeData = computed(() => {
   return computeDrawSkillTreeData(props.skillTree, {
@@ -169,6 +174,8 @@ const drawTreeData = computed(() => {
     getSkillLevel: props.getSkillLevel,
   })
 })
+
+const diagramWidth = computed(() => drawTreeData.value.width - trimLeft - trimRight)
 
 const skillIconPatternData = computed(() => getSkillIconPatternData(props.skillTree))
 
