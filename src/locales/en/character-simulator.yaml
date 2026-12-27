@@ -331,8 +331,7 @@ registlet-build:
   detail: Details
   search: Search by registlet name
   default-tips: This build has no registlets yet.
-  main-tips-1: This feature is still in beta. Incomplete skill data may prevent some registlets from taking effect. Please report any missing registlets to the development team.
-  main-tips-2: Only registlets with numerical effects are supported. These include stat bonuses and changes to skill multipliers or hit counts. Some registlets with complex conditions may not work yet.
+  main-tips-1: The simulator currently focuses on registlets with numerical effects, such as stat bonuses and changes to skill multipliers or hit counts. Some registlets with complex conditions may not be supported yet.
 consumable-build:
   title: Consumables
   disable-consumable: Disable consumables

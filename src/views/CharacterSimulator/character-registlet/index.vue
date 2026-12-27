@@ -87,13 +87,9 @@ const addRegistletBuild = () => {
         </template>
         <template #tips>
           <div class="text-muted mt-3 space-y-1 pt-3 text-sm">
-            <p
-              v-for="tip in ['main-tips-1', 'main-tips-2']"
-              :key="tip"
-              class="flex items-start gap-2"
-            >
+            <p class="flex items-start gap-2">
               <cy-icon icon="lucide:info" small class="icon-first-line shrink-0" />
-              {{ t('character-simulator.registlet-build.' + tip) }}
+              {{ t('character-simulator.registlet-build.main-tips-1') }}
             </p>
           </div>
         </template>
