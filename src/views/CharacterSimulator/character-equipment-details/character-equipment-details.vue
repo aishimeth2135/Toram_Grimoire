@@ -94,7 +94,7 @@ const { editEquipment } = useCharacterSimulatorState()
     </div>
     <div
       v-if="equipment.is(EquipmentKinds.Weapon) || equipment.is(EquipmentKinds.Armor)"
-      class="text-muted mt-2 flex flex-wrap items-center gap-x-2 text-sm"
+      class="border-line text-muted flex flex-wrap items-center gap-x-2 border-b py-2 text-sm"
     >
       {{ equipment.is(EquipmentKinds.Weapon) ? 'ATK' : 'DEF'
       }}<span class="text-ink text-lg"
@@ -110,7 +110,7 @@ const { editEquipment } = useCharacterSimulatorState()
         <span class="text-ink text-lg">{{ equipment.stability }}%</span></template
       >
     </div>
-    <div class="border-line mt-2 border-t py-2">
+    <div class="py-2">
       <CharacterEquipmentDetailsStats v-if="equipment.stats.length" :stats="equipment.stats" />
       <span v-else class="text-muted text-sm">{{
         t('character-simulator.equipment-info.stat-empty')
