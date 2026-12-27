@@ -12,6 +12,10 @@ interface RouteLinkGroup {
   links: RouteLinkData[]
 }
 
+export const SKILL_ICON = 'lucide:book-open'
+
+export const REGISTLET_ICON = 'lucide:blend'
+
 export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
   {
     id: 'main',
@@ -36,7 +40,7 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
     icon: 'lucide:search',
     links: [
       {
-        icon: 'lucide:book-open',
+        icon: SKILL_ICON,
         pathName: AppRouteNames.SkillQuery,
       },
       {
@@ -52,7 +56,7 @@ export const ROUTE_LINK_GROUPS: RouteLinkGroup[] = [
         pathName: AppRouteNames.ConsumableQuery,
       },
       {
-        icon: 'lucide:blend',
+        icon: REGISTLET_ICON,
         pathName: AppRouteNames.RegistletQuery,
       },
       {

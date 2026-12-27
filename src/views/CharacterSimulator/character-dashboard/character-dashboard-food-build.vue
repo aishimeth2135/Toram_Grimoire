@@ -32,11 +32,11 @@ const displayedItems = computed<FoodsBuild['selectedFoods']>(() => props.foodBui
     "
     :empty-text="displayedItems.length ? '' : t('character-simulator.character-dashboard.no-food')"
   >
-    <ul class="divide-line divide-y tabular-nums">
+    <ul class="grid gap-x-6 tabular-nums @xl:grid-cols-2">
       <li
         v-for="item in displayedItems"
         :key="item.foodBase.foodBaseId"
-        class="flex items-center justify-between gap-3 py-2"
+        class="border-line flex min-w-0 items-center justify-between gap-3 border-b py-2 @xl:justify-start"
       >
         <span>{{ item.stat().show() }}</span>
         <span class="text-muted shrink-0">Lv. {{ item.level }}</span>

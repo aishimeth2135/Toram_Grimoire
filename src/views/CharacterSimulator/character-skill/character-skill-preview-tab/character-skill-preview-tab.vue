@@ -3,6 +3,7 @@ import { computed, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
+import { SKILL_ICON } from '@/shared/consts/route'
 
 import { SkillBuild } from '@/lib/Character/SkillBuild'
 import { Skill, SkillTree } from '@/lib/Skill/Skill'
@@ -93,7 +94,7 @@ const points = computed<ReturnType<SkillBuild['getSkillPointSum']>>(() =>
     <template v-if="selectedTree">
       <PaperSelect
         v-model="selectedTree"
-        icon="lucide:network"
+        :icon="SKILL_ICON"
         :items="trees"
         by="skillTreeId"
         :title="t('character-simulator.skill-build.skill-trees-directory.title')"

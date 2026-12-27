@@ -8,6 +8,7 @@ import { useCharacterStore } from '@/stores/views/character'
 import { useAutoSave } from '@/shared/composables/AutoSave'
 import { useElementWidthInRem } from '@/shared/composables/ElementObserver'
 import { registViewStatesCleaning } from '@/shared/composables/State'
+import { REGISTLET_ICON, SKILL_ICON } from '@/shared/consts/route'
 import { ViewNames } from '@/shared/consts/view'
 
 import type { Character } from '@/lib/Character/Character'
@@ -94,7 +95,7 @@ const tabDatas = computed<{ path: Pages; icon: string; text: string }[]>(() => {
     },
     {
       path: Pages.Skill,
-      icon: 'lucide:network',
+      icon: SKILL_ICON,
       text: t('character-simulator.skill-build.title'),
     },
     {
@@ -104,7 +105,7 @@ const tabDatas = computed<{ path: Pages; icon: string; text: string }[]>(() => {
     },
     {
       path: Pages.Registlet,
-      icon: 'lucide:gem',
+      icon: REGISTLET_ICON,
       text: t('character-simulator.registlet-build.title'),
     },
     {
@@ -149,7 +150,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             <CharacterWeaponIcons :character="characterStore.currentCharacter" />
           </button>
           <button class="paper-action max-w-52 min-w-0 text-sm" @click="openSkillBuild">
-            <cy-icon icon="lucide:network" />
+            <cy-icon :icon="SKILL_ICON" />
             <span class="truncate">{{ bindings.skillBuild.name }}</span>
           </button>
         </template>

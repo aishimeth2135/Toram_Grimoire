@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Draggable from 'vuedraggable'
 
 import { useCharacterStore } from '@/stores/views/character'
 
@@ -13,6 +14,7 @@ import {
 } from '@/lib/Character/CharacterComparisonTable'
 
 import CharacterDashboardSection from '../character-dashboard/character-dashboard-section.vue'
+import CharacterWeaponIcons from '../character-weapon-icons.vue'
 import PaperChoice from '@/components/ui/form/paper-choice.vue'
 import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 import CharacterComparisonTableEditor from './character-comparison-table-editor.vue'
@@ -34,6 +36,7 @@ const comparedCharacters = computed<Character[]>(() =>
     otherCharacters.value.some(item => item.id === character.id)
   )
 )
+const canReorder = computed(() => comparedCharacters.value.length > 1)
 const columns = useCharacterComparisonColumns(comparedCharacters)
 const isCompared = (character: Character) =>
   comparedCharacters.value.some(item => item.id === character.id)
@@ -62,31 +65,49 @@ const choosingCharacters = ref(false)
         </button>
       </div>
       <template v-if="currentTab === 'overview'">
-        <div class="flex flex-wrap items-center justify-between gap-x-3">
-          <span class="text-positive flex min-w-0 items-center gap-2">
-            <cy-icon icon="lucide:circle-check" class="shrink-0" />{{
-              characterStore.currentCharacter.name
-            }}
-          </span>
-          <button type="button" class="paper-action text-sm" @click="choosingCharacters = true">
-            <cy-icon icon="lucide:users" />{{
-              t('character-simulator.character-comparison.choose-characters')
-            }}
-            <span class="tabular-nums"
-              >{{ comparedCharacters.length }} / {{ CHARACTER_COMPARISON_CHARACTER_LIMIT }}</span
-            >
-          </button>
-        </div>
-        <div v-if="comparedCharacters.length" class="flex flex-wrap gap-x-2">
-          <button
-            v-for="character in comparedCharacters"
-            :key="character.id"
-            type="button"
-            class="paper-action text-sm"
-            @click="build.toggleCharacter(character)"
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-x-3">
+            <span class="text-positive flex min-w-0 items-center gap-2">
+              <cy-icon icon="lucide:circle-check" class="shrink-0" />{{
+                characterStore.currentCharacter.name
+              }}
+            </span>
+            <button type="button" class="paper-action text-sm" @click="choosingCharacters = true">
+              <cy-icon icon="lucide:users" />{{
+                t('character-simulator.character-comparison.choose-characters')
+              }}
+              <span class="tabular-nums"
+                >{{ comparedCharacters.length }} / {{ CHARACTER_COMPARISON_CHARACTER_LIMIT }}</span
+              >
+            </button>
+          </div>
+          <Draggable
+            v-if="comparedCharacters.length"
+            :model-value="comparedCharacters"
+            item-key="id"
+            :disabled="!canReorder"
+            :animation="150"
+            ghost-class="opacity-40"
+            class="flex flex-wrap gap-1.5"
+            @update:model-value="build.comparedCharacters = $event"
           >
-            {{ character.name }}<cy-icon icon="lucide:x" small />
-          </button>
+            <template #item="{ element: character }">
+              <div
+                class="bg-primary-tint text-primary-ink flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 text-sm"
+                :class="{ 'cursor-grab touch-none select-none active:cursor-grabbing': canReorder }"
+                :title="canReorder ? t('character-simulator.build-common.move-tips') : undefined"
+              >
+                <CharacterWeaponIcons
+                  :character="character"
+                  main-only
+                  width="1.125rem"
+                  class="pointer-events-none"
+                />
+                {{ character.name }}
+                <cy-icon v-if="canReorder" icon="lucide:grip-vertical" small class="shrink-0" />
+              </div>
+            </template>
+          </Draggable>
         </div>
         <template v-if="build.tables.length">
           <CharacterComparisonTable

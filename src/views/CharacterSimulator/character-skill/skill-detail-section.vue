@@ -7,6 +7,7 @@ interface Props {
   compact?: boolean
 }
 interface Slots {
+  help?(): VNodeChild
   default(): VNodeChild
 }
 
@@ -23,6 +24,7 @@ defineSlots<Slots>()
   >
     <component :is="heading" class="paper-title" :class="compact ? 'py-1' : 'mb-2'">
       {{ title }}<span class="paper-rule" />
+      <slot name="help" />
     </component>
     <slot />
   </section>

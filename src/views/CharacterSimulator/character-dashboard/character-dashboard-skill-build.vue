@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
+import { SKILL_ICON } from '@/shared/consts/route'
 import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 import { CharacterSimulatorRouteNames } from '@/router/Character/enums'
@@ -57,7 +58,7 @@ const disabledText = computed(() =>
 
 <template>
   <CharacterDashboardSideWrapper
-    icon="lucide:network"
+    :icon="SKILL_ICON"
     :label="t('character-simulator.skill-build.title')"
     :title="skillBuild.name"
     :tab-path-name="CharacterSimulatorRouteNames.Skill"

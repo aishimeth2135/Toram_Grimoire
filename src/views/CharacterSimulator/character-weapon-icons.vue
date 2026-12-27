@@ -7,16 +7,23 @@ import { CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEqu
 
 interface Props {
   character: Character
+  mainOnly?: boolean
+  width?: string
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  mainOnly: false,
+  width: '1.5rem',
+})
 
 const { t } = useI18n()
 
-const fields = computed<EquipmentField[]>(() => [
-  props.character.equipmentField(EquipmentFieldTypes.MainWeapon),
-  props.character.equipmentField(EquipmentFieldTypes.SubWeapon),
-])
+const fields = computed<EquipmentField[]>(() => {
+  const main = props.character.equipmentField(EquipmentFieldTypes.MainWeapon)
+  return props.mainOnly
+    ? [main]
+    : [main, props.character.equipmentField(EquipmentFieldTypes.SubWeapon)]
+})
 </script>
 
 <template>
@@ -30,7 +37,7 @@ const fields = computed<EquipmentField[]>(() => [
           : CharacterEquipment.getImagePath(field.equipmentType)
       "
       :title="`${t('common.Equipment.field.' + field.type)} · ${CharacterEquipment.getTypeText(field.equipmentType)}`"
-      width="1.5rem"
+      :width="width"
     />
   </span>
 </template>

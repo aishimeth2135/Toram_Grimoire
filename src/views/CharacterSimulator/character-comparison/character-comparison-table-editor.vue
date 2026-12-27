@@ -105,15 +105,15 @@ const copyTable = () => {
         />
       </label>
       <div class="my-3">
-        <div v-if="selectedStats.length" class="flex flex-wrap gap-x-1">
+        <div v-if="selectedStats.length" class="flex flex-wrap gap-1.5">
           <button
             v-for="stat in selectedStats"
             :key="stat.id"
             type="button"
-            class="paper-action text-sm"
+            class="bg-primary-tint text-primary-ink hover:bg-primary-surface flex min-w-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-sm"
             @click="table.toggleCharacterStatIds(stat.id)"
           >
-            {{ stat.name }}<cy-icon icon="lucide:x" small />
+            {{ stat.name }}<cy-icon icon="lucide:x" small class="shrink-0" />
           </button>
         </div>
         <p v-else class="text-muted text-sm">

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
+import { SKILL_ICON } from '@/shared/consts/route'
 import type { SkillResultsState } from '@/stores/views/character/setup'
 
 import type { SkillBuild } from '@/lib/Character/SkillBuild'
@@ -146,7 +147,7 @@ const disableAllButtonTitle = computed(() => {
   <div v-else class="flex flex-wrap items-center justify-between gap-2 py-2">
     <p class="text-muted">{{ t('character-simulator.skill-build.no-effects') }}</p>
     <button class="paper-action" @click="emit('overview')">
-      <cy-icon icon="lucide:network" />{{ t('character-simulator.workbench.overview') }}
+      <cy-icon :icon="SKILL_ICON" />{{ t('character-simulator.workbench.overview') }}
     </button>
   </div>
 </template>

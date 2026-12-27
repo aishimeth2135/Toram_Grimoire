@@ -2,7 +2,7 @@ second: second
 confirm: Confirm
 cancel: Cancel
 clear: Clear
-split-string: ','
+split-string: ', '
 menu: Menu
 delete: Delete
 remove: Remove

@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
+import { SKILL_ICON } from '@/shared/consts/route'
 import { useCharacterSkillBuildStore } from '@/stores/views/character/skill-build'
 
 import { SkillTypes } from '@/lib/Skill/Skill'
@@ -52,6 +53,7 @@ const removeSkillBuild = () => {
     v-if="selectedBuild"
     v-model:selected-build="selectedBuild"
     v-model:builds="skillBuilds"
+    :icon="SKILL_ICON"
     :current-build="currentSkillBuild"
     @select-build="characterStore.setCharacterSkillBuild"
     @add-build="addSkillBuild"

@@ -36,11 +36,11 @@ const displayedItems = computed<ConsumableBuild['items']>(() =>
       displayedItems.length ? '' : t('character-simulator.character-dashboard.no-consumable')
     "
   >
-    <ul class="divide-line divide-y tabular-nums">
+    <ul class="grid gap-x-6 tabular-nums @xl:grid-cols-2">
       <li
         v-for="item in displayedItems"
         :key="item.base.id"
-        class="flex items-center justify-between gap-3 py-2"
+        class="border-line flex min-w-0 items-center justify-between gap-3 border-b py-2 @xl:justify-start"
       >
         <span>{{ item.base.name }}</span>
         <span class="text-muted text-right">{{ item.belongCategory.base.name }}</span>

@@ -20,10 +20,22 @@ const { t } = useI18n()
     heading="h4"
     :title="t('character-simulator.character-damage.skill-settings')"
   >
+    <template #help>
+      <cy-popover
+        tag="button"
+        type="button"
+        triggers="hover click"
+        placement="bottom-end"
+        class="paper-action -my-2 w-11 shrink-0"
+        popper-content-class="max-w-xs space-y-2 p-3 text-sm/relaxed"
+      >
+        <cy-icon icon="lucide:circle-question-mark" />
+        <template #popper>
+          <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}</p>
+          <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}</p>
+        </template>
+      </cy-popover>
+    </template>
     <CharacterSkillItemOptionsFields :skill-results-state="skillResultsState" />
-    <div class="text-muted space-y-1 pt-2 text-sm">
-      <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-1') }}</p>
-      <p>{{ t('character-simulator.skill-build.skill-branch-state-save-tips-2') }}</p>
-    </div>
   </SkillDetailSection>
 </template>

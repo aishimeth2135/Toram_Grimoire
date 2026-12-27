@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
+import { REGISTLET_ICON } from '@/shared/consts/route'
 import { useCharacterRegistletBuildStore } from '@/stores/views/character/registlet-build'
 
 import { useNotify } from '@/shared/composables/Notify'
@@ -60,6 +61,7 @@ const addRegistletBuild = () => {
   <CommonBuildPage
     v-model:selected-build="selectedBuild"
     v-model:builds="registletBuilds"
+    :icon="REGISTLET_ICON"
     :current-build="currentRegistletBuild"
     @select-build="characterStore.setCharacterRegistletBuild"
     @add-build="addRegistletBuild"
