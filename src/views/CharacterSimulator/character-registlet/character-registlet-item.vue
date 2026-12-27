@@ -45,7 +45,7 @@ const { t } = useI18n()
         "
         :title="t('character-simulator.workbench.level')"
         :range="[0, item.base.maxLevel]"
-        class="order-last w-full border-0! pl-9 @md:order-0 @md:w-auto @md:py-0 @md:pl-0"
+        class="order-last w-full border-0! @xs:pl-9 @md:order-0 @md:w-64 @md:py-0 @md:pl-0"
       />
       <button
         type="button"
