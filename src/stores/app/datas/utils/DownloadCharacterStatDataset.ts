@@ -112,7 +112,15 @@ function parseItem(id: string, row: Record<string, unknown>) {
 }
 
 export function parseCharacterStatRows(rows: string[][]) {
-  const categories = new Map<string, { name: string; items: ReturnType<typeof parseItem>[] }>()
+  const categories = new Map<
+    string,
+    {
+      id: string
+      name: string
+      translations: Translations<string>
+      items: ReturnType<typeof parseItem>[]
+    }
+  >()
   const statIds = new Set<string>()
   for (const [kind, payload] of rows.slice(1)) {
     const row = manifestObject(JSON.parse(payload))
@@ -121,7 +129,12 @@ export function parseCharacterStatRows(rows: string[][]) {
       if (!id || categories.has(id) || !text(row.name).trim()) {
         invalid()
       }
-      categories.set(id, { name: text(row.name), items: [] })
+      categories.set(id, {
+        id,
+        name: text(row.name),
+        translations: row.translations === undefined ? {} : localized(row.translations, text),
+        items: [],
+      })
       continue
     }
     if (
@@ -155,8 +168,8 @@ export function loadCharacterStatCatalog(
   const localize = <T>(base: T, translation: Translations<T>): T =>
     localizeDatasetValue(base, translation, selectedLocales)
 
-  for (const { name, items } of catalog) {
-    const category = character.appendCharacterStatCategory(name)
+  for (const { id, name, translations: names, items } of catalog) {
+    const category = character.appendCharacterStatCategory(id, localize(name, names))
     for (const { conditions, translations, ...data } of items) {
       category.appendStat({
         ...data,

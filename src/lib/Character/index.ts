@@ -24,8 +24,8 @@ export default class CharacterSystem {
     return statBase
   }
 
-  appendCharacterStatCategory(name: string): CharacterStatCategory {
-    const category = CharacterStatCategory.create(this, name)
+  appendCharacterStatCategory(id: string, name: string): CharacterStatCategory {
+    const category = CharacterStatCategory.create(this, id, name)
     this.characterStatCategoryList.push(category)
     return category
   }

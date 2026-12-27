@@ -20,6 +20,7 @@ interface ComparisonRow {
   id: string
   name: string
   group: string
+  groupId: string
   value: string
   difference: string
   changed: boolean
@@ -49,7 +50,16 @@ const rows = computed<ComparisonRow[]>(() => {
           : '—'
         : (delta > 0 ? '+' : '') + stat.origin.getDisplayValue(delta)
       return [
-        { id: stat.id, name: stat.name, group: group.name, value, difference, changed, delta },
+        {
+          id: stat.id,
+          name: stat.name,
+          groupId: group.id,
+          group: group.name,
+          value,
+          difference,
+          changed,
+          delta,
+        },
       ]
     })
   )
@@ -101,7 +111,7 @@ const higherIsBetter = new Set([
       <div class="text-muted text-sm">{{ t('character-simulator.workbench.delta') }}</div>
       <template v-for="(row, i) in filtered" :key="row.id">
         <div
-          v-if="filtered[i - 1]?.group !== row.group"
+          v-if="filtered[i - 1]?.groupId !== row.groupId"
           class="bg-primary-tint text-primary-ink col-span-3 mt-2 rounded-lg px-2 py-1 text-left text-sm"
         >
           {{ row.group }}

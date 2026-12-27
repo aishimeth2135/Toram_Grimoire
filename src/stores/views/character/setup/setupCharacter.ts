@@ -131,6 +131,7 @@ export function prepareSetupCharacter() {
         return characterStatCategoryList
           .map(category => {
             return {
+              id: category.id,
               name: category.name,
               stats: category.stats.map(stat => {
                 const res = stat.result(pureStats, vars)
@@ -335,6 +336,7 @@ export interface CharacterStatResultWithId extends CharacterStatResult {
   name: string
 }
 export interface CharacterStatCategoryResult {
+  id: string
   name: string
   stats: CharacterStatResultWithId[]
 }

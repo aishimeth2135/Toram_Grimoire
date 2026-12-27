@@ -15,16 +15,18 @@ function calcResultToInt(value: number): number {
 class CharacterStatCategory {
   private _parent: CharacterSystem
   private readonly _stats: CharacterStat[]
+  readonly id: string
   name: string
 
-  private constructor(parent: CharacterSystem, name: string, stats: CharacterStat[]) {
+  private constructor(parent: CharacterSystem, id: string, name: string, stats: CharacterStat[]) {
     this._parent = parent
+    this.id = id
     this.name = name
     this._stats = stats
   }
 
-  static create(parent: CharacterSystem, name: string): CharacterStatCategory {
-    return markRaw(new CharacterStatCategory(parent, name, markRaw([])))
+  static create(parent: CharacterSystem, id: string, name: string): CharacterStatCategory {
+    return markRaw(new CharacterStatCategory(parent, id, name, markRaw([])))
   }
 
   get belongCategorys() {

@@ -31,6 +31,7 @@ const { characterStatCategoryResults } = storeToRefs(useCharacterStore())
 const categoryResults = computed<CharacterStatCategoryResult[]>(() => {
   return characterStatCategoryResults.value
     .map(result => ({
+      id: result.id,
       name: result.name,
       stats: result.stats.filter(
         stat =>
@@ -57,14 +58,14 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
   <div v-if="!categoryResults.length" class="text-muted py-4 text-sm">
     {{ t('character-simulator.main-tips.no-result') }}
   </div>
-  <div v-for="data in categoryResults" :key="data.name" class="my-4">
+  <div v-for="data in categoryResults" :key="data.id" class="my-4">
     <h2 class="paper-title mb-1">
       {{ data.name }}
       <span class="paper-rule" />
     </h2>
     <CharacterStatItem
       v-for="stat in data.stats"
-      :key="data.name + stat.id"
+      :key="stat.id"
       :character-stat-result="stat"
       :preview-visible="characterSimulatorOptions.characterStatsDetailPreviewVisible"
     />
