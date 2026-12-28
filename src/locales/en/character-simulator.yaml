@@ -187,7 +187,7 @@ skill-build:
   skills-preview: Skill overview
   no-effects: This build has no adjustable skill effects yet.
   search-trees: Search skill trees
-  remove-tree-warning: Removing "{name}" clears all skill and star gem levels in this tree. You cannot undo this.
+  remove-tree-warning: Removing "{name}" clears all skill and Star Gem levels in this tree. You cannot undo this.
   skill-trees-directory:
     title: Skill tree directory
     caption: Click a skill tree name to jump to that tree.
@@ -214,7 +214,7 @@ skill-build:
   no-any-build-tips: No skill builds yet.
   no-any-skill-tips:
     - This build has no skill trees yet.
-    - Add a skill tree to adjust skill and star gem levels.
+    - Add a skill tree to adjust skill and Star Gem levels.
   skill-tree-empty-tips: This skill tree has no skills yet.
   export-buile-title: Export build
   export-text: Export text
@@ -428,7 +428,7 @@ workbench:
   zoom: Zoom in
   list: List
   level: Level
-  star: Star gem
+  star: Star Gem
   overview: Go to overview
   target: Basic and target settings
   expected: Expected damage

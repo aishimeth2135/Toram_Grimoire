@@ -1,8 +1,8 @@
 skill-level: Skill level
-star-gem-level: Star gem level
+star-gem-level: Star Gem level
 skill-level-point: Skill points
-star-gem-level-point: Star gem points
-star-gem-list: Star gem list
+star-gem-level-point: Star Gem points
+star-gem-list: Star Gem list
 increase-level: Increase
 decrease-level: Decrease
 skill-build: Skill build
@@ -11,7 +11,7 @@ default-tips: No skill trees selected yet. Use the button in the bottom right to
 remove-build-tips: Build removed successfully.
 export-image:
   skill-point-sum-caption: 'Total skill points used: {sum}'
-  star-gem-point-sum-caption: 'Skill points from star gems: {sum}'
+  star-gem-point-sum-caption: 'Skill points from Star Gems: {sum}'
   watermark: Cy's Grimoire cy-grimoire.netlify.app
   preview-ios-tips: Some iOS browsers cannot set the file name when you download an image. If the file name does not end in .png, rename it to "XXX.png" to open the image.
   title: Export image

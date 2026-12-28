@@ -55,7 +55,12 @@ const invalid = computed(
     </button>
     <div class="min-w-20 grow basis-20">
       <div class="flex items-center gap-1">
-        <span :class="invalid ? 'text-muted' : 'text-ink font-semibold'">{{ skill.name }}</span>
+        <span
+          class="truncate"
+          :class="invalid ? 'text-muted' : 'text-ink font-semibold'"
+          :title="skill.name"
+          >{{ skill.name }}</span
+        >
         <SkillEquipmentRequirements v-if="invalid" :skill="skill" icon-only class="shrink-0" />
       </div>
       <div

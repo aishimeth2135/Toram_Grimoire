@@ -17,7 +17,7 @@ const { t } = useI18n()
       <button
         v-for="mode in [SkillLevelMode.Level, SkillLevelMode.StarGem]"
         :key="mode"
-        class="paper-action"
+        class="paper-action leading-tight"
         :class="{
           'active': skillLevelIncreaseMode === mode,
           'bg-blue-ink! text-paper!':

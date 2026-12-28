@@ -39,11 +39,11 @@ const showOptions = ref(false)
   <div class="flex items-center gap-1">
     <PaperChoice class="grow" :selected="selected" :disabled="disabled" @click="emit('toggle')">
       <cy-icon :icon="skillIconPath" width="1.5rem" class="shrink-0" />
-      <span class="min-w-0">
+      <span class="truncate" :title="skillResultsState.skill.name">
         {{ skillResultsState.skill.name }}
-        <span class="text-muted ml-1 inline-block text-sm text-nowrap tabular-nums">
-          Lv. {{ skillResultsState.skillLevel }}
-        </span>
+      </span>
+      <span class="text-muted shrink-0 text-sm text-nowrap tabular-nums">
+        Lv. {{ skillResultsState.skillLevel }}
       </span>
     </PaperChoice>
     <button
