@@ -570,6 +570,12 @@ export const useCharacterStore = defineStore('view-character', () => {
           result => skillBuild.getSkillBranchState(result.container.branchItem).enabled
         )
       )
+      .map(result => ({
+        ...result,
+        suffixContainers: result.suffixContainers.filter(
+          suffix => skillBuild.getSkillBranchState(suffix.branchItem).enabled
+        ),
+      }))
   })
 
   const availableRegistletBuffItems = computed(() =>

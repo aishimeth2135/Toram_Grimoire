@@ -406,7 +406,11 @@ export function setupCharacterSkills(
           checkPostpone(bch) &&
           bch.isA(SkillBranchNames.Buff) &&
           !bch.propBoolean('display_only') &&
-          (bch.stats.length > 0 || !!bch.buffs?.has(SkillBuffs.GuaranteedCritical))
+          (bch.stats.length > 0 ||
+            !!bch.buffs?.has(SkillBuffs.GuaranteedCritical) ||
+            bch.suffixBranches.some(
+              suffix => suffix.stats.length > 0 && suffixBranchFilter(suffix)
+            ))
         )
       }
       const buffValid = skillItem.effectItems.some(effectItem =>

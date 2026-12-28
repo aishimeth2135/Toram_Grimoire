@@ -225,12 +225,7 @@ export function setupDamageCalculation(
       }
 
       selectedBuffResults.value.forEach(result => {
-        const containers = [
-          result.container,
-          ...result.suffixContainers.filter(
-            suffix => skillBuild.value?.getSkillBranchState(suffix.branchItem).enabled
-          ),
-        ]
+        const containers = [result.container, ...result.suffixContainers]
         containers.forEach(container =>
           container.statContainers.forEach(statContainer => {
             if (isNumberString(statContainer.value)) {
