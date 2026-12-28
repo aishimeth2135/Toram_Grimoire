@@ -2,12 +2,12 @@ import { inplaceAssign, lastElement } from '@/shared/utils/array'
 import { toIndex, toInt } from '@/shared/utils/number'
 
 import { EquipmentTypes } from '@/lib/Character/CharacterEquipment'
-import { EquipmentRestrictions, StatComputed } from '@/lib/Character/Stat'
+import { EquipmentRestrictions } from '@/lib/Character/Stat'
 
 import { SkillBranch, SkillEffect, type SkillEffectBasicProps } from '../Skill'
 import { SkillBranchNames } from '../Skill'
 import { SkillBranchBuffs } from './SkillBranchBuffs'
-import { SkillBranchItem } from './SkillBranchItem'
+import { SkillBranchItem, type SkillBranchItemBaseChilds } from './SkillBranchItem'
 import type {
   BranchGroupState,
   SkillEffectItem,
@@ -349,22 +349,26 @@ function handleVirtualBranches(effectItem: SkillEffectItemBase) {
 export function initBranchesPostpone(effectItem: SkillEffectItem) {
   const allStackBranches = effectItem.branchItems.filter(_bch => _bch.isA(SkillBranchNames.Stack))
   const postponeVarList = ['$STR', '$INT', '$AGI', '$VIT', '$DEX', '$guard_power']
-  const checkStatsContainsPostponeVar = (stats: StatComputed[]) =>
-    stats.some(_stat => postponeVarList.some(stat => _stat.value.includes(stat)))
+  const usesPostponedVariable = (branch: SkillBranchItemBaseChilds) =>
+    branch.stats.some(stat => postponeVarList.some(name => stat.value.includes(name)))
+  const hasConditionalStat = (branch: SkillBranchItemBaseChilds) =>
+    branch.stats.some(stat => branch.hasProp(stat.statId, 'conditionValue'))
+
   effectItem.branchItems.forEach(bch => {
     const stackBranches = allStackBranches.filter(_bch =>
       bch.linkedStackIds.includes(_bch.stackId!)
     )
-    if (stackBranches.some(_bch => _bch.postpone)) {
-      bch.postpone = true
-    } else if (
-      checkStatsContainsPostponeVar(bch.stats) ||
-      bch.suffixBranches.some(suf => checkStatsContainsPostponeVar(suf.stats))
+    if (
+      stackBranches.some(_bch => _bch.postpone) ||
+      bch.isA(SkillBranchNames.Damage) ||
+      usesPostponedVariable(bch) ||
+      hasConditionalStat(bch) ||
+      bch.suffixBranches.some(usesPostponedVariable) ||
+      ((bch.isExactly(SkillBranchNames.Effect) || bch.isA(SkillBranchNames.Passive)) &&
+        bch.suffixBranches.some(
+          suffix => suffix.isA(SkillBranchNames.Extra) && hasConditionalStat(suffix)
+        ))
     ) {
-      bch.postpone = true
-    } else if (bch.isA(SkillBranchNames.Damage)) {
-      bch.postpone = true
-    } else if (bch.stats.some(stat => bch.hasProp(stat.statId, 'conditionValue'))) {
       bch.postpone = true
     }
   })

@@ -630,7 +630,8 @@ export function setupCharacterSkills(
   const { resultStates: damageSkillResultStates } = getSkillResultStatesComputed(damageSkillResults)
 
   const skillStatResults = computed(() => {
-    if (!buildsContext.value.skillBuild) {
+    const { skillBuild } = buildsContext.value
+    if (!skillBuild) {
       return {
         stats: [],
         conditionalStatContainers: [],
@@ -671,21 +672,19 @@ export function setupCharacterSkills(
     }
     list
       .filter(resultState => {
-        const state = buildsContext.value.skillBuild.getSkillState(resultState.skill)
+        const state = skillBuild.getSkillState(resultState.skill)
         return state.enabled && (state.level !== 0 || state.starGemLevel !== 0)
       })
       .forEach(resultState => {
         resultState.results
-          .filter(
-            result =>
-              buildsContext.value.skillBuild.getSkillBranchState(result.container.branchItem)
-                .enabled
-          )
+          .filter(result => skillBuild.getSkillBranchState(result.container.branchItem).enabled)
           .forEach(result => {
             result.container.statContainers.forEach(handleStatContainer)
-            result.suffixContainers.forEach(suffix =>
-              suffix.statContainers.forEach(handleStatContainer)
-            )
+            result.suffixContainers.forEach(suffix => {
+              if (skillBuild.getSkillBranchState(suffix.branchItem).enabled) {
+                suffix.statContainers.forEach(handleStatContainer)
+              }
+            })
           })
       })
     return {
