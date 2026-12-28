@@ -12,6 +12,7 @@ import type { SkillEffectItem } from '@/lib/Skill/SkillComputing'
 import CharacterSkillBottomMenu from '../character-skill-bottom-menu.vue'
 import CharacterSkillInspect from '../character-skill-inspect.vue'
 import CharacterSkillBuildExport from './character-skill-build-export.vue'
+import CharacterSkillPointSummary from './character-skill-point-summary.vue'
 import CharacterSkillTreeDirectory from './character-skill-tree-directory.vue'
 import CharacterSkillTreePreview from './character-skill-tree-preview.vue'
 import CharacterSkillTreeSelect from './character-skill-tree-select.vue'
@@ -163,10 +164,7 @@ const changeView = (mode: SkillTreeView) => {
           {{ t('character-simulator.workbench.' + view) }}
           <cy-icon :icon="expanded ? 'lucide:chevron-up' : 'lucide:sliders-horizontal'" />
         </button>
-        <span v-else class="text-muted text-right text-sm tabular-nums max-[365px]:text-xs">
-          {{ t('skill-simulator.skill-level-point') }} {{ points.level }} ·
-          {{ t('character-simulator.workbench.star') }} {{ points.starGemLevel }}
-        </span>
+        <CharacterSkillPointSummary v-else :points="points" />
       </div>
       <div
         class="[overflow-anchor:none]"
@@ -233,10 +231,7 @@ const changeView = (mode: SkillTreeView) => {
           :class="{ 'bg-primary-10': highlightedTree === tree }"
         >
           {{ tree.name }}<span class="paper-rule" />
-          <span class="text-muted text-sm font-normal tabular-nums"
-            >{{ t('skill-simulator.skill-level-point') }} {{ subtotal.level }} ·
-            {{ t('character-simulator.workbench.star') }} {{ subtotal.starGemLevel }}</span
-          >
+          <CharacterSkillPointSummary :points="subtotal" />
         </h3>
         <CharacterSkillTreePreview
           :skill-build="skillBuild"

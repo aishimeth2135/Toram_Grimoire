@@ -18,7 +18,11 @@ const { t } = useI18n()
         v-for="mode in [SkillLevelMode.Level, SkillLevelMode.StarGem]"
         :key="mode"
         class="paper-action"
-        :class="{ active: skillLevelIncreaseMode === mode }"
+        :class="{
+          'active': skillLevelIncreaseMode === mode,
+          'bg-blue-ink! text-paper!':
+            mode === SkillLevelMode.StarGem && skillLevelIncreaseMode === mode,
+        }"
         @click="skillLevelIncreaseMode = mode"
       >
         {{
