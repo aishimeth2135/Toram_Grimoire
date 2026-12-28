@@ -178,7 +178,7 @@
 
 ### 通知與復原
 
-- **位置與辨識** 窄版在頁面上方置中，避開底部導覽與提交按鈕。[視窗達 `wd`](../src/tailwind.css) 後移到右下方，預留安全區。透過 `const notify = useNotify()` 取得通知函式。一般、成功、警告、錯誤分別使用 `notify()`、`notify.success()`、`notify.warning()`、`notify.error()`。用圖示與語意色區分，正文維持 `text-ink`。長名稱可換行，關閉與復原按鈕至少 44px 高。
+- **位置與辨識** 通知預留頂部安全區，避開底部導覽與提交按鈕。窄版在上方置中，[視窗達 `wd`](../src/tailwind.css) 後靠右上方顯示。透過 `const notify = useNotify()` 取得通知函式。一般、成功、警告、錯誤分別使用 `notify()`、`notify.success()`、`notify.warning()`、`notify.error()`。用圖示與語意色區分，正文維持 `text-ink`。長名稱可換行，關閉與復原按鈕至少 44px 高。
 - **顯示時間** [通知佇列](../src/stores/app/notify.ts)最多同時顯示三筆，排隊和瀏覽器分頁隱藏時不計時。一般與成功 4 秒、警告 6 秒、錯誤或附操作的通知 8 秒。相同 `id` 合併次數，每次增加 1 秒，剩餘時間最多 8 秒。需要玩家讀完的[自動存檔錯誤](../src/shared/composables/AutoSave.ts)用 `persistent: true` 保留到手動關閉。
 - **復原條件** 用 `notify.undo()` 提供復原。呼叫端負責保存原值、檢查對象和連動狀態，確認可安全還原再執行。`onUndo` 回傳 `false` 時保留通知並說明原因，可用 `failureMessage` 指明限制。一般通知動作回傳 `false` 或設定 `dismissOnClick: false` 也會保留通知，實際移除時才呼叫 `onDismiss`。
 
@@ -227,6 +227,7 @@
 ### 角色模擬
 
 - **裝備與復原** 在[裝備庫](../src/views/CharacterSimulator/browse-equipments/browse-equipments-main-filters.vue)輸入名稱、套用標籤，預覽候選後取消。清除文字仍保留標籤，重設才回到欄位預設。再[換弓](../src/views/CharacterSimulator/character-equipment-fields/index.vue)並復原，核對主手、連動卸下的副手與[角色能力](../src/views/CharacterSimulator/character-stats/index.vue)。
+- **連續換裝** 在 390px 與 1024px 寬的視窗中[連續更換裝備](../src/views/CharacterSimulator/character-equipment-fields/index.vue)三次。趁三筆[通知](#通知與復原)仍顯示時選取下一件裝備，確認不必先關閉通知就能點按底部的換裝按鈕。
 - **工作區** 從[裝備清單](../src/views/CharacterSimulator/browse-equipments/equipment-browse-title.vue)分辨同名不同精鍊的裝備。在[進階編輯](../src/views/CharacterSimulator/character-equipment-details/character-equipment-details-float.vue)切換能力、鍛晶與特性，仍應能辨識正在編輯的裝備。開啟內層面板後依序按 Esc，先關面板，再離開工作區。
 - **技能與料理** 在[技能樹](../src/views/CharacterSimulator/character-skill/character-skill-preview-tab/character-skill-tree-preview.vue)只改星石，切換圖與清單，核對技能等級、星石與步進。選看另一份料理配置但不套用，確認角色綁定不變。[料理等級](../src/views/CharacterSimulator/character-food/character-food-item.vue)從零調高時會嘗試選取，達選取上限時應提示，並能分辨等級與選取是否各自改變。
 - **傷害分段** 修改[目標設定](../src/views/CharacterSimulator/character-damage/character-damage-settings.vue)，切回結果再返回設定，核對數值與分段。於[傷害分段](../src/views/CharacterSimulator/character-damage/character-damage-skill-result-item.vue)展開「其他增益」，搜尋並勾選[增益](../src/views/CharacterSimulator/character-damage/character-damage-buffs.vue)，勾選框應與標題首行對齊。展開「計算明細」再收合增益，明細應保持展開。重開增益後，搜尋字與選取仍保留。

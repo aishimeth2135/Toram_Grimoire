@@ -39,7 +39,7 @@ watch(
   <Teleport to="#app-notify">
     <TransitionGroup
       tag="div"
-      class="paper-theme wd:top-auto wd:right-2 wd:bottom-[calc(5rem+env(safe-area-inset-bottom))] wd:left-auto wd:w-full pointer-events-none fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-110 mx-auto flex max-h-[calc(100dvh-8rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-sm flex-col gap-2 px-3"
+      class="paper-theme wd:right-2 wd:left-auto wd:w-full pointer-events-none fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-110 mx-auto flex max-h-[calc(100dvh-8rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] max-w-sm flex-col gap-2 px-3"
       enter-active-class="motion-safe:transition motion-safe:duration-150"
       leave-active-class="pointer-events-none! motion-safe:transition motion-safe:duration-150"
       enter-from-class="opacity-0 motion-safe:-translate-y-1"
