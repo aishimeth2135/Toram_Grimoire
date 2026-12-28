@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { storeToRefs } from 'pinia'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { useCharacterStore } from '@/stores/views/character'
@@ -13,13 +13,15 @@ import CommonBuildPage from '../common/common-build-page.vue'
 import CharacterSkillPreviewTab from './character-skill-preview-tab/character-skill-preview-tab.vue'
 import CharacterSkillTab from './character-skill-tab/index.vue'
 
+import { useSkillMenuState } from './setup'
+
 defineOptions({
   name: 'CharacterSkill',
 })
 
 const { t } = useI18n()
 
-const currentTab = ref(2)
+const { currentTab } = useSkillMenuState()
 
 const characterStore = useCharacterStore()
 

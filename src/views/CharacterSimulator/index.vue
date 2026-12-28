@@ -1,10 +1,12 @@
 <script lang="ts" setup>
-import { computed, nextTick, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, useTemplateRef, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useCharacterStore } from '@/stores/views/character'
+import { useCharacterSkillBuildStore } from '@/stores/views/character/skill-build'
 
+import { useAppPageActions } from '@/shared/composables/App'
 import { useAutoSave } from '@/shared/composables/AutoSave'
 import { useElementWidthInRem } from '@/shared/composables/ElementObserver'
 import { registViewStatesCleaning } from '@/shared/composables/State'
@@ -22,6 +24,7 @@ import CharacterStats from './character-stats/index.vue'
 import CharacterWeaponIcons from './character-weapon-icons.vue'
 import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
+import { useSkillMenuState } from './character-skill/setup'
 import { useCharacterSimulatorState } from './setup'
 
 defineOptions({ name: 'CharacterSimulator' })
@@ -30,11 +33,36 @@ const { t } = useI18n()
 const characterStore = useCharacterStore()
 const route = useRoute()
 const router = useRouter()
+const { scrollToPageTop } = useAppPageActions()
+const skillStore = useCharacterSkillBuildStore()
+const skillMenu = useSkillMenuState()
+
+watch(() => skillStore.currentSkillBuild, skillMenu.reset, { immediate: true })
+
 const { editedCurrentEquipment, editedEquipmentEditMode, panel, characterSimulatorOptions } =
   useCharacterSimulatorState()
 const book = useTemplateRef('book')
 const bookWidth = useElementWidthInRem(book)
 const wide = computed(() => bookWidth.value >= 62.5)
+const showTopHint = ref(false)
+
+watchEffect(onCleanup => {
+  const root = document.getElementById('app-root')
+  if (wide.value || !root) {
+    showTopHint.value = false
+    return
+  }
+
+  const updateHint = () => {
+    showTopHint.value =
+      root.scrollTop > 0 &&
+      (root.scrollTop >= root.clientHeight / 2 ||
+        root.scrollTop + root.clientHeight >= root.scrollHeight - 1)
+  }
+  updateHint()
+  root.addEventListener('scroll', updateHint, { passive: true })
+  onCleanup(() => root.removeEventListener('scroll', updateHint))
+})
 
 watch(wide, () => {
   if (panel.value === 'stats' || panel.value === 'more') {
@@ -47,6 +75,8 @@ const navigate = async (name: string) => {
   await nextTick()
   if (route.name !== name) {
     await router.push({ name })
+  } else {
+    scrollToPageTop()
   }
 }
 
@@ -175,7 +205,10 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             :class="{ active: route.name === tab.path }"
             @click="navigate(tab.path)"
           >
-            <cy-icon :icon="tab.icon" width="1.3rem" />{{ tab.text }}
+            <cy-icon
+              :icon="showTopHint && route.name === tab.path ? 'lucide:arrow-up-to-line' : tab.icon"
+              width="1.3rem"
+            />{{ tab.text }}
           </button>
           <button
             v-if="!wide"
@@ -250,7 +283,9 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             :class="{ active: route.name === tab.path }"
             @click="navigate(tab.path)"
           >
-            <cy-icon :icon="tab.icon" />{{ tab.text }}
+            <cy-icon
+              :icon="showTopHint && route.name === tab.path ? 'lucide:arrow-up-to-line' : tab.icon"
+            />{{ tab.text }}
           </button>
         </div>
       </PaperPanel>

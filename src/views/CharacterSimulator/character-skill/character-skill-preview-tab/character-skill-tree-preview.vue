@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, shallowRef } from 'vue'
+import { computed, shallowRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { type SkillBuild } from '@/lib/Character/SkillBuild'
@@ -8,15 +8,14 @@ import { type Skill, type SkillTree } from '@/lib/Skill/Skill'
 import SkillTreeDiagram from '@/components/views/skill/skill-tree-diagram.vue'
 
 import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
-import CharacterSkillBottomMenu from '../character-skill-bottom-menu.vue'
 import CharacterSkillPreviewItem from './character-skill-preivew-item.vue'
 
-import { SkillLevelMode, useSkillTreeLevelOptions } from './setup'
+import { SkillLevelMode, type SkillTreeView, useSkillMenuState } from '../setup'
 
 interface Props {
   skillBuild: SkillBuild
   skillTree: SkillTree
-  isCurrentSkillBuild: boolean
+  view: SkillTreeView
 }
 interface Emits {
   (evt: 'inspect', skill: Skill): void
@@ -26,10 +25,8 @@ const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 const { t } = useI18n()
 const { skillLevelIncreaseMode, skillLevelIncreaseSign, skillLevelIncreaseStep } =
-  useSkillTreeLevelOptions()
+  useSkillMenuState()
 const star = computed(() => skillLevelIncreaseMode.value === SkillLevelMode.StarGem)
-const view = ref<'full' | 'zoom' | 'list'>('full')
-const modes = ['full', 'zoom', 'list'] as const
 const selected = shallowRef<Skill | null>(null)
 const pending = shallowRef<{ skill: Skill; level: number } | null>(null)
 const affected = computed<ReturnType<SkillBuild['checkLevelEffectedSkills']>>(() =>
@@ -58,7 +55,7 @@ const adjust = (skill: Skill, amount?: number) => {
     return
   }
 
-  if (build.checkLevelEffectedSkills(skill, next).length) {
+  if (props.view === 'list' && build.checkLevelEffectedSkills(skill, next).length) {
     pending.value = { skill, level: next }
   } else {
     build.setSkillLevel(skill, next)
@@ -77,21 +74,9 @@ const confirm = () => {
 
 <template>
   <div>
-    <div class="paper-tabs mb-2 grid grid-cols-3">
-      <button
-        v-for="mode in modes"
-        :key="mode"
-        class="paper-action"
-        :class="{ active: view === mode }"
-        @click="view = mode"
-      >
-        {{ t('character-simulator.workbench.' + mode) }}
-      </button>
-    </div>
-    <CharacterSkillBottomMenu class="sticky top-14 z-5 mb-2" />
     <div v-if="view !== 'list'" class="bg-paper overflow-x-auto rounded-xl py-2">
       <SkillTreeDiagram
-        :class="view === 'full' ? 'h-auto w-full' : 'max-w-none'"
+        :class="view === 'full' ? 'mx-auto h-auto max-w-full' : 'max-w-none'"
         :skill-tree="skillTree"
         :get-skill-level="getSkillLevel"
         :current-skill="selected"
@@ -107,12 +92,6 @@ const confirm = () => {
       @adjust="adjust(skill, $event)"
       @inspect="emit('inspect', skill)"
     />
-    <p v-if="!isCurrentSkillBuild" class="text-muted mt-2 text-sm">
-      {{ t('character-simulator.skill-build.skill-inspect.select-build-to-inspect') }}
-    </p>
-    <p v-else-if="view === 'list'" class="text-muted mt-2 text-sm">
-      {{ t('character-simulator.skill-build.skill-inspect.inspect-caption-1') }}
-    </p>
     <PaperPanel
       v-if="pending"
       :title="t('character-simulator.skill-build.effected-skills-title')"

@@ -10,7 +10,7 @@ import { getSkillIconPath } from '@/lib/Skill/drawSkillTree'
 
 import SkillEquipmentRequirements from '../skill-equipment-requirements.vue'
 
-import { useSkillTreeLevelOptions } from './setup'
+import { useSkillMenuState } from '../setup'
 import PaperCounter from '@/components/ui/form/paper-counter.vue'
 
 interface Props {
@@ -27,7 +27,7 @@ const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 const { t } = useI18n()
 const store = useCharacterStore()
-const { skillLevelIncreaseStep } = useSkillTreeLevelOptions()
+const { skillLevelIncreaseStep } = useSkillMenuState()
 const state = computed<ReturnType<SkillBuild['getSkillState']>>(() =>
   props.skillBuild.getSkillState(props.skill)
 )
@@ -57,7 +57,7 @@ const invalid = computed(
     </div>
     <PaperCounter
       :value="level"
-      :min="1"
+      :min="0"
       :max="10"
       :step="skillLevelIncreaseStep"
       compact

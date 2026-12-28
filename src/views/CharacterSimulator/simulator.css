@@ -15,6 +15,10 @@
   }
 }
 
+.sim-book:has(.sim-adjust) :is(.sim-header, .sim-nav) {
+  --app-paper-alpha: 100%;
+}
+
 .sim-adjust .paper-tabs {
   background: var(--app-adjust);
   padding: 0.125rem;

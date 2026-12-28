@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
 
-import { SkillLevelMode, useSkillTreeLevelOptions } from './character-skill-preview-tab/setup'
+import { SkillLevelMode, useSkillMenuState } from './setup'
 
 const { skillLevelIncreaseMode, skillLevelIncreaseSign, skillLevelIncreaseStep } =
-  useSkillTreeLevelOptions()
+  useSkillMenuState()
 
 const { t } = useI18n()
 </script>

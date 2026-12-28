@@ -55,46 +55,48 @@ const confirmRemoval = () => {
 </script>
 
 <template>
-  <PaperMenu :title="t('character-simulator.skill-build.skill-trees-directory.title')">
+  <PaperMenu :title="t('character-simulator.workbench.add-tree')">
     <template #trigger="{ shown }">
       <button class="paper-action" :class="{ active: shown }" @click="pendingRemoval = null">
         <cy-icon icon="lucide:plus" />{{ t('character-simulator.workbench.add-tree') }}
       </button>
     </template>
-    <div class="bg-paper sticky top-0 z-1 pb-2">
-      <PaperSearch
-        v-model="query"
-        :placeholder="t('character-simulator.skill-build.search-trees')"
-        @update:model-value="pendingRemoval = null"
-      />
-    </div>
-    <section v-for="{ category, skillTrees } in groups" :key="category.id" class="pb-2">
-      <h4 class="paper-title px-2 py-1">{{ category.name }}<span class="paper-rule" /></h4>
-      <div v-for="tree in skillTrees" :key="tree.skillTreeId">
-        <PaperChoice
-          class="w-full"
-          :selected="skillBuild.hasSkillTree(tree)"
-          @click="toggleTree(tree)"
-        >
-          {{ tree.name }}
-        </PaperChoice>
-        <div v-if="pendingRemoval === tree" class="p-2">
-          <p class="text-loss text-sm">
-            {{ t('character-simulator.skill-build.remove-tree-warning', { name: tree.name }) }}
-          </p>
-          <div class="flex justify-end gap-2">
-            <button class="paper-action" @click="pendingRemoval = null">
-              {{ t('global.cancel') }}
-            </button>
-            <button class="paper-action" @click="confirmRemoval">
-              <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
-            </button>
+    <template #default>
+      <div class="bg-paper sticky top-0 z-1 pb-2">
+        <PaperSearch
+          v-model="query"
+          :placeholder="t('character-simulator.skill-build.search-trees')"
+          @update:model-value="pendingRemoval = null"
+        />
+      </div>
+      <section v-for="{ category, skillTrees } in groups" :key="category.id" class="pb-2">
+        <h4 class="paper-title px-2 py-1">{{ category.name }}<span class="paper-rule" /></h4>
+        <div v-for="tree in skillTrees" :key="tree.skillTreeId">
+          <PaperChoice
+            class="w-full"
+            :selected="skillBuild.hasSkillTree(tree)"
+            @click="toggleTree(tree)"
+          >
+            {{ tree.name }}
+          </PaperChoice>
+          <div v-if="pendingRemoval === tree" class="p-2">
+            <p class="text-loss text-sm">
+              {{ t('character-simulator.skill-build.remove-tree-warning', { name: tree.name }) }}
+            </p>
+            <div class="flex justify-end gap-2">
+              <button class="paper-action" @click="pendingRemoval = null">
+                {{ t('global.cancel') }}
+              </button>
+              <button class="paper-action" @click="confirmRemoval">
+                <cy-icon icon="lucide:trash" />{{ t('global.remove') }}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <p v-if="!groups.length" class="text-muted py-3 text-center text-sm">
-      {{ t('common.tips.search-no-result') }}
-    </p>
+      </section>
+      <p v-if="!groups.length" class="text-muted py-3 text-center text-sm">
+        {{ t('common.tips.search-no-result') }}
+      </p>
+    </template>
   </PaperMenu>
 </template>
