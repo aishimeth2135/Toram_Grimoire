@@ -61,7 +61,7 @@ const showOptions = ref(false)
     :skill-results-state="skillResultsState"
   />
   <SkillEquipmentRequirements
-    v-if="!skillResultsState.results.length"
+    v-if="!skillResultsState.equipmentMatched"
     class="px-2 pt-1"
     :skill="skillResultsState.skill"
   />

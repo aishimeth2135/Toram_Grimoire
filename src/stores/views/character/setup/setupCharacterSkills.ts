@@ -42,6 +42,7 @@ export interface SkillResult extends SkillResultBase {
 export interface SkillResultsState {
   skill: Skill
   skillLevel: number
+  equipmentMatched: boolean
   results: SkillResult[]
   stackContainers: DisplayDataContainerAlly[]
   basicContainer: DisplayDataContainerAlly | null
@@ -579,6 +580,7 @@ export function setupCharacterSkills(
       })
       const resultStates = reactive({
         skillLevel: computed(() => buildsContext.value.skillBuild?.getSkillLevel(skill) ?? 0),
+        equipmentMatched: computed(() => !!skillItemStates.get(skill)?.effectItem.value),
         skill,
         stackContainers,
         basicContainer,

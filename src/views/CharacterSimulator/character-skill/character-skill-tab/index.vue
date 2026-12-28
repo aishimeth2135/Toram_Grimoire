@@ -36,19 +36,25 @@ interface SkillRow {
   branchForceToggleable: boolean
 }
 
+const isVisible = (state: SkillResultsState) =>
+  state.skillLevel > 0 && (!state.equipmentMatched || state.results.length > 0)
+
 const getRows = (regular: SkillResultsState[], postponed: SkillResultsState[]): SkillRow[] => {
   const rows = (states: SkillResultsState[], other: SkillResultsState[], prefix: string) =>
-    states
-      .filter(state => state.skillLevel > 0)
-      .map(resultsState => ({
-        key: prefix + resultsState.skill.skillId,
-        resultsState,
-        branchForceToggleable: other.some(
-          state => state.skill.skillId === resultsState.skill.skillId
-        ),
-      }))
+    states.map(resultsState => ({
+      key: prefix + resultsState.skill.skillId,
+      resultsState,
+      branchForceToggleable: other.some(
+        state => state.skill.skillId === resultsState.skill.skillId
+      ),
+    }))
 
-  return [...rows(regular, postponed, 'regular-'), ...rows(postponed, regular, 'postponed-')]
+  const regularRows = regular.filter(isVisible)
+  const postponedRows = postponed.filter(isVisible)
+  return [
+    ...rows(regularRows, postponedRows, 'regular-'),
+    ...rows(postponedRows, regularRows, 'postponed-'),
+  ]
 }
 
 const groups = computed<{ buff: boolean; rows: SkillRow[] }[]>(() => {
