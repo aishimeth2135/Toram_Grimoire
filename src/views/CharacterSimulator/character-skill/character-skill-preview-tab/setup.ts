@@ -128,11 +128,8 @@ export function useSkillTreeNavigation(trees: ComputedRef<SkillTree[]>) {
   }
 
   watch(trees, (items, previous) => {
-    const added = items.find(tree => !previous.includes(tree))
     if (!previous.length) {
-      currentTree.value = added ?? null
-    } else if (added) {
-      void goToTree(added)
+      currentTree.value = items[0] ?? null
     } else if (currentTree.value && !items.includes(currentTree.value)) {
       const next = items[Math.min(previous.indexOf(currentTree.value), items.length - 1)]
       if (next) {
