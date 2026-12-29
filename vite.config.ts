@@ -11,9 +11,10 @@ import { type PluginOption, defineConfig } from 'vite'
 import { createHtmlPlugin } from 'vite-plugin-html'
 import { ManifestOptions, VitePWA } from 'vite-plugin-pwa'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { VueMcp } from 'vite-plugin-vue-mcp'
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const useExternal = mode === 'production'
   const workersAssets = process.env.WORKERS_STATIC_ASSETS === '1'
   const siteOrigin = workersAssets ? 'https://cy-grimoire.com' : 'https://cy-grimoire.netlify.app'
@@ -28,6 +29,10 @@ export default defineConfig(({ mode }) => {
       runtime: '@iconify/vue/offline',
     }),
     vueDevTools(),
+    command === 'serve' &&
+      VueMcp({
+        updateCursorMcpJson: false,
+      }),
     tailwindcss(),
     VitePWA({
       includeAssets: ['favicon.svg', 'favicon.ico', 'robots.txt', 'apple-touch-icon.png'],

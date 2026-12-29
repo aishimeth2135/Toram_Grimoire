@@ -230,14 +230,19 @@ class SomeClass {
 
 - 文件變更：檢查內容與指令是否符合專案現況。
 - Vue／TypeScript 變更：執行相關檔案的 ESLint 與型別檢查。
-- 影響打包、資源或執行行為的變更：執行建置。
 - 計算邏輯變更：驗證具體輸入與預期結果。
-- 不要主動運行 dev server 或 build，目前功能優先採用人工確認。
 
 ## Runtime 測試
 
-- 當要求 Runtime 測試時，優先使用 Chrome 進入 `localhost:9039` 進行測試。
+- 優先使用本機 Chrome 進入 `localhost:9039` 進行測試。
+- 先確認 dev server `localhost:9039` 是否已啟用。沒有啟用的話可以自行啟用，並在工作階段結束後關閉。
 - 如果測試需要實際的存檔資料，優先向開發者要求可用於在 `app-settings.vue` 元件內的 `loadLocalStorage` 匯入的存檔資料，不要自己嘗試建立。
+
+### Browser & Vue Debugging Tool Rules
+
+- **State & Component Inspection**: Always prefer `vue-mcp` first to inspect Vue component trees, props, Pinia stores, and Vue Router state. Do not dump full browser DOM snapshots just to check component state.
+- **UI, Network & Actions**: Use `chrome-devtools-mcp` only when you need to click/type/navigate, inspect Console errors, verify Network API requests/responses, check computed CSS styles, or take screenshots.
+- **Token Efficiency**: When using `chrome-devtools-mcp`, query specific selectors or network logs rather than full-page HTML/accessibility trees unless layout debugging requires it.
 
 <!-- CODEGRAPH_START -->
 

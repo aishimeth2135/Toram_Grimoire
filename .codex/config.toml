@@ -1,0 +1,3 @@
+[mcp_servers.vue-mcp]
+command = "npx"
+args = ["-y", "mcp-remote", "http://localhost:5173/__mcp/sse"]
