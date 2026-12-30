@@ -580,7 +580,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-module-transforms@npm:^7.29.14, @babel/helper-module-transforms@npm:^7.29.7":
+"@babel/helper-module-transforms@npm:^7.29.14":
   version: 7.29.14
   resolution: "@babel/helper-module-transforms@npm:7.29.14"
   dependencies:
@@ -593,7 +593,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-module-transforms@npm:^7.29.20":
+"@babel/helper-module-transforms@npm:^7.29.17, @babel/helper-module-transforms@npm:^7.29.20":
   version: 7.29.20
   resolution: "@babel/helper-module-transforms@npm:7.29.20"
   dependencies:
@@ -658,6 +658,13 @@ __metadata:
   version: 7.29.7
   resolution: "@babel/helper-plugin-utils@npm:7.29.7"
   checksum: 10c0/380477a06133274a2759f9355929cb60a95e8b8fee624a1ae1fa349e1d1645b89daca456f72833f6d1062bffa12ee4271c5bf0cc5a61c0166cdc24c7591e2408
+  languageName: node
+  linkType: hard
+
+"@babel/helper-plugin-utils@npm:^7.29.17":
+  version: 7.29.17
+  resolution: "@babel/helper-plugin-utils@npm:7.29.17"
+  checksum: 10c0/29ec715e6852a03f97f9ccb0245b10a4f4109b6c71f304f52561928f4935637417b5269babcc22bc119e100cb21350e3257cf3576b5621f6bbcf1c376ae8cc99
   languageName: node
   linkType: hard
 
@@ -861,7 +868,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-validator-identifier@npm:^7.29.20":
+"@babel/helper-validator-identifier@npm:^7.29.17, @babel/helper-validator-identifier@npm:^7.29.20":
   version: 7.29.20
   resolution: "@babel/helper-validator-identifier@npm:7.29.20"
   checksum: 10c0/b549a82063188c5de9bc04b3700eb61ba013c05adc5af981eb4cb2a7fb6947432c3cb581edd5abfd869fa92c22e7466d90d7088b2e241a7731533aa6e938ac45
@@ -2108,31 +2115,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-transform-modules-systemjs@npm:^7.20.11":
-  version: 7.20.11
-  resolution: "@babel/plugin-transform-modules-systemjs@npm:7.20.11"
+"@babel/plugin-transform-modules-systemjs@npm:^7.20.11, @babel/plugin-transform-modules-systemjs@npm:^7.29.8":
+  version: 7.29.18
+  resolution: "@babel/plugin-transform-modules-systemjs@npm:7.29.18"
   dependencies:
-    "@babel/helper-hoist-variables": "npm:^7.18.6"
-    "@babel/helper-module-transforms": "npm:^7.20.11"
-    "@babel/helper-plugin-utils": "npm:^7.20.2"
-    "@babel/helper-validator-identifier": "npm:^7.19.1"
+    "@babel/helper-module-transforms": "npm:^7.29.17"
+    "@babel/helper-plugin-utils": "npm:^7.29.17"
+    "@babel/helper-validator-identifier": "npm:^7.29.17"
+    "@babel/traverse": "npm:^7.29.18"
   peerDependencies:
     "@babel/core": ^7.0.0-0
-  checksum: 10c0/1843b2044b711765581d6130ea7901afde6e6f5af4e4219ab675033a090f4dacb6656bfada8f211a2cd9bbae256c7f4bd0b8613b750e56674feee5252de1ad76
-  languageName: node
-  linkType: hard
-
-"@babel/plugin-transform-modules-systemjs@npm:^7.29.8":
-  version: 7.29.8
-  resolution: "@babel/plugin-transform-modules-systemjs@npm:7.29.8"
-  dependencies:
-    "@babel/helper-module-transforms": "npm:^7.29.7"
-    "@babel/helper-plugin-utils": "npm:^7.29.7"
-    "@babel/helper-validator-identifier": "npm:^7.29.7"
-    "@babel/traverse": "npm:^7.29.8"
-  peerDependencies:
-    "@babel/core": ^7.0.0-0
-  checksum: 10c0/18167443bae93f485a43a1acdba9e53ac143043b93553d2ca1178030b68d4c1a7d5f5e717198aa8d73f39f33c023090af2270da774484105307e0fada5654687
+  checksum: 10c0/bdad4c151ba7d5010153fd221b117ad9c53088d271f07b9b7cce1e369fccb3fa9c12349ccc17669c532a257e478cc9d27679884a051b8cd562e3c16737109524
   languageName: node
   linkType: hard
 
@@ -2955,7 +2948,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/traverse@npm:^7.26.7, @babel/traverse@npm:^7.28.4, @babel/traverse@npm:^7.29.10, @babel/traverse@npm:^7.29.13, @babel/traverse@npm:^7.29.14, @babel/traverse@npm:^7.29.7, @babel/traverse@npm:^7.29.8":
+"@babel/traverse@npm:^7.26.7, @babel/traverse@npm:^7.28.4, @babel/traverse@npm:^7.29.10, @babel/traverse@npm:^7.29.13, @babel/traverse@npm:^7.29.14, @babel/traverse@npm:^7.29.7":
   version: 7.29.14
   resolution: "@babel/traverse@npm:7.29.14"
   dependencies:
@@ -2985,7 +2978,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/traverse@npm:^7.29.17, @babel/traverse@npm:^7.29.20":
+"@babel/traverse@npm:^7.29.17, @babel/traverse@npm:^7.29.18, @babel/traverse@npm:^7.29.20":
   version: 7.29.20
   resolution: "@babel/traverse@npm:7.29.20"
   dependencies:
@@ -10373,13 +10366,6 @@ __metadata:
   version: 1.0.0
   resolution: "picocolors@npm:1.0.0"
   checksum: 10c0/20a5b249e331c14479d94ec6817a182fd7a5680debae82705747b2db7ec50009a5f6648d0621c561b0572703f84dbef0858abcbd5856d3c5511426afcb1961f7
-  languageName: node
-  linkType: hard
-
-"picocolors@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "picocolors@npm:1.0.1"
-  checksum: 10c0/c63cdad2bf812ef0d66c8db29583802355d4ca67b9285d846f390cc15c2f6ccb94e8cb7eb6a6e97fc5990a6d3ad4ae42d86c84d3146e667c739a4234ed50d400
   languageName: node
   linkType: hard
 
