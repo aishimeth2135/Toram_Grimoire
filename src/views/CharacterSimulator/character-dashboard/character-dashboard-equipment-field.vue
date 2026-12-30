@@ -19,7 +19,7 @@ const { t } = useI18n()
 
 <template>
   <div class="grid gap-1 py-3 @min-[30rem]:grid-cols-[5rem_1fr]">
-    <span class="text-muted">{{
+    <span class="text-muted hidden @min-[30rem]:block">{{
       index < 5
         ? t('character-simulator.workbench.slots.' + index)
         : t('character-simulator.workbench.avatar', { n: index - 4 })

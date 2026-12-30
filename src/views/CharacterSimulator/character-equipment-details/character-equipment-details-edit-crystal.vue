@@ -28,7 +28,29 @@ watch(
 <template>
   <div class="flex h-full flex-col">
     <template v-if="equipment.supportCrystal">
-      <div class="mb-1 flex shrink-0 justify-end">
+      <div class="mb-1 flex shrink-0 items-center justify-end gap-2">
+        <div v-if="isEditing" class="text-muted mr-auto flex items-center gap-2 px-1">
+          <cy-icon
+            v-for="crystal in equipment.crystals"
+            :key="crystal.id"
+            :icon="crystal.crystalIconPath"
+            :title="crystal.name"
+            width="1.25rem"
+          />
+          <cy-icon
+            v-for="{ index, reference } in equipment.missingCrystalRefs"
+            :key="'missing-' + index"
+            icon="lucide:circle-question-mark"
+            :title="reference.name"
+            width="1.25rem"
+          />
+          <cy-icon
+            v-for="n in Math.max(0, 2 - equipment.crystalCount)"
+            :key="'empty-' + n"
+            icon="lucide:circle-dashed"
+            width="1.25rem"
+          />
+        </div>
         <EquipmentEditModeButton
           v-model:is-editing="isEditing"
           :label="t('character-simulator.select-crystals.title')"
@@ -51,7 +73,7 @@ watch(
         </div>
       </div>
       <div v-if="!isEditing" class="min-h-0 grow overflow-y-auto">
-        <div v-if="equipment.crystals.length > 0" class="grid gap-4 @min-[33.75rem]:grid-cols-2">
+        <div v-if="equipment.crystals.length > 0" class="grid gap-3 @min-[33.75rem]:grid-cols-2">
           <CharacterEquipmentDetailsCrystal
             v-for="crystal in equipment.crystals"
             :key="crystal.id"

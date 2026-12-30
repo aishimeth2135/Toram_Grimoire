@@ -100,7 +100,7 @@
 | 預覽與提交 | 如果確認，哪些項目會一起改變？   | [更換裝備](../src/views/CharacterSimulator/character-equipment-fields/index.vue)先比較候選。若會卸下副手，提交前提示。若不相容，說明原因並停用更換。  |
 | 即時編輯   | 哪些修改已經寫入？               | 改名可直接寫入正在查看的配置，即使角色尚未套用。已寫入的內容用「關閉」，「取消」只用於可放棄的變更。                                                  |
 | 展開與選用 | 展開詳情會改變選項嗎？           | [附魔布偶候選結果](../src/views/Enchant/EnchantDoll/enchant-doll-result-item.vue)的箭頭只展開明細，單選才決定要匯出的配置。                           |
-| 提交與復原 | 能否安全回到操作前？             | 換裝復原需包含連動卸下的副手。若角色或裝備已變，保留較新的操作並[說明無法復原的原因](#通知與復原)。                                                   |
+| 提交與復原 | 能否安全回到操作前？             | 在比較面板確認換裝或卸下後，直接更新裝備欄位。從裝備庫旁直接卸下時，提供[復原](#通知與復原)，並一併還原連動卸下的副手。                               |
 
 ### 清單、搜尋與數值
 
@@ -226,8 +226,8 @@
 
 ### 角色模擬
 
-- **裝備與復原** 在[裝備庫](../src/views/CharacterSimulator/browse-equipments/browse-equipments-main-filters.vue)輸入名稱、套用標籤，預覽候選後取消。清除文字仍保留標籤，重設才回到欄位預設。再[換弓](../src/views/CharacterSimulator/character-equipment-fields/index.vue)並復原，核對主手、連動卸下的副手與[角色能力](../src/views/CharacterSimulator/character-stats/index.vue)。
-- **連續換裝** 在 390px 與 1024px 寬的視窗中[連續更換裝備](../src/views/CharacterSimulator/character-equipment-fields/index.vue)三次。趁三筆[通知](#通知與復原)仍顯示時選取下一件裝備，確認不必先關閉通知就能點按底部的換裝按鈕。
+- **裝備與復原** 在[裝備庫](../src/views/CharacterSimulator/browse-equipments/browse-equipments-main-filters.vue)輸入名稱、套用標籤，預覽候選後取消。清除文字仍保留標籤，重設才回到欄位預設。再從裝備庫旁[直接卸下主手](../src/views/CharacterSimulator/character-equipment-fields/index.vue)並復原，核對主手、連動卸下的副手與[角色能力](../src/views/CharacterSimulator/character-stats/index.vue)。
+- **連續換裝** 在 390px 與 1024px 寬的視窗中[連續更換裝備](../src/views/CharacterSimulator/character-equipment-fields/index.vue)三次。確認每次提交後欄位立即更新，沒有換裝通知。再從裝備庫旁直接卸下，確認[通知](#通知與復原)未遮住欄位切換列，並可復原。
 - **工作區** 從[裝備清單](../src/views/CharacterSimulator/browse-equipments/equipment-browse-title.vue)分辨同名不同精鍊的裝備。在[進階編輯](../src/views/CharacterSimulator/character-equipment-details/character-equipment-details-float.vue)切換能力、鍛晶與特性，仍應能辨識正在編輯的裝備。開啟內層面板後依序按 Esc，先關面板，再離開工作區。
 - **技能與料理** 在[技能樹](../src/views/CharacterSimulator/character-skill/character-skill-preview-tab/character-skill-tree-preview.vue)只改星石，切換圖與清單，核對技能等級、星石與步進。選看另一份料理配置但不套用，確認角色綁定不變。[料理等級](../src/views/CharacterSimulator/character-food/character-food-item.vue)從零調高時會嘗試選取，達選取上限時應提示，並能分辨等級與選取是否各自改變。
 - **傷害分段** 修改[目標設定](../src/views/CharacterSimulator/character-damage/character-damage-settings.vue)，切回結果再返回設定，核對數值與分段。於[傷害分段](../src/views/CharacterSimulator/character-damage/character-damage-skill-result-item.vue)展開「其他增益」，搜尋並勾選[增益](../src/views/CharacterSimulator/character-damage/character-damage-buffs.vue)，勾選框應與標題首行對齊。展開「計算明細」再收合增益，明細應保持展開。重開增益後，搜尋字與選取仍保留。

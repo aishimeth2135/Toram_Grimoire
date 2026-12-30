@@ -142,10 +142,16 @@ const addCharacter = () => {
       <div
         v-for="stat in selectedCharacter.normalBaseStats"
         :key="stat.name"
-        class="border-line flex items-center justify-between border-b py-2"
+        class="border-line flex flex-wrap items-center justify-between gap-1 border-b py-2"
       >
-        <span class="pl-2 text-lg">{{ stat.name }}</span>
-        <PaperCounter v-model:value="stat.value" :min="1" :max="900" />
+        <span class="text-lg">{{ stat.name }}</span>
+        <cy-input-counter
+          v-model:value="stat.value"
+          inline
+          :range="[1, 510]"
+          min-button
+          max-button
+        />
       </div>
       <h3 class="paper-title my-3">
         {{ t('character-simulator.character-basic.character-optional-base-stat') }}
@@ -160,12 +166,17 @@ const addCharacter = () => {
         class="items-center"
         @update:value="changeOptionalBaseStat"
       />
-      <div v-if="selectedCharacter.optionalBaseStat" class="mt-3 flex items-center justify-between">
+      <div
+        v-if="selectedCharacter.optionalBaseStat"
+        class="mt-3 flex flex-wrap items-center justify-between gap-1"
+      >
         {{ selectedCharacter.optionalBaseStat.name }}
-        <PaperCounter
+        <cy-input-counter
           v-model:value="selectedCharacter.optionalBaseStat.value"
-          :min="0"
-          :max="255"
+          inline
+          :range="[0, 255]"
+          min-button
+          max-button
         />
       </div>
       <p class="text-muted mt-4 text-sm">

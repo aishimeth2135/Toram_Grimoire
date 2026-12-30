@@ -38,6 +38,7 @@ const optionDisabled = computed(() => {
       <CharacterEquipmentDetailsStats
         v-if="showCrystalStats"
         :stats="crystal.stats"
+        group-restrictions
         class="mt-1 text-sm"
       />
     </span>

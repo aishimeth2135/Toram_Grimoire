@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-wrap items-center gap-x-2 py-0.5">
+  <div class="flex flex-wrap items-center" :class="{ 'pl-9': toggleable }">
     <PaperChoice
       v-if="toggleable"
-      class="disabled:text-muted disabled:opacity-100!"
+      class="disabled:text-muted -ml-9 min-h-9! disabled:opacity-100!"
       :selected="branchItemState.enabled"
       :disabled="container.statContainers.length === 0"
       @click="branchItemState.enabled = !branchItemState.enabled"

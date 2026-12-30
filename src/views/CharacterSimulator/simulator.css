@@ -47,6 +47,15 @@
   container: book / inline-size;
 }
 
+/* Keep the equipment and avatar tabs above the undo notifications. */
+#app:has(.sim-equipment-slots) ~ #app-notify {
+  --app-notify-top: 8rem;
+}
+
+#app:has(.sim-avatar-slots) ~ #app-notify {
+  --app-notify-top: 11.75rem;
+}
+
 .sim-header {
   display: flex;
   position: sticky;

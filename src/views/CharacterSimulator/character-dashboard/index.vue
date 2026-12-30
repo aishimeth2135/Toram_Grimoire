@@ -65,17 +65,12 @@ const equipped = computed<EquippedSlot[]>(() =>
           <cy-icon icon="lucide:square-pen" />{{ t('character-simulator.workbench.edit') }}
         </button>
       </div>
-      <div v-if="validBaseStats.length" class="mb-1 flex flex-wrap items-baseline gap-x-4">
-        <span class="text-muted text-sm">{{
-          t('character-simulator.character-basic.character-stat-points')
-        }}</span>
-        <dl class="flex flex-wrap gap-x-4 gap-y-1">
-          <div v-for="stat in validBaseStats" :key="stat.name" class="flex items-baseline gap-2">
-            <dt class="text-muted text-sm">{{ stat.name }}</dt>
-            <dd class="text-primary-ink text-lg tabular-nums">{{ stat.value }}</dd>
-          </div>
-        </dl>
-      </div>
+      <dl v-if="validBaseStats.length" class="mb-1 flex flex-wrap gap-x-4 gap-y-1">
+        <div v-for="stat in validBaseStats" :key="stat.name" class="flex items-baseline gap-2">
+          <dt class="text-muted text-sm">{{ stat.name }}</dt>
+          <dd class="text-primary-ink text-lg tabular-nums">{{ stat.value }}</dd>
+        </div>
+      </dl>
       <p v-else class="text-muted pb-2 text-sm">
         {{ t('character-simulator.character-dashboard.no-points') }}
       </p>

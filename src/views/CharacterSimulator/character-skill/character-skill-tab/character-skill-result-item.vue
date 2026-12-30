@@ -12,22 +12,31 @@
       {{ container.get('name') || t('skill-query.branch.effect.base-name') }}
     </PaperChoice>
     <div :class="{ 'border-line ml-2 border-l pl-3': !hideName }">
-      <div class="py-0.5">
-        <SkillBranchPropValue
-          v-if="container.statContainers.length === 0"
-          :result="container.result('caption')"
+      <div class="py-0.5" :class="{ 'flex items-start gap-2 pl-2': showBaseIcon }">
+        <cy-icon
+          v-if="showBaseIcon"
+          icon="lucide:circle-check"
+          width="1.25rem"
+          class="mt-0.5"
+          :class="branchItemState.enabled ? 'text-primary-ink' : 'text-muted'"
         />
-        <CharacterSkillItemStats v-else :stat-containers="container.statContainers" />
-        <SkillBranchPropValue
-          v-if="container.has('buffs/guaranteed_critical')"
-          class="block"
-          :result="container.result('buffs/guaranteed_critical')"
-        />
-        <SkillBranchPropValue
-          v-if="container.has('buffs/mp_cost_half')"
-          class="block"
-          :result="container.result('buffs/mp_cost_half')"
-        />
+        <div class="min-w-0">
+          <SkillBranchPropValue
+            v-if="container.statContainers.length === 0"
+            :result="container.result('caption')"
+          />
+          <CharacterSkillItemStats v-else :stat-containers="container.statContainers" />
+          <SkillBranchPropValue
+            v-if="container.has('buffs/guaranteed_critical')"
+            class="block"
+            :result="container.result('buffs/guaranteed_critical')"
+          />
+          <SkillBranchPropValue
+            v-if="container.has('buffs/mp_cost_half')"
+            class="block"
+            :result="container.result('buffs/mp_cost_half')"
+          />
+        </div>
       </div>
       <CharacterSkillResultSuffixItem
         v-for="suffixContainer in result.suffixContainers"
@@ -64,6 +73,12 @@ const characterStore = useCharacterStore()
 const { t } = useI18n()
 
 const container = computed(() => props.result.container)
+
+const showBaseIcon = computed(
+  () =>
+    container.value.statContainers.length > 0 &&
+    props.result.suffixContainers.some(suffix => suffix.branchItem.prop('condition') !== 'auto')
+)
 
 const branchItemState = computed(() =>
   characterStore.currentCharacterState.skillBuild.getSkillBranchState(container.value.branchItem)

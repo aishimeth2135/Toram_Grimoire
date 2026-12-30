@@ -8,7 +8,7 @@ import { useCharacterStore } from '@/stores/views/character'
 import { useNotify } from '@/shared/composables/Notify'
 
 import { type Character, type EquipmentField, EquipmentFieldTypes } from '@/lib/Character/Character'
-import { type CharacterEquipment, EquipmentTypes } from '@/lib/Character/CharacterEquipment'
+import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
 import EquipmentBrowseActions from '../browse-equipments/equipment-browse-actions.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
@@ -103,20 +103,28 @@ const losesSub = computed(
 
 const comparedStats = store.setupCharacterComparedStatCategoryResults(preview, currentCharacter)
 
-const applyEquipment = (equipment: CharacterEquipment | null) => {
+const confirmEquipment = (equipment: CharacterEquipment | null) => {
   if (equipment && !compatible.value) {
     return
   }
 
+  currentField.value.setEquipment(equipment)
+  candidate.value = null
+}
+
+const unequip = () => {
   const character = currentCharacter.value
   const field = currentField.value
   const previous = field.equipment
+  if (!previous) {
+    return
+  }
+
   const sub = character.equipmentField(EquipmentFieldTypes.SubWeapon)
   const previousSub = sub.equipment
 
-  field.setEquipment(equipment)
+  field.setEquipment(null)
   const restoreSub = field.type === EquipmentFieldTypes.MainWeapon && previousSub !== sub.equipment
-  candidate.value = null
 
   notify.undo(t('character-simulator.workbench.changed-slot', { slot: slotName.value }), {
     icon: 'lucide:arrow-right-left',
@@ -125,8 +133,8 @@ const applyEquipment = (equipment: CharacterEquipment | null) => {
     onUndo: () => {
       if (
         !store.characters.includes(character) ||
-        field.equipment !== equipment ||
-        (previous && !store.equipments.includes(previous))
+        field.equipment !== null ||
+        !store.equipments.includes(previous)
       ) {
         return false
       }
@@ -136,13 +144,13 @@ const applyEquipment = (equipment: CharacterEquipment | null) => {
       ) {
         return false
       }
-      if (field === sub && previous && !character.subWeaponValid(previous.type)) {
+      if (field === sub && !character.subWeaponValid(previous.type)) {
         return false
       }
       if (
         field.type === EquipmentFieldTypes.MainWeapon &&
         sub.equipment &&
-        !character.subWeaponValid(sub.equipment.type, previous?.type ?? EquipmentTypes.Empty)
+        !character.subWeaponValid(sub.equipment.type, previous.type)
       ) {
         return false
       }
@@ -172,7 +180,7 @@ const editCandidate = () => {
 
 <template>
   <div>
-    <div class="border-line mb-3 grid grid-cols-6 border-b">
+    <div class="sim-equipment-slots border-line mb-3 grid grid-cols-6 border-b">
       <button
         v-for="(tab, i) in tabs"
         :key="tab.icon"
@@ -194,7 +202,7 @@ const editCandidate = () => {
         />
       </button>
     </div>
-    <div v-if="slot >= 5" class="paper-tabs mb-3 grid grid-cols-3">
+    <div v-if="slot >= 5" class="sim-avatar-slots paper-tabs mb-3 grid grid-cols-3">
       <button
         v-for="n in 3"
         :key="n"
@@ -224,11 +232,7 @@ const editCandidate = () => {
           <h2 class="paper-title">
             {{ t('character-simulator.workbench.shelf') }}<span class="paper-rule" />
           </h2>
-          <button
-            v-if="currentField.equipment"
-            class="paper-action text-sm"
-            @click="applyEquipment(null)"
-          >
+          <button v-if="currentField.equipment" class="paper-action text-sm" @click="unequip">
             <cy-icon icon="lucide:circle-minus" />{{ t('character-simulator.workbench.remove') }}
           </button>
         </div>
@@ -298,11 +302,11 @@ const editCandidate = () => {
           v-if="candidate !== currentField.equipment"
           class="paper-action paper-action-primary px-3!"
           :disabled="!compatible"
-          @click="applyEquipment(candidate)"
+          @click="confirmEquipment(candidate)"
         >
           {{ t('character-simulator.workbench.replace', { slot: slotName }) }}
         </button>
-        <button v-else class="paper-action paper-action-primary" @click="applyEquipment(null)">
+        <button v-else class="paper-action paper-action-primary" @click="confirmEquipment(null)">
           {{ t('character-simulator.workbench.remove') }}
         </button>
       </template>
