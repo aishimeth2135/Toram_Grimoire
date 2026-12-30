@@ -1,3 +1,15 @@
+view:
+  list: 清單
+  tree: 強化樹
+tree:
+  expand-list: 展開列表
+  collapse-list: 收合列表
+  expand-details: 展開細節
+  collapse-details: 收合細節
+  singles: 獨立鍛晶
+  results: '符合 {matched} 顆，含關聯共 {total} 顆'
+  restriction-hint: '* 表示能力有生效條件，點選節點可查看詳情。'
+  more: 載入更多鍛晶
 select-stat:
   title: 選擇能力
   search-placeholder: 搜尋能力

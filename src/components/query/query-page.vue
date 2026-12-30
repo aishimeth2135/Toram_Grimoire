@@ -1,5 +1,5 @@
 <script lang="ts" setup generic="Item">
-import { type VNodeChild, nextTick, toRef, useTemplateRef } from 'vue'
+import { type VNodeChild, nextTick, toRef, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { usePageControl } from '@/shared/composables/PageControl'
@@ -13,6 +13,7 @@ interface Props {
   countText: string
   emptyText: string
   needsStat?: boolean
+  unpaginated?: boolean
 }
 interface Emits {
   (evt: 'reset'): void
@@ -20,10 +21,11 @@ interface Emits {
 interface Slots {
   default(props: { items: Item[] }): VNodeChild
   header?(): VNodeChild
+  view?(): VNodeChild
   toolbar(): VNodeChild
 }
 
-const props = withDefaults(defineProps<Props>(), { needsStat: false })
+const props = withDefaults(defineProps<Props>(), { needsStat: false, unpaginated: false })
 const emit = defineEmits<Emits>()
 defineSlots<Slots>()
 
@@ -36,6 +38,17 @@ const { currentItems, page, maxPage, paginationUseless } = usePageControl({
 
 const topElement = useTemplateRef('topElement')
 
+watch(
+  () => props.items,
+  () => {
+    const top = topElement.value
+    if (props.unpaginated && top && top.getBoundingClientRect().top < 0) {
+      top.scrollIntoView({ block: 'start' })
+    }
+  },
+  { flush: 'post' }
+)
+
 const pageChanged = async () => {
   await nextTick()
   topElement.value?.scrollIntoView({ behavior: 'smooth' })
@@ -45,13 +58,16 @@ const pageChanged = async () => {
 <template>
   <AppLayoutMain class="paper-theme item-query">
     <div class="mx-auto flex w-full min-w-0 grow flex-col px-2 pt-3 sm:px-3">
+      <slot name="view" />
       <section
         v-if="items.length"
         ref="topElement"
-        class="paper-surface mb-1 scroll-mt-13 min-[880px]:scroll-mt-3"
+        class="mb-1 scroll-mt-13 min-[880px]:scroll-mt-3"
+        :class="{ 'paper-surface': !unpaginated }"
       >
         <header
-          class="border-line flex min-h-13 flex-wrap items-center gap-2 border-b px-3 sm:px-4"
+          class="flex min-h-13 flex-wrap items-center gap-2"
+          :class="unpaginated ? 'px-1' : 'border-line border-b px-3 sm:px-4'"
         >
           <h1 class="paper-title whitespace-nowrap max-[360px]:gap-1!">
             <span class="text-ink">{{ title }}</span>
@@ -60,11 +76,11 @@ const pageChanged = async () => {
           </h1>
           <slot name="header" />
         </header>
-        <div class="divide-line @container divide-y">
-          <slot :items="currentItems" />
+        <div class="@container" :class="{ 'divide-line divide-y': !unpaginated }">
+          <slot :items="unpaginated ? items : currentItems" />
         </div>
         <PaperPagination
-          v-if="!paginationUseless"
+          v-if="!unpaginated && !paginationUseless"
           v-model:value="page"
           class="border-line border-t py-2"
           :max-page="maxPage"

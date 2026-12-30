@@ -28,10 +28,17 @@ interface Props {
 }
 interface Slots {
   default(props: { item: Item; expanded: boolean; preview: StatOption | null }): VNodeChild
+  view?(): VNodeChild
+  unpaginated?(props: {
+    items: Item[]
+    preview: StatOption | null
+    stat: StatOption | null
+    searching: boolean
+  }): VNodeChild
 }
 
 const props = defineProps<Props>()
-defineSlots<Slots>()
+const slots = defineSlots<Slots>()
 
 const { t } = useI18n()
 
@@ -86,6 +93,10 @@ const results = computed<Item[]>(() => {
 })
 
 const needsStat = computed(() => mode.value === 'stat' && !stat.value)
+const preview = computed<StatOption | null>(() =>
+  mode.value === 'stat' && showPreview.value ? stat.value : null
+)
+
 const countText = computed(() => t(`${props.namespace}.results`, { count: results.value.length }))
 const panelTitle = computed(() => {
   if (panel.value === 'stat') {
@@ -122,6 +133,7 @@ function togglePanel(id: Panel) {
 <template>
   <QueryPage
     :items="results"
+    :unpaginated="!!slots.unpaginated"
     :title="t(`app.page-title.${namespace}`)"
     :count-text="countText"
     :needs-stat="needsStat"
@@ -130,22 +142,37 @@ function togglePanel(id: Panel) {
     "
     @reset="resetConditions"
   >
+    <template #view>
+      <slot name="view" />
+    </template>
     <template #header>
       <PaperChoice
         v-if="mode === 'stat'"
         class="text-sm max-[360px]:gap-1 max-[360px]:px-1"
         :selected="showPreview"
         @click="showPreview = !showPreview"
-        >{{ t('common.item-query.preview-stat') }}</PaperChoice
+        >{{
+          t(
+            slots.unpaginated
+              ? 'common.item-query.preview-list-stat'
+              : 'common.item-query.preview-stat'
+          )
+        }}</PaperChoice
       >
     </template>
     <template #default="{ items: currentItems }">
-      <template v-for="item in currentItems" :key="item.id">
-        <slot
-          :item="item"
-          :expanded="expanded"
-          :preview="mode === 'stat' && showPreview ? stat : null"
-        />
+      <slot
+        v-if="slots.unpaginated"
+        name="unpaginated"
+        :items="currentItems"
+        :preview="preview"
+        :stat="mode === 'stat' ? stat : null"
+        :searching="mode === 'stat' || !!searchText"
+      />
+      <template v-else>
+        <template v-for="item in currentItems" :key="item.id">
+          <slot :item="item" :expanded="expanded" :preview="preview" />
+        </template>
       </template>
     </template>
     <template #toolbar>
@@ -219,7 +246,7 @@ function togglePanel(id: Panel) {
           <span class="truncate">{{ stat?.text ?? t(`${namespace}.select-stat.title`) }}</span>
           <cy-icon icon="lucide:chevron-up" />
         </button>
-        <QueryExpandTool v-model="expanded" />
+        <QueryExpandTool v-if="!slots.unpaginated" v-model="expanded" />
         <QueryTool
           :label="t('common.item-query.filter')"
           icon="lucide:funnel"

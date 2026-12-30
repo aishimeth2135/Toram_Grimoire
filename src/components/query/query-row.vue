@@ -6,15 +6,24 @@ interface Props {
   icon: string
   expanded: boolean
 }
+interface Emits {
+  (evt: 'toggle', open: boolean): void
+}
 interface Slots {
   summary(): VNodeChild
   default(): VNodeChild
 }
 
 const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
 defineSlots<Slots>()
 
 const open = ref(props.expanded)
+
+function toggle() {
+  open.value = !open.value
+  emit('toggle', open.value)
+}
 
 watch(
   () => props.expanded,
@@ -30,7 +39,7 @@ watch(
       type="button"
       class="hover:bg-primary-tint flex min-h-14 w-full cursor-pointer items-center gap-2 px-3 py-2 text-left sm:gap-3 sm:px-4"
       :class="{ 'bg-primary-tint shadow-expanded-edge': open }"
-      @click="open = !open"
+      @click="toggle"
     >
       <cy-icon :icon="icon" width="1.5rem" class="text-primary-mark" />
       <span class="min-w-0 flex-1">{{ name }}</span>

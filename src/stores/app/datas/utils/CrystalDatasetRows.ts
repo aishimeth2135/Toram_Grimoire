@@ -1,4 +1,7 @@
 import { datasetLocaleOrder } from '@/shared/services/Locale'
+import { CommonLogger } from '@/shared/services/Logger'
+
+import { findCrystalCycles } from '@/lib/Items/CrystalTree'
 
 export const crystalBaseHeader = [
   'id',
@@ -192,21 +195,20 @@ export function parseCrystalRows(base: string[][], translations: Record<Locale, 
       }
     })
 
-  const verified = new Set<string>()
-  for (const id of links.keys()) {
-    const visited = new Set<string>()
-    const category = crystals.get(id)?.category
-    let current = id
-    while (links.has(current) && !verified.has(current)) {
-      const target = links.get(current)!
-      if (visited.has(current) || crystals.get(target)?.category !== category) {
-        throw invalid()
-      }
-      visited.add(current)
-      current = target
+  for (const [id, target] of links) {
+    if (crystals.get(id)?.category !== crystals.get(target)?.category) {
+      throw invalid()
     }
-    for (const visitedId of visited) {
-      verified.add(visitedId)
+  }
+
+  const cycles = findCrystalCycles(links)
+  if (cycles.size) {
+    CommonLogger.warn('Crystal', 'Ignored cyclic enhancer links', [...cycles])
+    // 每個環內及直接連到環的強化關係，其前置都在環內。保留同列的鍛晶表頭。
+    for (const row of rows) {
+      if (row.group === 'meta' && row.key === 'enhancer' && cycles.has(row.value)) {
+        row.key = ''
+      }
     }
   }
   return rows

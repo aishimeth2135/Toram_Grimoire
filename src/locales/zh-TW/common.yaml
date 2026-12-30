@@ -87,6 +87,7 @@ item-query:
   filter: 篩選
   reset-conditions: 重設查詢條件
   preview-stat: 能力預覽
+  preview-list-stat: 列表能力預覽
   expand-all: 全部展開
   collapse-all: 全部收合
   recipe:

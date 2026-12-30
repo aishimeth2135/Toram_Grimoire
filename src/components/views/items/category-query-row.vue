@@ -14,7 +14,10 @@ interface Props {
   icon: string
   expanded: boolean
   preview: StatOption | null
-  statTitle: string
+  statTitle?: string
+}
+interface Emits {
+  (evt: 'toggle', open: boolean): void
 }
 interface Slots {
   summary(): VNodeChild
@@ -23,6 +26,7 @@ interface Slots {
 }
 
 const props = defineProps<Props>()
+const emit = defineEmits<Emits>()
 defineSlots<Slots>()
 
 const previewStats = computed<StatRestriction[]>(() =>
@@ -33,7 +37,7 @@ const previewStats = computed<StatRestriction[]>(() =>
 </script>
 
 <template>
-  <QueryRow :icon="icon" :name="item.name" :expanded="expanded">
+  <QueryRow :icon="icon" :name="item.name" :expanded="expanded" @toggle="emit('toggle', $event)">
     <template #summary>
       <template v-if="previewStats.length">
         <ShowStat
@@ -47,7 +51,7 @@ const previewStats = computed<StatRestriction[]>(() =>
       <slot v-else name="summary" />
     </template>
     <section>
-      <h3 class="paper-title mb-2">{{ statTitle }}<span class="paper-rule" /></h3>
+      <h3 v-if="statTitle" class="paper-title mb-2">{{ statTitle }}<span class="paper-rule" /></h3>
       <div v-if="item.stats.length" class="flex flex-wrap gap-y-1">
         <ShowStat
           v-for="(stat, index) in item.stats"
