@@ -1,3 +1,15 @@
+view:
+  list: 清单
+  tree: 强化树
+tree:
+  expand-list: 展开列表
+  collapse-list: 收合列表
+  expand-details: 展开细节
+  collapse-details: 收合细节
+  singles: 独立锻晶
+  results: '符合 {matched} 颗，含关联共 {total} 颗'
+  restriction-hint: '* 表示能力有生效条件，点击节点可查看详情。'
+  more: 加载更多锻晶
 select-stat:
   title: 选择能力
   search-placeholder: 搜索能力

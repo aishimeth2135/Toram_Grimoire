@@ -6,7 +6,7 @@ import { AppStorageService } from '@/shared/services/AppStorageService'
 
 import { useLocaleStore } from './locale'
 
-const version = '6.0.2'
+const version = '6.0.3'
 
 export const useMainStore = defineStore('app-main', () => {
   type ServiceWorkerUpdateHandler = (reloadPage?: boolean) => Promise<void>
