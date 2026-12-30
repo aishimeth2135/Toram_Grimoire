@@ -1,16 +1,15 @@
 import type { ImageStore } from '.'
 
-/**
- * convert images to one ImageStore
- */
 export default function LoadCrystalIcons(target: ImageStore) {
-  const modules = import.meta.glob('/src/assets/images/crystals/*.png', {
+  const icons = import.meta.glob<string>('/src/assets/images/crystals/crystal_*.webp', {
     eager: true,
+    import: 'default',
   })
-  Object.entries(modules as Record<string, any>).forEach(([path, context]) => {
-    const match = path.match(/([a-zA-Z-]+).png$/)
+
+  for (const [path, url] of Object.entries(icons)) {
+    const match = path.match(/\/crystal_([a-z]+(?:_e)?)\.webp$/)
     if (match) {
-      target.append(match[1], context.default as string)
+      target.append(match[1], url)
     }
-  })
+  }
 }

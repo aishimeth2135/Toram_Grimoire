@@ -37,7 +37,6 @@ const obtains = computed<BagItemObtain[]>(() =>
     <template #summary>
       <span v-if="crystal.origin.enhancerName" class="inline-flex items-center gap-1">
         <cy-icon icon="lucide:arrow-big-up" small class="text-gold" />
-        <cy-icon :icon="crystal.origin.crystalBaseIconPath" small />
         {{ crystal.origin.enhancerName }}
       </span>
     </template>
@@ -48,7 +47,6 @@ const obtains = computed<BagItemObtain[]>(() =>
       >
         <cy-icon icon="lucide:arrow-big-up" small class="text-gold" />
         {{ t('crystal-query.enhancer-prefix') }}
-        <cy-icon :icon="crystal.origin.crystalBaseIconPath" small />
         <span class="text-primary-ink">{{ crystal.origin.enhancerName }}</span>
       </div>
     </template>

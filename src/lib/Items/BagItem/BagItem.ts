@@ -183,13 +183,13 @@ class BagCrystal extends BagItem {
     return this.predecessor?.name ?? null
   }
 
-  get crystalBaseIconPath(): string {
-    const type = ['weapon', 'body', 'additional', 'special', 'normal'][this.category]
-    return type ? Images.crystalIcons.get(type) : '#'
-  }
-
   get crystalIconPath(): string {
-    return this.enhancerId ? Images.crystalIcons.get('enhance') : this.crystalBaseIconPath
+    const type = ['weapon', 'armor', 'additional', 'special', 'normal'][this.category]
+    if (!type) {
+      return '#'
+    }
+
+    return Images.crystalIcons.get(this.enhancerId ? `${type}_e` : type)
   }
 
   getRelatedCrystals(crystals: BagCrystal[]): RelatedCrystalsResult {
