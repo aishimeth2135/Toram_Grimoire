@@ -1,0 +1,12 @@
+note: 价格以百万（M）为单位，区间从每件道具的最新报价往前推七天。时间以台湾时间为准。
+latest: 最新
+history: 历史价格
+empty: 暂无价格记录
+stale: 当前显示上次成功加载的数据。
+error: 无法加载价格数据。
+chart-error: 图表加载失败
+weapon: 武器
+armor: 防具
+other: 其它
+week: 近 7 天
+month: 近一个月

@@ -44,6 +44,7 @@ side-menu:
     search: 查詢
     other: 其他
 page-title:
+  item-price: 穿孔價格
   chromatic-trans-simulator: 色彩煉成
   trait-query: 裝備特性
   base: 布偶的魔法書

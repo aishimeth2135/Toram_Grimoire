@@ -11,6 +11,7 @@ import Dev from './Dev'
 import Enchant from './Enchant'
 import Glossary from './Glossary'
 import Home from './Home'
+import ItemPrice from './ItemPrice'
 import Items from './Items'
 import Page404 from './Page404'
 import Quest from './Quest'
@@ -34,6 +35,7 @@ export default function createAppRouter() {
     Character,
     SkillQueryCompatibilityRoute,
     Items,
+    ItemPrice,
     Enchant,
     Glossary,
     Book,

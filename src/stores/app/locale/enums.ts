@@ -18,6 +18,7 @@ export const LocaleViewNamespaces = {
   ItemQuery: 'item-query',
   ChromaticTransSimulator: 'chromatic-trans-simulator',
   RegistletQuery: 'registlet-query',
+  ItemPrice: 'item-price',
   TraitQuery: 'trait-query',
   GlossaryQuery: 'glossary-query',
   MainQuestCalc: 'main-quest-calc',

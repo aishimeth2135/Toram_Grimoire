@@ -44,6 +44,7 @@ side-menu:
     search: Search
     other: Other
 page-title:
+  item-price: Piercer Prices
   chromatic-trans-simulator: Chromatic Trans
   trait-query: Equipment traits
   base: "Cy's Grimoire"

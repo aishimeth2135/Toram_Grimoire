@@ -1,0 +1,12 @@
+note: Prices are in millions (M). Each range covers the seven days ending at the latest quote. Times are in Taiwan time (UTC+8).
+latest: Latest
+history: Price history
+empty: No prices recorded
+stale: Showing the last available data.
+error: Could not load prices.
+chart-error: Chart unavailable
+weapon: Weapons
+armor: Armor
+other: Other
+week: Last 7 days
+month: Last month

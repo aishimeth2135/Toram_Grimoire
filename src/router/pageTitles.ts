@@ -14,6 +14,7 @@ export const PAGE_TITLE_KEYS = {
   [AppRouteNames.ItemQuery]: 'app.page-title.item-query',
   [AppRouteNames.CrystalQuery]: 'app.page-title.crystal-query',
   [AppRouteNames.ChromaticTransSimulator]: 'app.page-title.chromatic-trans-simulator',
+  [AppRouteNames.ItemPrice]: 'app.page-title.item-price',
   [AppRouteNames.TraitQuery]: 'app.page-title.trait-query',
   [AppRouteNames.ConsumableQuery]: 'app.page-title.consumable-query',
   [AppRouteNames.MainQuestCalc]: 'app.page-title.main-quest-calc',

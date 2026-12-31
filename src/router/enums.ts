@@ -26,6 +26,7 @@ export const AppRouteNames = {
   Glossary: 'Glossary',
   GlossaryQuery: 'GlossaryQuery',
 
+  ItemPrice: 'ItemPrice',
   TraitQuery: 'TraitQuery',
 
   Registlet: 'Registlet',
