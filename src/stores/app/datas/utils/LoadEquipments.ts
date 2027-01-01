@@ -85,7 +85,8 @@ export function LoadEquipments(root: ItemsSystem, datas: LocaleCsvDatas): void {
         type,
         toInt(row('base-value')) ?? 0,
         toInt(row('base-stability')) ?? 0,
-        row('caption')
+        row('caption'),
+        rowData[9] || undefined
       )
       if (type === -1) {
         currentEquipment.unknownCategory = row('category')

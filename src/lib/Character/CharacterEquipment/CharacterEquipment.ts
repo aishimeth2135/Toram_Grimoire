@@ -6,6 +6,7 @@ import {
   type InstanceWithId,
 } from '@/shared/services/InstanceId'
 import { CommonLogger } from '@/shared/services/Logger'
+import { migrateMissingIdentity } from '@/shared/utils/legacySave'
 import { normalizeInteger } from '@/shared/utils/number'
 import { isNumberString } from '@/shared/utils/string'
 
@@ -537,7 +538,7 @@ abstract class CharacterEquipment implements InstanceWithId {
         if (newTrait) {
           eq.trait = newTrait
         } else {
-          eq.missingTrait = { ...trait }
+          eq.missingTrait = migrateMissingIdentity(trait)
         }
       }
 

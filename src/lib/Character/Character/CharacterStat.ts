@@ -136,6 +136,7 @@ interface StatPartsDetail {
 }
 
 interface CharacterStatOptions {
+  publicId?: number
   id: string
   name: string
   displayFormat: string
@@ -176,6 +177,7 @@ class CharacterStat {
   private readonly _displayFormat: CharacterStatDisplayFormat
 
   readonly category: CharacterStatCategory
+  readonly publicId?: number
   readonly id: string
   readonly linkedStatBaseId: string
   readonly linkedStatBase: StatBase | null
@@ -197,6 +199,7 @@ class CharacterStat {
     const { id, name, displayFormat, link, formula, conditionalFormulas, max, min, caption } =
       options
     this.category = category
+    this.publicId = options.publicId
     this.id = id
     this.name = name
     this.max = max

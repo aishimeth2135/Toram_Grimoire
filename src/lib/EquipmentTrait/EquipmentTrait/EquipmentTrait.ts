@@ -16,7 +16,8 @@ type TextFormulaReplaceTexts = {
 
 class EquipmentTraitItem {
   id: string
-  readonly uid?: string
+  readonly publicId?: number
+  readonly legacyKey?: string
   category: EquipmentTraitCategory
   name: string
   maxLevel: number
@@ -31,9 +32,16 @@ class EquipmentTraitItem {
     return category + id
   }
 
-  private constructor(id: string, category: EquipmentTraitCategory, name: string, uid?: string) {
+  private constructor(
+    id: string,
+    category: EquipmentTraitCategory,
+    name: string,
+    publicId?: number,
+    legacyKey?: string
+  ) {
     this.id = id
-    this.uid = uid
+    this.publicId = publicId
+    this.legacyKey = legacyKey
     this.category = category
     this.name = name
     this.maxLevel = 1
@@ -49,9 +57,10 @@ class EquipmentTraitItem {
     id: string,
     category: EquipmentTraitCategory,
     name: string,
-    uid?: string
+    publicId?: number,
+    legacyKey?: string
   ): EquipmentTraitItem {
-    return markRaw(new EquipmentTraitItem(id, category, name, uid))
+    return markRaw(new EquipmentTraitItem(id, category, name, publicId, legacyKey))
   }
 
   appendStat(stat: StatComputed): void {

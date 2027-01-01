@@ -1,5 +1,6 @@
 import Grimoire from '@/shared/Grimoire'
 import { computeFormula } from '@/shared/utils/data'
+import { migrateMissingIdentity } from '@/shared/utils/legacySave'
 
 import { Stat } from '@/lib/Character/Stat'
 import {
@@ -19,8 +20,9 @@ interface RegistletBuildSaveData {
 }
 
 interface RegistletItemSaveData {
-  id: string
+  id: string | number
   uid?: string
+  legacyKey?: string
   level: number
   enabled: boolean
 }
@@ -101,7 +103,7 @@ class RegistletBuild implements CharacterBindingBuild {
       if (newItem) {
         newBuild._appendItem(newItem)
       } else {
-        newBuild.missingItems.push({ ...item })
+        newBuild.missingItems.push(migrateMissingIdentity(item))
       }
     })
     return newBuild
@@ -154,8 +156,9 @@ class RegistletItem {
 
   save(): RegistletItemSaveData {
     return {
-      id: this.base.id,
-      uid: this.base.uid,
+      ...(this.base.publicId !== undefined
+        ? { id: this.base.publicId }
+        : { id: this.base.id, legacyKey: this.base.legacyKey }),
       level: this.level,
       enabled: this.enabled,
     }
@@ -169,7 +172,7 @@ class RegistletItem {
   }
 
   static load(build: RegistletBuild, data: RegistletItemSaveData) {
-    const base = Grimoire.Registlet.getSavedRegistlet(data.id, data.uid)
+    const base = Grimoire.Registlet.getSavedRegistlet(data.id, data.uid, data.legacyKey)
     if (base) {
       const newItem = RegistletItem.create(build, base)
       newItem.level = data.level

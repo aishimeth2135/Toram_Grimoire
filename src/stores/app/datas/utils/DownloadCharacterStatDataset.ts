@@ -1,5 +1,10 @@
 import { createCdnDataset } from '@/shared/services/CdnDataset'
-import { manifestObject, parseCsvFile, parseDatasetMetadata } from '@/shared/services/CdnDatasetCsv'
+import {
+  manifestObject,
+  parseCsvFile,
+  parseDatasetMetadata,
+  positiveInt,
+} from '@/shared/services/CdnDatasetCsv'
 import { datasetLocaleOrder, localizeDatasetValue } from '@/shared/services/Locale'
 
 import type CharacterSystem from '@/lib/Character'
@@ -24,7 +29,10 @@ function invalid(): never {
 }
 
 function parseManifest(value: unknown) {
-  const { files, ...metadata } = parseDatasetMetadata(value, 1)
+  const { files, ...metadata } = parseDatasetMetadata(
+    value,
+    manifestObject(value).schemaVersion === 2 ? 2 : 1
+  )
   const file = parseCsvFile(manifestObject(files).characterStatsData, 'character-stats-data')
   return {
     ...metadata,
@@ -99,6 +107,7 @@ function parseItem(id: string, row: Record<string, unknown>) {
   }
   return {
     id,
+    publicId: positiveInt(row.id) ? row.id : undefined,
     ...texts({ name, caption }),
     displayFormat: text(displayFormat),
     link: text(link),
@@ -111,7 +120,7 @@ function parseItem(id: string, row: Record<string, unknown>) {
   }
 }
 
-export function parseCharacterStatRows(rows: string[][]) {
+export function parseCharacterStatRows(rows: string[][], version: 1 | 2 = 2) {
   const categories = new Map<
     string,
     {
@@ -122,10 +131,14 @@ export function parseCharacterStatRows(rows: string[][]) {
     }
   >()
   const statIds = new Set<string>()
+  const publicIds = new Set<number>()
   for (const [kind, payload] of rows.slice(1)) {
     const row = manifestObject(JSON.parse(payload))
-    const id = text(row.id)
+    if (version === 2 && (!positiveInt(row.id) || 'uid' in row)) {
+      invalid()
+    }
     if (kind === 'category') {
+      const id = version === 2 ? String(row.id) : text(row.id)
       if (!id || categories.has(id) || !text(row.name).trim()) {
         invalid()
       }
@@ -137,6 +150,13 @@ export function parseCharacterStatRows(rows: string[][]) {
       })
       continue
     }
+    if (version === 2) {
+      if (!positiveInt(row.id) || !positiveInt(row.categoryId) || publicIds.has(row.id)) {
+        invalid()
+      }
+      publicIds.add(row.id)
+    }
+    const id = text(version === 2 ? row.code : row.id)
     if (
       kind !== 'item' ||
       !/^[a-zA-Z0-9_]{1,100}$/.test(id) ||
@@ -147,7 +167,7 @@ export function parseCharacterStatRows(rows: string[][]) {
     ) {
       invalid()
     }
-    const category = categories.get(text(row.categoryId))
+    const category = categories.get(version === 2 ? String(row.categoryId) : text(row.categoryId))
     if (!category) {
       invalid()
     }
@@ -203,7 +223,8 @@ const dataset = createCdnDataset({
   contextKey: () => '',
   async load(manifest, _context, readCsv) {
     return parseCharacterStatRows(
-      await readCsv(manifest.files.characterStatsData, ['kind', 'payload'])
+      await readCsv(manifest.files.characterStatsData, ['kind', 'payload']),
+      manifest.schemaVersion
     )
   },
 })

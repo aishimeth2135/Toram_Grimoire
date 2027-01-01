@@ -4,8 +4,9 @@ import { computeFormula } from '@/shared/utils/data/parseFormula'
 import type { EquipmentTraitItem } from '@/lib/EquipmentTrait'
 
 export interface CharacterEquipmentTraitSaveData {
-  id: string
+  id: string | number
   uid?: string
+  legacyKey?: string
   level: number
   stack: number
 }
@@ -51,15 +52,20 @@ class CharacterEquipmentTrait {
 
   save(): CharacterEquipmentTraitSaveData {
     return {
-      id: this.base.id,
-      uid: this.base.uid,
+      ...(this.base.publicId !== undefined
+        ? { id: this.base.publicId }
+        : { id: this.base.id, legacyKey: this.base.legacyKey }),
       level: this.level,
       stack: this.currentStack,
     }
   }
 
   static fromLoad(data: CharacterEquipmentTraitSaveData): CharacterEquipmentTrait | null {
-    const base = Grimoire.EquipmentTrait.findEquipmentTraitItemById(data.id, data.uid)
+    const base = Grimoire.EquipmentTrait.findEquipmentTraitItemById(
+      data.id,
+      data.uid,
+      data.legacyKey
+    )
     if (!base) {
       return null
     }

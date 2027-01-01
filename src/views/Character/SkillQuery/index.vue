@@ -236,7 +236,13 @@ const {
 } = useSkillQueryState()
 
 const updateRouteParam = (skillId: string) => {
-  router.replace({ name: AppRouteNames.SkillQuery, params: { skillId } })
+  const publicId = skillRoot.value.publicIds[skillId]
+  router.replace({
+    name: AppRouteNames.SkillQuery,
+    params: { idType: publicId ? 'id' : '', skillId: publicId ?? skillId },
+    query: route.query,
+    hash: route.hash,
+  })
 }
 
 const selectCurrentSkillTreeCategory = (stc: SkillTreeCategory) => {
@@ -271,7 +277,14 @@ const selectCurrentSkillFromSearch = (skill: Skill) => {
 }
 
 const restoreSelection = () => {
-  const id = route.params.skillId
+  const raw = route.params.skillId
+  const id =
+    route.params.idType === 'id'
+      ? Object.entries(skillRoot.value.publicIds).find(([, number]) => String(number) === raw)?.[0]
+      : raw
+  if (!route.params.idType && typeof id === 'string' && skillRoot.value.publicIds[id]) {
+    updateRouteParam(id)
+  }
   if (!id && currentSkillTreeCategory.value) {
     if (currentSkill.value) {
       updateRouteParam(currentSkill.value.skillId)

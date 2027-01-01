@@ -1,5 +1,7 @@
 import { markRaw } from 'vue'
 
+import { legacySaveKey } from '@/shared/utils/legacySave'
+
 import { EquipmentTraitItem } from './EquipmentTrait/EquipmentTrait'
 import type { EquipmentTraitCategory } from './EquipmentTrait/enums'
 
@@ -18,18 +20,28 @@ export default class EquipmentTraitSystem {
     id: string,
     category: EquipmentTraitCategory,
     name: string,
-    uid?: string
+    publicId?: number,
+    legacyKey?: string
   ): EquipmentTraitItem {
     const newId = EquipmentTraitItem.generateId(id, category)
-    const newItem = EquipmentTraitItem.create(newId, category, name, uid)
+    const newItem = EquipmentTraitItem.create(newId, category, name, publicId, legacyKey)
     this.equipmentTraitItems.push(newItem)
     return newItem
   }
 
-  findEquipmentTraitItemById(id: string, uid?: string): EquipmentTraitItem | null {
+  findEquipmentTraitItemById(
+    id: string | number,
+    uid?: string,
+    legacyKey?: string
+  ): EquipmentTraitItem | null {
+    const key = uid === undefined ? legacyKey : legacySaveKey(uid)
     return (
       this.equipmentTraitItems.find(item =>
-        uid === undefined ? item.id === id : item.uid === uid
+        key !== undefined
+          ? item.legacyKey === key
+          : typeof id === 'number'
+            ? item.publicId === id
+            : item.id === id
       ) ?? null
     )
   }

@@ -60,8 +60,8 @@ function copyLocaleCsv(data: LocaleCsvDatas): LocaleCsvDatas {
 
 type SkillData = Awaited<ReturnType<typeof readSkillDataset>>
 
-function copySkillData([skill, layout]: SkillData) {
-  return [copyLocaleCsv(skill), copyLocaleCsv(layout)] as const
+function copySkillData([skill, layout, publicIds]: SkillData) {
+  return [copyLocaleCsv(skill), copyLocaleCsv(layout), publicIds] as const
 }
 
 export function prepareSkillDataset<Model>(build: (data: SkillData) => Model) {

@@ -104,7 +104,7 @@ export default {
     },
     {
       name: AppRouteNames.SkillQuery,
-      path: 'skill-info/:skillId?',
+      path: 'skill-info/:idType(id)?/:skillId?',
       component: () => import('@/views/Character/SkillQuery/index.vue'),
       meta: {
         title: PAGE_TITLE_KEYS[AppRouteNames.SkillQuery],

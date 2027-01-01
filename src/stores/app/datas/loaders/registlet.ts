@@ -19,7 +19,7 @@ import { parseStatValueDataRaw } from '../utils/utils'
 export function buildRegistletDataset(records: RegistletDatasetItem[]) {
   const root = RegistletSystem.create()
   for (const record of records) {
-    const infos = { ...record, publicId: record.id }
+    const infos = { ...record, code: record.id }
     if (record.category === 'stat') {
       const row = record.groups.find(({ key }) => key === 'stat')?.rows[0]
       if (!row) {

@@ -21,12 +21,22 @@ export function buildEquipmentTraitDataset(
   const locales = datasetLocaleOrder(primary, fallback)
   const localize = (value: string, translations: EquipmentTraitTranslations) =>
     localizeDatasetValue(value, translations, locales)
-  for (const { number, category, name, maxLevel, groups, translations, uid } of records) {
+  for (const {
+    number,
+    category,
+    name,
+    maxLevel,
+    groups,
+    translations,
+    publicId,
+    legacyKey,
+  } of records) {
     const item = root.appendEquipmentTraitItem(
       String(number),
       category,
       localize(name, translations),
-      uid
+      publicId,
+      legacyKey
     )
     item.maxLevel = maxLevel
     for (const group of groups) {

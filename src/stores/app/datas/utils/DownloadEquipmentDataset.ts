@@ -16,6 +16,7 @@ const baseHeader = [
   '屬性值1',
   '屬性值2',
   '說明',
+  'id',
 ] as const
 const localeHeader = ['equipment_name', 'attr_value1'] as const
 const locales = ['en', 'ja', 'zh-CN'] as const
@@ -30,7 +31,10 @@ const supportedFields: Record<string, readonly string[]> = {
 }
 
 function parseManifest(value: unknown) {
-  const { files, ...metadata } = parseDatasetMetadata(value, 1)
+  const { files, ...metadata } = parseDatasetMetadata(
+    value,
+    manifestObject(value).schemaVersion === 2 ? 2 : 1
+  )
   const descriptors = manifestObject(files)
   const equipmentData = parseCsvFile(descriptors.equipmentData, 'equipment-data')
   const translations = manifestObject(descriptors.locales)
@@ -60,6 +64,7 @@ function materials(value: string, translated = false) {
 
 export function parseEquipmentRows(base: string[][], translations: Record<Locale, string[][]>) {
   let hasItem = false
+  const ids = new Set<string>()
   let group = ''
   let groups = new Set<string>()
   let keys = new Set<string>()
@@ -70,6 +75,17 @@ export function parseEquipmentRows(base: string[][], translations: Record<Locale
   return base.slice(1).map((row, index) => {
     const [name, category, amount, stability, groupStart, key, value, extra, caption] = row
     const start = Boolean(name && category)
+    if (base[0].length === baseHeader.length) {
+      const id = row[9]
+      if (start) {
+        if (!/^[1-9]\d*$/.test(id) || !unsigned(id) || ids.has(id)) {
+          throw invalid()
+        }
+        ids.add(id)
+      } else if (id) {
+        throw invalid()
+      }
+    }
     if (start) {
       if (
         !name.trim() ||
@@ -156,7 +172,7 @@ type Rows = ReturnType<typeof parseEquipmentRows>
 export function localizeEquipmentRows(rows: Rows, primary: AppLocale, fallback: AppLocale) {
   const selected = datasetLocaleOrder(primary, fallback)
   return [
-    Array.from(baseHeader),
+    rows[0]?.row.length === 9 ? baseHeader.slice(0, -1) : Array.from(baseHeader),
     ...rows.map(({ row, translated, baseMaterials }) => {
       const output = [...row]
       const find = (pick: (item: (typeof translated)[Locale]) => string | undefined) =>
@@ -184,9 +200,9 @@ const dataset = createCdnDataset({
   files: ({ files }) => [files.equipmentData, ...locales.map(locale => files.locales[locale])],
   context: () => null,
   contextKey: () => '',
-  async load({ files }, _context, readCsv) {
+  async load({ files, schemaVersion }, _context, readCsv) {
     const [base, en, ja, zhCn] = await Promise.all([
-      readCsv(files.equipmentData, baseHeader),
+      readCsv(files.equipmentData, schemaVersion === 2 ? baseHeader : baseHeader.slice(0, -1)),
       readCsv(files.locales.en, localeHeader),
       readCsv(files.locales.ja, localeHeader),
       readCsv(files.locales['zh-CN'], localeHeader),

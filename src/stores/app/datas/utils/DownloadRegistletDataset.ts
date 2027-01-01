@@ -5,11 +5,11 @@ import {
   parseDatasetMetadata,
   positiveInt,
 } from '@/shared/services/CdnDatasetCsv'
+import { parsePublicIdentity } from '@/shared/utils/legacySave'
 
 import type { RegistletCategoryIds } from '@/lib/Registlet/RegistletItem'
 
 const header = ['kind', 'payload'] as const
-const idPattern = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/
 const prefixPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const invalid = () => new Error('Invalid registlet dataset')
 const isCategory = (value: unknown): value is RegistletCategoryIds =>
@@ -18,7 +18,10 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 const isCount = (value: unknown): value is number => value === 0 || positiveInt(value)
 
 function parseManifest(value: unknown) {
-  const { files, ...metadata } = parseDatasetMetadata(value, 1)
+  const { files, ...metadata } = parseDatasetMetadata(
+    value,
+    manifestObject(value).schemaVersion === 2 ? 2 : 1
+  )
   return {
     ...metadata,
     files: { registletData: parseCsvFile(manifestObject(files).registletData, 'registlet-data') },
@@ -67,10 +70,11 @@ function parseGroups(value: unknown) {
   })
 }
 
-export function parseRegistletRows(rows: string[][]) {
+export function parseRegistletRows(rows: string[][], version: 1 | 2 = 2) {
   const sections = new Map<string, string>()
   const sequence = new Map<string, number>()
   const identities = new Set<string>()
+  const numbers = new Set<number>()
   const items = rows.slice(1).flatMap(([kind, json]) => {
     const payload = manifestObject(JSON.parse(json))
     const { category } = payload
@@ -96,9 +100,8 @@ export function parseRegistletRows(rows: string[][]) {
       sections.set(section, prefix)
       return []
     }
+    const { publicId, legacyKey, code: id } = parsePublicIdentity(payload, version)
     const {
-      uid,
-      id,
       legacyId,
       subcategory,
       number,
@@ -111,9 +114,8 @@ export function parseRegistletRows(rows: string[][]) {
     } = payload
     if (
       kind !== 'item' ||
-      !isText(uid) ||
-      !idPattern.test(uid) ||
-      identities.has(uid) ||
+      identities.has(legacyKey) ||
+      (publicId !== undefined && numbers.has(publicId)) ||
       !isText(subcategory) ||
       !positiveInt(number) ||
       !isText(name) ||
@@ -146,13 +148,17 @@ export function parseRegistletRows(rows: string[][]) {
     if (category === 'stat' && !groups.some(group => group.key === 'stat')) {
       throw invalid()
     }
-    identities.add(uid)
+    identities.add(legacyKey)
+    if (publicId !== undefined) {
+      numbers.add(publicId)
+    }
     sequence.set(section, number)
     return [
       {
         category,
         id,
-        uid,
+        legacyKey,
+        publicId,
         legacyId,
         name,
         maxLevel,
@@ -181,7 +187,10 @@ const dataset = createCdnDataset({
   context: () => null,
   contextKey: () => '',
   async load(manifest, _context, readCsv) {
-    return parseRegistletRows(await readCsv(manifest.files.registletData, header))
+    return parseRegistletRows(
+      await readCsv(manifest.files.registletData, header),
+      manifest.schemaVersion
+    )
   },
 })
 

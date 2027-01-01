@@ -7,8 +7,9 @@ import { RegistletCategoryIds } from './enums'
 
 interface RegistletInfos {
   id: string
-  publicId?: string
-  uid?: string
+  code?: string
+  publicId?: number
+  legacyKey?: string
   legacyId?: string | null
   name: string
   obtainLevels: number[]
@@ -58,7 +59,8 @@ class RegistletCategory<ItemBase extends RegistletItemBase = RegistletItemBase> 
 abstract class RegistletItemBase {
   readonly category: RegistletCategory
   readonly id: string
-  readonly uid: string | undefined
+  readonly publicId?: number
+  readonly legacyKey?: string
   readonly legacyId: string | null
   readonly name: string
   readonly obtainLevels: number[]
@@ -69,8 +71,9 @@ abstract class RegistletItemBase {
 
   protected constructor(category: RegistletCategory, infos: RegistletInfos) {
     this.category = category
-    this.id = infos.publicId ?? `${category.id}-${infos.id}`
-    this.uid = infos.uid
+    this.id = infos.code ?? `${category.id}-${infos.id}`
+    this.publicId = infos.publicId
+    this.legacyKey = infos.legacyKey
     this.legacyId = infos.legacyId === undefined ? this.id : infos.legacyId
     this.name = infos.name
     this.obtainLevels = infos.obtainLevels

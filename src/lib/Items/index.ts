@@ -23,10 +23,11 @@ export default class ItemsSystem {
     category: number,
     baseValue: number,
     stability: number,
-    caption: string
+    caption: string,
+    publicId?: string
   ): BagEquipment {
     const item = BagEquipment.create(
-      this.equipments.length.toString(),
+      publicId ?? this.equipments.length.toString(),
       name,
       category,
       baseValue,

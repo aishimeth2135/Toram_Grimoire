@@ -36,10 +36,12 @@ class SkillRoot extends SkillNode {
 
   readonly parent: null
   readonly skillTreeCategorys: SkillTreeCategory[]
+  publicIds: Record<string, number>
 
   private constructor() {
     super()
     this.parent = null
+    this.publicIds = {}
     this.skillTreeCategorys = []
   }
 

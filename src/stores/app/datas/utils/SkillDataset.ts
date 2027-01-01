@@ -4,6 +4,7 @@ import {
   manifestObject,
   parseCsvFile,
   parseDatasetMetadata,
+  positiveInt,
 } from '@/shared/services/CdnDatasetCsv'
 import { datasetLocaleOrder } from '@/shared/services/Locale'
 
@@ -45,6 +46,7 @@ type Kind = (typeof skillFileKinds)[number]
 type FilePair = Record<Kind, CdnCsvFile>
 type StatFiles = { statsData: CdnCsvFile; statsLocaleData: CdnCsvFile }
 export type SkillManifest = {
+  publicIds?: Record<string, number>
   schemaVersion: 2
   csvSchemaVersion: 2
   format: 'csv'
@@ -93,7 +95,25 @@ function parseSkillFiles(value: unknown): SkillManifest {
     'ja': localizedPair('ja'),
     'zh-CN': localizedPair('zh-CN'),
   }
-  return { ...metadata, schemaVersion: 2, csvSchemaVersion: 2, files: { ...base, locales } }
+  const raw = manifestObject(value).publicIds
+  const publicIds: Record<string, number> = {}
+  const assigned = new Set<number>()
+  if (raw !== undefined) {
+    for (const [code, id] of Object.entries(manifestObject(raw))) {
+      if (!/^\d+(?:-\d+){0,2}$/.test(code) || !positiveInt(id) || assigned.has(id)) {
+        throw new Error('Invalid skill public ID')
+      }
+      assigned.add(id)
+      publicIds[code] = id
+    }
+  }
+  return {
+    ...metadata,
+    schemaVersion: 2,
+    csvSchemaVersion: 2,
+    files: { ...base, locales },
+    ...(raw === undefined ? {} : { publicIds }),
+  }
 }
 
 function parseStatFiles(value: unknown): StatFiles {
@@ -175,7 +195,7 @@ export async function readSkillDataset(
   manifest: SkillManifest,
   { primary, fallback }: SelectedLocales,
   readCsv: ReadCdnCsv
-): Promise<readonly [LocaleCsvDatas, LocaleCsvDatas]> {
+): Promise<readonly [LocaleCsvDatas, LocaleCsvDatas, Record<string, number>?]> {
   const read = async (kind: Kind): Promise<LocaleCsvDatas> => {
     const translation = (locale: Locale | undefined) =>
       locale ? readCsv(manifest.files.locales[locale][kind], ['譯文']) : null
@@ -195,5 +215,5 @@ export async function readSkillDataset(
 
   const [skill, layout] = await Promise.all([read('skillData'), read('skillMainData')])
   validateSkillLayout(skill.baseData, layout.baseData)
-  return [skill, layout]
+  return manifest.publicIds ? [skill, layout, manifest.publicIds] : [skill, layout]
 }

@@ -1,5 +1,7 @@
 import { markRaw } from 'vue'
 
+import { legacySaveKey } from '@/shared/utils/legacySave'
+
 import { Skill } from '@/lib/Skill/Skill'
 
 import {
@@ -60,13 +62,26 @@ export default class RegistletSystem {
     return this._skillItemMap.get(skill) ?? []
   }
 
-  getSavedRegistlet(id: string, uid?: string): RegistletItemBase | null {
+  getSavedRegistlet(
+    id: string | number,
+    uid?: string,
+    legacyKey?: string
+  ): RegistletItemBase | null {
+    const key = uid === undefined ? legacyKey : legacySaveKey(uid)
     const items = [
       ...this.statCategory.items,
       ...this.specialCategory.items,
       ...this.skillCategory.items,
     ]
-    return items.find(item => (uid === undefined ? item.legacyId === id : item.uid === uid)) ?? null
+    return (
+      items.find(item =>
+        key !== undefined
+          ? item.legacyKey === key
+          : typeof id === 'number'
+            ? item.publicId === id
+            : item.legacyId === id
+      ) ?? null
+    )
   }
 
   getAllObtainLevelList() {
