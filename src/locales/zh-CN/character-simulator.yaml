@@ -410,12 +410,12 @@ workbench:
   slots: [主手, 副手, 身体, 追加, 特殊, 时装]
   slot-tabs: [主手, 副手, 身体, 追加, 特殊, 时装]
   avatar: '时装 {n}'
-  shelf: 装备库
   candidate: 候选装备
   compare: 面板能力比较
+  original-equipment: 原装备
   changed: 变动
   before: 原数值
-  delta: 差值
+  after: 新数值
   search-stats: 搜索角色能力
   replace: '更换{slot}'
   remove: 卸下
