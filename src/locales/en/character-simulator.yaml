@@ -410,12 +410,12 @@ workbench:
   slots: [Main, Sub, Body, Additional, Special, Avatar]
   slot-tabs: [Wep, Sub, Arm, Add, Spec, Avatar]
   avatar: 'Avatar {n}'
-  shelf: Equipment library
   candidate: Candidate equipment
   compare: Compare character stats
+  original-equipment: Original equipment
   changed: Changed
   before: Original value
-  delta: Difference
+  after: New value
   search-stats: Search stats
   replace: 'Change {slot}'
   remove: Unequip

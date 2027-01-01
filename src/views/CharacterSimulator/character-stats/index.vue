@@ -18,10 +18,10 @@ defineOptions({
 })
 
 interface Props {
-  showPreviewToggle?: boolean
+  inPanel?: boolean
 }
 
-withDefaults(defineProps<Props>(), { showPreviewToggle: false })
+withDefaults(defineProps<Props>(), { inPanel: false })
 
 const { t } = useI18n()
 const query = ref('')
@@ -48,17 +48,28 @@ const { characterSimulatorOptions } = useCharacterSimulatorState()
 </script>
 
 <template>
-  <PaperSearch v-model="query" :placeholder="t('character-simulator.workbench.search-stats')" />
-  <div v-if="showPreviewToggle" class="py-2">
+  <PaperSearch
+    v-if="inPanel"
+    v-model="query"
+    :placeholder="t('character-simulator.workbench.search-stats')"
+  />
+  <div :class="inPanel ? 'py-2' : 'flex justify-end'">
     <cy-button-toggle
       v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
-      >{{ t('character-simulator.character-stat-detail.show-detail-preview') }}</cy-button-toggle
+      class="min-h-11 text-sm"
+      :title="t('character-simulator.character-stat-detail.show-detail-preview')"
     >
+      {{
+        inPanel
+          ? t('character-simulator.character-stat-detail.show-detail-preview')
+          : t('character-simulator.character-stat-detail.short-preview')
+      }}
+    </cy-button-toggle>
   </div>
   <div v-if="!categoryResults.length" class="text-muted py-4 text-sm">
     {{ t('character-simulator.main-tips.no-result') }}
   </div>
-  <div v-for="data in categoryResults" :key="data.id" class="my-4">
+  <div v-for="data in categoryResults" :key="data.id" class="mb-4 last:mb-0">
     <h2 class="paper-title mb-1">
       {{ data.name }}
       <span class="paper-rule" />

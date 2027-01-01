@@ -12,6 +12,7 @@ import type { CharacterEquipment } from '@/lib/Character/CharacterEquipment'
 
 import EquipmentBrowseActions from '../browse-equipments/equipment-browse-actions.vue'
 import BrowseEquipmentsMain from '../browse-equipments/browse-equipments-main.vue'
+import CharacterEquipmentAppendActions from '../browse-equipments/character-equipment-append-actions.vue'
 import { getEquipmentFieldFilterOptions, useEquipmentActions } from '../browse-equipments/setup'
 import CharacterEquipmentDetails from '../character-equipment-details/character-equipment-details.vue'
 import CharacterEquipmentsManage from '../character-equipments-manage/character-equipments-manage.vue'
@@ -67,6 +68,17 @@ const slotName = computed(() =>
 const equipmentsManageVisible = ref(false)
 
 const candidate = shallowRef<CharacterEquipment | null>(null)
+const comparisonTabs = [
+  { id: 'stats', label: 'character-simulator.workbench.compare' },
+  { id: 'original', label: 'character-simulator.workbench.original-equipment' },
+] as const
+
+const comparisonTab = ref<(typeof comparisonTabs)[number]['id']>('stats')
+
+watch(candidate, () => {
+  comparisonTab.value = 'stats'
+})
+
 const compatible = computed(
   () =>
     !!candidate.value &&
@@ -228,14 +240,6 @@ const editCandidate = () => {
         </div>
       </div>
       <div class="min-w-0">
-        <div class="mb-2 flex items-center gap-2">
-          <h2 class="paper-title">
-            {{ t('character-simulator.workbench.shelf') }}<span class="paper-rule" />
-          </h2>
-          <button v-if="currentField.equipment" class="paper-action text-sm" @click="unequip">
-            <cy-icon icon="lucide:circle-minus" />{{ t('character-simulator.workbench.remove') }}
-          </button>
-        </div>
         <BrowseEquipmentsMain
           :selected-equipment="null"
           :current-field="currentField"
@@ -243,23 +247,29 @@ const editCandidate = () => {
           :class="{ 'h-[clamp(24rem,65dvh,50rem)]': equipments.length }"
           @update:selected-equipment="candidate = $event"
         >
-          <template #additional-actions
-            ><button
-              class="paper-action"
-              :title="t('character-simulator.character-equipments-manage.title')"
-              @click="equipmentsManageVisible = true"
-            >
-              <cy-icon icon="lucide:sliders-horizontal" />{{
-                t('character-simulator.workbench.manage')
-              }}
-            </button></template
-          >
+          <template #actions>
+            <button v-if="currentField.equipment" class="paper-action text-sm" @click="unequip">
+              <cy-icon icon="lucide:circle-minus" />{{ t('character-simulator.workbench.remove') }}
+            </button>
+            <div class="ml-auto flex items-center">
+              <CharacterEquipmentAppendActions icon-only />
+              <button
+                class="paper-action min-w-11"
+                :title="t('character-simulator.character-equipments-manage.title')"
+                @click="equipmentsManageVisible = true"
+              >
+                <cy-icon icon="lucide:sliders-horizontal" width="1.25rem" />
+              </button>
+            </div>
+          </template>
         </BrowseEquipmentsMain>
         <CharacterEquipmentsManage v-model:visible="equipmentsManageVisible" />
       </div>
     </div>
     <PaperPanel v-if="candidate" wide :title="slotName" @close="candidate = null">
-      <div class="grid items-start gap-5 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div
+        class="grid content-start items-start gap-5 max-[760px]:min-h-[calc(94dvh-9rem)] min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+      >
         <div>
           <CharacterEquipmentDetails :equipment="candidate" :is-sub="isSub" />
           <EquipmentBrowseActions
@@ -277,21 +287,54 @@ const editCandidate = () => {
             {{ t('character-simulator.workbench.removed-sub') }}
           </p>
         </div>
-        <div
-          v-if="compatible"
-          class="min-w-0 min-[760px]:max-h-[65dvh] min-[760px]:overflow-auto min-[760px]:pr-2"
-        >
-          <h2 class="paper-title mb-2">
-            {{ t('character-simulator.workbench.compare') }}<span class="paper-rule" />
-          </h2>
-          <CharacterStatCompare
-            :before="store.characterStatCategoryResults"
-            :after="comparedStats"
-          />
+        <div class="flex min-w-0 flex-col min-[760px]:h-[min(65dvh,42rem)]">
+          <cy-tabs
+            v-model="comparisonTab"
+            plain
+            class="border-line mb-3 shrink-0 border-b text-center"
+          >
+            <cy-tab
+              v-for="tab in comparisonTabs"
+              :key="tab.id"
+              :value="tab.id"
+              class="relative flex-1"
+            >
+              {{ t(tab.label) }}
+              <span
+                v-if="comparisonTab === tab.id"
+                class="bg-primary-mark absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rotate-45"
+              />
+            </cy-tab>
+          </cy-tabs>
+          <div
+            v-show="comparisonTab === 'stats'"
+            class="min-[760px]:overflow-auto min-[760px]:pr-2"
+          >
+            <CharacterStatCompare
+              v-if="compatible"
+              :before="store.characterStatCategoryResults"
+              :after="comparedStats"
+            />
+            <p v-else class="text-loss">
+              {{ t('character-simulator.workbench.incompatible') }}
+            </p>
+          </div>
+          <div
+            v-if="comparisonTab === 'original'"
+            class="min-[760px]:overflow-auto min-[760px]:pr-2"
+          >
+            <CharacterEquipmentDetails
+              v-if="currentField.equipment"
+              :equipment="currentField.equipment"
+              :is-sub="isSub"
+              equipped
+              readonly
+            />
+            <p v-else class="text-muted py-4 text-center">
+              {{ t('character-simulator.main-tips.no-equipment-selected') }}
+            </p>
+          </div>
         </div>
-        <p v-else class="text-loss">
-          {{ t('character-simulator.workbench.incompatible') }}
-        </p>
       </div>
       <template #actions>
         <button class="paper-action mr-auto shrink-0 px-1!" @click="editCandidate">

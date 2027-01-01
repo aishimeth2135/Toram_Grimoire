@@ -39,8 +39,7 @@ const skillMenu = useSkillMenuState()
 
 watch(() => skillStore.currentSkillBuild, skillMenu.reset, { immediate: true })
 
-const { editedCurrentEquipment, editedEquipmentEditMode, panel, characterSimulatorOptions } =
-  useCharacterSimulatorState()
+const { editedCurrentEquipment, editedEquipmentEditMode, panel } = useCharacterSimulatorState()
 const book = useTemplateRef('book')
 const bookWidth = useElementWidthInRem(book)
 const wide = computed(() => bookWidth.value >= 62.5)
@@ -184,7 +183,9 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
             <span class="truncate">{{ bindings.skillBuild.name }}</span>
           </button>
         </template>
-        <div class="sim-tools ml-auto flex shrink-0 gap-1">
+        <div
+          class="sim-tools bg-primary-solid ml-auto flex shrink-0 overflow-hidden rounded-[0.875rem]"
+        >
           <button v-if="!wide" class="paper-action" @click="panel = 'stats'">
             <cy-icon icon="lucide:contact-round" />{{ t('character-simulator.workbench.stats') }}
           </button>
@@ -225,20 +226,8 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
         </section>
         <aside
           v-if="wide"
-          class="paper-surface sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain p-4"
+          class="paper-surface sticky top-17 max-h-[calc(100dvh-5rem)] overflow-auto overscroll-contain px-4 pt-2 pb-4"
         >
-          <div class="mb-1 flex flex-wrap items-center gap-x-1">
-            <h2 class="paper-title whitespace-nowrap">
-              {{ t('character-simulator.character-stats') }}<span class="paper-rule" />
-            </h2>
-            <cy-button-toggle
-              v-model:selected="characterSimulatorOptions.characterStatsDetailPreviewVisible"
-              class="min-h-11 text-sm"
-              :title="t('character-simulator.character-stat-detail.show-detail-preview')"
-            >
-              {{ t('character-simulator.character-stat-detail.short-preview') }}
-            </cy-button-toggle>
-          </div>
           <CharacterStats />
         </aside>
       </div>
@@ -293,7 +282,7 @@ registViewStatesCleaning(ViewNames.CharacterSimulator)
         v-if="panel === 'stats'"
         :title="t('character-simulator.character-stats')"
         @close="panel = null"
-        ><CharacterStats show-preview-toggle
+        ><CharacterStats in-panel
       /></PaperPanel>
       <PaperPanel
         v-if="panel === 'damage'"

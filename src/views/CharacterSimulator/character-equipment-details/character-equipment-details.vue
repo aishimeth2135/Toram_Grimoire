@@ -21,12 +21,14 @@ interface Props {
   editing?: boolean
   isSub?: boolean
   equipped?: boolean
+  readonly?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   editing: false,
   isSub: false,
   equipped: false,
+  readonly: false,
 })
 
 const { t } = useI18n()
@@ -84,7 +86,7 @@ const { editEquipment } = useCharacterSimulatorState()
         </h1>
       </div>
       <button
-        v-if="equipped && !editing"
+        v-if="equipped && !editing && !readonly"
         class="paper-action -mt-2 -mr-2"
         :title="t('character-simulator.workbench.edit')"
         @click="editEquipment(equipment, CharacterEquipmentEditModes.Basic)"

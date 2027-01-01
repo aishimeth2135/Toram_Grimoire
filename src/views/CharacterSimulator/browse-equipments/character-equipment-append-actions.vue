@@ -12,6 +12,12 @@ import PaperMenu from '@/components/ui/overlay/paper-menu.vue'
 import { useCharacterSimulatorState } from '../setup'
 import { useEquipmentsDisplayedItems } from './setup'
 
+interface Props {
+  iconOnly?: boolean
+}
+
+withDefaults(defineProps<Props>(), { iconOnly: false })
+
 const equipmentAppendVisible = defineModel<boolean>('appending', { default: false })
 
 const characterStore = useCharacterStore()
@@ -37,16 +43,28 @@ const { displayedItems } = useEquipmentsDisplayedItems()
 </script>
 
 <template>
-  <div class="flex items-center text-sm">
-    <button class="paper-action" @click="equipmentAppendVisible = true">
-      <cy-icon icon="lucide:plus" />{{
+  <div class="flex items-center" :class="{ 'text-sm': !iconOnly }">
+    <button
+      class="paper-action min-w-11"
+      :title="t('character-simulator.browse-equipments.append-equipments')"
+      @click="equipmentAppendVisible = true"
+    >
+      <cy-icon icon="lucide:list-plus" width="1.25rem" />
+      <template v-if="!iconOnly">{{
         t('character-simulator.browse-equipments.append-equipments')
-      }}
+      }}</template>
     </button>
     <PaperMenu :title="t('character-simulator.custom-equipment.button-title')">
       <template #trigger="{ shown }">
-        <button class="paper-action" :class="{ active: shown }">
-          <cy-icon icon="lucide:pencil" />{{ t('character-simulator.browse-equipments.custom') }}
+        <button
+          class="paper-action min-w-11"
+          :class="{ active: shown }"
+          :title="t('character-simulator.browse-equipments.custom')"
+        >
+          <cy-icon icon="lucide:pencil-sparkles" width="1.25rem" />
+          <template v-if="!iconOnly">{{
+            t('character-simulator.browse-equipments.custom')
+          }}</template>
         </button>
       </template>
       <template #default="{ hide }">

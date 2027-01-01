@@ -26,7 +26,7 @@ interface Props {
 }
 
 interface Slots {
-  'additional-actions'?(): VNodeChild
+  actions?(): VNodeChild
 }
 
 const props = defineProps<Props>()
@@ -103,8 +103,9 @@ const checkEquipmentValid = (equipment: CharacterEquipment) => {
 <template>
   <div class="flex min-w-0 flex-col">
     <div class="flex shrink-0 flex-wrap items-center justify-between gap-x-1 px-2 pt-1">
-      <CharacterEquipmentAppendActions v-model:appending="appending" />
-      <slot name="additional-actions" />
+      <slot name="actions">
+        <CharacterEquipmentAppendActions v-model:appending="appending" />
+      </slot>
     </div>
     <BrowseEquipmentsMainFilters
       v-model:query="query"

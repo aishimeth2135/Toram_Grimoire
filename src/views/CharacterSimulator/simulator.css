@@ -67,17 +67,29 @@
 }
 
 .sim-tools .paper-action {
-  border: 1px solid var(--app-line);
-  border-radius: 0.75rem 0.375rem;
-  background: var(--app-paper);
+  position: relative;
+  border-radius: 0;
+  color: var(--app-on-primary);
+}
 
-  @supports (color: color-mix(in srgb, red, blue)) {
-    border-color: color-mix(in srgb, var(--app-line), var(--app-primary-30) 30%);
-  }
+.sim-wide .sim-tools .paper-action {
+  gap: 0.5rem;
+  padding-inline: 1.125rem;
 }
 
 .sim-tools .paper-action:hover {
-  background: var(--app-primary-10);
+  background: var(--app-primary-solid-hover);
+  color: var(--app-on-primary);
+}
+
+.sim-tools .paper-action + .paper-action::before {
+  position: absolute;
+  left: 0;
+  opacity: 0.5;
+  background: currentColor;
+  width: 1px;
+  height: 1.25rem;
+  content: '';
 }
 
 .sim-avatar {
@@ -145,12 +157,18 @@
   content: '';
 }
 
+/* Keep the end of the sticky columns aligned with the end of the scroll area. */
+.sim-theme > .app-layout-main--container:has(> .sim-wide) {
+  padding-bottom: 0;
+}
+
 .sim-wide .sim-workspace {
   display: grid;
   grid-template-columns: 9.375rem minmax(0, 1fr) clamp(16.875rem, 24cqw, 20rem);
   align-items: start;
   gap: 1rem;
-  padding: 0.75rem;
+  /* Account for both header borders in the 4.25rem sticky offset. */
+  padding: calc(0.75rem - 2px) 0.75rem 0.75rem;
   max-width: none;
 
   @supports not (width: 1cqw) {
@@ -158,12 +176,24 @@
   }
 }
 
+.sim-wide .sim-workspace > :is(.sim-nav, aside) {
+  box-shadow: none;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--app-tabs);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    --app-line: color-mix(in srgb, var(--app-muted) 18%, transparent);
+
+    background: color-mix(in srgb, var(--app-tabs) 78%, var(--app-paper));
+  }
+}
+
 .sim-wide .sim-nav {
   position: sticky;
   top: 4.25rem;
   grid-template-columns: 1fr;
-  border-radius: 1.125rem 0.375rem;
-  padding: 1rem 0.5rem;
+  padding: 0.5rem;
   max-height: calc(100dvh - 5rem);
   overflow: auto;
 }
@@ -172,18 +202,19 @@
   flex-direction: row;
   justify-content: start;
   gap: 0.625rem;
-  border-radius: 0.4375rem;
+  border-radius: 0.625rem;
   padding-inline: 0.75rem 0.25rem;
   min-height: 3rem;
   font-size: 0.9375rem;
 }
 
 .sim-wide .sim-nav button.active {
-  background: linear-gradient(90deg, var(--app-primary-10), var(--app-primary-5));
+  box-shadow: var(--app-tab-shadow);
+  background: var(--app-paper);
 }
 
 .sim-wide .sim-nav button.active::before {
-  inset: 7px auto 7px 0;
+  inset: 10px auto 10px 0;
   border-radius: 3px;
   width: 3px;
   height: auto;
