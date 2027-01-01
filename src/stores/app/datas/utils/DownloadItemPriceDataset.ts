@@ -7,27 +7,70 @@ import {
 } from '@/shared/services/CdnDatasetCsv'
 import { type AppLocale, datasetLocaleOrder, localizeDatasetValue } from '@/shared/services/Locale'
 
-type PriceSource = 'manual' | 'raser@ocr' | 'raser@manual' | 'raser@twitter' | 'raser@makepass'
+type PriceSource = 'manual' | 'external'
 
-function isPriceSource(value: string): value is PriceSource {
-  return value === 'manual' || /^raser@(ocr|manual|twitter|makepass)$/.test(value)
+function utc(value: string) {
+  const date = new Date(value)
+  if (date.toISOString() !== value || !value.endsWith('.000Z')) {
+    throw Error('Invalid price timestamp')
+  }
+  return date
 }
 
 export interface ItemPrice {
   id: number
   price: number
   recordedAt: Date
+  updatedAt?: Date
   precision: 'day' | 'second'
   source: PriceSource
 }
+
 export interface ItemInfo {
   id: number
   name: string
   prices: ItemPrice[]
+  history: ItemPrice[]
+}
+
+function byObservation(left: ItemPrice, right: ItemPrice) {
+  return right.recordedAt.getTime() - left.recordedAt.getTime() || right.id - left.id
+}
+
+function byUpdate(left: ItemPrice, right: ItemPrice) {
+  return (
+    (right.updatedAt ?? right.recordedAt).getTime() -
+      (left.updatedAt ?? left.recordedAt).getTime() || right.id - left.id
+  )
+}
+
+// Newest observation anchors the point. The latest edit may belong to a different row.
+function mergePrices(rows: ItemPrice[]) {
+  const groups = new Map<string, ItemPrice>()
+  for (const row of rows.sort(byObservation)) {
+    const day = Math.floor((row.recordedAt.getTime() + 8 * 3600000) / 86400000)
+    const key = day + '/' + row.price
+    const point = groups.get(key)
+    if (!point) {
+      groups.set(key, row)
+    } else if (byUpdate(row, point) < 0) {
+      groups.set(key, {
+        ...row,
+        updatedAt: row.updatedAt ?? row.recordedAt,
+        recordedAt: point.recordedAt,
+        precision: point.precision,
+      })
+    }
+  }
+
+  return [...groups.values()]
 }
 
 function parseManifest(value: unknown) {
-  const { files, ...metadata } = parseDatasetMetadata(value, 1)
+  const { files, ...metadata } = parseDatasetMetadata(
+    value,
+    manifestObject(value).schemaVersion === 2 ? 2 : 1
+  )
   const obj = manifestObject(files)
   return {
     ...metadata,
@@ -54,10 +97,18 @@ export async function downloadItemPrices(primary: AppLocale, fallback: AppLocale
     files: ({ files }) => [files.items, files.prices],
     context: () => null,
     contextKey: () => '',
-    async load({ files }, _context, readCsv) {
+    async load({ files, schemaVersion }, _context, readCsv) {
       const [items, prices] = await Promise.all([
         readCsv(files.items, ['id', 'name', 'zhCN', 'ja', 'en']),
-        readCsv(files.prices, ['id', 'itemId', 'price', 'recordedAt', 'precision', 'source']),
+        readCsv(files.prices, [
+          'id',
+          'itemId',
+          'price',
+          'recordedAt',
+          'precision',
+          'source',
+          ...(schemaVersion === 2 ? ['updatedAt'] : []),
+        ]),
       ])
       const catalog = new Map<number, ItemInfo>()
       for (const [key, base, zhCN, ja, en] of items.slice(1)) {
@@ -70,35 +121,41 @@ export async function downloadItemPrices(primary: AppLocale, fallback: AppLocale
           throw Error('Invalid price item')
         }
         const name = localizeDatasetValue(base, { 'zh-CN': zhCN, ja, en }, locales)
-        catalog.set(id, { id, name, prices: [] })
+        catalog.set(id, { id, name, prices: [], history: [] })
       }
       if (catalog.size !== 26) {
         throw Error('Incomplete price catalog')
       }
       const seen = new Set<number>()
-      for (const [key, itemId, amount, iso, precision, source] of prices.slice(1)) {
+      for (const [key, itemId, amount, iso, precision, rawSource, update] of prices.slice(1)) {
         const id = integer(key)
         const item = catalog.get(integer(itemId))
-        const recordedAt = new Date(iso)
+        const recordedAt = utc(iso)
+        const source =
+          schemaVersion === 1 && /^raser@(ocr|orc|manual|twitter|makepass)$/.test(rawSource)
+            ? 'external'
+            : rawSource
+        const updatedAt = update ? utc(update) : undefined
         if (
           !item ||
           seen.has(id) ||
-          !isPriceSource(source) ||
+          (source !== 'manual' && source !== 'external') ||
+          (schemaVersion === 1 && rawSource === 'external') ||
+          (schemaVersion === 2 &&
+            ((source === 'external') !== !!updatedAt ||
+              (source === 'external' && precision !== 'second'))) ||
           (precision !== 'day' && precision !== 'second') ||
-          recordedAt.toISOString() !== iso ||
-          !iso.endsWith('.000Z') ||
           (precision === 'day' && !iso.endsWith('T16:00:00.000Z'))
         ) {
           throw Error('Invalid price record')
         }
         seen.add(id)
-        item.prices.push({ id, price: integer(amount), recordedAt, precision, source })
+        item.prices.push({ id, price: integer(amount), recordedAt, updatedAt, precision, source })
       }
+
       for (const item of catalog.values()) {
-        item.prices.sort(
-          (left, right) =>
-            right.recordedAt.getTime() - left.recordedAt.getTime() || right.id - left.id
-        )
+        item.prices = mergePrices(item.prices)
+        item.history = [...item.prices].sort(byUpdate)
       }
       return [...catalog.values()].sort((left, right) => left.id - right.id)
     },

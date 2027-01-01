@@ -61,12 +61,20 @@ export function taipei(date: Date) {
     .replace('T', ' ')
 }
 
-export function recordLabel(record: ItemPrice) {
+export function recordLabel(record: ItemPrice, observation = false) {
+  if (!observation && record.updatedAt) {
+    return taipei(record.updatedAt)
+  }
+
   const label = taipei(record.recordedAt)
   return record.precision === 'day' ? label.slice(0, 10) : label
 }
 
 export function recordDateTime(record: ItemPrice) {
+  if (record.updatedAt) {
+    return record.updatedAt.toISOString()
+  }
+
   return record.precision === 'day'
     ? recordLabel(record).replaceAll('/', '-')
     : record.recordedAt.toISOString()
@@ -105,5 +113,5 @@ export function summarize(prices: ItemPrice[]) {
       count += 1
     }
   }
-  return { latest, low, high, count, monthly, start }
+  return { low, high, count, monthly, start }
 }

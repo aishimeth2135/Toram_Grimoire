@@ -67,7 +67,7 @@ onMounted(async () => {
               title: () => '',
               label: ctx => {
                 const record = records[ctx.dataIndex]
-                return recordLabel(record) + ' · ' + priceLabel(record.price)
+                return recordLabel(record, true) + ' · ' + priceLabel(record.price)
               },
             },
           },

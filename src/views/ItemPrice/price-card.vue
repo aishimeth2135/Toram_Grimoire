@@ -27,9 +27,12 @@ const summary = computed(() => summarize(props.item.prices))
     <template v-if="summary">
       <div class="text-muted mt-3 flex flex-wrap items-center justify-between gap-x-2 text-xs">
         <span>{{ t('item-price.week') }}</span>
-        <time :datetime="recordDateTime(summary.latest)" class="tabular-nums">
-          {{ recordLabel(summary.latest) }}
-        </time>
+        <span class="text-right">
+          {{ t('item-price.updated') }}
+          <time :datetime="recordDateTime(item.history[0])" class="tabular-nums">
+            {{ recordLabel(item.history[0]) }}
+          </time>
+        </span>
       </div>
       <div
         class="text-primary-ink mt-1 flex flex-wrap items-baseline gap-x-2 text-2xl font-semibold tabular-nums"
