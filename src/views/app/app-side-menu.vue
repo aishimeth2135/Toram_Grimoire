@@ -93,6 +93,14 @@ const canHover = window.matchMedia('(hover: hover)')
     --aside-width: var(--app-side-menu-width);
     padding-top: --spacing(3);
 
+    html:not(.theme--night-mode) & {
+      background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--app-blue-10) 60%, transparent),
+        transparent calc(100% - var(--aside-width))
+      );
+    }
+
     .app-left-menu-toggle {
       display: none;
     }
