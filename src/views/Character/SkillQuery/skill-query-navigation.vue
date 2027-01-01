@@ -1,7 +1,4 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
-import { useI18n } from 'vue-i18n'
-
 import type { SkillTree, SkillTreeCategory } from '@/lib/Skill/Skill'
 
 interface Props {
@@ -17,10 +14,6 @@ interface Emits {
 const props = defineProps<Props>()
 const emit = defineEmits<Emits>()
 
-const { t } = useI18n()
-
-const expanded = ref(false)
-
 const icons: Record<number, string> = {
   0: 'lucide:swords',
   1: 'lucide:shield-plus',
@@ -34,12 +27,10 @@ const selectCategory = (id: number | null) => {
   const category = props.categories.find(item => item.id === id)
   if (category && category !== props.category) {
     emit('category', category)
-    expanded.value = true
   }
 }
 
 const choose = (tree: SkillTree) => {
-  expanded.value = false
   if (props.tree !== tree) {
     emit('tree', tree)
   }
@@ -47,7 +38,7 @@ const choose = (tree: SkillTree) => {
 </script>
 
 <template>
-  <nav class="paper-surface min-w-0 p-2" @keydown.esc="expanded = false">
+  <nav class="paper-surface min-w-0 p-2">
     <cy-tabs class="sq-categories" :model-value="category.id" @update:model-value="selectCategory">
       <cy-tab
         v-for="item in categories"
@@ -59,15 +50,7 @@ const choose = (tree: SkillTree) => {
         {{ item.name }}
       </cy-tab>
     </cy-tabs>
-    <button class="sq-picker" @click="expanded = !expanded">
-      <cy-icon icon="lucide:network" class="text-primary-mark" />
-      <span>{{ tree?.name ?? t('skill-query.skill-tree') }}</span>
-      <cy-icon
-        :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-        class="text-primary-ink ml-auto"
-      />
-    </button>
-    <div class="sq-trees" :class="{ expanded }">
+    <div class="sq-trees">
       <button
         v-for="item in category.skillTrees"
         :key="item.skillTreeId"
