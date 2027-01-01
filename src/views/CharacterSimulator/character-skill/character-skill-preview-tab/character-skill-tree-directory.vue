@@ -6,6 +6,8 @@ import type { SkillBuild } from '@/lib/Character/SkillBuild'
 import type { SkillTree } from '@/lib/Skill/Skill'
 import PaperPanel from '@/components/ui/overlay/paper-panel.vue'
 
+import CharacterSkillPointSummary from './character-skill-point-summary.vue'
+
 import type { SkillTreeEntry } from './setup'
 
 interface Props {
@@ -35,10 +37,7 @@ onMounted(() => {
     @close="emit('close')"
   >
     <div class="bg-paper border-line sticky -top-4 z-1 -mt-4 border-b pt-4 pb-2">
-      <div class="flex flex-wrap justify-between gap-x-3 font-bold tabular-nums">
-        <span>{{ t('skill-simulator.skill-level-point') }} {{ total.level }}</span>
-        <span>{{ t('character-simulator.workbench.star') }} {{ total.starGemLevel }}</span>
-      </div>
+      <CharacterSkillPointSummary :points="total" />
       <p class="text-muted mt-1 text-sm">
         {{ t('character-simulator.skill-build.skill-trees-directory.caption') }}
       </p>
@@ -47,19 +46,13 @@ onMounted(() => {
       <button
         v-for="{ tree, points } in items"
         :key="tree.skillTreeId"
-        class="hover:bg-primary-5 grid min-h-12 w-full cursor-pointer grid-cols-[1.25rem_1fr_4rem_4rem] items-center gap-1 rounded-lg px-2 text-left tabular-nums"
+        class="hover:bg-primary-5 grid min-h-12 w-full cursor-pointer grid-cols-[1.25rem_1fr_auto] items-center gap-1 rounded-lg px-2 py-1 text-left"
         :class="{ 'bg-primary-10 text-primary-ink font-bold': tree === current }"
         @click="emit('select', tree)"
       >
         <cy-icon v-if="tree === current" icon="lucide:chevron-right" />
         <span class="col-start-2 wrap-anywhere">{{ tree.name }}</span>
-        <span class="text-right" :class="{ 'text-muted': !points.level }">{{ points.level }}</span>
-        <span
-          class="flex items-center justify-end gap-1"
-          :class="{ 'text-muted': !points.starGemLevel }"
-        >
-          <cy-icon icon="lucide:star" width="0.875rem" />{{ points.starGemLevel }}
-        </span>
+        <CharacterSkillPointSummary :points="points" hide-labels />
       </button>
     </div>
   </PaperPanel>

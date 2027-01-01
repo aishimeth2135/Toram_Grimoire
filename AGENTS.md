@@ -57,6 +57,7 @@ yarn exec prettier --check <file>
 - `src/dev/`：開發輔助工具。
 - `src/sw.ts`：Service Worker。
 - `public/`：公開靜態資源。
+- `tmp/`：可用於存放開發暫存檔案，已加入 `.gitignore`。
 
 新增程式前，先尋找相同功能的現有實作並沿用其組織方式。
 
